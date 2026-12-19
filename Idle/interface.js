@@ -22,12 +22,12 @@ function card(it,bag=false){
 function render(){
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'Ⅱ  Caçando';
- $('zone').textContent=areas[s.a][0];$('region').textContent='Território 0'+(s.a+1)+' / 08';
+ $('zone').textContent=areas[s.a][0];$('region').textContent='Ciclo '+(s.cycle+1)+' · Região 0'+(s.a+1)+' / 08';
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
- $('boss').disabled=!!s.boss||s.a<s.wins||s.k[s.a]<req();$('boss').className='cta';
- $('boss').textContent=s.wins===8?'Torre conquistada':s.boss?'♛ '+bosses[s.a]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
+ $('boss').disabled=s.wins!==8&&(!!s.boss||s.a<s.wins||s.k[s.a]<req());$('boss').className='cta';
+ $('boss').textContent=s.wins===8?'✦ Renascer · +35% ATQ':s.boss?'♛ '+bosses[s.a]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><canvas class=hero width=70 height=65 id=portrait></canvas><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=stats></div><button id=forge></button>';
@@ -37,7 +37,7 @@ function render(){
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
- $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+critical()+'%</b></div><div class=row>Adena extra<b>+'+(bonus(1)+value(1))+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*35+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+critical()+'%</b></div><div class=row>Adena extra<b>+'+(bonus(1)+value(1))+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('forge').textContent='ATQ +16% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();
@@ -51,7 +51,13 @@ function render(){
  if(!tab)panel.innerHTML='<p><label><input type=checkbox '+(s.smart?'checked':'')+' onchange="s.smart=this.checked;commit()"> Equipar automaticamente peças melhores ao coletar</label></p><div class=slots>'+s.gear.map((g,j)=>g?card(g):'<div class=item><div class=art>'+symbols[j]+'</div><span>'+slots[j]+'<div class=mini>'+nameOf(s.a*3+j)+'</div></span></div>').join('')+'</div>';
  if(tab===1)panel.innerHTML='<p>Use ou venda por adena. Os parênteses mostram a diferença para a peça atual. Limite de 24 itens.</p>'+s.bag.slice().reverse().map(o=>card(o,true)).join('');
  if(tab===2)panel.innerHTML='<p>Recrute com três abates. Cada aliado fica mais forte com a caça.</p><div class=slots>'+s.book.map((n,i)=>'<button class="item '+(s.party.includes(i)?'on':'')+'" onclick="party('+i+')" '+(n<3?'disabled':'')+'><canvas width=64 height=64 data-m="'+i+'"></canvas><span>'+nameOf(i)+'<div class=mini>'+(n<3?n+'/3':(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+labels[i%3])+'</div></span></button>').join('')+'</div>';
- if(tab===3)panel.innerHTML='<h3>Ciclo '+(1+s.cycle)+' • '+s.wins+'/8 guardiões</h3><p>Ao vencer Orryx, recomece com sua coleção, equipe de aliados e +35% de ataque base por ciclo. A forja, os itens, o nível, a adena e os contratos reiniciam.</p><button onclick="if(confirm(\'Reiniciar a jornada com o bônus permanente?\')){ascend();commit()}" '+(s.wins===8?'':'disabled')+'>Renascer</button>';
+ if(tab===3){
+  const ready=s.wins===8
+  panel.innerHTML=`<div class=row><h3>Ciclo ${s.cycle+1}</h3><b>${s.wins}/8 guardiões</b></div>
+  ${bar(s.wins,8)}
+  <p>${ready?'Orryx foi derrotado. Você pode renascer agora.':'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os oito para renascer.'}</p>
+  <div class=row><b>Ataque base +${35*s.cycle}% → +${35*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
+ }
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  panel.innerHTML=squad()
@@ -60,7 +66,21 @@ function render(){
 }
 function iPos(i){return Math.floor(i/2)*100/3}
 $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
-$('boss').onclick=()=>{challenge();commit()};
+function openRebirth(){
+ if(s.wins!==8||$('rebirth').open)return
+ $('rebTitle').textContent='Renascer no ciclo '+(s.cycle+2)+'?'
+ $('rebBonus').textContent='Ataque base permanente  +'+35*s.cycle+'% → +'+35*(s.cycle+1)+'%'
+ $('rebirth').showModal()
+}
+$('boss').onclick=()=>{if(s.wins===8)return openRebirth();challenge();commit()}
+$('cancelRebirth').onclick=()=>$('rebirth').close()
+$('acceptRebirth').onclick=()=>{
+ if(!$('rebirth').open||s.wins!==8)return
+ $('rebirth').close()
+ ascend();tab=3;commit()
+ notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+35*s.cycle+'% de ataque base')
+ $('zone').scrollIntoView({block:'nearest'})
+}
 $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};

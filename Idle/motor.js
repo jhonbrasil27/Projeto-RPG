@@ -31,7 +31,7 @@ function travel(n){if(n<0||n>=8||n>s.wins||s.boss||n===s.a)return;s.a=n;s.left=0
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle,guild:legacy}=s;s={...fresh(),guild:legacy,book,party,hero,cycle:cycle+1};log('Renascimento • +35% ao ataque base')}
+function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle,smart,auto,guild:legacy}=s;s={...fresh(),guild:legacy,smart,auto,book,party,hero,cycle:cycle+1};log('Renascimento • +35% ao ataque base')}
 function tick(){
  produce();s.turn++;s.charge=Math.min(60,s.charge+1+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();

@@ -13,7 +13,15 @@
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
 <aside class="right"><section><h3>◇ &nbsp;Rota de caça</h3><div id="map"></div></section><section><h3>Diário de caça</h3><div id="log"></div></section></aside>
-</div></main><dialog id="guide"><h2>Guia de caça</h2><p>Seu herói luta sozinho. Faça contratos e melhore a arma com adena. Os três monstros da região deixam arma, armadura e anel, respectivamente. O primeiro item de cada espaço é equipado automaticamente. Com 24 itens na mochila, a próxima coleta vende uma peça de baixa pontuação.</p><p>Após três abates de uma espécie, ela pode acompanhar você. Escolha até dois aliados. Ative a Fúria para dobrar o dano por dez golpes.</p><p>Um guardião precisa cair em 15 golpes. Se falhar, a caça continua. No automático, você tenta novamente depois de seis abates. Derrote Orryx para renascer com sua coleção e um bônus permanente.</p><p>Progresso salvo neste navegador. Até 8 horas de caça por ausência, inclusive chefes se o avanço estiver ativo.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
+</div></main>
+<dialog id="rebirth" aria-labelledby="rebTitle">
+<small>✦ TORRE CONQUISTADA</small>
+<h2 id="rebTitle"></h2>
+<div id="rebBonus"></div>
+<p><b>Você mantém</b> a classe, a coleção, os aliados e todo o progresso das expedições.</p>
+<p><b>Você volta</b> ao nível 1 na primeira região. Equipamentos, mochila, forja, adena e contratos reiniciam.</p>
+<div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
+</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Seu herói luta sozinho. Faça contratos e melhore a arma com adena. Os três monstros da região deixam arma, armadura e anel, respectivamente. O primeiro item de cada espaço é equipado automaticamente. Com 24 itens na mochila, a próxima coleta vende uma peça de baixa pontuação.</p><p>Após três abates de uma espécie, ela pode acompanhar você. Escolha até dois aliados. Ative a Fúria para dobrar o dano por dez golpes.</p><p>Um guardião precisa cair em 15 golpes. Se falhar, a caça continua. No automático, você tenta novamente depois de seis abates. Derrote Orryx para renascer com sua coleção e um bônus permanente.</p><p>Progresso salvo neste navegador. Até 8 horas de caça por ausência, inclusive chefes se o avanço estiver ativo.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
 <script>const [areas,chars,atlas,giants]=ASSETS;
 /*musica*/
 /*motor*/
