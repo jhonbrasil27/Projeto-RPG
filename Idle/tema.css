@@ -19,3 +19,13 @@
 #rebBonus{border:1px solid #8c7445;background:#302c2b;color:#ffdb90;border-radius:8px;padding:12px;font-weight:bold}
 #rebirth .row{flex-wrap:wrap;gap:8px}
 #rebirth button{flex:auto}
+.hunt{font-size:13px;padding-top:0;gap:3px}#danger{color:#ffaf83}#health{min-width:28%}#actions{font-size:12px;color:#76ead2}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.tree>div{background:#10172a;border-radius:10px;padding:6px 3px}
+.tree b{font-size:12px;color:#ffdc91}
+.tree small{display:block;font:11px dm;letter-spacing:0;text-transform:none;margin:4px 0}
+.tree button{width:100%;font-size:12px;padding:6px 1px;display:block;margin-top:8px}
+.tree button:disabled{opacity:.66}
+.tree button.on{background:#125052;border-color:#54dfc4}
+#panel:has(.tree){max-height:none}
+@media(max-width:1100px){.tree{grid-template-columns:1fr 1fr}.hunt{font-size:11px}}

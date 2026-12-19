@@ -20,6 +20,16 @@
 #rebBonus{border:1px solid #8c7445;background:#302c2b;color:#ffdb90;border-radius:8px;padding:12px;font-weight:bold}
 #rebirth .row{flex-wrap:wrap;gap:8px}
 #rebirth button{flex:auto}
+.hunt{font-size:13px;padding-top:0;gap:3px}#danger{color:#ffaf83}#health{min-width:28%}#actions{font-size:12px;color:#76ead2}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.tree>div{background:#10172a;border-radius:10px;padding:6px 3px}
+.tree b{font-size:12px;color:#ffdc91}
+.tree small{display:block;font:11px dm;letter-spacing:0;text-transform:none;margin:4px 0}
+.tree button{width:100%;font-size:12px;padding:6px 1px;display:block;margin-top:8px}
+.tree button:disabled{opacity:.66}
+.tree button.on{background:#125052;border-color:#54dfc4}
+#panel:has(.tree){max-height:none}
+@media(max-width:1100px){.tree{grid-template-columns:1fr 1fr}.hunt{font-size:11px}}
 </style>
 <header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
 <main><div id="notice" hidden></div>
@@ -28,8 +38,8 @@
 <div class="center">
 <section class="arena">
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
-<div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
-<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="track"></div>
+<div class="row pad hunt"><b id="health"></b><b id="danger"></b><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
+<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="actions"></div><div id="track"></div>
 <div class="row"><button id="boost"></button><button id="boss"></button></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
@@ -39,7 +49,7 @@
 <small>✦ TORRE CONQUISTADA</small>
 <h2 id="rebTitle"></h2>
 <div id="rebBonus"></div>
-<p><b>Você mantém</b> a classe, a coleção, os aliados e todo o progresso das expedições.</p>
+<p><b>Você mantém</b> a classe, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na primeira região. Equipamentos, mochila, forja, adena e contratos reiniciam.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Seu herói luta sozinho. Faça contratos e melhore a arma com adena. Os três monstros da região deixam arma, armadura e anel, respectivamente. O primeiro item de cada espaço é equipado automaticamente. Com 24 itens na mochila, a próxima coleta vende uma peça de baixa pontuação.</p><p>Após três abates de uma espécie, ela pode acompanhar você. Escolha até dois aliados. Ative a Fúria para dobrar o dano por dez golpes.</p><p>Um guardião precisa cair em 15 golpes. Se falhar, a caça continua. No automático, você tenta novamente depois de seis abates. Derrote Orryx para renascer com sua coleção e um bônus permanente.</p><p>Progresso salvo neste navegador. Até 8 horas de caça por ausência, inclusive chefes se o avanço estiver ativo.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
@@ -305,7 +315,7 @@ const req=()=>12+s.a*4, need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>s.gear[j]?.v||0;
-const atk=()=>Math.round((9+s.lv*2+value(0))*1.16**s.w*(1+bonus(0)/100)*(1+s.cycle*.35)*[1.2,1,.95][s.hero]);
+const atk=()=>Math.round((9+s.lv*2+value(0))*(1+training().r[0]*.08)*1.16**s.w*(1+bonus(0)/100)*(1+s.cycle*.35)*[1.2,1,.95][s.hero]);
 const critical=()=>Math.min(75,6+value(2)+bonus(2));
 const hp=()=>Math.ceil((s.boss?195:36+10*(id()%3))*2.15**s.a);
 function loot(force=false){
@@ -322,22 +332,22 @@ function loot(force=false){
 }
 function sell(uid){let i=s.bag.findIndex(o=>o.uid===uid);if(i<0)return;s.g+=s.bag.splice(i,1)[0].v*2}
 function equip(uid){let i=s.bag.findIndex(o=>o.uid===uid);if(i<0)return;let it=s.bag.splice(i,1)[0];if(s.gear[it.j])s.bag.push(s.gear[it.j]);s.gear[it.j]=it}
-function challenge(){if(s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.left=hp();s.paused=false;log('Desafio • '+nameNow())}
-function travel(n){if(n<0||n>=8||n>s.wins||s.boss||n===s.a)return;s.a=n;s.left=0;s.retreat=0}
+function challenge(){if(s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.left=hp();s.paused=false;log('Desafio • '+nameNow())}
+function travel(n){if(n<0||n>=8||n>s.wins||s.boss||n===s.a)return;delete s.field;s.a=n;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle,smart,auto,guild:legacy}=s;s={...fresh(),guild:legacy,smart,auto,book,party,hero,cycle:cycle+1};log('Renascimento • +35% ao ataque base')}
+function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle,smart,auto,training:skills,guild:legacy}=s;s={...fresh(),training:skills,guild:legacy,smart,auto,book,party,hero,cycle:cycle+1};training().effects={};training().next={};log('Renascimento • +35% ao ataque base')}
 function tick(){
- produce();s.turn++;s.charge=Math.min(60,s.charge+1+(s.turn%10<guild().rank[2]?1:0));
+ produce();s.turn++;if(!hunt())return;cast();s.charge=Math.min(60,s.charge+1+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();
- s.damage=atk()*(s.crit?2:1)*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
+ s.damage=Math.round(skillPower()*atk())*(s.crit?2:1)*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
  if(s.boss)s.damage=Math.round(s.damage*(1+guild().rank[0]*.08));s.left=(s.left||hp())-s.damage;
  if(s.left<=0){
  const g=Math.ceil((5+3*s.a)*(1+guild().rank[1]*.1)*(1+(bonus(1)+value(1))/100)*(s.boss?10:1)),xp=(8+s.a*6)*(s.boss?10:1);
- s.g+=g;s.x+=xp;
- log(nameNow()+'  ·  +'+g+' adena  ·  +'+xp+' XP');
+ training().xp+=s.boss?10:1;if(!s.boss)s.field.m.shift();s.life=Math.min(maxLife(),s.life+(s.boss?75:18));s.g+=active(7)?g*2:g;s.x+=xp;
+ log(nameNow()+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;log('Nível '+s.lv+' alcançado')}
  if(s.boss){
   loot(true);s.boss=0;s.wins++;s.retreat=0;
@@ -378,12 +388,98 @@ function upgrade(j){
  log(['Ruptura','Colheita','Ímpeto'][j]+' • nível '+n)
 }
 
+function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
+const maxLife=()=>130+s.lv*7+training().r[1]*30
+const price=i=>5*(training().r[i]+1)
+function train(i){
+ const h=training()
+ if(h.r[i]>=5||points()<=0||h.xp<price(i))return
+ h.xp-=price(i);h.r[i]++
+ if(i===1&&!s.rest)s.life=Math.min(maxLife(),(s.life??maxLife())+30)
+}
+function field(){
+ const key=s.a+'-'+!!s.boss
+ if(s.field?.key!==key)s.field={key,x:384,y:224,ox:384,oy:224,m:[],age:0}
+ const f=s.field
+ f.ambush=!s.boss&&f.age%24<9
+ const count=s.boss?1:f.ambush?9:5
+ if(f.m.length>count)f.m.length=count
+ while(f.m.length<count){
+  const n=s.k[s.a]+f.m.length,a=n*2.4+s.a*.81+.23
+  const x=384+325*Math.cos(a),y=222+151*Math.sin(a)
+  f.m.push({n,x,y,ox:x,oy:y})
+ }
+ return f
+}
+const paths=Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)])
+function hunt(){
+ const h=training(),f=field()
+ s.hit=0;s.life??=maxLife()
+ if(s.rest){
+  if(!--s.rest){s.life=maxLife();delete s.field;log('De volta à caça')}
+  return false
+ }
+ f.ox=f.x;f.oy=f.y
+ if(h.kite){
+  let best=-Infinity
+  for(const [dx,dy] of paths){
+   const speed=(active(4)?90:56)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
+   if(x<82||x>686||y<105||y>350)continue
+   let score=-((x-384)**2+(y-220)**2)*.00018
+   for(const m of f.m)score-=1e6/(1800+(x-m.x)**2+(y-m.y)**2)
+   if(score>best){best=score;f.x=x;f.y=y}
+  }
+ }
+ for(const [j,m] of f.m.entries()){
+  m.ox=m.x;m.oy=m.y
+  const dx=f.x-m.x,dy=f.y-m.y,d=Math.sqrt(dx*dx+dy*dy)||1
+  const speed=active(5)?0:(s.boss?78:j===0?61:24+j%3*4)+s.a*2
+  const step=Math.min(speed,Math.max(0,d-(s.boss?73:46)))
+  m.x+=dx*step/d;m.y+=dy*step/d
+  if((j===0||f.age%3===j%3)&&d-step<=(s.boss?91:57))s.hit+=Math.ceil((3+s.a)*(s.boss?1.7:1)/(1+h.r[3]*.14))
+ }
+ f.age++
+ s.hit=Math.round(s.hit*(active(2) ? .35 : 1));s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:5))-s.hit)
+ if(s.life)return true
+ s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
+ log('Você caiu • retorno em 11 s')
+ return false
+}
+const points=()=>12-training().r.reduce((a,b)=>a+b,0)
+const spells=['Execução','Rajada','Barreira','Cura','Disparo veloz','Gelo','Retaliação','Saque']
+const descriptions=['Dano duplo abaixo de 50% de PV do alvo','+60% de dano','−65% de dano recebido','Recupera 35% dos PV ao ativar','Movimento mais rápido e +25% de dano','Congela os inimigos','+120% de dano ao sofrer um golpe','Dobra a adena dos abates']
+function loadout(){return training().slots??=[]}
+function slot(i){
+ const h=training(),list=loadout()
+ if(list.includes(i))h.slots=list.filter(n=>n!==i)
+ else if(list.length<2&&h.r[i>>1]>=(i%2?3:1))list.push(i)
+}
+function respec(){
+ const h=training()
+ h.xp+=h.r.reduce((sum,n)=>sum+5*n*(n+1)/2,0)
+ h.r=[0,0,0,0];h.slots=[];h.effects={};s.life=Math.min(s.life??maxLife(),maxLife())
+}
+function active(i){return loadout().includes(i)&&training().effects?.[i]>s.turn}
+function cast(){
+ const h=training();h.effects??={};h.next??={}
+ for(const i of loadout()){
+ if(h.next[i]>s.turn)continue
+ if(i===3&&s.life>maxLife()*.65)continue
+ if(i===3)s.life=Math.min(maxLife(),s.life+Math.ceil(maxLife()*.35))
+ h.next[i]=s.turn+12;h.effects[i]=s.turn+(i===2||i===4||i===5?5:4)
+ log('✦ '+spells[i])
+ }
+}
+function skillPower(){
+ return (active(0)&&s.left&&s.left<=hp()/2?2:1)*(active(1)?1.6:1)*(active(4)?1.25:1)*(active(6)&&s.hit?2.2:1)
+}
+
 const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=url=>{let a=new Image();a.src=url;return a};
 const atlasURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(atlas.split(',')[1]),v=>v.charCodeAt(0))],{type:'image/png'}));document.documentElement.style.setProperty('--atlas','url('+atlasURL+')');
 const bg=image(atlas),heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
 const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','♜','◉'],labels=['ATQ','adena','crítico'];
-let tab=4,signature='',audio=false;
+let tab=5,signature='',audio=false;
 function notice(str){$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
 try{
  const data=JSON.parse(localStorage.getItem(keys));if(data)s=data;
@@ -422,11 +518,17 @@ function render(){
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();
  $('log').replaceChildren(...s.log.map(v=>{let d=document.createElement('div');d.textContent=v;return d}));
- const hash=[tab,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const h=training()
+ $('kite').checked=h.kite
+ $('health').innerHTML='♥ '+(s.life??maxLife())+' / '+maxLife()+bar(s.life??maxLife(),maxLife(),'#59e8aa')
+ $('danger').textContent=s.rest?'Derrota • retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
+ $('actions').textContent=loadout().map(i=>spells[i]+(active(i)?' ✦':' '+Math.max(0,(h.next?.[i]||0)-s.turn)).toString()).join(' · ')
+ if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
+ const hash=[tab,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  $('map').innerHTML=areas.map(([n],i)=>'<button '+(s.boss||i>s.wins?'disabled':'')+' class="'+(i===s.a?'on':'')+'" onclick="travel('+i+');s.auto=false;commit()"><i style="background-image:var(--atlas);background-position:'+(i%2?83:17)+'% '+iPos(i)+'%"></i><span>'+n.replace('Talking Island, Eastern Territory','Talking Island East')+'</span>'+(i<s.wins?'✓':i===s.a?'◆':i>s.wins?'⌑':'›')+'</button>').join('');
- $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML='<p><label><input type=checkbox '+(s.smart?'checked':'')+' onchange="s.smart=this.checked;commit()"> Equipar automaticamente peças melhores ao coletar</label></p><div class=slots>'+s.gear.map((g,j)=>g?card(g):'<div class=item><div class=art>'+symbols[j]+'</div><span>'+slots[j]+'<div class=mini>'+nameOf(s.a*3+j)+'</div></span></div>').join('')+'</div>';
  if(tab===1)panel.innerHTML='<p>Use ou venda por adena. Os parênteses mostram a diferença para a peça atual. Limite de 24 itens.</p>'+s.bag.slice().reverse().map(o=>card(o,true)).join('');
@@ -438,6 +540,7 @@ function render(){
   <p>${ready?'Orryx foi derrotado. Você pode renascer agora.':'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os oito para renascer.'}</p>
   <div class=row><b>Ataque base +${35*s.cycle}% → +${35*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
+ if(tab===5)panel.innerHTML=tree()
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  panel.innerHTML=squad()
@@ -493,19 +596,10 @@ function draw(){
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()
  frozen=now
- const key=[s.a,!!s.boss,s.cycle].join('/')
- if(fieldKey!==key){fieldKey=key;pack=[];impact=null}
- const serial=s.k[s.a]
- if(pack.length&&pack[0].n!==serial)pack=pack.filter(m=>m.n>=serial)
- while(pack.length<(s.boss?1:5)){
-  const n=serial+pack.length
-  const a=(n*2.4+s.a*.81+.23)%(2*Math.PI)
-  pack.push({n,a,p:pack.length?0:0.24,spawn:now+pack.length*180})
- }
- const dt=Math.min(70,now-lastPaint)
- lastPaint=now
- const X=384,Y=230
- if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+144,(s.a>>1)*256+4,480,248,0,0,768,400)
+ const f=field(),mix=(a,b)=>a+(b-a)*(s.paused?1:t)
+ const X=mix(f.ox,f.x),Y=mix(f.oy,f.y)
+ pack=f.m.map(m=>({...m,x:mix(m.ox,m.x),y:mix(m.oy,m.y)}))
+ if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+68,(s.a>>1)*256+4,632,248,0,0,768,400)
  c.imageSmoothingEnabled=false
  function ring(x,y,r,color,w=3){
   c.beginPath();c.ellipse(x,y,r,r*.48,0,0,7);c.lineWidth=w;c.strokeStyle=color;c.stroke()
@@ -519,41 +613,49 @@ function draw(){
  const sprites=[]
  const walk=Math.floor(now/100)%8
  pack.forEach((m,j)=>{
-  const dx=Math.cos(m.a),dy=Math.sin(m.a)
-  const to=1-j*.19
-  if(!s.paused&&now>=m.spawn)m.p=Math.min(to,m.p+dt/(j?3100:760))
-  const r=1-m.p,far=1/Math.max(Math.abs(dx)/410,Math.abs(dy)/246)
-  const range=(s.boss?142:98)+r*(far-(s.boss?142:98))
-  m.x=X+dx*range;m.y=Y+dy*range*.86
-  if(now<m.spawn)return
+  const dx=m.x-X,dy=m.y-Y
+  m.a=Math.atan2(dy,dx)
+  const to=1;m.p=active(5)||s.rest?1:0.5
   const idx=s.boss?bossArt[s.a]:3*s.a+m.n%3
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
-  const w=s.boss?183:j?104:124
+  const w=s.boss?129:j?75:91
   sprites.push([m.y,()=>{
-   if(!j)ring(m.x,m.y,40+Math.sin(now/130)*3,'#ff5145',4)
+   if(!j)ring(m.x,m.y,28+Math.sin(now/130)*3,'#ff5145',4)
    const f=Math.floor(now/90)%24
    if(idx<0)unit(big[-idx-1],m.x,m.y,w,192,f%6,Math.floor(f/6))
    else unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
-   if(!j||m.p<.16){
+   if(!j||f.ambush&&f.age%24<3){
     c.font='bold 24px dm';c.lineWidth=5;c.strokeStyle='#45112b';c.fillStyle='#ffdd76';c.textAlign='center'
     c.strokeText('!',m.x,m.y-w*.68);c.fillText('!',m.x,m.y-w*.68)
    }
   }])
  })
  const target=pack[0],a=target.a
- const lunge=s.hero===0?Math.sin(t*Math.PI)**4*35:0
+ const lunge=!s.rest&&s.hero===0?Math.sin(t*Math.PI)**4*15:0
  sprites.push([Y,()=>{
-  ring(X,Y,34,'#71ffff')
-  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),134,80,frame,s.paused?0:s.hero===2?10:9,target.x>X)
+  ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
+  if(active(2))ring(X,Y,46,'#69bfff')
+  const dx=f.x-f.ox,dy=f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
+  const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
+  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),98,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:s.hero===2?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
- if(!s.paused&&t>.45){
+ if(!s.rest&&!s.paused&&t>.45){
   const p=Math.min(1,(t-.45)*2),x=X+(target.x-X)*p,y=Y+(target.y-Y)*p-34
   c.save();c.shadowBlur=14;c.shadowColor=c.strokeStyle=['#ffe58d','#65ffdb','#ce8fff'][s.hero]
   c.lineWidth=6;c.beginPath();c.moveTo(x-40*Math.cos(a),y-40*Math.sin(a));c.lineTo(x,y);c.stroke();c.restore()
  }
- if(impact&&now-impact.time<550){
+ c.save()
+ c.fillStyle='#08152a';c.fillRect(X-26,Y+12,52,7)
+ c.fillStyle='#45edac';c.fillRect(X-25,Y+13,50*(s.life??maxLife())/maxLife(),5)
+ if(s.hit||s.rest){
+ c.textAlign='center';c.font='bold 18px dm';c.lineWidth=4;c.strokeStyle='#250922';c.fillStyle='#ff9386'
+ const label=s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':'−'+s.hit+' PV'
+ c.strokeText(label,X,Y-72);c.fillText(label,X,Y-72)
+ }
+ c.restore()
+ if(!s.rest&&impact&&now-impact.time<550){
   const p=(now-impact.time)/550
   c.save();c.globalAlpha=1-p*p;c.textAlign='center';c.font='bold 27px dm';c.lineWidth=5;c.strokeStyle='#161627';c.fillStyle=s.crit?'#ffce59':'white'
   const txt='−'+s.damage,y=impact.y-54-p*42
@@ -567,6 +669,17 @@ function draw(){
  const d=el.getContext('2d');d.clearRect(0,0,70,65);const m=el.dataset.m,im=m?monsters[m]:heroes[s.hero];if(im.naturalWidth){const z=m?64:80;d.drawImage(im,frame*z,0,z,z,m?0:-5,0,z,z)}}
  requestAnimationFrame(draw)
 }
+$('kite').onchange=e=>{training().kite=e.target.checked;commit()}
 advance();commit();draw();window.onpagehide=save;
+function tree(){
+ const h=training()
+ return `<div class=row><b>✦ ${h.xp} essência · ${points()}/12 pontos livres</b><button onclick="respec();commit()">Redistribuir</button></div>
+ <p>+1 essência por abate, +10 por chefe. Escolha até duas ativas automáticas. Libere nos graus 1 e 3. Redistribuir devolve toda a essência.</p>
+ <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>
+ <small>${['+8% ataque','+30 PV','+3 movimento','+14% resistência'][i]}</small>
+ <button class=cta ${!points()||h.r[i]>=5||h.xp<price(i)?'disabled':''} onclick="train(${i});commit()">${h.r[i]>=5?'Máximo':'+ Grau · '+price(i)+' ✦'}</button>
+ ${[2*i,2*i+1].map(j=>`<button class="${loadout().includes(j)?'on':''}" ${h.r[i]<(j%2?3:1)||loadout().length===2&&!loadout().includes(j)?'disabled':''} onclick="slot(${j});commit()">${loadout().includes(j)?'✓ ':''}${spells[j]}<small>${descriptions[j]}</small></button>`).join('')}</div>`).join('')}</div>
+ <p>Derrotas • ${h.deaths}. Ao cair, você retorna em 11 s sem perder itens. Talentos permanecem ao renascer.</p>`
+}
 
 </script></html>

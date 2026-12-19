@@ -7,8 +7,8 @@
 <div class="center">
 <section class="arena">
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
-<div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
-<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="track"></div>
+<div class="row pad hunt"><b id="health"></b><b id="danger"></b><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
+<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="actions"></div><div id="track"></div>
 <div class="row"><button id="boost"></button><button id="boss"></button></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
@@ -18,7 +18,7 @@
 <small>✦ TORRE CONQUISTADA</small>
 <h2 id="rebTitle"></h2>
 <div id="rebBonus"></div>
-<p><b>Você mantém</b> a classe, a coleção, os aliados e todo o progresso das expedições.</p>
+<p><b>Você mantém</b> a classe, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na primeira região. Equipamentos, mochila, forja, adena e contratos reiniciam.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Seu herói luta sozinho. Faça contratos e melhore a arma com adena. Os três monstros da região deixam arma, armadura e anel, respectivamente. O primeiro item de cada espaço é equipado automaticamente. Com 24 itens na mochila, a próxima coleta vende uma peça de baixa pontuação.</p><p>Após três abates de uma espécie, ela pode acompanhar você. Escolha até dois aliados. Ative a Fúria para dobrar o dano por dez golpes.</p><p>Um guardião precisa cair em 15 golpes. Se falhar, a caça continua. No automático, você tenta novamente depois de seis abates. Derrote Orryx para renascer com sua coleção e um bônus permanente.</p><p>Progresso salvo neste navegador. Até 8 horas de caça por ausência, inclusive chefes se o avanço estiver ativo.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>

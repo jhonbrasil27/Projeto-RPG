@@ -3,7 +3,7 @@ const atlasURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(atlas.split(',
 const bg=image(atlas),heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
 const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','♜','◉'],labels=['ATQ','adena','crítico'];
-let tab=4,signature='',audio=false;
+let tab=5,signature='',audio=false;
 function notice(str){$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
 try{
  const data=JSON.parse(localStorage.getItem(keys));if(data)s=data;
@@ -42,11 +42,17 @@ function render(){
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();
  $('log').replaceChildren(...s.log.map(v=>{let d=document.createElement('div');d.textContent=v;return d}));
- const hash=[tab,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const h=training()
+ $('kite').checked=h.kite
+ $('health').innerHTML='♥ '+(s.life??maxLife())+' / '+maxLife()+bar(s.life??maxLife(),maxLife(),'#59e8aa')
+ $('danger').textContent=s.rest?'Derrota • retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
+ $('actions').textContent=loadout().map(i=>spells[i]+(active(i)?' ✦':' '+Math.max(0,(h.next?.[i]||0)-s.turn)).toString()).join(' · ')
+ if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
+ const hash=[tab,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  $('map').innerHTML=areas.map(([n],i)=>'<button '+(s.boss||i>s.wins?'disabled':'')+' class="'+(i===s.a?'on':'')+'" onclick="travel('+i+');s.auto=false;commit()"><i style="background-image:var(--atlas);background-position:'+(i%2?83:17)+'% '+iPos(i)+'%"></i><span>'+n.replace('Talking Island, Eastern Territory','Talking Island East')+'</span>'+(i<s.wins?'✓':i===s.a?'◆':i>s.wins?'⌑':'›')+'</button>').join('');
- $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML='<p><label><input type=checkbox '+(s.smart?'checked':'')+' onchange="s.smart=this.checked;commit()"> Equipar automaticamente peças melhores ao coletar</label></p><div class=slots>'+s.gear.map((g,j)=>g?card(g):'<div class=item><div class=art>'+symbols[j]+'</div><span>'+slots[j]+'<div class=mini>'+nameOf(s.a*3+j)+'</div></span></div>').join('')+'</div>';
  if(tab===1)panel.innerHTML='<p>Use ou venda por adena. Os parênteses mostram a diferença para a peça atual. Limite de 24 itens.</p>'+s.bag.slice().reverse().map(o=>card(o,true)).join('');
@@ -58,6 +64,7 @@ function render(){
   <p>${ready?'Orryx foi derrotado. Você pode renascer agora.':'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os oito para renascer.'}</p>
   <div class=row><b>Ataque base +${35*s.cycle}% → +${35*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
+ if(tab===5)panel.innerHTML=tree()
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  panel.innerHTML=squad()
@@ -113,19 +120,10 @@ function draw(){
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()
  frozen=now
- const key=[s.a,!!s.boss,s.cycle].join('/')
- if(fieldKey!==key){fieldKey=key;pack=[];impact=null}
- const serial=s.k[s.a]
- if(pack.length&&pack[0].n!==serial)pack=pack.filter(m=>m.n>=serial)
- while(pack.length<(s.boss?1:5)){
-  const n=serial+pack.length
-  const a=(n*2.4+s.a*.81+.23)%(2*Math.PI)
-  pack.push({n,a,p:pack.length?0:0.24,spawn:now+pack.length*180})
- }
- const dt=Math.min(70,now-lastPaint)
- lastPaint=now
- const X=384,Y=230
- if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+144,(s.a>>1)*256+4,480,248,0,0,768,400)
+ const f=field(),mix=(a,b)=>a+(b-a)*(s.paused?1:t)
+ const X=mix(f.ox,f.x),Y=mix(f.oy,f.y)
+ pack=f.m.map(m=>({...m,x:mix(m.ox,m.x),y:mix(m.oy,m.y)}))
+ if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+68,(s.a>>1)*256+4,632,248,0,0,768,400)
  c.imageSmoothingEnabled=false
  function ring(x,y,r,color,w=3){
   c.beginPath();c.ellipse(x,y,r,r*.48,0,0,7);c.lineWidth=w;c.strokeStyle=color;c.stroke()
@@ -139,41 +137,49 @@ function draw(){
  const sprites=[]
  const walk=Math.floor(now/100)%8
  pack.forEach((m,j)=>{
-  const dx=Math.cos(m.a),dy=Math.sin(m.a)
-  const to=1-j*.19
-  if(!s.paused&&now>=m.spawn)m.p=Math.min(to,m.p+dt/(j?3100:760))
-  const r=1-m.p,far=1/Math.max(Math.abs(dx)/410,Math.abs(dy)/246)
-  const range=(s.boss?142:98)+r*(far-(s.boss?142:98))
-  m.x=X+dx*range;m.y=Y+dy*range*.86
-  if(now<m.spawn)return
+  const dx=m.x-X,dy=m.y-Y
+  m.a=Math.atan2(dy,dx)
+  const to=1;m.p=active(5)||s.rest?1:0.5
   const idx=s.boss?bossArt[s.a]:3*s.a+m.n%3
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
-  const w=s.boss?183:j?104:124
+  const w=s.boss?129:j?75:91
   sprites.push([m.y,()=>{
-   if(!j)ring(m.x,m.y,40+Math.sin(now/130)*3,'#ff5145',4)
+   if(!j)ring(m.x,m.y,28+Math.sin(now/130)*3,'#ff5145',4)
    const f=Math.floor(now/90)%24
    if(idx<0)unit(big[-idx-1],m.x,m.y,w,192,f%6,Math.floor(f/6))
    else unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
-   if(!j||m.p<.16){
+   if(!j||f.ambush&&f.age%24<3){
     c.font='bold 24px dm';c.lineWidth=5;c.strokeStyle='#45112b';c.fillStyle='#ffdd76';c.textAlign='center'
     c.strokeText('!',m.x,m.y-w*.68);c.fillText('!',m.x,m.y-w*.68)
    }
   }])
  })
  const target=pack[0],a=target.a
- const lunge=s.hero===0?Math.sin(t*Math.PI)**4*35:0
+ const lunge=!s.rest&&s.hero===0?Math.sin(t*Math.PI)**4*15:0
  sprites.push([Y,()=>{
-  ring(X,Y,34,'#71ffff')
-  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),134,80,frame,s.paused?0:s.hero===2?10:9,target.x>X)
+  ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
+  if(active(2))ring(X,Y,46,'#69bfff')
+  const dx=f.x-f.ox,dy=f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
+  const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
+  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),98,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:s.hero===2?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
- if(!s.paused&&t>.45){
+ if(!s.rest&&!s.paused&&t>.45){
   const p=Math.min(1,(t-.45)*2),x=X+(target.x-X)*p,y=Y+(target.y-Y)*p-34
   c.save();c.shadowBlur=14;c.shadowColor=c.strokeStyle=['#ffe58d','#65ffdb','#ce8fff'][s.hero]
   c.lineWidth=6;c.beginPath();c.moveTo(x-40*Math.cos(a),y-40*Math.sin(a));c.lineTo(x,y);c.stroke();c.restore()
  }
- if(impact&&now-impact.time<550){
+ c.save()
+ c.fillStyle='#08152a';c.fillRect(X-26,Y+12,52,7)
+ c.fillStyle='#45edac';c.fillRect(X-25,Y+13,50*(s.life??maxLife())/maxLife(),5)
+ if(s.hit||s.rest){
+ c.textAlign='center';c.font='bold 18px dm';c.lineWidth=4;c.strokeStyle='#250922';c.fillStyle='#ff9386'
+ const label=s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':'−'+s.hit+' PV'
+ c.strokeText(label,X,Y-72);c.fillText(label,X,Y-72)
+ }
+ c.restore()
+ if(!s.rest&&impact&&now-impact.time<550){
   const p=(now-impact.time)/550
   c.save();c.globalAlpha=1-p*p;c.textAlign='center';c.font='bold 27px dm';c.lineWidth=5;c.strokeStyle='#161627';c.fillStyle=s.crit?'#ffce59':'white'
   const txt='−'+s.damage,y=impact.y-54-p*42
@@ -187,4 +193,15 @@ function draw(){
  const d=el.getContext('2d');d.clearRect(0,0,70,65);const m=el.dataset.m,im=m?monsters[m]:heroes[s.hero];if(im.naturalWidth){const z=m?64:80;d.drawImage(im,frame*z,0,z,z,m?0:-5,0,z,z)}}
  requestAnimationFrame(draw)
 }
+$('kite').onchange=e=>{training().kite=e.target.checked;commit()}
 advance();commit();draw();window.onpagehide=save;
+function tree(){
+ const h=training()
+ return `<div class=row><b>✦ ${h.xp} essência · ${points()}/12 pontos livres</b><button onclick="respec();commit()">Redistribuir</button></div>
+ <p>+1 essência por abate, +10 por chefe. Escolha até duas ativas automáticas. Libere nos graus 1 e 3. Redistribuir devolve toda a essência.</p>
+ <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>
+ <small>${['+8% ataque','+30 PV','+3 movimento','+14% resistência'][i]}</small>
+ <button class=cta ${!points()||h.r[i]>=5||h.xp<price(i)?'disabled':''} onclick="train(${i});commit()">${h.r[i]>=5?'Máximo':'+ Grau · '+price(i)+' ✦'}</button>
+ ${[2*i,2*i+1].map(j=>`<button class="${loadout().includes(j)?'on':''}" ${h.r[i]<(j%2?3:1)||loadout().length===2&&!loadout().includes(j)?'disabled':''} onclick="slot(${j});commit()">${loadout().includes(j)?'✓ ':''}${spells[j]}<small>${descriptions[j]}</small></button>`).join('')}</div>`).join('')}</div>
+ <p>Derrotas • ${h.deaths}. Ao cair, você retorna em 11 s sem perder itens. Talentos permanecem ao renascer.</p>`
+}
