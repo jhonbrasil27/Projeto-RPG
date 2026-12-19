@@ -14,3 +14,9 @@ O arquivo Personagens/atlas.json indica a posição de cada sprite em pixels a p
 Cada folha em [Animacoes](Animacoes) contém 13 linhas de 8 quadros de 80 × 80 px. Consulte [o índice](Animacoes/indice.json) para localizar os arquivos, direções e taxas de reprodução. Abra Animacoes/Galeria.html localmente para testar os movimentos.
 
 A corrida usa 14 quadros por segundo. Para manter o apoio dos pés na escala original, mova o personagem 4 pixels por quadro na horizontal ou 3 na vertical. A prévia acima desloca o piso na direção oposta.
+
+## Bestiário
+
+[Monstros e movimentos](Monstros/) · [Áreas da C4](Monstros/Mapas.md)
+
+![Famílias de monstros](Monstros/Bestiario.gif)

@@ -1,0 +1,1836 @@
+﻿ID;Nome;Nível;Tipo;Raça;Locais da fonte;Família proposta;PNG
+3;Goblin;5;warrior;humanoid;The Shilen Temple, Shilen's Garden;Saqueador;Movimento/16/3.png
+4;Imp;6;warrior;fairy;The Shilen Temple, Dark Elf Village, Shilen's Garden;Diabrete;Movimento/12/4.png
+5;Imp Elder;7;warrior;fairy;The Shilen Temple, Dark Elf Village, Shilen's Garden;Diabrete;Movimento/12/5.png
+6;Orc Archer;8;warrior;humanoid;Einhovant's School of Magic, Obelisk of Victory, Talking Island Harbor;Saqueador;Movimento/16/6.png
+7;Green Fungus;9;warrior;plant;The Dark Forest;Fungo celeste;Movimento/05/7.png
+8;Felim Lizardman;14;warrior;humanoid;Fellmere Harvesting Grounds;Lagarto;Movimento/19/8.png
+9;Vuku Orc;14;warrior;humanoid;Evil Hunting Grounds;Saqueador;Movimento/16/9.png
+10;Felim Lizardman Scout;15;warrior;humanoid;Fellmere Harvesting Grounds;Lagarto;Movimento/19/10.png
+11;Vuku Orc Archer;15;warrior;humanoid;Maille Lizardmen Barracks, Evil Hunting Grounds;Saqueador;Movimento/16/11.png
+12;Gora Werewolf;16;warrior;humanoid;Fellmere Harvesting Grounds;Lobo lunar;Movimento/00/12.png
+13;Dryad;13;warrior;elemental;Elven Forest;Guardião do bosque;Movimento/09/13.png
+14;Felim Lizardman Warrior;17;warrior;humanoid;Fellmere Harvesting Grounds;Lagarto;Movimento/19/14.png
+15;Marsh Zombie;13;warrior;undead;Swampland;Esqueleto;Movimento/18/15.png
+16;Stone Golem;13;warrior;construct;Obelisk of Victory, Talking Island, Eastern Territory;Colosso de âmbar;Movimento/04/16.png
+17;Vuku Orc Fighter;17;warrior;humanoid;Windmill Hill;Saqueador;Movimento/16/17.png
+19;Dryad Elder;14;warrior;elemental;Elven Forest, Undine Waterfall;Guardião do bosque;Movimento/09/19.png
+20;Marsh Zombie Lord;14;warrior;undead;Swampland, Undine Waterfall;Esqueleto;Movimento/18/20.png
+21;Red Bear;14;warrior;animal;Fellmere Harvesting Grounds;Javali;Movimento/13/21.png
+22;Misery Skeleton;14;warrior;undead;Devil's Isle, School of Dark Arts;Esqueleto;Movimento/18/22.png
+23;Shadow Beast;15;warrior;beast;Maille Lizardmen Barracks, Evil Hunting Grounds;Javali;Movimento/13/23.png
+24;Langk Lizardman Warrior;17;warrior;humanoid;Forgotten Temple, Langk Lizardmen Dwellings;Lagarto;Movimento/19/24.png
+25;Lesser Dark Horror;15;warrior;undead;Swampland, Black Rock Hill, Undine Waterfall;Espectro;Movimento/03/25.png
+26;Ruin Zombie;15;warrior;undead;Ruins of Agony, Fellmere Harvesting Grounds;Esqueleto;Movimento/18/26.png
+27;Langk Lizardman Scout;16;warrior;humanoid;Forgotten Temple, Langk Lizardmen Dwellings;Lagarto;Movimento/19/27.png
+28;Pincher;16;warrior;bug;Maille Lizardmen Barracks, Evil Hunting Grounds;Escaravelho;Movimento/15/28.png
+29;Ruin Zombie Leader;16;warrior;undead;Ruins of Agony, Fellmere Lake, Fellmere Harvesting Grounds, Ruins of Agony Bend;Esqueleto;Movimento/18/29.png
+30;Langk Lizardman;15;warrior;humanoid;Gludin Village, Windmill Hill;Lagarto;Movimento/19/30.png
+31;Omen Beast;17;warrior;beast;School of Dark Arts;Javali;Movimento/13/31.png
+32;Pinrul;17;warrior;bug;Evil Hunting Grounds;Escaravelho;Movimento/15/32.png
+33;Shade Horror;17;warrior;undead;Elven Fortress;Espectro;Movimento/03/33.png
+34;Prowler;17;warrior;bug;School of Dark Arts, Altar of Rites, Black Rock Hill, Spider Nest;Escaravelho;Movimento/15/34.png
+35;Tracker Skeleton;17;warrior;undead;Ruins of Agony, Fellmere Lake, Fellmere Harvesting Grounds, Ruins of Agony Bend;Esqueleto;Movimento/18/35.png
+36;Lirein;18;warrior;elemental;The Neutral Zone, Elven Forest, Undine Waterfall;Orbe de lava;Movimento/17/36.png
+38;Poison Spider;18;warrior;bug;Fellmere Harvesting Grounds, Windmill Hill, Altar of Rites, Spider Nest;Aranha rubra;Movimento/01/38.png
+39;Scavenger Wererat;18;warrior;humanoid;The Neutral Zone;Saqueador;Movimento/16/39.png
+40;Sukar Wererat;18;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/40.png
+41;Tainted Zombie;18;warrior;undead;School of Dark Arts;Esqueleto;Movimento/18/41.png
+42;Tracker Skeleton Leader;18;warrior;undead;Ruins of Agony, Fellmere Lake, Fellmere Harvesting Grounds, Ruins of Agony Bend;Esqueleto;Movimento/18/42.png
+43;Arachnid Tracker;19;warrior;bug;Fellmere Harvesting Grounds, Windmill Hill, The Neutral Zone, Spider Nest, Oracle of Dawn, Oracle of Dusk;Escaravelho;Movimento/15/43.png
+44;Lirein Elder;19;warrior;elemental;The Neutral Zone, Undine Waterfall;Orbe de lava;Movimento/17/44.png
+45;Skeleton Scout;19;warrior;undead;Ruins of Agony, Fellmere Lake, Fellmere Harvesting Grounds, Ruins of Agony Bend;Esqueleto;Movimento/18/45.png
+46;Stink Zombie;19;warrior;undead;School of Dark Arts;Esqueleto;Movimento/18/46.png
+47;Sukar Wererat Leader;19;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/47.png
+48;Lesser Succubus;20;warrior;demonic;School of Dark Arts;Diabrete;Movimento/12/48.png
+49;Lycanthrope;20;warrior;humanoid;The Neutral Zone;Saqueador;Movimento/16/49.png
+50;Arachnid Predator;20;warrior;bug;Fellmere Lake, Fellmere Harvesting Grounds, Windmill Hill, Ruins of Agony Bend, Entrance to the Ruins of Despair, Oracle of Dawn;Escaravelho;Movimento/15/50.png
+51;Skeleton Bowman;20;warrior;undead;Ruins of Agony, Fellmere Lake, Ruins of Agony Bend;Esqueleto;Movimento/18/51.png
+52;Lesser Succubus Turen;21;warrior;demonic;School of Dark Arts;Diabrete;Movimento/12/52.png
+53;Ol Mahum Patrol;21;warrior;humanoid;Abandoned Camp;Saqueador;Movimento/16/53.png
+54;Ruin Spartoi;21;warrior;undead;Ruins of Agony, Fellmere Lake, Fellmere Harvesting Grounds;Espectro;Movimento/03/54.png
+55;Wandering Eye;21;warrior;construct;Langk Lizardmen Dwellings, Ruins of Agony Bend, Entrance to the Ruins of Despair;Colosso de âmbar;Movimento/04/55.png
+56;Dre Vanul Disposer;22;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/56.png
+57;Lesser Succubus Tilfo;22;warrior;demonic;School of Dark Arts;Diabrete;Movimento/12/57.png
+58;Ol Mahum Guard;22;warrior;humanoid;Abandoned Camp, Ruins of Agony Bend, Windawood Manor;Cavaleiro oco;Movimento/07/58.png
+59;Hungry Eye;22;warrior;construct;The Ant Nest, Langk Lizardmen Dwellings, Ruins of Agony Bend, Entrance to the Ruins of Despair, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;Colosso de âmbar;Movimento/04/59.png
+60;Raging Spartoi;22;warrior;undead;Ruins of Agony, Fellmere Harvesting Grounds;Espectro;Movimento/03/60.png
+61;Ol Mahum Straggler;23;warrior;humanoid;Abandoned Camp, Fellmere Lake;Saqueador;Movimento/16/61.png
+62;Tumran Bugbear;23;warrior;humanoid;Mandragora Farm, Town of Dion, Dion Castle, Ruins of Agony;Javali;Movimento/13/62.png
+63;Ol Mahum Shooter;24;warrior;humanoid;Fortress of Resistance, Fortress of Resistance, The Ant Nest, Abandoned Camp, Ruins of Agony Bend, Windawood Manor, Ol Mahum Checkpoint;Saqueador;Movimento/16/63.png
+64;Tumran Bugbear Warrior;24;warrior;humanoid;Ruins of Agony;Javali;Movimento/13/64.png
+66;Ol Mahum Captain;25;warrior;humanoid;The Ant Nest, Abandoned Camp, Fellmere Lake, Ruins of Agony Bend, Windawood Manor, Ol Mahum Checkpoint;Saqueador;Movimento/16/66.png
+67;Monster Eye Watcher;25;warrior;construct;Plains of Dion, The Ant Nest, Red Rock Ridge, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;Colosso de âmbar;Movimento/04/67.png
+68;Monster Eye Destroyer;26;warrior;construct;Floran Village, Floran Agricultural Area, Plains of Dion, The Ant Nest, Red Rock Ridge, Ol Mahum Checkpoint, Ant Incubator, Arena;Colosso de âmbar;Movimento/04/68.png
+70;Lesser Basilisk;27;warrior;beast;Plains of Dion, The Ant Nest, Red Rock Ridge, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;Javali;Movimento/13/70.png
+72;Basilisk;28;warrior;beast;Plains of Dion, Wasteland, The Ant Nest, Red Rock Ridge, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;Javali;Movimento/13/72.png
+74;Androscorpio;29;warrior;beast;The Ant Nest, Red Rock Ridge, Windawood Manor, Ant Incubator;Javali;Movimento/13/74.png
+75;Ant Larva;29;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/75.png
+76;Ol Mahum Commander;29;warrior;humanoid;Abandoned Camp, Ruins of Agony Bend;Saqueador;Movimento/16/76.png
+77;Androscorpio Hunter;30;warrior;beast;Wasteland, The Ant Nest, Red Rock Ridge, Windawood Manor, Ant Incubator;Javali;Movimento/13/77.png
+78;Whispering Wind;30;warrior;elemental;Windy Hill;Orbe de lava;Movimento/17/78.png
+79;Ant;30;warrior;bug;Wasteland, The Ant Nest, Red Rock Ridge, Ol Mahum Checkpoint;Escaravelho;Movimento/15/79.png
+80;Ant Captain;31;warrior;bug;Wasteland, The Ant Nest, Ol Mahum Checkpoint;Escaravelho;Movimento/15/80.png
+81;Ant Overseer;32;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/81.png
+82;Ant Recruit;33;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/82.png
+83;Granite Golem;33;warrior;construct;Execution Grounds, Mandragora Farm, Wasteland, The Ant Nest, Red Rock Ridge, Ol Mahum Checkpoint, Ant Incubator;Colosso de âmbar;Movimento/04/83.png
+84;Ant Patrol;34;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/84.png
+85;Puncher;34;warrior;construct;Wasteland, The Ant Nest, Red Rock Ridge, Ol Mahum Checkpoint, Ant Incubator;Colosso de âmbar;Movimento/04/85.png
+86;Ant Guard;35;warrior;bug;Wasteland, The Ant Nest;Cavaleiro oco;Movimento/07/86.png
+87;Ant Soldier;35;warrior;bug;Wasteland, The Ant Nest, Red Rock Ridge;Escaravelho;Movimento/15/87.png
+88;Ant Warrior Captain;36;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/88.png
+89;Noble Ant;37;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/89.png
+90;Noble Ant Leader;38;warrior;bug;Wasteland;Escaravelho;Movimento/15/90.png
+92;Monster Eye;10;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/92.png
+93;Orc Fighter;10;warrior;humanoid;Einhovant's School of Magic, Obelisk of Victory, Talking Island Harbor, Singing Waterfall;Saqueador;Movimento/16/93.png
+95;Vampire Bat;10;warrior;beast;Garden of Eva;Morcego;Movimento/06/95.png
+96;Orc Lieutenant;11;warrior;humanoid;Talking Island Harbor, Singing Waterfall;Escaravelho;Movimento/15/96.png
+97;Drill Bat;11;warrior;beast;Devil's Isle;Morcego;Movimento/06/97.png
+98;Orc Fighter Leader;12;warrior;humanoid;Talking Island, Eastern Territory, Singing Waterfall;Saqueador;Movimento/16/98.png
+99;Skeleton;12;warrior;undead;Devil's Isle;Esqueleto;Movimento/18/99.png
+100;Skeleton Archer;13;warrior;undead;Devil's Isle;Esqueleto;Movimento/18/100.png
+101;Crasher;14;warrior;construct;Elven Ruins, Talking Island, Eastern Territory, Singing Waterfall;Colosso de âmbar;Movimento/04/101.png
+102;Skeleton Marksman;14;warrior;undead;Devil's Isle;Esqueleto;Movimento/18/102.png
+103;Giant Spider;15;warrior;bug;Elven Ruins, Talking Island, Eastern Territory;Aranha rubra;Movimento/01/103.png
+104;Skeleton Lord;15;warrior;undead;Devil's Isle;Esqueleto;Movimento/18/104.png
+105;Dark Horror;16;warrior;undead;Swampland;Espectro;Movimento/03/105.png
+106;Talon Spider;16;warrior;bug;Elven Ruins, Talking Island, Eastern Territory, Singing Waterfall;Aranha rubra;Movimento/01/106.png
+107;Wererat;16;warrior;humanoid;Devil's Isle;Saqueador;Movimento/16/107.png
+108;Blade Spider;17;warrior;bug;Elven Ruins, Singing Waterfall;Aranha rubra;Movimento/01/108.png
+109;Salamander;17;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/109.png
+110;Undine;17;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/110.png
+112;Salamander Elder;18;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/112.png
+113;Undine Elder;18;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/113.png
+114;Salamander Noble;19;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/114.png
+115;Undine Noble;19;warrior;elemental;Devil's Isle;Orbe de lava;Movimento/17/115.png
+117;Dre Vanul;20;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/117.png
+118;Dre Vanul Scout;21;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/118.png
+120;Wolf;4;warrior;animal;Talking Island Village, Einhovant's School of Magic, Talking Island, Western Territory;Lobo lunar;Movimento/00/120.png
+121;Giant Toad;5;warrior;beast;Einhovant's School of Magic, Talking Island, Western Territory;Colosso de âmbar;Movimento/04/121.png
+130;Orc;6;warrior;humanoid;Talking Island, Western Territory;Saqueador;Movimento/16/130.png
+131;Orc Grunt;7;warrior;humanoid;Einhovant's School of Magic, Obelisk of Victory, Talking Island, Western Territory;Saqueador;Movimento/16/131.png
+132;Werewolf;9;warrior;humanoid;Einhovant's School of Magic, Obelisk of Victory;Lobo lunar;Movimento/00/132.png
+134;Cave Maiden;59;warrior;beast;Hardin's Academy, Antharas' Lair;Javali;Movimento/13/134.png
+135;Alligator;40;warrior;beast;Alligator Island, Alligator Beach;Lagarto;Movimento/19/135.png
+136;Death Knight;50;warrior;undead;Cruma Tower;Cavaleiro oco;Movimento/07/136.png
+137;Drake;57;warrior;dragon;Hardin's Academy, Antharas' Lair, Gorgon Flower Garden;Draco de jade;Movimento/02/137.png
+143;Grizzly;12;warrior;animal;Hero's Valley, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region;Lobo lunar;Movimento/00/143.png
+144;Hangman Tree;35;warrior;plant;Execution Grounds, Mandragora Farm;Guardião do bosque;Movimento/09/144.png
+145;Harpy;32;warrior;beast;Giran Castle, Gorgon Flower Garden;Javali;Movimento/13/145.png
+146;Headless Knight;50;warrior;undead;Hardin's Academy, Dragon Valley;Cavaleiro oco;Movimento/07/146.png
+147;Hobgoblin;21;warrior;humanoid;Town of Dion;Saqueador;Movimento/16/147.png
+153;Magical Weaver;11;warrior;construct;Western Mining Zone;Colosso de âmbar;Movimento/04/153.png
+154;Mandragora Sprout;21;warrior;plant;Mandragora Farm;Guardião do bosque;Movimento/09/154.png
+155;Mandragora Sapling;23;warrior;plant;Mandragora Farm;Guardião do bosque;Movimento/09/155.png
+156;Mandragora Blossom;25;warrior;plant;Execution Grounds, Mandragora Farm;Guardião do bosque;Movimento/09/156.png
+157;Marsh Stakato;29;warrior;bug;Cruma Marshlands, Evil Hunting Grounds;Escaravelho;Movimento/15/157.png
+158;Medusa;34;warrior;beast;Gorgon Flower Garden;Javali;Movimento/13/158.png
+160;Neer Crawler;28;warrior;undead;Execution Grounds, Mandragora Farm;Espectro;Movimento/03/160.png
+161;Oel Mahum;53;warrior;humanoid;Bandit Stronghold, Outlaw Forest, The Gods' Falls, Ancient Battleground;Saqueador;Movimento/16/161.png
+168;Silenos;30;warrior;humanoid;Arena;Saqueador;Movimento/16/168.png
+171;Specter;26;warrior;undead;Execution Grounds;Espectro;Movimento/03/171.png
+176;Wyrm;35;warrior;dragon;Death Pass, Gorgon Flower Garden;Draco de jade;Movimento/02/176.png
+190;Skeleton Marauder;29;warrior;undead;The Ant Nest, Ol Mahum Checkpoint, Ant Incubator, Arena;Esqueleto;Movimento/18/190.png
+191;Skeleton Raider;30;warrior;undead;Plains of Dion, The Ant Nest, Ol Mahum Checkpoint, Ant Incubator;Esqueleto;Movimento/18/191.png
+192;Tyrant;35;warrior;beast;Wasteland, The Ant Nest, Ant Incubator;Escaravelho;Movimento/15/192.png
+193;Tyrant Kingpin;36;warrior;beast;Wasteland, Ant Incubator;Escaravelho;Movimento/15/193.png
+197;Sorrow Maiden;27;warrior;elemental;Execution Grounds;Orbe de lava;Movimento/17/197.png
+198;Neer Ghoul Berserker;29;warrior;undead;Execution Grounds, Mandragora Farm;Espectro;Movimento/03/198.png
+199;Amber Basilisk;30;warrior;beast;Execution Grounds, Mandragora Farm, Arena, Breka's Stronghold;Javali;Movimento/13/199.png
+200;Strain;31;warrior;undead;Execution Grounds, Mandragora Farm;Espectro;Movimento/03/200.png
+201;Ghoul;32;warrior;undead;Execution Grounds, Mandragora Farm;Espectro;Movimento/03/201.png
+202;Dead Seeker;34;warrior;beast;Execution Grounds, Mandragora Farm;Javali;Movimento/13/202.png
+203;Dion Grizzly;20;warrior;animal;Town of Dion;Lobo lunar;Movimento/00/203.png
+204;Bloody Bee;23;warrior;bug;Plains of Dion;Vespa de vidro;Movimento/08/204.png
+205;Dire Wolf;24;warrior;animal;Mandragora Farm, Town of Dion, Dion Castle, Dion Hills, Plains of Dion;Lobo lunar;Movimento/00/205.png
+206;Kadif Werewolf;25;warrior;humanoid;Plains of Dion, Arena;Lobo lunar;Movimento/00/206.png
+207;Ol Mahum Guerilla;26;warrior;humanoid;Fortress of Resistance, Fortress of Resistance;Saqueador;Movimento/16/207.png
+208;Ol Mahum Raider;27;warrior;humanoid;Fortress of Resistance, Fortress of Resistance, Death Pass;Saqueador;Movimento/16/208.png
+209;Ol Mahum Marksman;28;warrior;humanoid;Fortress of Resistance, Fortress of Resistance;Saqueador;Movimento/16/209.png
+210;Ol Mahum Sergeant;29;warrior;humanoid;Fortress of Resistance, Fortress of Resistance, Death Pass, Misty Mountains;Escaravelho;Movimento/15/210.png
+211;Ol Mahum Captain;30;warrior;humanoid;Fortress of Resistance, Death Pass, Misty Mountains;Saqueador;Movimento/16/211.png
+213;Porta;40;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/213.png
+214;Excuro;41;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/214.png
+215;Mordeo;42;warrior;beast;Cruma Tower;Javali;Movimento/13/215.png
+216;Ricenseo;43;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/216.png
+217;Krator;44;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/217.png
+218;Premo;45;warrior;beast;Cruma Tower;Javali;Movimento/13/218.png
+219;Validus;46;warrior;beast;Cruma Tower;Javali;Movimento/13/219.png
+220;Dicor;47;warrior;plant;Cruma Tower;Guardião do bosque;Movimento/09/220.png
+221;Perum;48;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/221.png
+222;Torfe;49;warrior;beast;Cruma Tower;Javali;Movimento/13/222.png
+223;Mandragora Sprout;20;warrior;plant;Mandragora Farm;Guardião do bosque;Movimento/09/223.png
+224;Ol Mahum Ranger;22;warrior;humanoid;Town of Dion, Dion Castle;Saqueador;Movimento/16/224.png
+225;Giant Mist Leech;25;warrior;bug;Cruma Marshlands;Colosso de âmbar;Movimento/04/225.png
+226;Gray Ant;26;warrior;bug;Cruma Marshlands;Escaravelho;Movimento/15/226.png
+227;Horror Mist Ripper;27;warrior;undead;Cruma Marshlands, Evil Hunting Grounds;Espectro;Movimento/03/227.png
+228;Giant Crimson Ant;28;warrior;bug;Cruma Marshlands, Evil Hunting Grounds;Colosso de âmbar;Movimento/04/228.png
+229;Stinger Wasp;30;warrior;bug;Fortress of Resistance, Cruma Marshlands, Evil Hunting Grounds;Vespa de vidro;Movimento/08/229.png
+230;Marsh Stakato Worker;31;warrior;bug;Fortress of Resistance, Cruma Marshlands, Evil Hunting Grounds;Escaravelho;Movimento/15/230.png
+231;Toad Lord;32;warrior;beast;Fortress of Resistance, Cruma Marshlands, Fortress of Resistance;Javali;Movimento/13/231.png
+232;Marsh Stakato Soldier;33;warrior;bug;Cruma Marshlands, Fortress of Resistance;Escaravelho;Movimento/15/232.png
+233;Marsh Spider;34;warrior;bug;Cruma Marshlands, Fortress of Resistance;Aranha rubra;Movimento/01/233.png
+234;Marsh Stakato Drone;35;warrior;bug;Cruma Marshlands, Fortress of Resistance;Escaravelho;Movimento/15/234.png
+235;Shackle;45;warrior;undead;Dragon Valley, Ivory Tower;Espectro;Movimento/03/235.png
+236;Cave Servant;46;warrior;undead;Dragon Valley, Breka's Stronghold;Escaravelho;Movimento/15/236.png
+237;Cave Servant Archer;47;warrior;undead;Dragon Valley, Breka's Stronghold;Escaravelho;Movimento/15/237.png
+238;Cave Servant Warrior;48;warrior;undead;Hardin's Academy, Dragon Valley, Breka's Stronghold;Escaravelho;Movimento/15/238.png
+239;Cave Servant Captain;49;warrior;undead;Hardin's Academy, Dragon Valley, Breka's Stronghold;Escaravelho;Movimento/15/239.png
+240;Royal Cave Servant;51;warrior;undead;Hardin's Academy, Dragon Valley;Escaravelho;Movimento/15/240.png
+241;Hunter Gargoyle;52;warrior;construct;Hardin's Academy, Dragon Valley, Outlaw Forest, The Gods' Falls, Ancient Battleground;Colosso de âmbar;Movimento/04/241.png
+242;Dustwind Gargoyle;53;warrior;construct;Hardin's Academy;Colosso de âmbar;Movimento/04/242.png
+243;Thunder Wyrm;54;warrior;dragon;Hardin's Academy, Gorgon Flower Garden;Draco de jade;Movimento/02/243.png
+244;Malruk Succubus;55;warrior;demonic;Hardin's Academy, Antharas' Lair, Gorgon Flower Garden;Diabrete;Movimento/12/244.png
+245;Malruk Succubus Turen;56;warrior;demonic;Hardin's Academy, Antharas' Lair, Gorgon Flower Garden;Diabrete;Movimento/12/245.png
+246;Cave Keeper;58;warrior;beast;Hardin's Academy, Antharas' Lair;Javali;Movimento/13/246.png
+248;Turak Bugbear;31;warrior;humanoid;Giran Castle, Gorgon Flower Garden;Javali;Movimento/13/248.png
+249;Turak Bugbear Warrior;33;warrior;humanoid;Giran Castle, Gorgon Flower Garden;Javali;Movimento/13/249.png
+250;Glass Jaguar;27;warrior;beast;Floran Village, Plains of Dion, Arena;Javali;Movimento/13/250.png
+251;Delu Lizardman;28;warrior;humanoid;Floran Village, Floran Agricultural Area, Plains of Dion, Arena;Lagarto;Movimento/19/251.png
+252;Delu Lizardman Scout;29;warrior;humanoid;Arena;Lagarto;Movimento/19/252.png
+253;Delu Lizardman Warrior;30;warrior;humanoid;Arena;Lagarto;Movimento/19/253.png
+254;Skeleton Axeman;28;warrior;undead;Arena;Esqueleto;Movimento/18/254.png
+265;Monster Eye Searcher;22;warrior;construct;Mandragora Farm, Town of Dion, Dion Castle;Colosso de âmbar;Movimento/04/265.png
+266;Monster Eye Gazer;25;warrior;construct;Mandragora Farm, Dion Hills;Colosso de âmbar;Movimento/04/266.png
+267;Breka Orc;31;warrior;humanoid;Arena, Breka's Stronghold;Saqueador;Movimento/16/267.png
+268;Breka Orc Archer;32;warrior;humanoid;Arena, Breka's Stronghold;Saqueador;Movimento/16/268.png
+269;Breka Orc Shaman;34;warrior;humanoid;Dragon Valley, Breka's Stronghold;Saqueador;Movimento/16/269.png
+270;Breka Orc Overlord;35;warrior;humanoid;Dragon Valley, Breka's Stronghold;Saqueador;Movimento/16/270.png
+271;Breka Orc Warrior;33;warrior;humanoid;Dragon Valley, Breka's Stronghold;Saqueador;Movimento/16/271.png
+291;Enku Orc Champion;21;warrior;humanoid;Town of Dion;Saqueador;Movimento/16/291.png
+292;Enku Orc Shaman;20;warrior;humanoid;Town of Dion;Saqueador;Movimento/16/292.png
+307;Garum Werewolf;9;warrior;humanoid;Western Mining Zone;Lobo lunar;Movimento/00/307.png
+308;Hook Spider;16;warrior;bug;The Neutral Zone, Elven Forest, Undine Waterfall;Aranha rubra;Movimento/01/308.png
+310;Brown Bear;16;warrior;animal;Gludin Village, Windmill Hill;Javali;Movimento/13/310.png
+311;Rakeclaw Imp;6;warrior;fairy;Orc Village, Hero's Valley;Diabrete;Movimento/12/311.png
+312;Rakeclaw Imp Hunter;7;warrior;fairy;Orc Village, Hero's Valley, Immortal Plateau, Northern Region;Diabrete;Movimento/12/312.png
+313;Rakeclaw Imp Chieftain;10;warrior;fairy;Hero's Valley;Diabrete;Movimento/12/313.png
+314;Great White Shark;42;warrior;beast;Garden of Eva, Alligator Island;Javali;Movimento/13/314.png
+316;Darkwing Bat;11;warrior;beast;The Immortal Plateau, Hero's Valley, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region;Morcego;Movimento/06/316.png
+317;Black Wolf;4;warrior;animal;Dwarven Village;Lobo lunar;Movimento/00/317.png
+318;Black Timber Wolf;6;warrior;animal;Dwarven Village;Lobo lunar;Movimento/00/318.png
+319;Goblin Grave Robber;5;warrior;humanoid;Orc Village, Hero's Valley;Saqueador;Movimento/16/319.png
+320;Goblin Tomb Raider Leader;12;warrior;humanoid;The Immortal Plateau, Hero's Valley, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region;Saqueador;Movimento/16/320.png
+321;Goblin Thief;10;warrior;humanoid;The Dark Forest;Saqueador;Movimento/16/321.png
+322;Goblin Brigand;8;warrior;humanoid;Western Mining Zone;Saqueador;Movimento/16/322.png
+323;Goblin Brigand Leader;14;warrior;humanoid;Spine Mountains, Abandoned Coal Mines, Western Mining Zone;Saqueador;Movimento/16/323.png
+324;Goblin Brigand Lieutenant;10;warrior;humanoid;Western Mining Zone;Escaravelho;Movimento/15/324.png
+325;Goblin Raider;5;warrior;humanoid;Shadow of the Mother Tree, Elven Village, Starlight Waterfall;Saqueador;Movimento/16/325.png
+326;Goblin Scout;8;warrior;humanoid;Einhovant's School of Magic, Obelisk of Victory, Talking Island Harbor;Saqueador;Movimento/16/326.png
+327;Goblin Snooper;5;warrior;humanoid;Dwarven Village;Saqueador;Movimento/16/327.png
+328;Goblin Lookout;8;warrior;humanoid;The Dark Forest;Saqueador;Movimento/16/328.png
+329;Ghost Guardian;21;warrior;undead;Cave of Trials, Valley of the Lords;Espectro;Movimento/03/329.png
+330;Mineshaft Bat;11;warrior;beast;Abandoned Coal Mines;Morcego;Movimento/06/330.png
+331;Monster Eye Tracker;10;warrior;construct;Abandoned Coal Mines;Colosso de âmbar;Movimento/04/331.png
+333;Greystone Golem;13;warrior;construct;The Immortal Plateau, Frozen Waterfalls, Hero's Valley, Immortal Plateau, Northern Region;Colosso de âmbar;Movimento/04/333.png
+335;Grizzly Bear;17;warrior;animal;Fellmere Harvesting Grounds;Javali;Movimento/13/335.png
+336;Green Dryad;8;warrior;elemental;Elven Village, Elven Fortress;Guardião do bosque;Movimento/09/336.png
+338;Nightmare Weaver;21;warrior;construct;Mithril Mines;Colosso de âmbar;Movimento/04/338.png
+340;Slave Skeleton;12;warrior;undead;Cave of Trials;Esqueleto;Movimento/18/340.png
+341;Undead Slave;19;warrior;undead;Cave of Trials, Valley of the Lords;Espectro;Movimento/03/341.png
+342;Werewolf Chieftain;12;warrior;humanoid;Obelisk of Victory, Talking Island, Eastern Territory;Lobo lunar;Movimento/00/342.png
+343;Werewolf Hunter;10;warrior;humanoid;Obelisk of Victory;Lobo lunar;Movimento/00/343.png
+345;Dark Terror;16;warrior;undead;Elven Fortress;Espectro;Movimento/03/345.png
+346;Darkstone Golem;13;warrior;construct;Abandoned Coal Mines;Colosso de âmbar;Movimento/04/346.png
+348;Cave Spider;15;warrior;bug;School of Dark Arts;Aranha rubra;Movimento/01/348.png
+349;Cave Bat;13;warrior;beast;School of Dark Arts;Morcego;Movimento/06/349.png
+350;Cave Fang Spider;16;warrior;bug;School of Dark Arts;Aranha rubra;Movimento/01/350.png
+351;Dre Vanul Tracker;20;warrior;demonic;Elven Fortress;Diabrete;Movimento/12/351.png
+353;Dre Vanul Beholder;21;warrior;demonic;Elven Fortress;Diabrete;Movimento/12/353.png
+356;Langk Lizardman Leader;25;warrior;humanoid;Langk Lizardmen Dwellings;Lagarto;Movimento/19/356.png
+357;Langk Lizardman Lieutenant;22;warrior;humanoid;Langk Lizardmen Dwellings, Ol Mahum Checkpoint, Ant Incubator;Escaravelho;Movimento/15/357.png
+358;Ratman Hunter;18;warrior;humanoid;Fellmere Harvesting Grounds, Evil Hunting Grounds;Saqueador;Movimento/16/358.png
+359;Ratman Warrior;19;warrior;humanoid;Ruins of Despair, Fellmere Lake, Ruins of Agony Bend, Entrance to the Ruins of Despair;Saqueador;Movimento/16/359.png
+360;Ratman Spy;16;warrior;humanoid;Evil Hunting Grounds;Saqueador;Movimento/16/360.png
+361;Tunath Orc Marksman;10;warrior;humanoid;Devil's Isle;Saqueador;Movimento/16/361.png
+362;Tunath Orc Warrior;12;warrior;humanoid;Devil's Isle;Saqueador;Movimento/16/362.png
+363;Maraku Werewolf;9;warrior;humanoid;The Immortal Plateau, Hero's Valley, Immortal Plateau, Northern Region;Lobo lunar;Movimento/00/363.png
+364;Maraku Werewolf Chieftain;14;warrior;humanoid;Cave of Trials, Frozen Waterfalls, Hero's Valley, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region;Lobo lunar;Movimento/00/364.png
+365;Mountain Fungus;8;warrior;plant;Hero's Valley, Immortal Plateau, Northern Region;Fungo celeste;Movimento/05/365.png
+367;Merkenis Escort;20;warrior;undead;School of Dark Arts;Espectro;Movimento/03/367.png
+368;Grave Keeper;13;warrior;construct;Cave of Trials;Colosso de âmbar;Movimento/04/368.png
+369;Moonstone Beast;17;warrior;beast;The Neutral Zone;Javali;Movimento/13/369.png
+370;Barbed Bat;12;warrior;beast;Western Mining Zone;Morcego;Movimento/06/370.png
+371;Mist Terror;15;warrior;undead;Elven Fortress;Espectro;Movimento/03/371.png
+372;Baraq Orc Fighter;10;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/372.png
+373;Baraq Orc Warrior Leader;11;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/373.png
+374;Baranka's Guard;22;warrior;undead;Cave of Trials;Cavaleiro oco;Movimento/07/374.png
+375;Baranka's Escort;21;warrior;undead;Cave of Trials;Espectro;Movimento/03/375.png
+378;Stone Giant;13;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/378.png
+379;Stone Soldier;14;warrior;construct;School of Dark Arts, Swampland, Black Rock Hill, Undine Waterfall;Colosso de âmbar;Movimento/04/379.png
+380;Stone Guardian;16;warrior;construct;School of Dark Arts, Altar of Rites, Black Rock Hill, Spider Nest;Cavaleiro oco;Movimento/07/380.png
+381;Vaiss Orc;10;warrior;humanoid;School of Dark Arts;Saqueador;Movimento/16/381.png
+382;Vaiss Orc Warrior Leader;11;warrior;humanoid;School of Dark Arts;Saqueador;Movimento/16/382.png
+385;Balor Orc Archer;8;warrior;humanoid;The Dark Forest;Saqueador;Movimento/16/385.png
+386;Balor Orc Fighter;10;warrior;humanoid;The Dark Forest;Saqueador;Movimento/16/386.png
+387;Balor Orc Fighter Leader;12;warrior;humanoid;The Dark Forest;Saqueador;Movimento/16/387.png
+388;Balor Orc Lieutenant;11;warrior;humanoid;The Dark Forest;Escaravelho;Movimento/15/388.png
+389;Boogle Ratman;16;warrior;humanoid;Abandoned Coal Mines;Saqueador;Movimento/16/389.png
+390;Boogle Ratman Leader;18;warrior;humanoid;Abandoned Coal Mines;Saqueador;Movimento/16/390.png
+392;Redeye Bat;15;warrior;beast;School of Dark Arts, Swampland, Black Rock Hill, Undine Waterfall;Morcego;Movimento/06/392.png
+393;Red Scavenger Spider;16;warrior;bug;The Neutral Zone;Aranha rubra;Movimento/01/393.png
+400;Blood Fungus;12;warrior;plant;The Dark Forest;Fungo celeste;Movimento/05/400.png
+401;Veelan Bugbear;23;warrior;humanoid;Ruins of Despair;Javali;Movimento/13/401.png
+402;Veelan Bugbear Warrior;24;warrior;humanoid;Ruins of Despair;Javali;Movimento/13/402.png
+403;Hunter Tarantula;16;warrior;bug;Spine Mountains, Western Mining Zone;Escaravelho;Movimento/15/403.png
+404;Silent Horror;16;warrior;undead;Devil's Isle;Espectro;Movimento/03/404.png
+410;Scavenger Spider;15;warrior;bug;The Neutral Zone;Aranha rubra;Movimento/01/410.png
+411;Scavenger Bat;18;warrior;beast;Ruins of Despair, Windawood Manor;Morcego;Movimento/06/411.png
+415;Scarlet Salamander;17;warrior;elemental;Cave of Trials;Orbe de lava;Movimento/17/415.png
+416;Scarlet Salamander Elder;18;warrior;elemental;Cave of Trials;Orbe de lava;Movimento/17/416.png
+418;Crystalline Beast;18;warrior;beast;Spider Nest, Oracle of Dusk;Javali;Movimento/13/418.png
+420;Akaste Succubus Turen;21;warrior;demonic;Mithril Mines;Diabrete;Movimento/12/420.png
+421;Akaste Succubus Tilfo;22;warrior;demonic;Mithril Mines;Diabrete;Movimento/12/421.png
+422;Akaste Bone Warlord;17;warrior;undead;Abandoned Coal Mines;Esqueleto;Movimento/18/422.png
+423;Akaste Bone Archer;14;warrior;undead;Abandoned Coal Mines;Esqueleto;Movimento/18/423.png
+424;Akaste Bone Lord;19;warrior;undead;Mithril Mines;Esqueleto;Movimento/18/424.png
+425;Akaste Bone Soldier;12;warrior;undead;Abandoned Coal Mines;Esqueleto;Movimento/18/425.png
+426;Evil Eye;10;warrior;construct;The Immortal Plateau, Hero's Valley, Immortal Plateau, Northern Region;Colosso de âmbar;Movimento/04/426.png
+427;Evil Eye Watcher;10;warrior;construct;Cave of Trials;Colosso de âmbar;Movimento/04/427.png
+428;Evil Eye Patroller;14;warrior;construct;The Immortal Plateau, Frozen Waterfalls, Hero's Valley, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region;Colosso de âmbar;Movimento/04/428.png
+429;Evil Eye Lookout;14;warrior;construct;Cave of Trials;Colosso de âmbar;Movimento/04/429.png
+432;Elpy;1;warrior;animal;Talking Island Village;Lobo lunar;Movimento/00/432.png
+433;Festering Bat;13;warrior;beast;School of Dark Arts, Swampland, Black Rock Hill;Morcego;Movimento/06/433.png
+435;Opal Beast;15;warrior;beast;Abandoned Coal Mines;Javali;Movimento/13/435.png
+436;Ol Mahum Supplier;23;warrior;humanoid;Abandoned Camp, Fellmere Lake;Saqueador;Movimento/16/436.png
+437;Ol Mahum Recruit;21;warrior;humanoid;Abandoned Camp;Saqueador;Movimento/16/437.png
+438;Ol Mahum General;26;warrior;humanoid;Abandoned Camp, Ruins of Agony Bend;Saqueador;Movimento/16/438.png
+439;Ol Mahum Officer;24;warrior;humanoid;Abandoned Camp, Fellmere Lake, Ruins of Agony Bend;Saqueador;Movimento/16/439.png
+442;Elder Wolf;5;warrior;animal;Talking Island Village, Talking Island, Western Territory;Lobo lunar;Movimento/00/442.png
+446;Utuku Orc;6;warrior;humanoid;Dwarven Village;Saqueador;Movimento/16/446.png
+447;Utuku Orc Archer;8;warrior;humanoid;Western Mining Zone;Saqueador;Movimento/16/447.png
+448;Utuku Orc Grunt;7;warrior;humanoid;Dwarven Village;Saqueador;Movimento/16/448.png
+449;Will-O-Wisp;15;warrior;construct;Abandoned Coal Mines;Colosso de âmbar;Movimento/04/449.png
+450;Relic Werewolf;9;warrior;humanoid;Devil's Isle, Garden of Eva;Lobo lunar;Movimento/00/450.png
+455;Doom Soldier;14;warrior;undead;School of Dark Arts;Espectro;Movimento/03/455.png
+456;Ashen Wolf;4;warrior;animal;The Shilen Temple, Shilen's Garden;Lobo lunar;Movimento/00/456.png
+457;Zombie Soldier;19;warrior;undead;Ruins of Despair;Esqueleto;Movimento/18/457.png
+458;Zombie Warrior;22;warrior;undead;Ruins of Despair;Esqueleto;Movimento/18/458.png
+460;Crimson Spider;15;warrior;bug;Elven Forest, Undine Waterfall;Aranha rubra;Movimento/01/460.png
+461;Dungeon Spider;15;warrior;bug;Devil's Isle;Aranha rubra;Movimento/01/461.png
+462;Cave Blade Spider;17;warrior;bug;Devil's Isle;Aranha rubra;Movimento/01/462.png
+463;Dungeon Skeleton Archer;13;warrior;undead;Elven Fortress;Esqueleto;Movimento/18/463.png
+464;Dungeon Skeleton;12;warrior;undead;Elven Fortress;Esqueleto;Movimento/18/464.png
+466;Pincer Spider;17;warrior;bug;The Neutral Zone, Elven Forest, Undine Waterfall;Aranha rubra;Movimento/01/466.png
+468;Kaboo Orc;6;warrior;humanoid;Shadow of the Mother Tree, Elven Village, Starlight Waterfall;Saqueador;Movimento/16/468.png
+469;Kaboo Orc Archer;8;warrior;humanoid;Elven Forest, Elven Village, Elven Fortress;Saqueador;Movimento/16/469.png
+470;Kaboo Orc Grunt;7;warrior;humanoid;Elven Forest, Elven Village, Starlight Waterfall;Saqueador;Movimento/16/470.png
+471;Kaboo Orc Fighter;10;warrior;humanoid;Elven Forest, Elven Village, Elven Fortress;Saqueador;Movimento/16/471.png
+472;Kaboo Orc Fighter Leader;12;warrior;humanoid;Elven Forest;Saqueador;Movimento/16/472.png
+473;Kaboo Orc Fighter Lieutenant;11;warrior;humanoid;Elven Forest, Elven Fortress;Escaravelho;Movimento/15/473.png
+474;Kasha Spider;15;warrior;bug;Cave of Trials, Frozen Waterfalls, Immortal Plateau, Northern Region;Aranha rubra;Movimento/01/474.png
+475;Kasha Wolf;4;warrior;animal;Orc Village, Hero's Valley;Lobo lunar;Movimento/00/475.png
+476;Kasha Fang Spider;16;warrior;bug;The Immortal Plateau, Cave of Trials, Frozen Waterfalls, Hero's Valley, Immortal Plateau, Southern Region, Valley of the Lords;Aranha rubra;Movimento/01/476.png
+477;Kasha Timber Wolf;6;warrior;animal;Hero's Valley;Lobo lunar;Movimento/00/477.png
+478;Kasha Blade Spider;17;warrior;bug;The Immortal Plateau, Cave of Trials, Frozen Waterfalls, Immortal Plateau, Southern Region, Valley of the Lords;Aranha rubra;Movimento/01/478.png
+479;Kasha Bear;15;warrior;animal;The Immortal Plateau, Cave of Trials, Frozen Waterfalls, Immortal Plateau, Northern Region, Immortal Plateau, Southern Region, Valley of the Lords;Javali;Movimento/13/479.png
+480;Blade Bat;10;warrior;beast;Western Mining Zone;Morcego;Movimento/06/480.png
+481;Bearded Keltir;1;warrior;animal;Talking Island Village, Cedric's Training Hall, Einhovant's School of Magic;Javali;Movimento/13/481.png
+483;Corpse Candle;17;warrior;construct;Abandoned Coal Mines;Colosso de âmbar;Movimento/04/483.png
+487;Kuruka Ratman;16;warrior;humanoid;Cave of Trials;Saqueador;Movimento/16/487.png
+488;Kuruka Ratman Hunter;17;warrior;humanoid;Cave of Trials;Saqueador;Movimento/16/488.png
+489;Quicksilver Beast;15;warrior;beast;Cave of Trials;Javali;Movimento/13/489.png
+491;Crypt Horror;15;warrior;undead;Cave of Trials;Espectro;Movimento/03/491.png
+492;Kirunak's Guards;21;warrior;undead;Elven Fortress;Cavaleiro oco;Movimento/07/492.png
+494;Turek War Hound;24;warrior;animal;Orc Barracks;Lobo lunar;Movimento/00/494.png
+495;Turek Orc Warlord;30;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/495.png
+496;Turek Orc Archer;27;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/496.png
+497;Turek Orc Skirmisher;28;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/497.png
+498;Turek Orc Supplier;27;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/498.png
+499;Turek Orc Footman;26;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/499.png
+500;Turek Orc Sentinel;25;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/500.png
+501;Turek Orc Shaman;29;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/501.png
+502;Twink Puma;15;warrior;beast;Spine Mountains, Western Mining Zone;Javali;Movimento/13/502.png
+504;Dread Soldier;14;warrior;undead;Elven Fortress;Espectro;Movimento/03/504.png
+505;Ruin Bat;20;warrior;beast;Ruins of Despair;Morcego;Movimento/06/505.png
+506;Ruin Imp;17;warrior;fairy;Ruins of Despair, Windawood Manor;Diabrete;Movimento/12/506.png
+507;Ruin Imp Elder;21;warrior;fairy;Ruins of Despair;Diabrete;Movimento/12/507.png
+508;Plunder Tarantula;17;warrior;bug;Spine Mountains, Western Mining Zone;Escaravelho;Movimento/15/508.png
+509;Spore Fungus;9;warrior;plant;Elven Forest, Elven Village, Elven Fortress;Fungo celeste;Movimento/05/509.png
+510;Puma;12;warrior;beast;Western Mining Zone;Javali;Movimento/13/510.png
+511;Pitchstone Golem;19;warrior;construct;Abandoned Coal Mines;Colosso de âmbar;Movimento/04/511.png
+514;Shield Skeleton;15;warrior;undead;Ruins of Despair, Windawood Manor;Esqueleto;Movimento/18/514.png
+515;Skeleton Infantryman;16;warrior;undead;Ruins of Despair, Windawood Manor;Esqueleto;Movimento/18/515.png
+517;Skeleton Hunter;12;warrior;undead;School of Dark Arts;Esqueleto;Movimento/18/517.png
+518;Skeleton Hunter Archer;13;warrior;undead;School of Dark Arts;Esqueleto;Movimento/18/518.png
+521;Whinstone Golem;14;warrior;construct;Spine Mountains, Abandoned Coal Mines, Western Mining Zone;Colosso de âmbar;Movimento/04/521.png
+525;Gray Wolf;4;warrior;animal;Shadow of the Mother Tree, Elven Village, Starlight Waterfall;Lobo lunar;Movimento/00/525.png
+526;Obsidian Golem;15;warrior;construct;Spine Mountains, Abandoned Coal Mines, Western Mining Zone;Colosso de âmbar;Movimento/04/526.png
+528;Goblin Lord;13;warrior;humanoid;Western Mining Zone;Saqueador;Movimento/16/528.png
+529;Young Brown Keltir;1;warrior;animal;The Shilen Temple, Shilen's Garden;Lobo lunar;Movimento/00/529.png
+530;Young Red Keltir;1;warrior;animal;Shadow of the Mother Tree;Lobo lunar;Movimento/00/530.png
+531;Young Prairie Keltir;1;warrior;animal;Orc Village;Lobo lunar;Movimento/00/531.png
+532;Brown Keltir;2;warrior;animal;The Shilen Temple, Shilen's Garden;Lobo lunar;Movimento/00/532.png
+533;Longtail Keltir;2;warrior;animal;Dwarven Village, Frozen Valley;Lobo lunar;Movimento/00/533.png
+534;Red Keltir;2;warrior;animal;Shadow of the Mother Tree;Lobo lunar;Movimento/00/534.png
+535;Prairie Keltir;2;warrior;animal;Orc Village;Lobo lunar;Movimento/00/535.png
+536;Elder Brown Keltir;3;warrior;animal;The Shilen Temple, Shilen's Garden;Lobo lunar;Movimento/00/536.png
+537;Elder Red Keltir;3;warrior;animal;Shadow of the Mother Tree;Lobo lunar;Movimento/00/537.png
+538;Elder Prairie Keltir;3;warrior;animal;Orc Village;Lobo lunar;Movimento/00/538.png
+539;Elder Longtail Keltir;3;warrior;animal;Dwarven Village, Frozen Valley;Lobo lunar;Movimento/00/539.png
+540;Gemstone Beast;12;warrior;beast;Abandoned Coal Mines;Javali;Movimento/13/540.png
+541;Ore Bat;17;warrior;beast;Abandoned Coal Mines;Morcego;Movimento/06/541.png
+542;Skeleton Longbowman;19;warrior;undead;Cave of Trials;Esqueleto;Movimento/18/542.png
+543;Ghost;20;warrior;undead;Cave of Trials, Valley of the Lords;Espectro;Movimento/03/543.png
+544;Elder Keltir;3;warrior;animal;Talking Island Village, Einhovant's School of Magic;Lobo lunar;Movimento/00/544.png
+545;Young Keltir;1;warrior;animal;Cedric's Training Hall, Einhovant's School of Magic;Lobo lunar;Movimento/00/545.png
+546;Turek Orc Elder;34;warrior;humanoid;Orc Barracks;Saqueador;Movimento/16/546.png
+547;Ol Mahum Reserve;23;warrior;humanoid;Fortress of Resistance, The Ant Nest, Windawood Manor;Saqueador;Movimento/16/547.png
+548;Ol Mahum Deserter;23;warrior;humanoid;Langk Lizardmen Dwellings, Ruins of Agony Bend, Entrance to the Ruins of Despair;Saqueador;Movimento/16/548.png
+549;Ol Mahum Lord;34;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/549.png
+550;Guardian Basilisk;36;warrior;beast;Death Pass, Misty Mountains;Cavaleiro oco;Movimento/07/550.png
+551;Road Scavenger;37;warrior;humanoid;Death Pass, Misty Mountains;Saqueador;Movimento/16/551.png
+552;Fettered Soul;38;warrior;undead;Hardin's Academy, Dragon Valley, Death Pass, Plains of the Lizardmen, Misty Mountains;Espectro;Movimento/03/552.png
+553;Windsus;39;warrior;animal;Hardin's Academy, Dragon Valley, Death Pass, Plains of the Lizardmen, Misty Mountains;Lobo lunar;Movimento/00/553.png
+554;Grandis;40;warrior;humanoid;Hardin's Academy, Dragon Valley, Death Pass, Plains of the Lizardmen, Misty Mountains;Saqueador;Movimento/16/554.png
+555;Giant Fungus;40;warrior;plant;Sea of Spores, The Gods' Falls;Colosso de âmbar;Movimento/04/555.png
+556;Giant Monstereye;41;warrior;construct;Sea of Spores, The Gods' Falls;Colosso de âmbar;Movimento/04/556.png
+557;Dire Wyrm;42;warrior;dragon;Sea of Spores, The Gods' Falls;Draco de jade;Movimento/02/557.png
+558;Rotting tree;43;warrior;plant;Sea of Spores, The Gods' Falls;Guardião do bosque;Movimento/09/558.png
+559;Rotting Golem;44;warrior;construct;Sea of Spores;Colosso de âmbar;Movimento/04/559.png
+560;Trisalim Spider;45;warrior;bug;Sea of Spores;Aranha rubra;Movimento/01/560.png
+561;Trisalim Tarantula;46;warrior;bug;Sea of Spores;Escaravelho;Movimento/15/561.png
+562;Spore Zombie;47;warrior;undead;Sea of Spores;Esqueleto;Movimento/18/562.png
+563;Manashen Gargoyle;40;warrior;construct;Ivory Tower;Colosso de âmbar;Movimento/04/563.png
+564;Enchanted Monstereye;41;warrior;construct;Ivory Tower, Forest of Evil;Colosso de âmbar;Movimento/04/564.png
+565;Enchanted Stone Golem;42;warrior;construct;Ivory Tower, Forest of Evil;Colosso de âmbar;Movimento/04/565.png
+566;Enchanted Iron Golem;43;warrior;construct;Ivory Tower, Forest of Evil;Colosso de âmbar;Movimento/04/566.png
+567;Enchanted Gargoyle;44;warrior;construct;Ivory Tower, Forest of Evil;Colosso de âmbar;Movimento/04/567.png
+568;Formor;45;warrior;beast;Ivory Tower, Oren Castle, Forest of Evil;Javali;Movimento/13/568.png
+569;Formor Elder;46;warrior;beast;Ivory Tower, Oren Castle, Forest of Evil, The Gods' Falls;Javali;Movimento/13/569.png
+570;Tarlk Bugbear;47;warrior;humanoid;Ivory Tower, Oren Castle, Forest of Evil, The Gods' Falls;Javali;Movimento/13/570.png
+571;Tarlk Bugbear Warrior;48;warrior;humanoid;Ivory Tower, Forest of Evil, The Gods' Falls;Javali;Movimento/13/571.png
+572;Tarlk Bugbear High Warrior;49;warrior;humanoid;Ivory Tower, The Gods' Falls;Javali;Movimento/13/572.png
+573;Tarlk Basilisk;50;warrior;beast;Outlaw Forest, The Gods' Falls, Ancient Battleground;Javali;Movimento/13/573.png
+574;Elder Tarlk Basilisk;51;warrior;beast;Outlaw Forest, The Gods' Falls, Ancient Battleground;Javali;Movimento/13/574.png
+575;Oel Mahum Warrior;54;warrior;humanoid;Bandit Stronghold, Outlaw Forest, Ancient Battleground;Saqueador;Movimento/16/575.png
+576;Oel Mahum Witch Doctor;55;warrior;humanoid;Bandit Stronghold, Outlaw Forest, Ancient Battleground;Saqueador;Movimento/16/576.png
+577;Leto Lizardman;35;warrior;humanoid;Plains of the Lizardmen;Lagarto;Movimento/19/577.png
+578;Leto Lizardman Archer;36;warrior;humanoid;Plains of the Lizardmen;Lagarto;Movimento/19/578.png
+579;Leto Lizardman Soldier;37;warrior;humanoid;Plains of the Lizardmen;Lagarto;Movimento/19/579.png
+580;Leto Lizardman Warrior;38;warrior;humanoid;Plains of the Lizardmen;Lagarto;Movimento/19/580.png
+581;Leto Lizardman Shaman;39;warrior;humanoid;Plains of the Lizardmen, Timak Outpost;Lagarto;Movimento/19/581.png
+582;Leto Lizardman Overlord;40;warrior;humanoid;Plains of the Lizardmen, Timak Outpost;Lagarto;Movimento/19/582.png
+583;Timak Orc;40;warrior;humanoid;Plains of the Lizardmen, Timak Outpost, Misty Mountains;Saqueador;Movimento/16/583.png
+584;Timak Orc Archer;41;warrior;humanoid;Plains of the Lizardmen, Timak Outpost, Misty Mountains;Saqueador;Movimento/16/584.png
+585;Timak Orc Soldier;42;warrior;humanoid;Plains of the Lizardmen, Timak Outpost, Misty Mountains;Saqueador;Movimento/16/585.png
+586;Timak Orc Warrior;43;warrior;humanoid;Oren Castle, Timak Outpost, Starlight Waterfall;Saqueador;Movimento/16/586.png
+587;Timak Orc Shaman;44;warrior;humanoid;Oren Castle, Timak Outpost, Starlight Waterfall;Saqueador;Movimento/16/587.png
+588;Timak Orc Overlord;45;warrior;humanoid;Oren Castle, Starlight Waterfall;Saqueador;Movimento/16/588.png
+589;Fline;45;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Orbe de lava;Movimento/17/589.png
+590;Liele;46;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Orbe de lava;Movimento/17/590.png
+591;Valley Treant;47;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Escaravelho;Movimento/15/591.png
+592;Satyr;48;warrior;fairy;Skyshadow Meadow, The Enchanted Valley;Fada da geada;Movimento/14/592.png
+593;Unicorn;49;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Orbe de lava;Movimento/17/593.png
+594;Forest Runner;50;warrior;plant;Skyshadow Meadow, The Enchanted Valley, Plains of Glory;Guardião do bosque;Movimento/09/594.png
+595;Fline Elder;51;warrior;elemental;Skyshadow Meadow, The Enchanted Valley, Plains of Glory;Orbe de lava;Movimento/17/595.png
+596;Liele Elder;52;warrior;elemental;Skyshadow Meadow, The Enchanted Valley, Plains of Glory;Orbe de lava;Movimento/17/596.png
+597;Valley treant Elder;53;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Escaravelho;Movimento/15/597.png
+598;Satyr Elder;54;warrior;fairy;Skyshadow Meadow, The Enchanted Valley;Fada da geada;Movimento/14/598.png
+599;Unicorn Elder;55;warrior;elemental;Skyshadow Meadow, The Enchanted Valley;Orbe de lava;Movimento/17/599.png
+600;Karul Bugbear;40;warrior;humanoid;Hunters Village, Hunters Valley;Javali;Movimento/13/600.png
+601;Tamlin Orc;41;warrior;humanoid;Hunters Village, Hunters Valley;Saqueador;Movimento/16/601.png
+602;Tamlin Orc Archer;42;warrior;humanoid;Hunters Village, Hunters Valley;Saqueador;Movimento/16/602.png
+603;Kronbe Spider;43;warrior;bug;Hunters Valley;Aranha rubra;Movimento/01/603.png
+604;Lakin;44;warrior;humanoid;Hunters Valley;Saqueador;Movimento/16/604.png
+605;Weird Drake;45;warrior;dragon;Hunters Valley;Draco de jade;Movimento/02/605.png
+606;Kuran Kobold;27;warrior;humanoid;Forgotten Temple;Saqueador;Movimento/16/606.png
+607;Kuran Kobold Warrior;28;warrior;humanoid;Forgotten Temple;Saqueador;Movimento/16/607.png
+608;Patin Archer;29;warrior;undead;Forgotten Temple;Espectro;Movimento/03/608.png
+609;Lakin Salamander;30;warrior;elemental;Forgotten Temple;Orbe de lava;Movimento/17/609.png
+610;Sentinel Of Water;31;warrior;construct;Forgotten Temple, Windmill Hill;Colosso de âmbar;Movimento/04/610.png
+611;Dre Vanul Warrior;32;warrior;demonic;Forgotten Temple, Windmill Hill;Diabrete;Movimento/12/611.png
+612;Salamander Rowin;33;warrior;elemental;Forgotten Temple, Windmill Hill;Orbe de lava;Movimento/17/612.png
+613;Lafi Lizardman;27;warrior;humanoid;Forgotten Temple;Lagarto;Movimento/19/613.png
+614;Lafi Lizardman Scout;28;warrior;humanoid;Forgotten Temple;Lagarto;Movimento/19/614.png
+615;Ritmal Swordsman;29;warrior;undead;Forgotten Temple;Espectro;Movimento/03/615.png
+616;Lakin Undine;30;warrior;elemental;Forgotten Temple;Orbe de lava;Movimento/17/616.png
+617;Sentinel Of Water;31;warrior;construct;Forgotten Temple;Colosso de âmbar;Movimento/04/617.png
+618;Kanil Succubus;32;warrior;demonic;Forgotten Temple;Diabrete;Movimento/12/618.png
+619;Rowin Undine;33;warrior;elemental;Forgotten Temple;Orbe de lava;Movimento/17/619.png
+620;Cave Beast;61;warrior;beast;Antharas' Lair;Javali;Movimento/13/620.png
+621;Death Wave;62;warrior;construct;Antharas' Lair;Colosso de âmbar;Movimento/04/621.png
+622;Malruk Soldier;63;warrior;undead;Antharas' Lair;Espectro;Movimento/03/622.png
+623;Plando;64;warrior;humanoid;Antharas' Lair;Saqueador;Movimento/16/623.png
+624;Cave Howler;65;warrior;humanoid;Antharas' Lair;Saqueador;Movimento/16/624.png
+625;Malruk Knight;66;warrior;undead;Antharas' Lair;Cavaleiro oco;Movimento/07/625.png
+626;Malruk Berserker;67;warrior;undead;Antharas' Lair;Espectro;Movimento/03/626.png
+627;Malruk Lord;68;warrior;undead;Antharas' Lair;Espectro;Movimento/03/627.png
+628;Limal Karinness;69;warrior;demonic;Antharas' Lair, Anghel Waterfall;Diabrete;Movimento/12/628.png
+629;Karik;70;warrior;demonic;Antharas' Lair, Anghel Waterfall;Diabrete;Movimento/12/629.png
+630;Taik Orc;40;warrior;humanoid;The Enchanted Valley, The Forest of Mirrors;Saqueador;Movimento/16/630.png
+631;Taik Orc Archer;41;warrior;humanoid;The Enchanted Valley, The Forest of Mirrors;Saqueador;Movimento/16/631.png
+632;Taik Orc Warrior;42;warrior;humanoid;The Enchanted Valley, The Forest of Mirrors;Saqueador;Movimento/16/632.png
+633;Taik Orc Shaman;43;warrior;humanoid;The Forest of Mirrors;Saqueador;Movimento/16/633.png
+634;Taik Orc Captain;44;warrior;humanoid;The Forest of Mirrors;Saqueador;Movimento/16/634.png
+635;Carinkain;45;warrior;construct;The Forest of Mirrors;Colosso de âmbar;Movimento/04/635.png
+636;Forrest of Mirrors Ghost;46;warrior;undead;The Forest of Mirrors, Silent Valley;Espectro;Movimento/03/636.png
+637;Forrest of Mirrors Ghost;47;warrior;undead;The Forest of Mirrors, Silent Valley;Espectro;Movimento/03/637.png
+638;Forrest of Mirrors Ghost;48;warrior;undead;The Forest of Mirrors, Silent Valley;Espectro;Movimento/03/638.png
+639;Mirror;49;warrior;construct;The Forest of Mirrors, Silent Valley;Colosso de âmbar;Movimento/04/639.png
+640;Harit Lizardman;50;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall, Silent Valley;Lagarto;Movimento/19/640.png
+641;Harit Lizardman Grunt;51;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall, Silent Valley;Lagarto;Movimento/19/641.png
+642;Harit Lizardman Archer;52;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall, Silent Valley;Lagarto;Movimento/19/642.png
+643;Harit Lizardman Warrior;53;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall;Lagarto;Movimento/19/643.png
+644;Harit Lizardman Shaman;54;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall;Lagarto;Movimento/19/644.png
+645;Harit Lizardman Matriarch;55;warrior;humanoid;The Forest of Mirrors, Anghel Waterfall;Lagarto;Movimento/19/645.png
+646;Halingka;55;warrior;animal;The Giant's Cave, Silent Valley;Lobo lunar;Movimento/00/646.png
+647;Yintzu;56;warrior;construct;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/647.png
+648;Paliote;57;warrior;construct;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/648.png
+649;Hamrut;58;warrior;bug;The Giant's Cave, Silent Valley;Escaravelho;Movimento/15/649.png
+650;Kranrot;59;warrior;animal;The Giant's Cave, Silent Valley;Lobo lunar;Movimento/00/650.png
+651;Gamlin;60;warrior;construct;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/651.png
+652;Leogul;61;warrior;construct;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/652.png
+654;Lesser Giant Soldier;62;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/654.png
+655;Lesser Giant Shooter;63;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/655.png
+656;Lesser Giant Scout;63;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/656.png
+657;Lesser Giant Mage;64;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/657.png
+658;Lesser Giant Elder;65;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/658.png
+659;Grave Wanderer;45;warrior;undead;The Cemetery, Town of Aden;Espectro;Movimento/03/659.png
+660;Archer of Greed;46;warrior;undead;The Cemetery, Town of Aden;Espectro;Movimento/03/660.png
+661;Hatar Ratman Thief;47;warrior;humanoid;The Cemetery, Town of Aden;Saqueador;Movimento/16/661.png
+662;Hatar Ratman Boss;48;warrior;humanoid;The Cemetery, War-Torn Plains;Saqueador;Movimento/16/662.png
+663;Hatar Hanishee;49;warrior;beast;The Cemetery, War-Torn Plains;Javali;Movimento/13/663.png
+664;Deprive;50;warrior;construct;The Cemetery, War-Torn Plains;Colosso de âmbar;Movimento/04/664.png
+665;Taik Orc Supply;51;warrior;humanoid;War-Torn Plains;Saqueador;Movimento/16/665.png
+666;Taik Orc Seeker;52;warrior;humanoid;The Cemetery;Saqueador;Movimento/16/666.png
+667;Farcran;53;warrior;animal;War-Torn Plains;Lobo lunar;Movimento/00/667.png
+668;Grave Guard;54;warrior;construct;The Forbidden Gateway;Cavaleiro oco;Movimento/07/668.png
+669;Taik Orc Supply Leader;55;warrior;humanoid;The Forbidden Gateway;Saqueador;Movimento/16/669.png
+670;Crimson Drake;61;warrior;dragon;The Forbidden Gateway;Draco de jade;Movimento/02/670.png
+671;Kadios;62;warrior;bug;The Forbidden Gateway;Escaravelho;Movimento/15/671.png
+672;Trives;63;warrior;beast;The Forbidden Gateway;Javali;Movimento/13/672.png
+673;Falibati;64;warrior;beast;The Forbidden Gateway;Javali;Movimento/13/673.png
+674;Doom Knight;65;warrior;undead;Devastated Castle, The Forbidden Gateway, Fields of Massacre;Cavaleiro oco;Movimento/07/674.png
+675;Tairim;50;warrior;construct;The Forbidden Gateway, The Cemetery;Colosso de âmbar;Movimento/04/675.png
+676;Judge of Marsh;65;warrior;plant;Blazing Swamp, Aden Castle;Guardião do bosque;Movimento/09/676.png
+677;Tulben;66;warrior;beast;Blazing Swamp, Aden Castle;Javali;Movimento/13/677.png
+678;Punishment of Undead;53;warrior;undead;The Forbidden Gateway, The Cemetery;Espectro;Movimento/03/678.png
+679;Marsh Stalker;54;warrior;construct;Forsaken Plains, Silent Valley;Colosso de âmbar;Movimento/04/679.png
+680;Marsh Drake;55;warrior;dragon;Forsaken Plains, Silent Valley;Draco de jade;Movimento/02/680.png
+681;Vanor Silenos;45;warrior;humanoid;Plains of Glory;Saqueador;Movimento/16/681.png
+682;Vanor Silenos Grunt;46;warrior;humanoid;Plains of Glory;Saqueador;Movimento/16/682.png
+683;Vanor Silenos Scout;47;warrior;humanoid;Plains of Glory;Saqueador;Movimento/16/683.png
+684;Vanor Silenos Warrior;48;warrior;humanoid;Aden Castle, Plains of Glory;Saqueador;Movimento/16/684.png
+685;Vanor Silenos Shaman;49;warrior;humanoid;Aden Castle, Plains of Glory;Saqueador;Movimento/16/685.png
+686;Vanor Silenos Chieftain;50;warrior;humanoid;Aden Castle, Plains of Glory;Saqueador;Movimento/16/686.png
+745;Wild Desperado;35;warrior;bug;Wasteland, The Ant Nest;Escaravelho;Movimento/15/745.png
+747;Roxide;32;warrior;demonic;Forgotten Temple;Diabrete;Movimento/12/747.png
+749;Death Fire;32;warrior;demonic;Forgotten Temple, Windmill Hill;Orbe de lava;Movimento/17/749.png
+751;Snipe;44;warrior;beast;Cruma Tower;Javali;Movimento/13/751.png
+753;Dark Lord;50;warrior;undead;Cruma Tower;Espectro;Movimento/03/753.png
+755;Talakin;30;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/755.png
+758;Dragon Bearer Chief;49;warrior;undead;Hardin's Academy, Dragon Valley, Antharas' Lair, Breka's Stronghold, Gorgon Flower Garden;Draco de jade;Movimento/02/758.png
+761;Pytan;69;warrior;demonic;Antharas' Lair;Diabrete;Movimento/12/761.png
+763;Lord of Plain;40;warrior;humanoid;Plains of the Lizardmen;Saqueador;Movimento/16/763.png
+767;Timak Orc Troop Leader;45;warrior;humanoid;Oren Castle, Plains of the Lizardmen, Timak Outpost, Misty Mountains, Starlight Waterfall;Saqueador;Movimento/16/767.png
+771;Barif;64;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/771.png
+773;Conjurer Bat Lord;72;warrior;beast;Blazing Swamp;Morcego;Movimento/06/773.png
+775;Bugbear Raider;17;warrior;humanoid;Evil Hunting Grounds;Javali;Movimento/13/775.png
+776;Dark Succubus;20;warrior;demonic;Spider Nest, Oracle of Dusk;Diabrete;Movimento/12/776.png
+777;Hunter Bear;14;warrior;animal;Western Mining Zone;Javali;Movimento/13/777.png
+778;Ragna Orc Overlord;39;warrior;humanoid;Cave of Trials, Immortal Plateau, Southern Region;Saqueador;Movimento/16/778.png
+779;Ragna Orc Seer;39;warrior;humanoid;Cave of Trials, Immortal Plateau, Southern Region;Saqueador;Movimento/16/779.png
+780;Bloody Axe Elite;35;warrior;humanoid;Plains of the Lizardmen, Timak Outpost;Saqueador;Movimento/16/780.png
+781;Delu Lizardman Shaman;35;warrior;humanoid;Floran Village, Dion Castle, Tanor Canyon;Lagarto;Movimento/19/781.png
+782;Ol Mahum Novice;17;warrior;humanoid;Abandoned Camp;Saqueador;Movimento/16/782.png
+783;Dread Wolf;35;warrior;animal;Field of Silence;Lobo lunar;Movimento/00/783.png
+784;Tasaba Lizardman;36;warrior;humanoid;Field of Silence;Lagarto;Movimento/19/784.png
+785;Tasaba Lizardman Shaman;37;warrior;humanoid;Field of Silence;Lagarto;Movimento/19/785.png
+786;Lienrik;39;warrior;beast;Field of Silence, Field of Whispers;Javali;Movimento/13/786.png
+787;Lienrik Lad;40;warrior;beast;Field of Silence;Javali;Movimento/13/787.png
+788;Rakul;35;warrior;undead;Field of Whispers;Espectro;Movimento/03/788.png
+789;Crokian;36;warrior;beast;Field of Whispers, Heine, Alligator Beach;Javali;Movimento/13/789.png
+790;Dailaon;37;warrior;beast;Field of Whispers, Garden of Eva, Heine, Alligator Beach;Javali;Movimento/13/790.png
+791;Crokian Warrior;38;warrior;beast;Field of Whispers, Garden of Eva, Alligator Beach;Javali;Movimento/13/791.png
+792;Farhite;39;warrior;beast;Field of Whispers, Garden of Eva, Heine, Alligator Beach;Javali;Movimento/13/792.png
+793;Nos;40;warrior;beast;Field of Whispers, Garden of Eva;Javali;Movimento/13/793.png
+794;Blade Stakato;41;warrior;bug;Garden of Eva;Escaravelho;Movimento/15/794.png
+795;Blade Stakato Worker;42;warrior;bug;Garden of Eva;Escaravelho;Movimento/15/795.png
+796;Blade Stakato Warrior;43;warrior;bug;Garden of Eva;Escaravelho;Movimento/15/796.png
+797;Blade Stakato Drone;44;warrior;bug;Garden of Eva;Escaravelho;Movimento/15/797.png
+798;Water Giant;45;warrior;humanoid;Garden of Eva;Colosso de âmbar;Movimento/04/798.png
+799;Queen Undine Lad;46;warrior;elemental;Garden of Eva;Orbe de lava;Movimento/17/799.png
+800;Eva's Seeker;47;warrior;construct;Garden of Eva;Colosso de âmbar;Movimento/04/800.png
+801;Theeder Piker;48;warrior;elemental;Garden of Eva;Orbe de lava;Movimento/17/801.png
+802;Theeder Mage;49;warrior;elemental;Garden of Eva;Orbe de lava;Movimento/17/802.png
+803;Doll Master;50;warrior;undead;Garden of Eva;Espectro;Movimento/03/803.png
+804;Crokian Lad;41;warrior;beast;Alligator Island;Javali;Movimento/13/804.png
+805;Dailaon Lad;42;warrior;beast;Field of Silence, Alligator Island;Javali;Movimento/13/805.png
+806;Crokian Lad Warrior;43;warrior;beast;Field of Silence, Alligator Island;Javali;Movimento/13/806.png
+807;Farhite Lad;44;warrior;beast;Alligator Island;Javali;Movimento/13/807.png
+808;Nos Lad;45;warrior;beast;Alligator Island;Javali;Movimento/13/808.png
+809;Ghost of the Tower;60;warrior;undead;Tower of Insolence;Espectro;Movimento/03/809.png
+810;Seer of Hallate;60;warrior;construct;Tower of Insolence;Colosso de âmbar;Movimento/04/810.png
+811;Ghastly Warrior;61;warrior;undead;Tower of Insolence;Espectro;Movimento/03/811.png
+812;Archer of Despair;61;warrior;undead;Tower of Insolence;Espectro;Movimento/03/812.png
+813;Crendion;62;warrior;construct;Tower of Insolence;Colosso de âmbar;Movimento/04/813.png
+814;Blader of Despair;62;warrior;undead;Tower of Insolence;Espectro;Movimento/03/814.png
+815;Hound Dog of Hallate;63;warrior;animal;Tower of Insolence;Lobo lunar;Movimento/00/815.png
+816;Hallate's Royal Guard;63;warrior;undead;Tower of Insolence;Cavaleiro oco;Movimento/07/816.png
+817;Corrupt Sage;64;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/817.png
+818;Hallate's Warrior;64;warrior;undead;Tower of Insolence;Espectro;Movimento/03/818.png
+819;Archer of Abyss;65;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/819.png
+820;Hallate's Knight;65;warrior;undead;Tower of Insolence;Cavaleiro oco;Movimento/07/820.png
+821;Erin Ediunce;66;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/821.png
+822;Hallate's Maid;66;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/822.png
+823;Platinum Tribe Soldier;67;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/823.png
+824;Hallate's Commander;67;warrior;undead;Tower of Insolence;Espectro;Movimento/03/824.png
+825;Hallate's Inspector;68;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/825.png
+826;Platinum Tribe Archer;68;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/826.png
+827;Platinum Tribe Warrior;69;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/827.png
+828;Platinum Tribe Shaman;70;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/828.png
+829;Platinum Tribe Overlord;71;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/829.png
+830;Guardian Angel;72;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/830.png
+831;Seal Angel;73;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/831.png
+832;Zaken's Pikeman;43;warrior;undead;Pirate Tunnel, Devil's Isle;Espectro;Movimento/03/832.png
+833;Zaken's Archer;44;warrior;undead;Pirate Tunnel, Devil's Isle;Espectro;Movimento/03/833.png
+835;Zaken's Seer;45;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/835.png
+836;Pirate Zombie;44;warrior;undead;Pirate Tunnel, Devil's Isle;Esqueleto;Movimento/18/836.png
+839;Unpleasant Humming;46;warrior;undead;Devil's Isle;Escaravelho;Movimento/15/839.png
+840;Death Flyer;47;warrior;undead;Devil's Isle;Espectro;Movimento/03/840.png
+841;Fiend Archer;48;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/841.png
+842;Musveren;49;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/842.png
+843;Zaken's Royal Guard;50;warrior;undead;Devil's Isle;Cavaleiro oco;Movimento/07/843.png
+844;Kaim Vanul;51;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/844.png
+845;Pirate's Zombie Captain;52;warrior;undead;Devil's Isle;Esqueleto;Movimento/18/845.png
+846;Doll Blader;53;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/846.png
+847;Vale Master;54;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/847.png
+848;Light Bringer;46;warrior;beast;Devil's Isle;Javali;Movimento/13/848.png
+849;Light Worm;41;warrior;bug;Garden of Eva;Escaravelho;Movimento/15/849.png
+919;Maille Lizardman;20;warrior;humanoid;Town of Gludio, Maille Lizardmen Barracks, Entrance to the Ruins of Despair;Lagarto;Movimento/19/919.png
+920;Maille Lizardman Scout;22;warrior;humanoid;Town of Gludio, Maille Lizardmen Barracks, Entrance to the Ruins of Despair;Lagarto;Movimento/19/920.png
+921;Maille Lizardman Guard;24;warrior;humanoid;Town of Gludio, Maille Lizardmen Barracks, Entrance to the Ruins of Despair;Cavaleiro oco;Movimento/07/921.png
+922;Maille Lizardman Warrior;26;warrior;humanoid;Maille Lizardmen Barracks;Lagarto;Movimento/19/922.png
+923;Maille Lizardman Shaman;28;warrior;humanoid;Maille Lizardmen Barracks;Lagarto;Movimento/19/923.png
+924;Maille Lizardman Matriarch;30;warrior;humanoid;Maille Lizardmen Barracks;Lagarto;Movimento/19/924.png
+925;Giant Araneid;24;warrior;bug;Gludio Castle, Maille Lizardmen Barracks;Colosso de âmbar;Movimento/04/925.png
+926;Poison Araneid;25;warrior;bug;Gludio Castle, Maille Lizardmen Barracks;Escaravelho;Movimento/15/926.png
+927;King of the Araneid;27;warrior;bug;Gludio Castle, Maille Lizardmen Barracks;Escaravelho;Movimento/15/927.png
+928;Hatu Weird Bee;30;warrior;bug;Bee Hive, Arena;Vespa de vidro;Movimento/08/928.png
+929;Hatu Dire Wolf;32;warrior;animal;Bee Hive, Arena;Lobo lunar;Movimento/00/929.png
+930;Hatu Brown Bear;34;warrior;animal;Bee Hive, Arena;Javali;Movimento/13/930.png
+931;Hatu Onyx Beast;36;warrior;beast;Bee Hive;Javali;Movimento/13/931.png
+932;Hatu Crimson Bear;38;warrior;animal;Bee Hive;Javali;Movimento/13/932.png
+933;Hatu Windsus;40;warrior;animal;Bee Hive;Lobo lunar;Movimento/00/933.png
+934;Wasp Worker;35;warrior;bug;Bee Hive, Arena;Vespa de vidro;Movimento/08/934.png
+935;Wasp Leader;37;warrior;bug;Bee Hive, Arena;Vespa de vidro;Movimento/08/935.png
+939;Tanor Silenos Warrior;46;warrior;humanoid;Execution Grounds, Mandragora Farm, Dion Castle, Tanor Canyon, Arena;Saqueador;Movimento/16/939.png
+941;Tanor Silenos Chieftain;50;warrior;humanoid;Tanor Canyon, Arena;Saqueador;Movimento/16/941.png
+944;Nightmare Lord;47;warrior;demonic;Execution Grounds, Tanor Canyon, Arena;Diabrete;Movimento/12/944.png
+947;Connabi;54;warrior;humanoid;Town of Oren, Timak Outpost;Saqueador;Movimento/16/947.png
+950;Innersen;60;warrior;humanoid;Skyshadow Meadow;Saqueador;Movimento/16/950.png
+953;Pobby;57;warrior;plant;Town of Oren, Skyshadow Meadow;Guardião do bosque;Movimento/09/953.png
+956;Past Knight;64;warrior;undead;Tower of Insolence, Eastern Border Outpost, Ancient Battleground;Cavaleiro oco;Movimento/07/956.png
+959;Dark Guard;70;warrior;undead;Tower of Insolence, Eastern Border Outpost;Cavaleiro oco;Movimento/07/959.png
+963;Bloody Lord;68;warrior;demonic;Tower of Insolence, Eastern Border Outpost, Ancient Battleground;Diabrete;Movimento/12/963.png
+966;Black Shadow;74;warrior;dragon;The Giant's Cave, Silent Valley;Draco de jade;Movimento/02/966.png
+969;Giant's Shadow;79;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/969.png
+973;Forgotten Ancient People;77;warrior;giant;The Giant's Cave, Silent Valley;Colosso de âmbar;Movimento/04/973.png
+974;Spiteful Soul Leader;65;warrior;undead;Devastated Castle, Fields of Massacre;Espectro;Movimento/03/974.png
+977;Elmo-Aden's Lady;65;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/977.png
+980;Hallate's Follower Mul;68;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/980.png
+983;Binder;73;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/983.png
+986;Sairon;54;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/986.png
+989;Lageos;38;warrior;bug;Field of Whispers, Garden of Eva;Escaravelho;Movimento/15/989.png
+991;Swamp Tribe;45;warrior;beast;Alligator Island;Javali;Movimento/13/991.png
+994;Garden Guard Leader;50;warrior;undead;Garden of Eva;Cavaleiro oco;Movimento/07/994.png
+996;Spiteful Ghost of Ruins;50;warrior;undead;The Forbidden Gateway, The Cemetery;Espectro;Movimento/03/996.png
+997;Soldier of Grief;51;warrior;undead;The Forbidden Gateway, The Cemetery;Espectro;Movimento/03/997.png
+998;Cruel Punishment;52;warrior;undead;The Cemetery;Espectro;Movimento/03/998.png
+999;Roving Soul;53;warrior;undead;The Forbidden Gateway, The Cemetery;Espectro;Movimento/03/999.png
+1000;Soul of Ruins;54;warrior;undead;The Forbidden Gateway, The Cemetery;Espectro;Movimento/03/1000.png
+1001;Wretched Archer;55;warrior;undead;Blazing Swamp, Devastated Castle, Fields of Massacre;Espectro;Movimento/03/1001.png
+1002;Doom Scout;56;warrior;undead;Blazing Swamp, Devastated Castle, Fields of Massacre;Espectro;Movimento/03/1002.png
+1003;Grave Lich;57;warrior;construct;Blazing Swamp, Devastated Castle, Fields of Massacre;Colosso de âmbar;Movimento/04/1003.png
+1004;Dismal Pole;58;warrior;plant;Blazing Swamp, Devastated Castle, Fields of Massacre;Guardião do bosque;Movimento/09/1004.png
+1005;Grave Predator;59;warrior;bug;Blazing Swamp, Devastated Castle, Fields of Massacre;Escaravelho;Movimento/15/1005.png
+1006;Doom Servant;60;warrior;undead;Blazing Swamp, Devastated Castle, Fields of Massacre;Escaravelho;Movimento/15/1006.png
+1007;Doom Guard;61;warrior;undead;Fields of Massacre;Cavaleiro oco;Movimento/07/1007.png
+1008;Doom Archer;62;warrior;undead;Fields of Massacre;Espectro;Movimento/03/1008.png
+1009;Doom Trooper;63;warrior;undead;Devastated Castle, Fields of Massacre;Espectro;Movimento/03/1009.png
+1010;Doom Warrior;64;warrior;undead;Devastated Castle, Fields of Massacre;Espectro;Movimento/03/1010.png
+1011;Ol Mahum Van Grunt;30;warrior;humanoid;Red Rock Ridge, Windmill Hill;Saqueador;Movimento/16/1011.png
+1012;Magical Eye;31;warrior;construct;Forgotten Temple, Red Rock Ridge, Windmill Hill;Colosso de âmbar;Movimento/04/1012.png
+1013;Ol Mahum Van Archer;32;warrior;humanoid;Red Rock Ridge, Langk Lizardmen Dwellings;Saqueador;Movimento/16/1013.png
+1014;Lesser Warlike Tyrant;33;warrior;beast;Forgotten Temple, Red Rock Ridge, Langk Lizardmen Dwellings, Ant Incubator;Escaravelho;Movimento/15/1014.png
+1015;Ol Mahum Van Leader;34;warrior;humanoid;Red Rock Ridge, Langk Lizardmen Dwellings, Ant Incubator;Saqueador;Movimento/16/1015.png
+1016;Warlike Tyrant;35;warrior;beast;Ant Incubator;Escaravelho;Movimento/15/1016.png
+1017;Fallen Orc;55;warrior;humanoid;Forsaken Plains, Silent Valley;Saqueador;Movimento/16/1017.png
+1018;Ancient Gargoyle;56;warrior;construct;The Giant's Cave, Forsaken Plains, Silent Valley;Colosso de âmbar;Movimento/04/1018.png
+1019;Fallen Orc Archer;57;warrior;humanoid;The Giant's Cave, Forsaken Plains, Silent Valley;Saqueador;Movimento/16/1019.png
+1020;Fallen Orc Shaman;58;warrior;humanoid;The Giant's Cave, Forsaken Plains, Silent Valley;Saqueador;Movimento/16/1020.png
+1021;Sharp Talon Tiger;59;warrior;animal;The Giant's Cave, Forsaken Plains, Silent Valley;Lobo lunar;Movimento/00/1021.png
+1022;Fallen Orc Captain;60;warrior;humanoid;The Giant's Cave, Forsaken Plains, Silent Valley;Saqueador;Movimento/16/1022.png
+1023;Sobbing Wind;26;warrior;elemental;Windy Hill, Fellmere Harvesting Grounds, Oracle of Dusk;Orbe de lava;Movimento/17/1023.png
+1024;Babbling Wind;27;warrior;elemental;Windy Hill, Fellmere Harvesting Grounds, Oracle of Dusk;Orbe de lava;Movimento/17/1024.png
+1025;Giggling Wind;28;warrior;elemental;Windy Hill, Oracle of Dusk;Orbe de lava;Movimento/17/1025.png
+1026;Singing Wind;29;warrior;elemental;Windy Hill, Oracle of Dusk;Orbe de lava;Movimento/17/1026.png
+1034;Ogre;38;warrior;humanoid;Field of Silence;Saqueador;Movimento/16/1034.png
+1035;Catherok;42;warrior;bug;Cruma Tower;Escaravelho;Movimento/15/1035.png
+1036;Shindebarn;44;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/1036.png
+1037;Ossiud;47;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/1037.png
+1038;Liangma;49;warrior;construct;Cruma Tower;Colosso de âmbar;Movimento/04/1038.png
+1058;Beast Lord;60;warrior;animal;The Giant's Cave, Silent Valley;Lobo lunar;Movimento/00/1058.png
+1061;Hallate's Guardian;69;warrior;demonic;Tower of Insolence;Cavaleiro oco;Movimento/07/1061.png
+1062;Messenger Angel;70;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/1062.png
+1064;Platinum Guardian Archer;71;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1064.png
+1065;Platinum Guardian Warrior;72;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1065.png
+1066;Platinum Guardian Shaman;73;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1066.png
+1067;Guardian Archangel;74;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1067.png
+1069;Platinum Guardian Prefect;74;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1069.png
+1070;Seal Archangel;75;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/1070.png
+1072;Platinum Guardian Chief;75;warrior;divine;Tower of Insolence;Cavaleiro oco;Movimento/07/1072.png
+1075;Slaughter Bathin;63;warrior;undead;Tower of Insolence;Espectro;Movimento/03/1075.png
+1078;Magus Valac;70;warrior;demonic;Tower of Insolence;Diabrete;Movimento/12/1078.png
+1081;Power Angel Amon;75;warrior;divine;Tower of Insolence;Sentinela solar;Movimento/11/1081.png
+1084;Bloody Lady;60;warrior;demonic;Antharas' Lair;Diabrete;Movimento/12/1084.png
+1085;Bloody Sniper;71;warrior;demonic;Antharas' Lair, Anghel Waterfall;Diabrete;Movimento/12/1085.png
+1086;Bloody Liviona;72;warrior;construct;Antharas' Lair, Anghel Waterfall;Colosso de âmbar;Movimento/04/1086.png
+1087;Bloody Knight;73;warrior;undead;Antharas' Lair;Cavaleiro oco;Movimento/07/1087.png
+1088;Bloody Banshee;74;warrior;demonic;Antharas' Lair;Diabrete;Movimento/12/1088.png
+1089;Bloody Lord;75;warrior;demonic;Antharas' Lair;Diabrete;Movimento/12/1089.png
+1090;Bloody Guardian;75;warrior;undead;Antharas' Lair, Anghel Waterfall;Cavaleiro oco;Movimento/07/1090.png
+1093;Ratman Sub Chieftain;19;warrior;humanoid;Evil Hunting Grounds;Saqueador;Movimento/16/1093.png
+1094;Ratman Chieftain;20;warrior;humanoid;Evil Hunting Grounds;Saqueador;Movimento/16/1094.png
+1095;Giant Poison Bee;21;warrior;bug;Oracle of Dawn;Colosso de âmbar;Movimento/04/1095.png
+1096;Cloudy Beast;22;warrior;beast;Oracle of Dawn;Javali;Movimento/13/1096.png
+1097;Young Araneid;23;warrior;bug;Arena, Fellmere Harvesting Grounds, Oracle of Dawn;Escaravelho;Movimento/15/1097.png
+1098;Plain Grizzly;24;warrior;animal;Arena, Fellmere Harvesting Grounds, Oracle of Dawn;Lobo lunar;Movimento/00/1098.png
+1099;Cloudy Beast Turen;25;warrior;beast;Arena, Oracle of Dawn;Javali;Movimento/13/1099.png
+1100;Langk Lizardman Sentinel;19;warrior;humanoid;Forgotten Temple, Langk Lizardmen Dwellings, Ol Mahum Checkpoint;Lagarto;Movimento/19/1100.png
+1101;Langk Lizardman Shaman;24;warrior;humanoid;Langk Lizardmen Dwellings;Lagarto;Movimento/19/1101.png
+1102;Plain Watchman;30;warrior;construct;Town of Dion, Floran Agricultural Area;Colosso de âmbar;Movimento/04/1102.png
+1103;Rough Hewn Rock Golem;31;warrior;construct;Town of Dion, Floran Village, Floran Agricultural Area;Colosso de âmbar;Movimento/04/1103.png
+1104;Delu Lizardman Supplier;32;warrior;humanoid;Town of Dion, Floran Village, Floran Agricultural Area;Lagarto;Movimento/19/1104.png
+1105;Delu Lizardman Special Agent;33;warrior;humanoid;Floran Village, Floran Agricultural Area;Lagarto;Movimento/19/1105.png
+1106;Cursed Seer;34;warrior;construct;Floran Village, Dion Castle, Floran Agricultural Area;Colosso de âmbar;Movimento/04/1106.png
+1107;Delu Lizardman Commander;35;warrior;humanoid;Floran Village;Lagarto;Movimento/19/1107.png
+1108;Glow Wisp;67;warrior;construct;Blazing Swamp, Aden Castle;Colosso de âmbar;Movimento/04/1108.png
+1109;Hames Orc Scout;68;warrior;humanoid;Blazing Swamp, Aden Castle;Saqueador;Movimento/16/1109.png
+1110;Marsh Predator;69;warrior;bug;Blazing Swamp, Aden Castle;Escaravelho;Movimento/15/1110.png
+1111;Lava Wyrm;70;warrior;dragon;Blazing Swamp, Aden Castle;Draco de jade;Movimento/02/1111.png
+1112;Hames Orc Footman;71;warrior;humanoid;Blazing Swamp, Aden Castle;Saqueador;Movimento/16/1112.png
+1113;Hames Orc Sniper;72;warrior;humanoid;Blazing Swamp, Aden Castle;Saqueador;Movimento/16/1113.png
+1114;Cursed Guardian;73;warrior;undead;Blazing Swamp, Western Border Outpost;Cavaleiro oco;Movimento/07/1114.png
+1115;Hames Orc Shaman;74;warrior;humanoid;Blazing Swamp, Western Border Outpost;Saqueador;Movimento/16/1115.png
+1116;Hames Orc Overlord;75;warrior;humanoid;Blazing Swamp, Western Border Outpost;Saqueador;Movimento/16/1116.png
+1117;Kasha Imp;19;warrior;fairy;The Immortal Plateau, Cave of Trials, Immortal Plateau, Southern Region;Diabrete;Movimento/12/1117.png
+1118;Baar Dre Vanul;20;warrior;demonic;The Immortal Plateau, Cave of Trials, Immortal Plateau, Southern Region;Diabrete;Movimento/12/1118.png
+1119;Hobgoblin;21;warrior;humanoid;Cave of Trials, Immortal Plateau, Southern Region;Saqueador;Movimento/16/1119.png
+1120;Kasha Imp Turen;22;warrior;fairy;Cave of Trials, Immortal Plateau, Southern Region;Diabrete;Movimento/12/1120.png
+1121;Kasha Dire Wolf;23;warrior;animal;Cave of Trials, Immortal Plateau, Southern Region;Lobo lunar;Movimento/00/1121.png
+1122;Kasha Bugbear;24;warrior;humanoid;Cave of Trials, Immortal Plateau, Southern Region;Javali;Movimento/13/1122.png
+1123;Baar Dre Vanul Destroyer;25;warrior;demonic;Cave of Trials, Immortal Plateau, Southern Region;Diabrete;Movimento/12/1123.png
+1124;Red Eye Barbed Bat;18;warrior;beast;Spine Mountains, Eastern Mining Zone;Morcego;Movimento/06/1124.png
+1125;Northern Trimden;19;warrior;bug;Spine Mountains, Eastern Mining Zone;Escaravelho;Movimento/15/1125.png
+1126;Kerope Werewolf;20;warrior;humanoid;Spine Mountains, Eastern Mining Zone;Lobo lunar;Movimento/00/1126.png
+1127;Northern Goblin;21;warrior;humanoid;Eastern Mining Zone;Saqueador;Movimento/16/1127.png
+1128;Spine Golem;22;warrior;construct;Eastern Mining Zone;Colosso de âmbar;Movimento/04/1128.png
+1129;Kerope Werewolf Chief;23;warrior;humanoid;Eastern Mining Zone;Lobo lunar;Movimento/00/1129.png
+1130;Northern Goblin Leader;24;warrior;humanoid;Mithril Mines, Eastern Mining Zone;Saqueador;Movimento/16/1130.png
+1131;Enchanted Spine Golem;25;warrior;construct;Mithril Mines, Eastern Mining Zone;Colosso de âmbar;Movimento/04/1131.png
+1132;Underground Kobold;24;warrior;humanoid;Mithril Mines;Saqueador;Movimento/16/1132.png
+1133;Dead Pit Skeleton Archer;25;warrior;undead;Mithril Mines;Esqueleto;Movimento/18/1133.png
+1134;Dead Pit Spartoi;26;warrior;undead;Mithril Mines;Espectro;Movimento/03/1134.png
+1135;Underground Kobold Warrior;27;warrior;humanoid;Mithril Mines;Saqueador;Movimento/16/1135.png
+1136;Dead Pit Horror;28;warrior;undead;Mithril Mines;Espectro;Movimento/03/1136.png
+1137;Iron Ore Golem;29;warrior;construct;Mithril Mines;Colosso de âmbar;Movimento/04/1137.png
+1138;Greedy Geist;30;warrior;undead;Mithril Mines;Espectro;Movimento/03/1138.png
+1139;Catacomb Barbed Bat;23;warrior;beast;Necropolis of Sacrifice;Morcego;Movimento/06/1139.png
+1140;Catacomb Wisp;26;warrior;construct;Necropolis of Sacrifice;Colosso de âmbar;Movimento/04/1140.png
+1141;Catacomb Serpent;28;warrior;beast;Necropolis of Sacrifice;Serpente;Movimento/10/1141.png
+1142;Grave Keeper Spartoi;29;warrior;undead;Necropolis of Sacrifice;Espectro;Movimento/03/1142.png
+1143;Catacomb Scavenger Bat;31;warrior;beast;Catacomb of the Heretic;Morcego;Movimento/06/1143.png
+1144;Catacomb Shadow;34;warrior;demonic;Catacomb of the Heretic, The Pilgrim's Necropolis;Diabrete;Movimento/12/1144.png
+1145;Catacomb Stakato Soldier;38;warrior;bug;Catacomb of the Heretic, The Pilgrim's Necropolis;Escaravelho;Movimento/15/1145.png
+1146;Grave Keeper Dark Horror;40;warrior;undead;Catacomb of the Heretic, The Pilgrim's Necropolis;Espectro;Movimento/03/1146.png
+1147;Catacomb Gargoyle;43;warrior;construct;Catacomb of the Branded, Necropolis of Worship;Colosso de âmbar;Movimento/04/1147.png
+1148;Catacomb Liviona;44;warrior;construct;Necropolis of Worship;Colosso de âmbar;Movimento/04/1148.png
+1149;Decayed Ancient Pikeman;46;warrior;undead;Catacomb of the Branded, Necropolis of Worship;Espectro;Movimento/03/1149.png
+1150;Decayed Ancient Soldier;49;warrior;undead;Catacomb of the Branded;Espectro;Movimento/03/1150.png
+1151;Decayed Ancient Knight;50;warrior;undead;Catacomb of the Branded;Cavaleiro oco;Movimento/07/1151.png
+1152;Purgatory Wisp;53;warrior;construct;Catacomb of the Apostate;Colosso de âmbar;Movimento/04/1152.png
+1153;Purgatory Serpent;56;warrior;beast;The Patriot's Necropolis, Catacomb of the Apostate;Serpente;Movimento/10/1153.png
+1154;Hell Keeper Medusa;58;warrior;beast;The Patriot's Necropolis, Catacomb of the Apostate;Javali;Movimento/13/1154.png
+1155;Purgatory Conjurer;59;warrior;beast;The Patriot's Necropolis, Catacomb of the Apostate;Javali;Movimento/13/1155.png
+1156;Purgatory Shadow;61;warrior;demonic;Necropolis of Devotion, Catacomb of the Witch;Diabrete;Movimento/12/1156.png
+1157;Purgatory Tarantula;64;warrior;bug;Necropolis of Devotion, Catacomb of the Witch;Escaravelho;Movimento/15/1157.png
+1158;Hell Keeper Crimson Doll;67;warrior;undead;Necropolis of Devotion, Necropolis of Martyrdom;Espectro;Movimento/03/1158.png
+1159;Purgatory Gargoyle;68;warrior;construct;Necropolis of Martyrdom, Catacomb of the Witch;Colosso de âmbar;Movimento/04/1159.png
+1160;Purgatory Liviona;71;warrior;construct;Necropolis of Martyrdom, Catacomb of the Witch;Colosso de âmbar;Movimento/04/1160.png
+1161;Lesser Ancient Soldier;73;warrior;beast;The Saint's Necropolis, The Disciple's Necropolis;Javali;Movimento/13/1161.png
+1162;Lesser Ancient Scout;74;warrior;bug;Catacomb of Dark Omens, The Saint's Necropolis, The Disciple's Necropolis;Escaravelho;Movimento/15/1162.png
+1163;Lesser Ancient Shaman;76;warrior;demonic;Catacomb of Dark Omens, The Saint's Necropolis, Catacomb of the Forbidden Path;Diabrete;Movimento/12/1163.png
+1164;Guardian Spirit of Ancient Holy Ground;79;warrior;undead;Catacomb of the Forbidden Path, The Disciple's Necropolis;Espectro;Movimento/03/1164.png
+1165;Lesser Ancient Warrior;80;warrior;demonic;Catacomb of Dark Omens, Catacomb of the Forbidden Path, The Disciple's Necropolis;Diabrete;Movimento/12/1165.png
+1166;Lith Scout;21;warrior;demonic;Necropolis of Sacrifice;Diabrete;Movimento/12/1166.png
+1167;Lith Witch;24;warrior;demonic;Necropolis of Sacrifice;Diabrete;Movimento/12/1167.png
+1168;Lith Warrior;27;warrior;demonic;Necropolis of Sacrifice;Diabrete;Movimento/12/1168.png
+1169;Lith Guard;30;warrior;demonic;Necropolis of Sacrifice, Catacomb of the Heretic;Cavaleiro oco;Movimento/07/1169.png
+1170;Lith Medium;33;warrior;demonic;Catacomb of the Heretic;Diabrete;Movimento/12/1170.png
+1171;Lith Overlord;36;warrior;demonic;Catacomb of the Heretic;Diabrete;Movimento/12/1171.png
+1172;Lith Patrolman;39;warrior;demonic;Catacomb of the Heretic;Diabrete;Movimento/12/1172.png
+1173;Lith Shaman;42;warrior;demonic;Catacomb of the Branded;Diabrete;Movimento/12/1173.png
+1174;Lith Commander;45;warrior;demonic;Catacomb of the Branded, Necropolis of Worship;Diabrete;Movimento/12/1174.png
+1175;Lilim Butcher;48;warrior;demonic;Catacomb of the Branded, Necropolis of Worship;Diabrete;Movimento/12/1175.png
+1176;Lilim Magus;51;warrior;demonic;Catacomb of the Branded, Necropolis of Worship, Catacomb of the Apostate;Diabrete;Movimento/12/1176.png
+1177;Lilim Knight Errant;54;warrior;demonic;Catacomb of the Apostate;Cavaleiro oco;Movimento/07/1177.png
+1178;Lilim Marauder;57;warrior;demonic;Catacomb of the Apostate;Diabrete;Movimento/12/1178.png
+1179;Lilim Priest;60;warrior;demonic;Necropolis of Devotion, Catacomb of the Apostate, Catacomb of the Witch;Diabrete;Movimento/12/1179.png
+1180;Lilim Knight;63;warrior;demonic;Necropolis of Devotion, Catacomb of the Witch;Cavaleiro oco;Movimento/07/1180.png
+1181;Lilim Assassin;66;warrior;demonic;Necropolis of Devotion, Necropolis of Martyrdom, Catacomb of the Witch;Diabrete;Movimento/12/1181.png
+1182;Lilim Soldier;69;warrior;demonic;Necropolis of Martyrdom, Catacomb of the Witch;Diabrete;Movimento/12/1182.png
+1183;Lilim Knight Captain;72;warrior;demonic;The Saint's Necropolis, Necropolis of Martyrdom, Catacomb of the Witch, The Disciple's Necropolis;Cavaleiro oco;Movimento/07/1183.png
+1184;Lilim Slayer;75;warrior;demonic;Catacomb of Dark Omens, The Saint's Necropolis, The Disciple's Necropolis;Diabrete;Movimento/12/1184.png
+1185;Lilim Great Mystic;78;warrior;demonic;Catacomb of Dark Omens, The Saint's Necropolis, Catacomb of the Forbidden Path, The Disciple's Necropolis;Diabrete;Movimento/12/1185.png
+1186;Lilim Court Knight;80;warrior;demonic;Catacomb of Dark Omens, Catacomb of the Forbidden Path, The Disciple's Necropolis;Cavaleiro oco;Movimento/07/1186.png
+1187;Gigant Slave;21;warrior;divine;Necropolis of Sacrifice;Escaravelho;Movimento/15/1187.png
+1188;Gigant Acolyte;24;warrior;divine;Necropolis of Sacrifice;Escaravelho;Movimento/15/1188.png
+1189;Gigant Overseer;27;warrior;divine;Necropolis of Sacrifice;Escaravelho;Movimento/15/1189.png
+1190;Gigant Footman;30;warrior;divine;Necropolis of Sacrifice, Catacomb of the Heretic;Escaravelho;Movimento/15/1190.png
+1191;Gigant Cleric;33;warrior;divine;Catacomb of the Heretic;Escaravelho;Movimento/15/1191.png
+1192;Gigant Officer;36;warrior;divine;Catacomb of the Heretic;Escaravelho;Movimento/15/1192.png
+1193;Gigant Raider;39;warrior;divine;Catacomb of the Heretic;Escaravelho;Movimento/15/1193.png
+1194;Gigant Confessor;42;warrior;divine;Catacomb of the Branded;Escaravelho;Movimento/15/1194.png
+1195;Gigant Commander;45;warrior;divine;Catacomb of the Branded, Necropolis of Worship;Escaravelho;Movimento/15/1195.png
+1196;Nephilim Sentinel;48;warrior;divine;Catacomb of the Branded, Necropolis of Worship;Sentinela solar;Movimento/11/1196.png
+1197;Nephilim Priest;51;warrior;divine;Catacomb of the Branded, Necropolis of Worship, Catacomb of the Apostate;Sentinela solar;Movimento/11/1197.png
+1198;Nephilim Swordsman;54;warrior;divine;The Patriot's Necropolis, Catacomb of the Apostate;Sentinela solar;Movimento/11/1198.png
+1199;Nephilim Guard;57;warrior;divine;The Patriot's Necropolis, Catacomb of the Apostate;Cavaleiro oco;Movimento/07/1199.png
+1200;Nephilim Bishop;60;warrior;divine;Necropolis of Devotion, The Patriot's Necropolis, Catacomb of the Apostate, Catacomb of the Witch;Sentinela solar;Movimento/11/1200.png
+1201;Nephilim Centurion;63;warrior;divine;Necropolis of Devotion, Catacomb of the Witch;Sentinela solar;Movimento/11/1201.png
+1202;Nephilim Scout;66;warrior;divine;Necropolis of Devotion, Necropolis of Martyrdom, Catacomb of the Witch;Sentinela solar;Movimento/11/1202.png
+1203;Nephilim Archbishop;69;warrior;divine;Necropolis of Martyrdom, Catacomb of the Witch;Sentinela solar;Movimento/11/1203.png
+1204;Nephilim Praetorian;72;warrior;divine;The Saint's Necropolis, Necropolis of Martyrdom, Catacomb of the Witch, The Disciple's Necropolis;Sentinela solar;Movimento/11/1204.png
+1205;Nephilim Royal Guard;75;warrior;divine;Catacomb of Dark Omens, The Saint's Necropolis, The Disciple's Necropolis;Cavaleiro oco;Movimento/07/1205.png
+1206;Nephilim Cardinal;78;warrior;divine;Catacomb of Dark Omens, The Saint's Necropolis, Catacomb of the Forbidden Path, The Disciple's Necropolis;Sentinela solar;Movimento/11/1206.png
+1207;Nephilim Commander;80;warrior;divine;Catacomb of Dark Omens, Catacomb of the Forbidden Path, The Disciple's Necropolis;Sentinela solar;Movimento/11/1207.png
+1208;Holy Land Watchman;20;warrior;undead;Necropolis of Sacrifice;Espectro;Movimento/03/1208.png
+1209;Holy Land Seer;22;warrior;undead;Necropolis of Sacrifice;Espectro;Movimento/03/1209.png
+1210;Vault Guardian;25;warrior;fairy;Necropolis of Sacrifice;Cavaleiro oco;Movimento/07/1210.png
+1211;Vault Seer;27;warrior;demonic;Necropolis of Sacrifice;Diabrete;Movimento/12/1211.png
+1213;Holy Land Monk;32;warrior;undead;The Pilgrim's Necropolis;Espectro;Movimento/03/1213.png
+1214;Vault Sentinel;35;warrior;fairy;The Pilgrim's Necropolis;Fada da geada;Movimento/14/1214.png
+1215;Vault Monk;37;warrior;demonic;The Pilgrim's Necropolis;Diabrete;Movimento/12/1215.png
+1217;Holy Land Priest;42;warrior;demonic;Necropolis of Worship;Diabrete;Movimento/12/1217.png
+1218;Vault Overlord;45;warrior;undead;Necropolis of Worship;Espectro;Movimento/03/1218.png
+1219;Vault Priest;47;warrior;demonic;Necropolis of Worship;Diabrete;Movimento/12/1219.png
+1221;Sepulcher Inquisitor;52;warrior;demonic;The Patriot's Necropolis;Diabrete;Movimento/12/1221.png
+1222;Sepulcher Archon;55;warrior;undead;The Patriot's Necropolis;Sentinela solar;Movimento/11/1222.png
+1223;Sepulcher Inquisitor;57;warrior;demonic;The Patriot's Necropolis;Diabrete;Movimento/12/1223.png
+1224;Sepulcher Guardian;60;warrior;undead;Necropolis of Devotion;Cavaleiro oco;Movimento/07/1224.png
+1225;Sepulcher Sage;62;warrior;demonic;Necropolis of Devotion;Diabrete;Movimento/12/1225.png
+1226;Sepulcher Guardian;65;warrior;undead;Necropolis of Devotion, Necropolis of Martyrdom;Cavaleiro oco;Movimento/07/1226.png
+1227;Sepulcher Sage;67;warrior;undead;Necropolis of Martyrdom;Espectro;Movimento/03/1227.png
+1228;Sepulcher Guard;70;warrior;undead;The Saint's Necropolis, Necropolis of Martyrdom, The Disciple's Necropolis;Cavaleiro oco;Movimento/07/1228.png
+1229;Sepulcher Preacher;72;warrior;demonic;The Disciple's Necropolis;Diabrete;Movimento/12/1229.png
+1230;Sepulcher Guard;75;warrior;undead;The Saint's Necropolis, The Disciple's Necropolis;Cavaleiro oco;Movimento/07/1230.png
+1231;Sepulcher Preacher;77;warrior;undead;The Saint's Necropolis, The Disciple's Necropolis;Espectro;Movimento/03/1231.png
+1236;Barrow Sentinel;30;warrior;undead;Catacomb of the Heretic;Espectro;Movimento/03/1236.png
+1237;Barrow Monk;32;warrior;undead;Catacomb of the Heretic;Espectro;Movimento/03/1237.png
+1238;Grave Sentinel;35;warrior;fairy;Catacomb of the Heretic;Fada da geada;Movimento/14/1238.png
+1239;Grave Monk;37;warrior;demonic;Catacomb of the Heretic;Diabrete;Movimento/12/1239.png
+1240;Barrow Overlord;40;warrior;undead;Catacomb of the Branded;Espectro;Movimento/03/1240.png
+1241;Barrow Priest;42;warrior;demonic;Catacomb of the Branded;Diabrete;Movimento/12/1241.png
+1242;Grave Overlord;45;warrior;undead;Catacomb of the Branded;Espectro;Movimento/03/1242.png
+1243;Grave Priest;47;warrior;demonic;Catacomb of the Branded;Diabrete;Movimento/12/1243.png
+1244;Crypt Archon;50;warrior;undead;Catacomb of the Apostate;Sentinela solar;Movimento/11/1244.png
+1245;Crypt Inquisitor;52;warrior;demonic;Catacomb of the Apostate;Diabrete;Movimento/12/1245.png
+1246;Tomb Archon;55;warrior;undead;Catacomb of the Apostate;Sentinela solar;Movimento/11/1246.png
+1247;Tomb Inquisitor;57;warrior;demonic;Catacomb of the Apostate;Diabrete;Movimento/12/1247.png
+1248;Crypt Guardian;60;warrior;undead;Catacomb of the Witch;Cavaleiro oco;Movimento/07/1248.png
+1249;Crypt Sage;62;warrior;demonic;Catacomb of the Witch;Diabrete;Movimento/12/1249.png
+1250;Tomb Guardian;65;warrior;undead;Catacomb of the Witch;Cavaleiro oco;Movimento/07/1250.png
+1251;Tomb Sage;67;warrior;undead;Catacomb of the Witch;Espectro;Movimento/03/1251.png
+1252;Crypt Guard;70;warrior;undead;Catacomb of the Witch;Cavaleiro oco;Movimento/07/1252.png
+1253;Crypt Preacher;72;warrior;demonic;Catacomb of Dark Omens;Diabrete;Movimento/12/1253.png
+1254;Tomb Guard;75;warrior;undead;Catacomb of Dark Omens, Catacomb of the Forbidden Path;Cavaleiro oco;Movimento/07/1254.png
+1255;Tomb Preacher;77;warrior;undead;Catacomb of Dark Omens, Catacomb of the Forbidden Path;Espectro;Movimento/03/1255.png
+1256;Underground Werewolf;23;warrior;humanoid;Mithril Mines;Lobo lunar;Movimento/00/1256.png
+1257;Evil Eye Seer;18;warrior;construct;The Immortal Plateau, Cave of Trials, Immortal Plateau, Southern Region;Colosso de âmbar;Movimento/04/1257.png
+1258;Fallen Orc Shaman;58;warrior;humanoid;The Giant's Cave, Forsaken Plains, Silent Valley;Saqueador;Movimento/16/1258.png
+1261;Ol Mahum Transcender;50;warrior;humanoid;Bandit Stronghold, Outlaw Forest, Ancient Battleground;Saqueador;Movimento/16/1261.png
+1265;Cave Ant Larva;36;warrior;bug;Ant Incubator;Escaravelho;Movimento/15/1265.png
+1266;Cave Ant Larva;36;warrior;bug;Ant Incubator;Escaravelho;Movimento/15/1266.png
+1267;Cave Ant Larva;36;warrior;bug;Ant Incubator;Escaravelho;Movimento/15/1267.png
+1268;Cave Ant Larva;36;warrior;bug;Ant Incubator;Escaravelho;Movimento/15/1268.png
+1274;Kookaburra;67;warrior;animal;Town of Goddard, Goddard Castle, Wall of Argos;Lobo lunar;Movimento/00/1274.png
+1275;Kookaburra;67;warrior;animal;Town of Goddard, Goddard Castle, Wall of Argos;Lobo lunar;Movimento/00/1275.png
+1276;Kookaburra;67;warrior;animal;Town of Goddard, Goddard Castle, Wall of Argos;Lobo lunar;Movimento/00/1276.png
+1277;Kookaburra;67;warrior;animal;Town of Goddard, Goddard Castle, Wall of Argos;Lobo lunar;Movimento/00/1277.png
+1278;Antelope;68;warrior;animal;Town of Goddard, Ketra Orc Outpost, Wall of Argos;Lobo lunar;Movimento/00/1278.png
+1279;Antelope;68;warrior;animal;Town of Goddard, Goddard Castle, Ketra Orc Outpost, Wall of Argos;Lobo lunar;Movimento/00/1279.png
+1280;Antelope;68;warrior;animal;Town of Goddard, Goddard Castle, Ketra Orc Outpost, Wall of Argos;Lobo lunar;Movimento/00/1280.png
+1281;Antelope;68;warrior;animal;Town of Goddard, Goddard Castle, Ketra Orc Outpost, Wall of Argos;Lobo lunar;Movimento/00/1281.png
+1282;Bandersnatch;69;warrior;animal;Town of Goddard, Garden of Beasts, Ketra Orc Outpost;Lobo lunar;Movimento/00/1282.png
+1283;Bandersnatch;69;warrior;animal;Town of Goddard, Garden of Beasts, Ketra Orc Outpost;Lobo lunar;Movimento/00/1283.png
+1284;Bandersnatch;69;warrior;animal;Town of Goddard, Garden of Beasts, Ketra Orc Outpost;Lobo lunar;Movimento/00/1284.png
+1285;Bandersnatch;69;warrior;animal;Town of Goddard, Garden of Beasts, Ketra Orc Outpost;Lobo lunar;Movimento/00/1285.png
+1286;Buffalo;70;warrior;animal;Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1286.png
+1287;Buffalo;70;warrior;animal;Town of Goddard, Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1287.png
+1288;Buffalo;70;warrior;animal;Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1288.png
+1289;Buffalo;70;warrior;animal;Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1289.png
+1290;Grendel;71;warrior;animal;Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1290.png
+1291;Grendel;71;warrior;animal;Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1291.png
+1292;Grendel;71;warrior;animal;Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1292.png
+1293;Grendel;71;warrior;animal;Town of Goddard, Goddard Castle, Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1293.png
+1294;Canyon Antelope;68;warrior;animal;Wall of Argos, Shrine of Loyalty;Lobo lunar;Movimento/00/1294.png
+1295;Canyon Antelope Slave;69;warrior;animal;Wall of Argos, Shrine of Loyalty;Lobo lunar;Movimento/00/1295.png
+1296;Canyon Bandersnatch;70;warrior;animal;Wall of Argos, Shrine of Loyalty;Lobo lunar;Movimento/00/1296.png
+1297;Canyon Bandersnatch Slave;71;warrior;animal;Shrine of Loyalty;Lobo lunar;Movimento/00/1297.png
+1298;Eye of Restrainer;71;warrior;construct;Wall of Argos;Colosso de âmbar;Movimento/04/1298.png
+1299;Buffalo Slave;72;warrior;animal;Wall of Argos, Shrine of Loyalty;Lobo lunar;Movimento/00/1299.png
+1300;Eye of Guide;72;warrior;construct;Wall of Argos;Colosso de âmbar;Movimento/04/1300.png
+1301;Gaze of Nightmare;72;warrior;construct;Wall of Argos, Shrine of Loyalty;Colosso de âmbar;Movimento/04/1301.png
+1302;Eye of Watchman;73;warrior;construct;Wall of Argos, Shrine of Loyalty;Colosso de âmbar;Movimento/04/1302.png
+1303;Homunculus;73;warrior;construct;Wall of Argos;Colosso de âmbar;Movimento/04/1303.png
+1304;Grendel Slave;74;warrior;animal;Wall of Argos;Lobo lunar;Movimento/00/1304.png
+1305;Eye of Pilgrim;74;warrior;construct;Wall of Argos;Colosso de âmbar;Movimento/04/1305.png
+1306;Disciples of Protection;74;warrior;divine;Shrine of Loyalty;Sentinela solar;Movimento/11/1306.png
+1307;Elder Homunculus;75;warrior;construct;Fields of Massacre, Shrine of Loyalty;Colosso de âmbar;Movimento/04/1307.png
+1308;Disciples of Punishment;75;warrior;divine;Fields of Massacre, Shrine of Loyalty;Sentinela solar;Movimento/11/1308.png
+1309;Disciples of Punishment;75;warrior;divine;Fields of Massacre, Shrine of Loyalty;Sentinela solar;Movimento/11/1309.png
+1310;Disciples of Authority;76;warrior;divine;Fields of Massacre, Shrine of Loyalty;Sentinela solar;Movimento/11/1310.png
+1311;Disciples of Authority;76;warrior;divine;Fields of Massacre, Shrine of Loyalty;Sentinela solar;Movimento/11/1311.png
+1312;Eye of Ruler;74;warrior;construct;Wall of Argos, Shrine of Loyalty;Colosso de âmbar;Movimento/04/1312.png
+1314;Hot Springs Bandersnatchling;73;warrior;animal;Hot Springs;Lobo lunar;Movimento/00/1314.png
+1315;Hot Springs Buffalo;73;warrior;animal;Hot Springs, Forge of the Gods;Lobo lunar;Movimento/00/1315.png
+1316;Hot Springs Flava;74;warrior;plant;Hot Springs, Forge of the Gods;Guardião do bosque;Movimento/09/1316.png
+1317;Hot Springs Atroxspawn;74;warrior;bug;Hot Springs;Escaravelho;Movimento/15/1317.png
+1318;Hot Springs Antelope;74;warrior;animal;Hot Springs;Lobo lunar;Movimento/00/1318.png
+1319;Hot Springs Nepenthes;75;warrior;plant;Hot Springs;Guardião do bosque;Movimento/09/1319.png
+1320;Hot Springs Yeti;75;warrior;humanoid;Hot Springs, Forge of the Gods;Saqueador;Movimento/16/1320.png
+1321;Hot Springs Atrox;76;warrior;bug;Hot Springs, Forge of the Gods;Escaravelho;Movimento/15/1321.png
+1322;Hot Springs Bandersnatch;76;warrior;animal;Hot Springs;Lobo lunar;Movimento/00/1322.png
+1323;Hot Springs Grendel;76;warrior;animal;Hot Springs;Lobo lunar;Movimento/00/1323.png
+1324;Ketra Orc Footman;77;warrior;humanoid;Garden of Beasts, Ketra Orc Village, Pilgrim's Temple;Saqueador;Movimento/16/1324.png
+1325;Ketra's War Hound;77;warrior;animal;Garden of Beasts, Ketra Orc Village, Pilgrim's Temple;Lobo lunar;Movimento/00/1325.png
+1326;Grazing Kookaburra;77;warrior;animal;Garden of Beasts, Ketra Orc Village, Pilgrim's Temple;Lobo lunar;Movimento/00/1326.png
+1327;Ketra Orc Raider;78;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1327.png
+1328;Ketra Orc Scout;78;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1328.png
+1329;Ketra Orc Shaman;79;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1329.png
+1330;Grazing Kookaburra;79;warrior;animal;Ketra Orc Outpost, Ketra Orc Village;Lobo lunar;Movimento/00/1330.png
+1331;Ketra Orc Warrior;80;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1331.png
+1332;Ketra Orc Lieutenant;80;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Escaravelho;Movimento/15/1332.png
+1333;Grazing Windsus;81;warrior;animal;Ketra Orc Outpost, Ketra Orc Village;Lobo lunar;Movimento/00/1333.png
+1334;Ketra Orc Medium;81;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1334.png
+1335;Ketra Orc Elite Soldier;82;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1335.png
+1336;Ketra Orc White Captain;82;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1336.png
+1337;Grazing Elder Buffalo;83;warrior;animal;Ketra Orc Outpost, Ketra Orc Village;Lobo lunar;Movimento/00/1337.png
+1338;Ketra Orc Seer;83;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1338.png
+1339;Ketra Orc General;84;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1339.png
+1340;Ketra Orc Battalion Commander;84;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Lobo lunar;Movimento/00/1340.png
+1341;Grazing Elder Kookaburra;85;warrior;animal;Ketra Orc Outpost, Ketra Orc Village;Lobo lunar;Movimento/00/1341.png
+1342;Ketra Orc Grand Seer;85;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1342.png
+1343;Ketra Commander;81;warrior;humanoid;Garden of Beasts, Ketra Orc Village;Saqueador;Movimento/16/1343.png
+1345;Ketra's Head Shaman;85;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1345.png
+1347;Ketra Prophet;87;warrior;humanoid;Ketra Orc Outpost, Ketra Orc Village;Saqueador;Movimento/16/1347.png
+1350;Varka Silenos Recruit;77;warrior;humanoid;Varka Silenos Barracks;Saqueador;Movimento/16/1350.png
+1351;Varka Silenos Footman;77;warrior;humanoid;Varka Silenos Barracks;Saqueador;Movimento/16/1351.png
+1352;Grazing Antelope;77;warrior;animal;Varka Silenos Barracks;Lobo lunar;Movimento/00/1352.png
+1353;Varka Silenos Scout;78;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1353.png
+1354;Varka Silenos Hunter;78;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1354.png
+1355;Varka Silenos Shaman;79;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1355.png
+1356;Grazing Nepenthes;79;warrior;plant;Garden of Beasts, Varka Silenos Barracks;Guardião do bosque;Movimento/09/1356.png
+1357;Varka Silenos Priest;80;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1357.png
+1358;Varka Silenos Warrior;80;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1358.png
+1359;Grazing Bandersnatch;81;warrior;animal;Garden of Beasts, Varka Silenos Barracks;Lobo lunar;Movimento/00/1359.png
+1360;Varka Silenos Medium;81;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1360.png
+1361;Varka Silenos Magus;82;warrior;humanoid;Varka Silenos Village;Saqueador;Movimento/16/1361.png
+1362;Varka Silenos Officer;82;warrior;humanoid;Varka Silenos Village;Saqueador;Movimento/16/1362.png
+1363;Grazing Flava;83;warrior;plant;Varka Silenos Village;Guardião do bosque;Movimento/09/1363.png
+1364;Varka Silenos Seer;83;warrior;humanoid;Varka Silenos Village;Saqueador;Movimento/16/1364.png
+1365;Varka Silenos Great Magus;84;warrior;humanoid;Varka Silenos Barracks, Varka Silenos Village;Saqueador;Movimento/16/1365.png
+1366;Varka Silenos General;84;warrior;humanoid;Varka Silenos Barracks, Varka Silenos Village;Saqueador;Movimento/16/1366.png
+1367;Grazing Elder Antelope;85;warrior;animal;Varka Silenos Barracks, Varka Silenos Village;Lobo lunar;Movimento/00/1367.png
+1368;Varka Silenos Great Seer;85;warrior;humanoid;Varka Silenos Barracks, Varka Silenos Village;Saqueador;Movimento/16/1368.png
+1369;Varka's Commander;81;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks;Saqueador;Movimento/16/1369.png
+1371;Varka's Head Magus;85;warrior;humanoid;Garden of Beasts, Varka Silenos Barracks, Varka Silenos Village;Saqueador;Movimento/16/1371.png
+1373;Varka's Prophet;87;warrior;humanoid;Varka Silenos Village;Saqueador;Movimento/16/1373.png
+1376;Scarlet Stakato Walker;78;warrior;bug;Forge of the Gods, Hall of Flames;Escaravelho;Movimento/15/1376.png
+1377;Scarlet Stakato Soldier;78;warrior;bug;Forge of the Gods, Hall of Flames;Escaravelho;Movimento/15/1377.png
+1378;Scarlet Stakato Noble;79;warrior;bug;Forge of the Gods, Hall of Flames;Escaravelho;Movimento/15/1378.png
+1379;Tepra Scorpion;79;warrior;bug;Hall of Flames;Escaravelho;Movimento/15/1379.png
+1380;Tepra Scarab;79;warrior;bug;Hall of Flames;Escaravelho;Movimento/15/1380.png
+1381;Assassin Beetle;80;warrior;bug;Hall of Flames;Vespa de vidro;Movimento/08/1381.png
+1382;Mercenary of Destruction;80;warrior;undead;Hall of Flames;Espectro;Movimento/03/1382.png
+1383;Knight of Destruction;80;warrior;undead;Hall of Flames;Cavaleiro oco;Movimento/07/1383.png
+1384;Necromancer of Destruction;81;warrior;demonic;Hall of Flames;Diabrete;Movimento/12/1384.png
+1385;Lavastone Golem;81;warrior;construct;Forge of the Gods, Hall of Flames;Colosso de âmbar;Movimento/04/1385.png
+1386;Magma Golem;81;warrior;construct;Forge of the Gods, Hall of Flames;Colosso de âmbar;Movimento/04/1386.png
+1387;Arimanes of Destruction;82;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1387.png
+1388;Iblis of Destruction;82;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1388.png
+1389;Balrog of Destruction;83;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1389.png
+1390;Ashuras of Destruction;84;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1390.png
+1391;Lavasillisk;83;warrior;beast;Forge of the Gods, Hall of Flames;Javali;Movimento/13/1391.png
+1392;Blazing Ifrit;84;warrior;elemental;Forge of the Gods, Hall of Flames;Orbe de lava;Movimento/17/1392.png
+1393;Magma Drake;85;warrior;dragon;Forge of the Gods, Hall of Flames;Draco de jade;Movimento/02/1393.png
+1394;Lavasaurus;79;warrior;construct;Forge of the Gods, Hall of Flames;Colosso de âmbar;Movimento/04/1394.png
+1395;Elder Lavasaurus;83;warrior;construct;Forge of the Gods, Hall of Flames;Colosso de âmbar;Movimento/04/1395.png
+1396;Carrion Scarab;78;warrior;bug;Four Sepulchers;Escaravelho;Movimento/15/1396.png
+1397;Carrion Scarab;78;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1397.png
+1398;Soldier Scarab;78;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1398.png
+1399;Soldier Scarab;78;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1399.png
+1400;Hexa Beetle;79;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/1400.png
+1401;Hexa Beetle;79;warrior;bug;Imperial Tomb;Vespa de vidro;Movimento/08/1401.png
+1402;Katraxis;79;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1402.png
+1403;Katraxis;79;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1403.png
+1404;Tera Beetle;80;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/1404.png
+1405;Tera Beetle;80;warrior;bug;Imperial Tomb, Four Sepulchers;Vespa de vidro;Movimento/08/1405.png
+1406;Knight of Empire;80;warrior;undead;Imperial Tomb;Cavaleiro oco;Movimento/07/1406.png
+1407;Knight of Empire;80;warrior;undead;Imperial Tomb, Four Sepulchers;Cavaleiro oco;Movimento/07/1407.png
+1408;Royal Guard of Empire;80;warrior;undead;Four Sepulchers;Cavaleiro oco;Movimento/07/1408.png
+1409;Royal Guard of Empire;80;warrior;undead;Four Sepulchers;Cavaleiro oco;Movimento/07/1409.png
+1410;Guardian Scarab;81;warrior;bug;Four Sepulchers;Cavaleiro oco;Movimento/07/1410.png
+1411;Guardian Scarab;81;warrior;bug;Four Sepulchers;Cavaleiro oco;Movimento/07/1411.png
+1412;Ustralith;81;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1412.png
+1413;Ustralith;81;warrior;bug;Imperial Tomb, Four Sepulchers;Escaravelho;Movimento/15/1413.png
+1414;Assassin of Empire;81;warrior;undead;Imperial Tomb, Four Sepulchers;Espectro;Movimento/03/1414.png
+1415;Assassin of Empire;81;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1415.png
+1416;Imperial Commander;81;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1416.png
+1417;Imperial Commander;81;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1417.png
+1418;Imperial Royal Guard;82;warrior;undead;Imperial Tomb, Four Sepulchers;Cavaleiro oco;Movimento/07/1418.png
+1420;Ashuras;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1420.png
+1421;Ashuras;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1421.png
+1422;Dancer of Empire;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1422.png
+1423;Dancer of Empire;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1423.png
+1424;Ashkenas;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1424.png
+1425;Ashkenas;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1425.png
+1426;Abraxion;83;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1426.png
+1427;Abraxion;83;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1427.png
+1428;Hasturan;83;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1428.png
+1429;Hasturan;83;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1429.png
+1430;Arimanes;83;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1430.png
+1431;Arimanes;83;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/1431.png
+1432;Chakram Beetle;80;warrior;bug;Imperial Tomb;Vespa de vidro;Movimento/08/1432.png
+1434;Seer of Blood;82;warrior;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/1434.png
+1438;Heathen Warrior;65;warrior;undead;Devil's Pass;Espectro;Movimento/03/1438.png
+1439;Heathen Executed;66;warrior;undead;Devil's Pass;Espectro;Movimento/03/1439.png
+1440;Heathen Archer;67;warrior;undead;Devil's Pass;Espectro;Movimento/03/1440.png
+1441;Heathen Grunt;68;warrior;undead;Devil's Pass;Espectro;Movimento/03/1441.png
+1442;Heathen Knight;69;warrior;undead;Devil's Pass;Cavaleiro oco;Movimento/07/1442.png
+1443;Raider of Pastureland;63;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1443.png
+1444;Raider of Pastureland;63;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1444.png
+1445;Alpen Bandersnatch;64;warrior;animal;Beast Farm, Wild Beast Reserve;Lobo lunar;Movimento/00/1445.png
+1446;Raider of Pastureland;64;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1446.png
+1447;Raider of Pastureland;66;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1447.png
+1448;Raider of Pastureland;66;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1448.png
+1449;Raider of Pastureland;68;warrior;humanoid;Beast Farm, Wild Beast Reserve;Saqueador;Movimento/16/1449.png
+1450;Alpen Grendel;68;warrior;animal;Beast Farm, Wild Beast Reserve;Lobo lunar;Movimento/00/1450.png
+1451;Alpen Kookaburra;65;warrior;animal;Beast Farm, Wild Beast Reserve;Lobo lunar;Movimento/00/1451.png
+1470;Alpen Buffalo;67;warrior;animal;Beast Farm, Wild Beast Reserve;Lobo lunar;Movimento/00/1470.png
+1489;Alpen Cougar;69;warrior;animal;Beast Farm, Wild Beast Reserve;Lobo lunar;Movimento/00/1489.png
+1508;Splinter Stakato;66;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1508.png
+1509;Splinter Stakato Walker;67;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1509.png
+1510;Splinter Stakato Soldier;68;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1510.png
+1511;Splinter Stakato Drone;69;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1511.png
+1512;Splinter Stakato Drone;70;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1512.png
+1513;Needle Stakato;70;warrior;bug;Devil's Pass, Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1513.png
+1514;Needle Stakato Walker;71;warrior;bug;Devil's Pass, Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1514.png
+1515;Needle Stakato Soldier;72;warrior;bug;Devil's Pass, Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1515.png
+1516;Needle Stakato Drone;73;warrior;bug;Devil's Pass, Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1516.png
+1517;Needle Stakato Drone;74;warrior;bug;Swamp of Screams, Stakato Nest;Escaravelho;Movimento/15/1517.png
+1520;Eye of Splendor;60;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1520.png
+1521;Claws of Splendor;60;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1521.png
+1523;Flash of Splendor;61;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1523.png
+1524;Blade of Splendor;61;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1524.png
+1526;Wisdom of Splendor;62;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1526.png
+1527;Anger of Splendor;63;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1527.png
+1529;Soul of Splendor;63;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1529.png
+1530;Victory of Splendor;64;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1530.png
+1531;Punishment of Splendor;64;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1531.png
+1532;Shout of Splendor;65;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1532.png
+1533;Alliance of Splendor;65;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1533.png
+1535;Signet of Splendor;66;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1535.png
+1536;Crown of Splendor;66;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1536.png
+1537;Fang of Splendor;67;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1537.png
+1539;Wailing of Splendor;67;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1539.png
+1541;Pilgrim of Splendor;63;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1541.png
+1544;Judge of Splendor;67;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/1544.png
+1547;Corrupted Knight;63;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1547.png
+1548;Resurrected Knight;63;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1548.png
+1549;Corrupted Guard;64;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1549.png
+1550;Corrupted Guard;64;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1550.png
+1551;Resurrected Guard;66;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1551.png
+1552;Resurrected Guard;66;warrior;undead;Forest of the Dead;Cavaleiro oco;Movimento/07/1552.png
+1553;Trampled Man;65;warrior;undead;Forest of the Dead;Espectro;Movimento/03/1553.png
+1554;Trampled Man;65;warrior;undead;Forest of the Dead;Espectro;Movimento/03/1554.png
+1555;Slaughter Executioner;65;warrior;undead;Forest of the Dead;Espectro;Movimento/03/1555.png
+1556;Slaughter Executioner;65;warrior;undead;Forest of the Dead;Espectro;Movimento/03/1556.png
+1557;Bone Snatcher;66;warrior;humanoid;Forest of the Dead;Esqueleto;Movimento/18/1557.png
+1558;Bone Snatcher;66;warrior;humanoid;Forest of the Dead;Esqueleto;Movimento/18/1558.png
+1559;Bone Maker;66;warrior;humanoid;Forest of the Dead;Esqueleto;Movimento/18/1559.png
+1560;Bone Shaper;66;warrior;humanoid;Forest of the Dead;Esqueleto;Movimento/18/1560.png
+1561;Sacrificed Man;67;warrior;undead;Forest of the Dead;Espectro;Movimento/03/1561.png
+1562;Guillotine's Ghost;67;warrior;construct;Forest of the Dead, Cursed Village;Espectro;Movimento/03/1562.png
+1563;Bone Collector;67;warrior;humanoid;Forest of the Dead, Cursed Village;Esqueleto;Movimento/18/1563.png
+1564;Skull Collector;67;warrior;humanoid;Forest of the Dead;Saqueador;Movimento/16/1564.png
+1565;Bone Animator;68;warrior;humanoid;Forest of the Dead, Cursed Village;Esqueleto;Movimento/18/1565.png
+1566;Skull Animator;68;warrior;humanoid;Forest of the Dead, Cursed Village;Saqueador;Movimento/16/1566.png
+1567;Bone Slayer;68;warrior;humanoid;Forest of the Dead, Cursed Village;Esqueleto;Movimento/18/1567.png
+1568;Devil Bat;68;warrior;beast;Forest of the Dead;Morcego;Movimento/06/1568.png
+1569;Devil Bat;68;warrior;beast;Forest of the Dead, Cursed Village;Morcego;Movimento/06/1569.png
+1570;Ghost of Betrayer;69;warrior;undead;Rune Township, Forest of the Dead, Cursed Village;Espectro;Movimento/03/1570.png
+1571;Ghost of Rebellion Soldier;69;warrior;undead;Rune Township, Forest of the Dead, Cursed Village;Lobo lunar;Movimento/00/1571.png
+1572;Bone Sweeper;69;warrior;humanoid;Rune Township, Forest of the Dead;Esqueleto;Movimento/18/1572.png
+1573;Atrox;69;warrior;bug;Rune Township, Forest of the Dead, Cursed Village;Escaravelho;Movimento/15/1573.png
+1574;Bone Grinder;70;warrior;humanoid;Rune Township, Forest of the Dead;Esqueleto;Movimento/18/1574.png
+1575;Bone Grinder;70;warrior;humanoid;Forest of the Dead, Cursed Village;Esqueleto;Movimento/18/1575.png
+1576;Ghost of Guillotine;70;warrior;construct;Rune Township, Forest of the Dead, Cursed Village;Espectro;Movimento/03/1576.png
+1577;Ghost of Guillotine;70;warrior;construct;Rune Township, Forest of the Dead, Cursed Village;Espectro;Movimento/03/1577.png
+1578;Behemoth Zombie;71;warrior;undead;Rune Township, Cursed Village;Esqueleto;Movimento/18/1578.png
+1579;Ghost of Rebellion Leader;71;warrior;undead;Rune Township, Forest of the Dead, Cursed Village;Lobo lunar;Movimento/00/1579.png
+1580;Bone Caster;71;warrior;humanoid;Rune Township, Forest of the Dead, Cursed Village;Esqueleto;Movimento/18/1580.png
+1581;Bone Puppeteer;71;warrior;humanoid;Rune Township, Cursed Village;Esqueleto;Movimento/18/1581.png
+1582;Vampire Soldier;71;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1582.png
+1583;Bone Scavenger;72;warrior;humanoid;Rune Township, Cursed Village;Esqueleto;Movimento/18/1583.png
+1584;Bone Scavenger;72;warrior;humanoid;Rune Township, Cursed Village;Esqueleto;Movimento/18/1584.png
+1585;Vampire Magician;72;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1585.png
+1586;Vampire Adept;72;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1586.png
+1587;Vampire Warrior;72;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1587.png
+1588;Vampire Wizard;73;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1588.png
+1589;Vampire Wizard;73;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1589.png
+1590;Vampire Magister;73;warrior;demonic;Cursed Village;Diabrete;Movimento/12/1590.png
+1591;Vampire Magister;73;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1591.png
+1592;Vampire Magister;73;warrior;demonic;Cursed Village;Diabrete;Movimento/12/1592.png
+1593;Vampire Warlord;73;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1593.png
+1594;Vampire Warlord;73;warrior;demonic;Rune Township, Cursed Village;Diabrete;Movimento/12/1594.png
+1595;Vampire Warlord;73;warrior;demonic;Cursed Village;Diabrete;Movimento/12/1595.png
+1596;Requiem Lord;68;warrior;humanoid;Forest of the Dead;Saqueador;Movimento/16/1596.png
+1599;Requiem Priest;71;warrior;humanoid;Rune Township, Forest of the Dead, Cursed Village;Saqueador;Movimento/16/1599.png
+1604;Zaken's Elite Pikeman;43;warrior;undead;Pirate Tunnel, Devil's Isle;Espectro;Movimento/03/1604.png
+1607;Zaken's Elite Archer;44;warrior;undead;Pirate Tunnel, Devil's Isle;Espectro;Movimento/03/1607.png
+1610;Zaken's High Grade Watchman;45;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/1610.png
+1613;Unpleasant Shout;46;warrior;undead;Devil's Isle;Escaravelho;Movimento/15/1613.png
+1616;Gigantic Flyer;47;warrior;undead;Devil's Isle;Espectro;Movimento/03/1616.png
+1619;Pit Archer;48;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/1619.png
+1622;Greater Musveren;49;warrior;construct;Devil's Isle;Colosso de âmbar;Movimento/04/1622.png
+1625;Zaken's Elite Guard;50;warrior;undead;Devil's Isle;Cavaleiro oco;Movimento/07/1625.png
+1628;Kaim Vanul Ladd;51;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/1628.png
+1631;Zombie Captain's Spiritual Body;52;warrior;undead;Devil's Isle;Espectro;Movimento/03/1631.png
+1634;Crimson Doll Blader;53;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/1634.png
+1637;Crimson Vale Master;54;warrior;demonic;Devil's Isle;Diabrete;Movimento/12/1637.png
+1638;Dread Wolf;35;warrior;animal;Field of Silence;Lobo lunar;Movimento/00/1638.png
+1639;Tasaba Lizardman;36;warrior;humanoid;Field of Silence;Lagarto;Movimento/19/1639.png
+1640;Tasaba Lizardman Shaman;37;warrior;humanoid;Field of Silence;Lagarto;Movimento/19/1640.png
+1641;Ogre;38;warrior;humanoid;Field of Silence;Saqueador;Movimento/16/1641.png
+1642;Tasaba Lizardman Sniper;39;warrior;humanoid;Field of Silence, Field of Whispers;Lagarto;Movimento/19/1642.png
+1643;Tasaba Lizardman Sniper;39;warrior;humanoid;Field of Silence, Field of Whispers;Lagarto;Movimento/19/1643.png
+1644;Lienlik;39;warrior;beast;Field of Silence, Field of Whispers;Javali;Movimento/13/1644.png
+1645;Lienlik Ladd;40;warrior;beast;Field of Silence;Javali;Movimento/13/1645.png
+1646;Grave Scarab;73;warrior;bug;Shrine of Loyalty;Escaravelho;Movimento/15/1646.png
+1647;Scavenger Scarab;73;warrior;bug;Shrine of Loyalty;Escaravelho;Movimento/15/1647.png
+1648;Grave Ant;74;warrior;bug;Imperial Tomb, Shrine of Loyalty;Escaravelho;Movimento/15/1648.png
+1649;Scavenger Ant;74;warrior;bug;Imperial Tomb, Shrine of Loyalty;Escaravelho;Movimento/15/1649.png
+1650;Shrine Knight;75;warrior;undead;Shrine of Loyalty;Cavaleiro oco;Movimento/07/1650.png
+1651;Shrine Guard;75;warrior;undead;Imperial Tomb, Shrine of Loyalty;Cavaleiro oco;Movimento/07/1651.png
+1652;Scarlet Stakato Noble;79;warrior;bug;Forge of the Gods, Hall of Flames;Escaravelho;Movimento/15/1652.png
+1653;Assassin Beetle;80;warrior;bug;Hall of Flames;Vespa de vidro;Movimento/08/1653.png
+1654;Necromancer of Destruction;81;warrior;demonic;Hall of Flames;Diabrete;Movimento/12/1654.png
+1655;Arimanes of Destruction;82;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1655.png
+1656;Ashuras of Destruction;84;warrior;demonic;Forge of the Gods, Hall of Flames;Diabrete;Movimento/12/1656.png
+1657;Magma Drake;85;warrior;dragon;Forge of the Gods, Hall of Flames;Draco de jade;Movimento/02/1657.png
+1659;Otherworldly Invader Soldier;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1659.png
+1660;Otherworldly Invader Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1660.png
+1661;Otherworldly Invader Archer;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1661.png
+1662;Otherworldly Invader Elite Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1662.png
+1663;Otherworldly Invader Shaman;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1663.png
+1664;Otherworldly Invader Priest;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1664.png
+1665;Otherworldly Invader Magus;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1665.png
+1666;Otherworldly Invader Martyrs;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1666.png
+1667;Otherworldly Invader Warrior;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1667.png
+1668;Otherworldly Invader Soldier;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1668.png
+1669;Otherworldly Invader Discipline;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1669.png
+1670;Otherworldly Invader Berserker;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1670.png
+1671;Otherworldly Invader Food;30;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1671.png
+1672;Otherworldly Invader Elite Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1672.png
+1673;Otherworldly Invader Elite Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1673.png
+1674;Otherworldly Invader Elite Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1674.png
+1675;Otherworldly Invader Elite Soldier;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1675.png
+1676;Otherworldly Invader Warrior;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1676.png
+1677;Otherworldly Invader Elite Soldier;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1677.png
+1678;Otherworldly Invader Elite Soldier;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1678.png
+1679;Otherworldly Invader Elite Soldier;30;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1679.png
+1680;Otherworldly Invader Elite Soldier;35;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1680.png
+1681;Otherworldly Invader Magus;33;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1681.png
+1682;Dimension Invader Soldier;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1682.png
+1683;Dimension Invader Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1683.png
+1684;Dimension Invader Archer;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1684.png
+1685;Dimension Invader Elite Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1685.png
+1686;Dimension Invader Shaman;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1686.png
+1687;Dimension Invader Priest;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1687.png
+1688;Dimension Invader Magus;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1688.png
+1689;Dimension Invader Martyrs;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1689.png
+1690;Dimension Invader Warrior;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1690.png
+1691;Dimension Invader Soldier;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1691.png
+1692;Dimension Invader Discipline;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1692.png
+1693;Dimension Invader Berserker;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1693.png
+1694;Dimension Invader Food;40;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1694.png
+1695;Dimension Invader Elite Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1695.png
+1696;Dimension Invader Elite Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1696.png
+1697;Dimension Invader Elite Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1697.png
+1698;Dimension Invader Elite Soldier;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1698.png
+1699;Dimension Invader Warrior;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1699.png
+1700;Dimension Invader Elite Soldier;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1700.png
+1701;Dimension Invader Elite Soldier;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1701.png
+1702;Dimension Invader Elite Soldier;40;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1702.png
+1703;Dimension Invader Elite Soldier;45;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1703.png
+1704;Dimension Invader Magus;43;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1704.png
+1705;Purgatory Invader Soldier;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1705.png
+1706;Purgatory Invader Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1706.png
+1707;Purgatory Invader Archer;53;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1707.png
+1708;Purgatory Invader Elite Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1708.png
+1709;Purgatory Invader Shaman;53;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1709.png
+1710;Purgatory Invader Priest;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1710.png
+1711;Purgatory Invader Magus;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1711.png
+1712;Purgatory Invader Martyrs;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1712.png
+1713;Purgatory Invader Warrior;53;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1713.png
+1714;Purgatory Invader Soldier;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1714.png
+1715;Purgatory Invader Disciples;53;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1715.png
+1716;Purgatory Invader Berserker;55;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1716.png
+1717;Purgatory Invader Food;50;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1717.png
+1718;Purgatory Invader Elite Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1718.png
+1719;Purgatory Invader Elite Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1719.png
+1720;Purgatory Invader Elite Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1720.png
+1721;Purgatory Invader Elite Soldier;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1721.png
+1722;Purgatory Invader Warrior;53;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1722.png
+1723;Purgatory Invader Elite Soldier;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1723.png
+1724;Purgatory Invader Elite Soldier;53;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1724.png
+1725;Purgatory Invader Elite Soldier;50;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1725.png
+1726;Purgatory Invader Elite Soldier;55;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1726.png
+1727;Purgatory Invader Magus;53;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1727.png
+1728;Forbidden Path Invader Elite Soldier;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1728.png
+1729;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1729.png
+1730;Forbidden Path Invader Archer;63;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1730.png
+1731;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1731.png
+1732;Forbidden Path Invader Shaman;63;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1732.png
+1733;Forbidden Path Invader Priest;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1733.png
+1734;Forbidden Path Invader Magus;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1734.png
+1735;Forbidden Path Invader Martyrs;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1735.png
+1736;Forbidden Path Invader Warrior;63;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1736.png
+1737;Forbidden Path Invader Soldier;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1737.png
+1738;Forbidden Path Invader Disciple;63;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1738.png
+1739;Forbidden Path Invader Berserker;65;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1739.png
+1740;Forbidden Path Invader Food;60;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1740.png
+1741;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1741.png
+1742;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1742.png
+1743;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1743.png
+1744;Forbidden Path Invader Elite Soldier;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1744.png
+1745;Forbidden Path Invader Warrior;63;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1745.png
+1746;Forbidden Path Invader Elite Soldier;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1746.png
+1747;Forbidden Path Invader Elite Soldier;63;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1747.png
+1748;Forbidden Path Invader Elite Soldier;60;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1748.png
+1749;Forbidden Path Invader Elite Soldier;65;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1749.png
+1750;Forbidden Path Invader Magus;63;warrior;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/1750.png
+1751;Dark Omen Invader Soldier;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1751.png
+1752;Dark Omen Invader Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1752.png
+1753;Dark Omen Invader Archer;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1753.png
+1754;Dark Omen Invader Elite Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1754.png
+1755;Dark Omen Invader Shaman;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1755.png
+1756;Dark Omen Invader Priest;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1756.png
+1757;Dark Omen Invader Magus;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1757.png
+1758;Dark Omen Invader Martyrs;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1758.png
+1759;Dark Omen Invader Warrior;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1759.png
+1760;Dark Omen Invader Soldier;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1760.png
+1761;Dark Omen Invader Disciple;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1761.png
+1762;Dark Omen Invader Berserker;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1762.png
+1763;Dark Omen Invader Food;70;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1763.png
+1764;Dark Omen Invader Elite Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1764.png
+1765;Dark Omen Invader Elite Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1765.png
+1766;Dark Omen Invader Elite Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1766.png
+1767;Dark Omen Invader Elite Soldier;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1767.png
+1768;Dark Omen Invader Warrior;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1768.png
+1769;Dark Omen Invader Elite Soldier;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1769.png
+1770;Dark Omen Invader Elite Soldier;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1770.png
+1771;Dark Omen Invader Elite Soldier;70;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1771.png
+1772;Dark Omen Invader Elite Soldier;75;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1772.png
+1773;Dark Omen Invader Magus;73;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1773.png
+1774;Messenger Invader Soldier;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1774.png
+1775;Messenger Invader Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1775.png
+1776;Messenger Invader Archer;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1776.png
+1777;Messenger Invader Elite Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1777.png
+1778;Messenger Invader Shaman;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1778.png
+1779;Messenger Invader Priest;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1779.png
+1780;Messenger Invader Magus;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1780.png
+1781;Messenger Invader Martyrs;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1781.png
+1782;Messenger Invader Warrior;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1782.png
+1783;Messenger Invader Soldier;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1783.png
+1784;Messenger Invader Disciple;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1784.png
+1785;Messenger Invader Berserker;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1785.png
+1786;Messenger Invader Food;80;warrior;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/1786.png
+1787;Messenger Invader Elite Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1787.png
+1788;Messenger Invader Elite Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1788.png
+1789;Messenger Invader Elite Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1789.png
+1790;Messenger Invader Elite Soldier;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1790.png
+1791;Messenger Invader Warrior;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1791.png
+1792;Messenger Invader Elite Soldier;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1792.png
+1793;Messenger Invader Elite Soldier;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1793.png
+1794;Messenger Invader Elite Soldier;80;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1794.png
+1795;Messenger Invader Elite Soldier;85;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1795.png
+1796;Messenger Invader Magus;83;warrior;undead;The Pa'agrio Temple;Espectro;Movimento/03/1796.png
+1797;Spirit of Timiniel;55;warrior;fairy;The Enchanted Valley;Espectro;Movimento/03/1797.png
+1798;Ghost of Gatekeeper;76;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1798.png
+1799;Ghost of Gatekeeper;76;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1799.png
+1800;Ghost of Vassal;77;warrior;undead;Imperial Tomb;Espectro;Movimento/03/1800.png
+1801;Treasure Chest;21;treasure;construct;Mandragora Farm, Town of Dion, Ruins of Despair, Ruins of Agony, Abandoned Camp, Forgotten Temple, Fellmere Lake, Langk Lizardmen Dwellings, Fellmere Harvesting Grounds, Windawood Manor;;
+1802;Treasure Chest;24;treasure;construct;Execution Grounds, Fortress of Resistance, Mandragora Farm, Town of Dion, Floran Village, Dion Castle, Plains of Dion, Fortress of Resistance, Ruins of Despair, Ruins of Agony, Wasteland, The Ant Nest, Abandoned Camp, Orc Barracks, Gludio Castle, Red Rock Ridge, Langk Lizardmen Dwellings, Maille Lizardmen Barracks, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator, Arena;;
+1803;Treasure Chest;27;treasure;construct;Execution Grounds, Fortress of Resistance, Mandragora Farm, Plains of Dion, Fortress of Resistance, Death Pass, Wasteland, The Ant Nest, Orc Barracks, Forgotten Temple, Red Rock Ridge, Maille Lizardmen Barracks, Ol Mahum Checkpoint, Ant Incubator, Misty Mountains, Arena;;
+1804;Treasure Chest;30;treasure;construct;Execution Grounds, Mandragora Farm, Town of Dion, Floran Village, Floran Agricultural Area, Fortress of Resistance, Dragon Valley, Death Pass, Breka's Stronghold, Wasteland, The Ant Nest, Orc Barracks, Forgotten Temple, Red Rock Ridge, Maille Lizardmen Barracks, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator, Misty Mountains;;
+1805;Treasure Chest;33;treasure;construct;Execution Grounds, Floran Village, Arena, Breka's Stronghold, Gorgon Flower Garden, Wasteland, The Ant Nest, Forgotten Temple, Red Rock Ridge, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;;
+1806;Treasure Chest;36;treasure;construct;Death Pass, Giran Castle, Gorgon Flower Garden, Wasteland, The Ant Nest, Plains of the Lizardmen, Field of Whispers, Garden of Eva, Heine, Alligator Beach;;
+1807;Treasure Chest;39;treasure;construct;Hardin's Academy, Dragon Valley, Death Pass, Plains of the Lizardmen, Misty Mountains, Field of Whispers, Garden of Eva, Heine, Alligator Beach;;
+1808;Treasure Chest;42;treasure;construct;Cruma Tower, Fortress of Resistance, Sea of Spores, Oren Castle, The Enchanted Valley, The Forest of Mirrors, Hunters Village, Hunters Valley, Garden of Eva, Alligator Island;;
+1809;Treasure Chest;45;treasure;construct;Cruma Tower, Fortress of Resistance, Dragon Valley, Devil's Isle, Breka's Stronghold, Sea of Spores, Bandit Stronghold, Oren Castle, Skyshadow Meadow, The Enchanted Valley, The Forest of Mirrors, Anghel Waterfall, Hunters Village, Aden Castle, Hunters Valley, Plains of Glory, Garden of Eva, Alligator Island;;
+1810;Treasure Chest;48;treasure;construct;Hardin's Academy, Dragon Valley, Devil's Isle, Bandit Stronghold, Skyshadow Meadow, The Enchanted Valley, The Forest of Mirrors, Anghel Waterfall, Aden Castle, Plains of Glory, Garden of Eva;;
+1811;Treasure Chest;51;treasure;construct;Dragon Valley, Devil's Isle, Bandit Stronghold, Skyshadow Meadow, Outlaw Forest, The Forbidden Gateway, The Enchanted Valley, The Cemetery, The Forest of Mirrors, Anghel Waterfall, Silent Valley;;
+1812;Treasure Chest;54;treasure;construct;Hardin's Academy, Antharas' Lair, Devil's Isle, Gorgon Flower Garden, Bandit Stronghold, Outlaw Forest, The Forbidden Gateway, The Enchanted Valley, The Cemetery, The Forest of Mirrors, Anghel Waterfall, Silent Valley;;
+1813;Treasure Chest;57;treasure;construct;Hardin's Academy, Antharas' Lair, The Giant's Cave, Forsaken Plains, Silent Valley, Fields of Massacre;;
+1814;Treasure Chest;60;treasure;construct;Hardin's Academy, Antharas' Lair, Tower of Insolence, Blazing Swamp, Devastated Castle, The Giant's Cave, Silent Valley, Fields of Massacre, Valley of Saints;;
+1815;Treasure Chest;63;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Devastated Castle, The Giant's Cave, Silent Valley, Fields of Massacre, Valley of Saints, Cursed Village;;
+1816;Treasure Chest;66;treasure;construct;Antharas' Lair, Tower of Insolence, Western Border Outpost, Valley of Saints, Cursed Village;;
+1817;Treasure Chest;69;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Anghel Waterfall, Western Border Outpost, Cursed Village;;
+1818;Treasure Chest;72;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Anghel Waterfall, Cursed Village;;
+1819;Treasure Chest;75;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Aden Castle, Western Border Outpost;;
+1820;Treasure Chest;78;treasure;construct;Garden of Beasts, Ketra Orc Village, Imperial Tomb, Varka Silenos Barracks;;
+1821;Treasure Chest;81;treasure;construct;Garden of Beasts, Ketra Orc Village, Imperial Tomb, Pilgrim's Temple, Varka Silenos Barracks, Varka Silenos Village;;
+1822;Treasure Chest;84;treasure;construct;Garden of Beasts, Ketra Orc Outpost, Ketra Orc Village, Imperial Tomb, Varka Silenos Barracks, Varka Silenos Village;;
+5003;Spirit Of Mirrors;9;warrior;beast;Einhovant's School of Magic;Espectro;Movimento/03/5003.png
+5004;Spirit Of Mirrors;10;warrior;humanoid;Obelisk of Victory;Espectro;Movimento/03/5004.png
+5005;Spirit Of Mirrors;11;warrior;humanoid;Elven Ruins;Espectro;Movimento/03/5005.png
+5016;Nerkas;22;warrior;demonic;Garden of Eva;Diabrete;Movimento/12/5016.png
+5017;Plague Zombie;14;warrior;undead;Shadow of the Mother Tree;Esqueleto;Movimento/18/5017.png
+5020;Varool Foulclaw;20;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/5020.png
+5021;Kirunak;22;warrior;demonic;Elven Fortress;Diabrete;Movimento/12/5021.png
+5022;Merkenis;22;warrior;demonic;School of Dark Arts;Diabrete;Movimento/12/5022.png
+5024;Undead Priest;17;warrior;undead;Windawood Manor;Espectro;Movimento/03/5024.png
+5030;Water Seer;17;warrior;construct;Fellmere Lake;Colosso de âmbar;Movimento/04/5030.png
+5031;Ol Mahum Sentry;17;warrior;humanoid;The Neutral Zone;Saqueador;Movimento/16/5031.png
+5036;Calpico;13;warrior;humanoid;School of Dark Arts;Saqueador;Movimento/16/5036.png
+5038;Cat's Eye Bandit;15;warrior;humanoid;Abandoned Camp;Saqueador;Movimento/16/5038.png
+5041;Baranka's Messenger;12;warrior;humanoid;Cave of Trials;Saqueador;Movimento/16/5041.png
+5054;Umbar Orc;20;warrior;humanoid;Oracle of Dusk;Saqueador;Movimento/16/5054.png
+5059;Uoph;11;warrior;humanoid;Elven Forest;Saqueador;Movimento/16/5059.png
+5060;Kracha;11;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/5060.png
+5061;Batoh;11;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/5061.png
+5062;Tanukia;8;warrior;humanoid;Elven Forest;Saqueador;Movimento/16/5062.png
+5064;Turel;11;warrior;humanoid;Iris Lake;Saqueador;Movimento/16/5064.png
+5065;Roko;8;warrior;humanoid;Elven Fortress;Saqueador;Movimento/16/5065.png
+5067;Kamut;11;warrior;humanoid;Iris Lake;Saqueador;Movimento/16/5067.png
+5068;Murtika;8;warrior;humanoid;Iris Lake;Saqueador;Movimento/16/5068.png
+5070;Tumran Orc Brigand;11;warrior;humanoid;Altar of Rites;Saqueador;Movimento/16/5070.png
+5077;Unicorn Of Eva;30;warrior;elemental;Evil Hunting Grounds, The Neutral Zone, Elven Fortress, Iris Lake, Misty Mountains;Orbe de lava;Movimento/17/5077.png
+5079;Black Willow Lurker;39;warrior;plant;Swampland;Guardião do bosque;Movimento/09/5079.png
+5093;Delu Chief Kalkis;37;warrior;humanoid;Bee Hive;Saqueador;Movimento/16/5093.png
+5095;Singing Flower Phantasm;44;warrior;plant;Fellmere Lake;Guardião do bosque;Movimento/09/5095.png
+5096;Singing Flower Nightmare;44;warrior;plant;The Gods' Falls;Guardião do bosque;Movimento/09/5096.png
+5097;Singing Flower Darkling;44;warrior;plant;Tanor Canyon;Guardião do bosque;Movimento/09/5097.png
+5098;Ghost Fire;42;warrior;construct;Ivory Tower, Forest of Evil;Espectro;Movimento/03/5098.png
+5099;Nameless Revenant;38;warrior;undead;Execution Grounds;Escaravelho;Movimento/15/5099.png
+5100;Skeletal Mercenary;39;warrior;undead;Wasteland, The Ant Nest;Esqueleto;Movimento/18/5100.png
+5102;Pako The Cat;38;warrior;animal;Elven Ruins;Lobo lunar;Movimento/00/5102.png
+5103;Unicorn Racer;38;warrior;elemental;Bee Hive;Orbe de lava;Movimento/17/5103.png
+5104;Shadow Turen;39;warrior;demonic;Cruma Marshlands;Diabrete;Movimento/12/5104.png
+5105;Mimi The Cat;39;warrior;animal;Ant Incubator;Lobo lunar;Movimento/00/5105.png
+5106;Unicorn Phantasm;40;warrior;elemental;Elven Fortress;Orbe de lava;Movimento/17/5106.png
+5107;Silhouette Tilfo;40;warrior;demonic;Gorgon Flower Garden;Diabrete;Movimento/12/5107.png
+5108;Stenoa Gorgon Queen;37;warrior;beast;Gorgon Flower Garden;Javali;Movimento/13/5108.png
+5112;Gorr;36;warrior;beast;Arena;Javali;Movimento/13/5112.png
+5113;Baraham;36;warrior;beast;Bee Hive;Javali;Movimento/13/5113.png
+5114;Succubus Queen;34;warrior;demonic;Mithril Mines;Diabrete;Movimento/12/5114.png
+5116;Lava Salamander;35;warrior;elemental;Forgotten Temple;Orbe de lava;Movimento/17/5116.png
+5117;Nahir;35;warrior;demonic;Garden of Eva;Diabrete;Movimento/12/5117.png
+5118;Black Willow;30;warrior;plant;Undine Waterfall;Guardião do bosque;Movimento/09/5118.png
+5133;Evil Eye Lord;37;warrior;construct;Cave of Trials;Colosso de âmbar;Movimento/04/5133.png
+5139;Secret Keeper Tree;47;warrior;elemental;Cruma Marshlands;Guardião do bosque;Movimento/09/5139.png
+5165;Abyssal Jewel 1;60;warrior;construct;Windy Hill;Colosso de âmbar;Movimento/04/5165.png
+5166;Abyssal Jewel 2;60;warrior;construct;Sea of Spores;Colosso de âmbar;Movimento/04/5166.png
+5181;Imperial Gravekeeper;60;warrior;undead;The Cemetery;Espectro;Movimento/03/5181.png
+5185;Fairy Tree of Wind;55;warrior;plant;Hunters Valley;Guardião do bosque;Movimento/09/5185.png
+5186;Fairy Tree of Star;55;warrior;plant;Hunters Valley;Guardião do bosque;Movimento/09/5186.png
+5187;Fairy Tree of Twilight;55;warrior;plant;Hunters Valley;Guardião do bosque;Movimento/09/5187.png
+5188;Fairy Tree of Abyss;55;warrior;plant;Hunters Valley;Guardião do bosque;Movimento/09/5188.png
+5198;Gremlin;1;warrior;fairy;Cedric's Training Hall, Einhovant's School of Magic, Shadow of the Mother Tree, The Shilen Temple, The Pa'agrio Temple, Strip Mine;Fada da geada;Movimento/14/5198.png
+5199;Crimson Werewolf;36;warrior;humanoid;Immortal Plateau, Southern Region;Lobo lunar;Movimento/00/5199.png
+5200;Krudel Lizardman;36;warrior;humanoid;Dwarven Village;Lagarto;Movimento/19/5200.png
+5214;Guardian of Forbidden Knowledge;76;warrior;divine;Valley of Saints;Cavaleiro oco;Movimento/07/5214.png
+5215;Guardian of Forbidden Knowledge;76;warrior;divine;Valley of Saints;Cavaleiro oco;Movimento/07/5215.png
+5216;Guardian of Forbidden Knowledge;76;warrior;divine;Valley of Saints;Cavaleiro oco;Movimento/07/5216.png
+5316;Fallen Chieftain Vegus;55;warrior;humanoid;The Giant's Cave;Saqueador;Movimento/16/5316.png
+5317;Restrainer of Glory;70;warrior;divine;Valley of Saints;Sentinela solar;Movimento/11/5317.png
+10001;Greyclaw Kutus;23;boss;humanoid;Abandoned Camp;Saqueador;Movimento/16/10001.png
+10004;Turek Mercenary Captain;30;boss;humanoid;Orc Barracks;Saqueador;Movimento/16/10004.png
+10007;Retreat Spider Cletu;42;boss;bug;Hunters Village;Aranha rubra;Movimento/01/10007.png
+10010;Furious Thieles;55;boss;elemental;The Enchanted Valley;Orbe de lava;Movimento/17/10010.png
+10013;Ghost of Peasant Leader;50;boss;undead;The Cemetery;Espectro;Movimento/03/10013.png
+10016;The 3rd Underwater Guardian;60;boss;construct;Garden of Eva;Cavaleiro oco;Movimento/07/10016.png
+10019;Pan Dryad;25;boss;fairy;Floran Village;Guardião do bosque;Movimento/09/10019.png
+10020;Breka Warlock Pastu;34;boss;humanoid;Breka's Stronghold;Saqueador;Movimento/16/10020.png
+10023;Stakato Queen Zyrnna;34;boss;bug;Fortress of Resistance;Escaravelho;Movimento/15/10023.png
+10026;Katu Van Leader Atui;49;boss;humanoid;Forest of Evil;Saqueador;Movimento/16/10026.png
+10029;Atraiban;53;boss;construct;Devil's Isle;Colosso de âmbar;Movimento/04/10029.png
+10032;Eva's Guardian Millenu;65;boss;demonic;Garden of Eva;Cavaleiro oco;Movimento/07/10032.png
+10035;Shilen's Messenger Cabrio;70;boss;demonic;The Forbidden Gateway;Diabrete;Movimento/12/10035.png
+10038;Tirak;28;boss;demonic;Forgotten Temple;Diabrete;Movimento/12/10038.png
+10041;Remmel;35;boss;bug;Cruma Marshlands;Escaravelho;Movimento/15/10041.png
+10044;Barion;47;boss;undead;Forest of Evil;Espectro;Movimento/03/10044.png
+10047;Karte;49;boss;undead;Tower of Insolence;Espectro;Movimento/03/10047.png
+10050;Verfa;51;boss;undead;Plains of Glory;Espectro;Movimento/03/10050.png
+10051;Rahha;65;boss;demonic;Eastern Border Outpost;Diabrete;Movimento/12/10051.png
+10054;Kernon;75;boss;demonic;Tower of Insolence;Diabrete;Movimento/12/10054.png
+10057;Biconne of Blue Sky;45;boss;beast;Field of Silence;Javali;Movimento/13/10057.png
+10060;Unrequited Kael;24;boss;demonic;Forgotten Temple;Diabrete;Movimento/12/10060.png
+10063;Chertuba of Great Soul;35;boss;humanoid;Orc Barracks;Saqueador;Movimento/16/10063.png
+10064;Wizard of Storm Teruk;40;boss;humanoid;Plains of the Lizardmen;Saqueador;Movimento/16/10064.png
+10067;Captain of Red Flag Shaka;52;boss;humanoid;Bandit Stronghold;Saqueador;Movimento/16/10067.png
+10070;Enchanted Forest Watcher Ruell;55;boss;elemental;The Enchanted Valley;Orbe de lava;Movimento/17/10070.png
+10073;Bloody Priest Rudelto;69;boss;demonic;Antharas' Lair;Diabrete;Movimento/12/10073.png
+10076;Princess Molrang;25;boss;beast;Fellmere Lake;Javali;Movimento/13/10076.png
+10079;Cat's Eye Bandit;30;boss;humanoid;Misty Mountains;Saqueador;Movimento/16/10079.png
+10082;Leader of Cat Gang;39;boss;animal;Giran Castle Town;Lobo lunar;Movimento/00/10082.png
+10085;Timak Orc Chief Ranger;44;boss;humanoid;Timak Outpost;Saqueador;Movimento/16/10085.png
+10088;Crazy Mechanic Golem;43;boss;construct;Forest of Evil;Colosso de âmbar;Movimento/04/10088.png
+10089;Soulless Wild Boar;59;boss;animal;Anghel Waterfall;Javali;Movimento/13/10089.png
+10092;Korim;70;boss;humanoid;Tower of Insolence;Saqueador;Movimento/16/10092.png
+10095;Elf Renoa;29;boss;undead;Langk Lizardmen Dwellings;Espectro;Movimento/03/10095.png
+10098;Sejarr's Servitor;35;boss;animal;Gorgon Flower Garden;Lobo lunar;Movimento/00/10098.png
+10099;Rotten Tree Repiro;44;boss;plant;The Gods' Falls;Guardião do bosque;Movimento/09/10099.png
+10102;Shacram;45;boss;beast;Hunters Valley;Javali;Movimento/13/10102.png
+10103;Sorcerer Isirr;55;boss;humanoid;The Forest of Mirrors;Saqueador;Movimento/16/10103.png
+10106;Ghost of the Well Lidia;63;boss;demonic;Eastern Border Outpost;Espectro;Movimento/03/10106.png
+10109;Antharas Priest Cloe;74;boss;demonic;Antharas' Lair;Diabrete;Movimento/12/10109.png
+10112;Agent of Beres, Meana;30;boss;beast;Gorgon Flower Garden;Javali;Movimento/13/10112.png
+10115;Icarus Sample 1;40;boss;construct;Field of Silence;Colosso de âmbar;Movimento/04/10115.png
+10118;Warden of the Execution Ground, Guilotine;35;boss;undead;Execution Grounds;Espectro;Movimento/03/10118.png
+10119;Messenger of Fairy Queen Berun;50;boss;fairy;The Enchanted Valley;Fada da geada;Movimento/14/10119.png
+10122;Refugee Hopeful Leo;56;boss;humanoid;Outlaw Forest;Saqueador;Movimento/16/10122.png
+10125;Fierce Tiger King Angel;65;boss;animal;Anghel Waterfall;Lobo lunar;Movimento/00/10125.png
+10126;Longhorn Golkonda;79;boss;beast;Tower of Insolence;Javali;Movimento/13/10126.png
+10127;Langk Matriarch Rashkos;24;boss;humanoid;Langk Lizardmen Dwellings;Saqueador;Movimento/16/10127.png
+10128;Vuku Grand Seer Gharmash;33;boss;humanoid;Arena;Saqueador;Movimento/16/10128.png
+10131;Carnage Lord Gato;50;boss;humanoid;Outlaw Forest;Saqueador;Movimento/16/10131.png
+10134;Leto Chief Talkin;40;boss;humanoid;Plains of the Lizardmen;Saqueador;Movimento/16/10134.png
+10137;Beleth's Seer Sephia;55;boss;demonic;Antharas' Lair;Diabrete;Movimento/12/10137.png
+10140;Hekaton Prime;65;boss;construct;The Giant's Cave;Colosso de âmbar;Movimento/04/10140.png
+10143;Fire of Wrath Shuriel;78;boss;divine;Tower of Insolence;Orbe de lava;Movimento/17/10143.png
+10146;Serpent Demon Bifrons;21;boss;beast;Ol Mahum Checkpoint;Serpente;Movimento/10/10146.png
+10149;Zombie Lord Crowl;25;boss;undead;Ruins of Despair;Esqueleto;Movimento/18/10149.png
+10152;Flame Lord Shadar;35;boss;demonic;Fortress of Resistance;Orbe de lava;Movimento/17/10152.png
+10155;Shaman King Selu;40;boss;humanoid;Timak Outpost;Saqueador;Movimento/16/10155.png
+10158;King Tarlk;48;boss;humanoid;The Gods' Falls;Saqueador;Movimento/16/10158.png
+10159;Unicorn Paniel;54;boss;elemental;The Enchanted Valley;Orbe de lava;Movimento/17/10159.png
+10162;Giant Marpanak;60;boss;giant;The Giant's Cave;Colosso de âmbar;Movimento/04/10162.png
+10163;Roaring Skylancer;70;boss;dragon;The Enchanted Valley;Draco de jade;Movimento/02/10163.png
+10166;Ikuntai;25;boss;undead;Windawood Manor;Espectro;Movimento/03/10166.png
+10169;Ragraman;30;boss;humanoid;Windmill Hill;Saqueador;Movimento/16/10169.png
+10170;Lizardmen Leader Hellion;38;boss;humanoid;Cruma Marshlands;Lobo lunar;Movimento/00/10170.png
+10173;Tiger King Karuta;45;boss;animal;Dragon Valley;Lobo lunar;Movimento/00/10173.png
+10176;Witch Wimere;55;boss;demonic;Hardin's Academy;Diabrete;Movimento/12/10176.png
+10179;Hatos;60;boss;giant;The Giant's Cave;Colosso de âmbar;Movimento/04/10179.png
+10182;Demon Kurikups;65;boss;demonic;Devil's Isle;Diabrete;Movimento/12/10182.png
+10185;Tasaba Patriarch Hellena;35;boss;humanoid;Field of Silence;Saqueador;Movimento/16/10185.png
+10188;Apepi;30;boss;beast;Field of Silence;Javali;Movimento/13/10188.png
+10189;Cronos's Servitor Mumu;34;boss;animal;Field of Whispers;Lobo lunar;Movimento/00/10189.png
+10192;Earth Protector Panathen;43;boss;beast;Alligator Island;Javali;Movimento/13/10192.png
+10198;Fafurion's Herald Lokness;70;boss;dragon;Giran Castle;Draco de jade;Movimento/02/10198.png
+10199;Water Dragon Seer Sheshark;72;boss;humanoid;Giran Castle;Draco de jade;Movimento/02/10199.png
+10202;Krokian Padisha Sobekk;74;boss;beast;Giran Castle;Javali;Movimento/13/10202.png
+10205;Ocean Flame Ashakiel;76;boss;construct;Giran Castle;Orbe de lava;Movimento/17/10205.png
+10208;Water Couatle Ateka;40;boss;beast;Field of Whispers;Javali;Movimento/13/10208.png
+10211;Sebek;36;boss;beast;Field of Whispers;Javali;Movimento/13/10211.png
+10214;Fafurion's Page Sika;40;boss;humanoid;Alligator Beach;Saqueador;Movimento/16/10214.png
+10217;Cursed Clara;50;boss;beast;Dragon Valley;Javali;Movimento/13/10217.png
+10220;Death Lord Hallate;73;boss;undead;Tower of Insolence;Espectro;Movimento/03/10220.png
+10223;Soul Collector Acheron;35;boss;demonic;Execution Grounds;Diabrete;Movimento/12/10223.png
+10226;Roaring Lord Kastor;62;boss;humanoid;Ancient Battleground;Saqueador;Movimento/16/10226.png
+10229;Storm Winged Naga;75;boss;dragon;Blazing Swamp;Draco de jade;Movimento/02/10229.png
+10230;Timak Seer Ragoth;57;boss;humanoid;Starlight Waterfall;Saqueador;Movimento/16/10230.png
+10233;Spirit of Andras, the Betrayer;69;boss;undead;Tower of Insolence;Espectro;Movimento/03/10233.png
+10234;Ancient Weird Drake;65;boss;dragon;Antharas' Lair;Draco de jade;Movimento/02/10234.png
+10235;Vanor Chief Kandra;72;boss;humanoid;Varka Silenos Village;Saqueador;Movimento/16/10235.png
+10238;Nightmare Drake;67;boss;dragon;Town of Goddard;Draco de jade;Movimento/02/10238.png
+10241;Harit Hero Tamash;55;boss;humanoid;Anghel Waterfall;Saqueador;Movimento/16/10241.png
+10244;Last Lesser Giant Olkuth;75;boss;giant;The Giant's Cave;Colosso de âmbar;Movimento/04/10244.png
+10245;Last Lesser Giant Glaki;78;boss;giant;Silent Valley;Colosso de âmbar;Movimento/04/10245.png
+10248;Doom Blade Tanatos;72;boss;undead;Devastated Castle;Espectro;Movimento/03/10248.png
+10249;Vermilion, Blood Tree;75;boss;plant;Western Border Outpost;Lobo lunar;Movimento/00/10249.png
+10252;Palibati Queen Themis;70;boss;beast;The Forbidden Gateway;Javali;Movimento/13/10252.png
+10255;Gargoyle Lord Tiphon;65;boss;construct;Devastated Castle;Colosso de âmbar;Movimento/04/10255.png
+10256;Taik High Prefect Arak;60;boss;humanoid;Forsaken Plains;Saqueador;Movimento/16/10256.png
+10259;Zaken's Butcher Krantz;55;boss;humanoid;Devil's Isle;Saqueador;Movimento/16/10259.png
+10260;Iron Giant Totem;45;boss;construct;Forest of Evil;Colosso de âmbar;Movimento/04/10260.png
+10263;Malruk's Witch Sekina;67;boss;beast;Western Border Outpost;Javali;Movimento/13/10263.png
+10266;Bloody Empress Decarbia;75;boss;demonic;The Forbidden Gateway;Diabrete;Movimento/12/10266.png
+10269;Beast Lord Behemoth;70;boss;beast;Eastern Border Outpost;Javali;Movimento/13/10269.png
+10272;Partisan Leader Talakin;28;boss;humanoid;Fortress of Resistance;Saqueador;Movimento/16/10272.png
+10273;Carnamakos;56;boss;construct;;Colosso de âmbar;Movimento/04/10273.png
+10276;Death Lord Ipos;75;boss;undead;Blazing Swamp;Espectro;Movimento/03/10276.png
+10277;Lilith's Witch Marilion;50;boss;demonic;Catacomb of the Branded;Lobo lunar;Movimento/00/10277.png
+10280;Pagan Watcher Cerberon;55;boss;divine;Catacomb of the Apostate;Sentinela solar;Movimento/11/10280.png
+10281;Anakim's Nemesis Zakaron;70;boss;demonic;Catacomb of the Witch;Diabrete;Movimento/12/10281.png
+10282;Death Lord Shax;75;boss;undead;The Disciple's Necropolis;Espectro;Movimento/03/10282.png
+10283;Lilith;80;boss;demonic;The Disciple's Necropolis;Diabrete;Movimento/12/10283.png
+10286;Anakim;80;boss;divine;The Disciple's Necropolis;Sentinela solar;Movimento/11/10286.png
+10290;Daimon the White-Eyed;78;boss;construct;;Colosso de âmbar;Movimento/04/10290.png
+10293;Guardian Deity of Hot Springs Hestia;78;boss;fairy;Rainbow Springs Chateau;Cavaleiro oco;Movimento/07/10293.png
+10296;Icicle Emperor Bumbalump;74;boss;humanoid;;Saqueador;Movimento/16/10296.png
+10299;Ketra's Hero Hekaton;80;boss;humanoid;Ketra Orc Village;Saqueador;Movimento/16/10299.png
+10302;Ketra's Commander Tayr;84;boss;humanoid;Ketra Orc Village;Saqueador;Movimento/16/10302.png
+10305;Ketra's Chief Brakki;87;boss;beast;Ketra Orc Village;Javali;Movimento/13/10305.png
+10306;Soul of Fire Nastron;87;boss;elemental;;Orbe de lava;Movimento/17/10306.png
+10309;Varka's Hero Shadith;80;boss;humanoid;Varka Silenos Barracks;Saqueador;Movimento/16/10309.png
+10312;Varka's Commander Mos;84;boss;humanoid;Varka Silenos Village;Saqueador;Movimento/16/10312.png
+10315;Varka's Chief Horus;87;boss;humanoid;Varka Silenos Village;Saqueador;Movimento/16/10315.png
+10316;Soul of Water Ashutar;87;boss;elemental;;Orbe de lava;Movimento/17/10316.png
+10319;Ember;85;boss;dragon;Hall of Flames;Draco de jade;Movimento/02/10319.png
+10322;Demon's Agent Falston;66;boss;demonic;Devil's Pass;Diabrete;Movimento/12/10322.png
+10325;Flame of Splendor Barakiel;70;boss;divine;Valley of Saints;Orbe de lava;Movimento/17/10325.png
+10328;Eilhalder von Hellmann;71;boss;demonic;Cursed Village;Diabrete;Movimento/12/10328.png
+10333;Anakazel;28;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10333.png
+10334;Anakazel;38;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10334.png
+10335;Anakazel;48;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10335.png
+10336;Anakazel;58;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10336.png
+10337;Anakazel;68;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10337.png
+10338;Anakazel;78;boss;demonic;The Pa'agrio Temple;Diabrete;Movimento/12/10338.png
+10339;Shadow of Halisha;81;boss;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/10339.png
+10342;Shadow of Halisha;81;boss;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/10342.png
+10346;Shadow of Halisha;81;boss;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/10346.png
+10349;Shadow of Halisha;81;boss;demonic;Imperial Tomb, Four Sepulchers;Diabrete;Movimento/12/10349.png
+10352;Giant Wasteland Basilisk;30;boss;beast;The Ant Nest;Colosso de âmbar;Movimento/04/10352.png
+10354;Gargoyle Lord Sirocco;35;boss;construct;The Ant Nest;Colosso de âmbar;Movimento/04/10354.png
+10357;Sukar Wererat Chief;21;boss;humanoid;Evil Hunting Grounds;Saqueador;Movimento/16/10357.png
+10360;Tiger Hornet;26;boss;bug;Bee Hive;Lobo lunar;Movimento/00/10360.png
+10362;Tracker Leader Sharuk;23;boss;humanoid;Forgotten Temple;Saqueador;Movimento/16/10362.png
+10365;Patriarch Kuroboros;26;boss;humanoid;Forgotten Temple;Saqueador;Movimento/16/10365.png
+10366;Kuroboros' Priest;23;boss;humanoid;Windmill Hill;Saqueador;Movimento/16/10366.png
+10369;Soul Scavenger;25;boss;undead;Ruins of Agony;Espectro;Movimento/03/10369.png
+10372;Discarded Guardian;20;boss;construct;Devil's Isle;Cavaleiro oco;Movimento/07/10372.png
+10373;Malex Herald of Dagoniel;21;boss;demonic;Elven Fortress;Diabrete;Movimento/12/10373.png
+10375;Zombie Lord Farakelsus;20;boss;undead;Elven Fortress;Esqueleto;Movimento/18/10375.png
+10378;Madness Beast;20;boss;beast;Spider Nest;Javali;Movimento/13/10378.png
+10380;Kaysha Herald of Icarus;21;boss;demonic;School of Dark Arts;Diabrete;Movimento/12/10380.png
+10383;Revenant of Sir Calibus;34;boss;undead;Execution Grounds;Escaravelho;Movimento/15/10383.png
+10385;Evil Spirit Tempest;36;boss;demonic;Execution Grounds;Espectro;Movimento/03/10385.png
+10388;Red Eye Captain Trakia;35;boss;humanoid;Fortress of Resistance;Saqueador;Movimento/16/10388.png
+10391;Nurka's Messenger;33;boss;humanoid;Fortress of Resistance;Saqueador;Movimento/16/10391.png
+10392;Captain of Queen's Royal Guards;32;boss;bug;Fortress of Resistance;Cavaleiro oco;Movimento/07/10392.png
+10394;Premo Prime;38;boss;humanoid;Alligator Island;Saqueador;Movimento/16/10394.png
+10395;Archon Suscepter;45;boss;construct;Cruma Tower;Sentinela solar;Movimento/11/10395.png
+10398;Eye of Beleth;35;boss;construct;Arena;Colosso de âmbar;Movimento/04/10398.png
+10401;Skyla;32;boss;humanoid;Hardin's Academy;Saqueador;Movimento/16/10401.png
+10404;Corsair Captain Kylon;33;boss;undead;Pirate Tunnel;Espectro;Movimento/03/10404.png
+10407;Lord Ishka;60;boss;undead;Hardin's Academy;Espectro;Movimento/03/10407.png
+10410;Road Scavenger Leader;40;boss;humanoid;Death Pass;Saqueador;Movimento/16/10410.png
+10412;Necrosentinel Royal Guard;47;boss;undead;Dragon Valley;Cavaleiro oco;Movimento/07/10412.png
+10415;Nakondas;35;boss;dragon;Gorgon Flower Garden;Draco de jade;Movimento/02/10415.png
+10418;Dread Avenger Kraven;44;boss;undead;The Gods' Falls;Espectro;Movimento/03/10418.png
+10420;Orfen's Handmaiden;48;boss;bug;The Shilen Temple;Escaravelho;Movimento/15/10420.png
+10423;Fairy Queen Timiniel;56;boss;fairy;The Enchanted Valley;Fada da geada;Movimento/14/10423.png
+10426;Betrayer of Urutu Freki;25;boss;humanoid;Hero's Valley;Saqueador;Movimento/16/10426.png
+10429;Mammon Collector Talos;25;boss;demonic;Eastern Mining Zone;Diabrete;Movimento/12/10429.png
+10431;Flamestone Golem;44;boss;construct;Ivory Tower;Colosso de âmbar;Movimento/04/10431.png
+10434;Bandit Leader Barda;55;boss;humanoid;Eastern Border Outpost;Saqueador;Movimento/16/10434.png
+10437;Timak Orc Gosmos;45;boss;humanoid;Timak Outpost;Saqueador;Movimento/16/10437.png
+10438;Thief Kelbar;44;boss;humanoid;Hunters Valley;Saqueador;Movimento/16/10438.png
+10441;Evil Spirit Cyrion;45;boss;dragon;Hunters Valley;Espectro;Movimento/03/10441.png
+10444;Enmity Ghost Ramdal;65;boss;undead;Tower of Insolence;Espectro;Movimento/03/10444.png
+10447;Immortal Savior Mardil;71;boss;demonic;Tower of Insolence;Diabrete;Movimento/12/10447.png
+10450;Cherub Galaxia;79;boss;construct;Tower of Insolence;Colosso de âmbar;Movimento/04/10450.png
+10453;Meanas Anor;70;boss;dragon;Blazing Swamp;Draco de jade;Movimento/02/10453.png
+10456;Mirror of Oblivion;49;boss;construct;The Forest of Mirrors;Colosso de âmbar;Movimento/04/10456.png
+10460;Deadman Ereve;51;boss;undead;The Forest of Mirrors;Espectro;Movimento/03/10460.png
+10463;Harit Guardian Garangky;56;boss;animal;Silent Valley;Cavaleiro oco;Movimento/07/10463.png
+10467;Gorgolos;64;boss;construct;The Giant's Cave;Colosso de âmbar;Movimento/04/10467.png
+10470;Last Titan Utenus;66;boss;giant;The Giant's Cave;Colosso de âmbar;Movimento/04/10470.png
+10473;Grave Robber Kim;52;boss;humanoid;The Cemetery;Saqueador;Movimento/16/10473.png
+10475;Ghost Knight Kabed;55;boss;undead;The Forbidden Gateway;Espectro;Movimento/03/10475.png
+10478;Shilen's Priest Hisilrome;65;boss;beast;The Cemetery;Javali;Movimento/13/10478.png
+10481;Magus Kenishee;53;boss;demonic;Devil's Isle;Diabrete;Movimento/12/10481.png
+10484;Zaken's Chief Mate Tillion;50;boss;undead;Devil's Isle;Lobo lunar;Movimento/00/10484.png
+10487;Water Spirit Lian;40;boss;fairy;Field of Silence;Espectro;Movimento/03/10487.png
+10490;Gwindorr;40;boss;beast;Field of Whispers;Javali;Movimento/13/10490.png
+10493;Eva's Spirit Niniel;55;boss;animal;Garden of Eva;Espectro;Movimento/03/10493.png
+10496;Fafurion's Envoy Pingolpin;52;boss;bug;Garden of Eva;Escaravelho;Movimento/15/10496.png
+10498;Fafurion's Henchman Istary;45;boss;beast;Alligator Island;Javali;Movimento/13/10498.png
+12001;Queen Ant;40;boss;bug;Wasteland;Escaravelho;Movimento/15/12001.png
+12004;Guard Ant;37;zzoldagu;bug;Wasteland, The Ant Nest;Cavaleiro oco;Movimento/07/12004.png
+12009;Duke Lewin Waldner;65;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12009.png
+12010;Cronenberg;62;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12010.png
+12011;Royal Knight;60;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12011.png
+12012;Court Sorcerer;58;warrior;castle_guard;Gludio Castle;Saqueador;Movimento/16/12012.png
+12013;Court Sorcerer;58;warrior;castle_guard;Gludio Castle;Saqueador;Movimento/16/12013.png
+12014;Court Guard;58;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12014.png
+12016;Guard;56;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12016.png
+12017;Guard;56;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12017.png
+12025;Royal Knight;60;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12025.png
+12026;Court Sorcerer;58;warrior;castle_guard;Gludio Castle;Saqueador;Movimento/16/12026.png
+12027;Court Sorcerer;58;warrior;castle_guard;Gludio Castle;Saqueador;Movimento/16/12027.png
+12028;Court Guard;58;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12028.png
+12029;Guard;56;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12029.png
+12030;Guard;56;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12030.png
+12031;Guard;56;warrior;castle_guard;Gludio Castle;Cavaleiro oco;Movimento/07/12031.png
+12038;Bloody Lord Nurka;55;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12038.png
+12039;Partisan Healer;40;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12039.png
+12040;Partisan Court Guard;40;warrior;humanoid;Fortress of Resistance;Cavaleiro oco;Movimento/07/12040.png
+12041;Partisan Court Guard;40;warrior;humanoid;Fortress of Resistance;Cavaleiro oco;Movimento/07/12041.png
+12042;Partisan Soldier;35;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12042.png
+12043;Partisan Sorcerer;35;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12043.png
+12044;Partisan Archer;35;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12044.png
+12045;Bloody Lord Nurka;55;warrior;humanoid;Fortress of Resistance;Saqueador;Movimento/16/12045.png
+12052;Core;50;boss;construct;Cruma Tower;Colosso de âmbar;Movimento/04/12052.png
+12056;Dicor;47;zzoldagu;plant;Cruma Tower;Guardião do bosque;Movimento/09/12056.png
+12057;Validus;46;zzoldagu;beast;Cruma Tower;Javali;Movimento/13/12057.png
+12058;Susceptor;49;zzoldagu;construct;Cruma Tower;Colosso de âmbar;Movimento/04/12058.png
+12059;Perum;48;zzoldagu;construct;Cruma Tower;Colosso de âmbar;Movimento/04/12059.png
+12060;Premo;45;zzoldagu;beast;Cruma Tower;Javali;Movimento/13/12060.png
+12079;Bloody Queen;60;warrior;demonic;Antharas' Lair, The Forbidden Gateway;Diabrete;Movimento/12/12079.png
+12093;Duke Byron Ashton;65;warrior;castle_guard;Dion Castle, Giran Castle, Oren Castle;Cavaleiro oco;Movimento/07/12093.png
+12094;Ivano;62;warrior;castle_guard;Dion Castle, Giran Castle, Oren Castle;Cavaleiro oco;Movimento/07/12094.png
+12095;Royal Knight;60;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12095.png
+12096;Court Sorcerer;58;warrior;castle_guard;Dion Castle;Saqueador;Movimento/16/12096.png
+12097;Court Sorcerer;58;warrior;castle_guard;Dion Castle;Saqueador;Movimento/16/12097.png
+12098;Court Guard;58;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12098.png
+12100;Guard;56;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12100.png
+12101;Guard;56;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12101.png
+12108;Royal Knight;60;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12108.png
+12109;Court Sorcerer;58;warrior;castle_guard;Dion Castle;Saqueador;Movimento/16/12109.png
+12110;Court Sorcerer;58;warrior;castle_guard;Dion Castle;Saqueador;Movimento/16/12110.png
+12111;Court Guard;58;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12111.png
+12112;Court Guard;56;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12112.png
+12113;Court Guard;56;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12113.png
+12114;Court Guard;56;warrior;castle_guard;Dion Castle;Cavaleiro oco;Movimento/07/12114.png
+12126;Royal Knight;60;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12126.png
+12127;Court Sorcerer;58;warrior;castle_guard;Giran Castle;Saqueador;Movimento/16/12127.png
+12128;Court Sorcerer;58;warrior;castle_guard;Giran Castle;Saqueador;Movimento/16/12128.png
+12129;Court Guard;58;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12129.png
+12131;Guard;56;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12131.png
+12132;Guard;56;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12132.png
+12139;Royal Knight;60;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12139.png
+12140;Court Sorcerer;58;warrior;castle_guard;Giran Castle;Saqueador;Movimento/16/12140.png
+12141;Court Sorcerer;58;warrior;castle_guard;Giran Castle;Saqueador;Movimento/16/12141.png
+12142;Court Guard;58;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12142.png
+12143;Guard;56;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12143.png
+12144;Guard;56;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12144.png
+12145;Guard;56;warrior;castle_guard;Giran Castle;Cavaleiro oco;Movimento/07/12145.png
+12169;Orfen;50;boss;elemental;Sea of Spores;Orbe de lava;Movimento/17/12169.png
+12170;Raikel;48;zzoldagu;beast;The Shilen Temple;Javali;Movimento/13/12170.png
+12172;Riba;48;zzoldagu;bug;The Shilen Temple;Escaravelho;Movimento/15/12172.png
+12173;Riba Iren;49;zzoldagu;bug;The Shilen Temple;Escaravelho;Movimento/15/12173.png
+12211;Antharas;79;boss;dragon;Antharas' Nest;Draco de jade;Movimento/02/12211.png
+12214;Royal Knight;60;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12214.png
+12215;Court Sorcerer;58;warrior;castle_guard;Oren Castle;Saqueador;Movimento/16/12215.png
+12216;Court Sorcerer;58;warrior;castle_guard;Oren Castle;Saqueador;Movimento/16/12216.png
+12217;Court Guard;58;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12217.png
+12219;Guard;56;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12219.png
+12220;Guard;56;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12220.png
+12227;Royal Knight;60;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12227.png
+12228;Court Sorcerer;58;warrior;castle_guard;Oren Castle;Saqueador;Movimento/16/12228.png
+12229;Court Sorcerer;58;warrior;castle_guard;Oren Castle;Saqueador;Movimento/16/12229.png
+12230;Court Guard;58;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12230.png
+12231;Guard;56;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12231.png
+12232;Guard;56;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12232.png
+12233;Guard;56;warrior;castle_guard;Oren Castle;Cavaleiro oco;Movimento/07/12233.png
+12254;Amadeo Cadmus;75;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12254.png
+12269;Guard;66;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12269.png
+12270;Guard;66;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12270.png
+12278;Royal Knight;70;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12278.png
+12279;Court Sorcerer;68;warrior;castle_guard;Aden Castle;Saqueador;Movimento/16/12279.png
+12280;Court Sorcerer;68;warrior;castle_guard;Aden Castle;Saqueador;Movimento/16/12280.png
+12281;Court Guard;68;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12281.png
+12282;Guard;66;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12282.png
+12283;Guard;66;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12283.png
+12284;Guard;66;warrior;castle_guard;Aden Castle;Cavaleiro oco;Movimento/07/12284.png
+12372;Baium;75;boss;construct;The Pa'agrio Temple;Colosso de âmbar;Movimento/04/12372.png
+12374;Zaken;60;boss;undead;Devil's Isle;Espectro;Movimento/03/12374.png
+12534;Gustav;70;warrior;undead;Devastated Castle;Espectro;Movimento/03/12534.png
+12535;Baium;75;boss;humanoid;;Saqueador;Movimento/16/12535.png
+12539;Oel Mahum Berserker;60;warrior;humanoid;Bandit Stronghold;Saqueador;Movimento/16/12539.png
+12540;Oel Mahum Scout;60;warrior;humanoid;Bandit Stronghold;Saqueador;Movimento/16/12540.png
+12541;Oel Mahum Leader;60;warrior;humanoid;Bandit Stronghold;Saqueador;Movimento/16/12541.png
+12542;Oel Mahum Cleric;60;warrior;humanoid;Bandit Stronghold;Saqueador;Movimento/16/12542.png
+12543;Oel Mahum Thief;60;warrior;humanoid;Bandit Stronghold;Saqueador;Movimento/16/12543.png
+12565;Doom Servant;65;warrior;undead;Devastated Castle;Escaravelho;Movimento/15/12565.png
+12566;Doom Guard;66;warrior;undead;Devastated Castle, Fields of Massacre;Cavaleiro oco;Movimento/07/12566.png
+12567;Doom Archer;67;warrior;undead;Devastated Castle, Fields of Massacre;Espectro;Movimento/03/12567.png
+12568;Doom Trooper;68;warrior;undead;Devastated Castle, Fields of Massacre;Espectro;Movimento/03/12568.png
+12569;Doom Warrior;69;warrior;undead;Devastated Castle;Espectro;Movimento/03/12569.png
+12570;Doom Knight;70;warrior;undead;Devastated Castle;Cavaleiro oco;Movimento/07/12570.png
+12572;Baron Lionel Hunter;65;warrior;castle_guard;Innadril Castle;Lobo lunar;Movimento/00/12572.png
+12573;Schaht;62;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12573.png
+12574;Royal Knight;60;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12574.png
+12575;Court Sorcerer;58;warrior;castle_guard;Innadril Castle;Saqueador;Movimento/16/12575.png
+12576;Court Sorcerer;58;warrior;castle_guard;Innadril Castle;Saqueador;Movimento/16/12576.png
+12577;Court Guard;58;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12577.png
+12579;Guard;56;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12579.png
+12580;Guard;56;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12580.png
+12587;Royal Knight;60;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12587.png
+12588;Court Sorcerer;58;warrior;castle_guard;Innadril Castle;Saqueador;Movimento/16/12588.png
+12589;Court Sorcerer;58;warrior;castle_guard;Innadril Castle;Saqueador;Movimento/16/12589.png
+12590;Court Guard;58;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12590.png
+12591;Guard;56;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12591.png
+12592;Guard;56;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12592.png
+12593;Guard;56;warrior;castle_guard;Innadril Castle;Cavaleiro oco;Movimento/07/12593.png
+12789;Corpse of Deadman;63;warrior;undead;Forest of the Dead, Cursed Village;Espectro;Movimento/03/12789.png
+12793;Heinz;62;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12793.png
+12794;Duke Mora Ken Abygail;65;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12794.png
+12795;Royal Knight;60;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12795.png
+12796;Court Sorcerer;58;warrior;castle_guard;Goddard Castle;Saqueador;Movimento/16/12796.png
+12797;Court Sorcerer;58;warrior;castle_guard;Goddard Castle;Saqueador;Movimento/16/12797.png
+12799;Bodyguard;56;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12799.png
+12808;Royal Knight;60;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12808.png
+12809;Court Sorcerer;58;warrior;castle_guard;Goddard Castle;Saqueador;Movimento/16/12809.png
+12810;Court Sorcerer;58;warrior;castle_guard;Goddard Castle;Saqueador;Movimento/16/12810.png
+12812;Bodyguard;56;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12812.png
+12819;Bodyguard;56;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12819.png
+12820;Bodyguard;56;warrior;castle_guard;Goddard Castle;Cavaleiro oco;Movimento/07/12820.png
+12899;Valakas;85;boss;dragon;The Pa'agrio Temple;Draco de jade;Movimento/02/12899.png
+12955;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12955.png
+12956;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12956.png
+12957;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12957.png
+12958;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12958.png
+12959;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12959.png
+12960;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12960.png
+12961;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12961.png
+12962;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12962.png
+12963;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12963.png
+12964;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12964.png
+12965;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12965.png
+12966;Halisha's Officer;81;warrior;undead;Four Sepulchers;Espectro;Movimento/03/12966.png
+12967;Imperial Healer;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12967.png
+12968;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12968.png
+12969;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12969.png
+12970;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12970.png
+12971;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12971.png
+12972;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12972.png
+12973;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12973.png
+12974;Imperial Mosaic;81;warrior;bug;Four Sepulchers;Escaravelho;Movimento/15/12974.png
+12975;Imperial Mosaic;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Escaravelho;Movimento/15/12975.png
+12976;Beetle of Grave;81;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/12976.png
+12977;Beetle of Grave;81;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/12977.png
+12978;Beetle of Grave;81;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/12978.png
+12979;Beetle of Grave;81;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/12979.png
+12980;Beetle of Grave;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Vespa de vidro;Movimento/08/12980.png
+12981;Beetle of Grave;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Vespa de vidro;Movimento/08/12981.png
+12982;Beetle of Grave;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Vespa de vidro;Movimento/08/12982.png
+12983;Beetle of Grave;81;warrior;bug;Pilgrim's Temple, Four Sepulchers, The Last Imperial Tomb;Vespa de vidro;Movimento/08/12983.png
+12984;Beetle of Grave;81;warrior;bug;Four Sepulchers;Vespa de vidro;Movimento/08/12984.png
+12985;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12985.png
+12986;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12986.png
+12987;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12987.png
+12988;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12988.png
+12989;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12989.png
+12990;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12990.png
+12991;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12991.png
+12992;Victim;81;warrior;human;Four Sepulchers;Saqueador;Movimento/16/12992.png
+13001;Imperial Guard;81;warrior;undead;Four Sepulchers;Cavaleiro oco;Movimento/07/13001.png
+13002;Imperial Guard;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13002.png
+13003;Imperial Guard;81;warrior;undead;Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13003.png
+13004;Imperial Guard;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13004.png
+13005;Imperial Guard;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13005.png
+13006;Imperial Guard;81;warrior;undead;Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13006.png
+13007;Imperial Guard;81;warrior;undead;Four Sepulchers;Cavaleiro oco;Movimento/07/13007.png
+13008;Halisha's Foreman;81;warrior;demonic;Imperial Tomb;Diabrete;Movimento/12/13008.png
+13009;Halisha's Foreman;81;warrior;demonic;Imperial Tomb;Diabrete;Movimento/12/13009.png
+13010;Halisha's Foreman;81;warrior;demonic;Imperial Tomb;Diabrete;Movimento/12/13010.png
+13011;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13011.png
+13012;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13012.png
+13013;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13013.png
+13014;Halisha's Foreman;81;warrior;demonic;Pilgrim's Temple;Diabrete;Movimento/12/13014.png
+13015;Halisha's Foreman;81;warrior;demonic;Pilgrim's Temple;Diabrete;Movimento/12/13015.png
+13016;Halisha's Foreman;81;warrior;demonic;Pilgrim's Temple;Diabrete;Movimento/12/13016.png
+13017;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13017.png
+13018;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13018.png
+13019;Halisha's Foreman;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13019.png
+13020;Evil Astrologer;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13020.png
+13021;Evil Astrologer;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13021.png
+13022;Knight of Darkness;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13022.png
+13023;Knight of Darkness;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13023.png
+13024;Knight of Darkness;81;warrior;undead;Four Sepulchers;Cavaleiro oco;Movimento/07/13024.png
+13025;Knight of Darkness;81;warrior;undead;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Cavaleiro oco;Movimento/07/13025.png
+13026;Witch of dust;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13026.png
+13027;Witch of dust;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13027.png
+13028;Witch of dust;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13028.png
+13029;Witch of dust;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13029.png
+13030;Signet of Emperor;81;warrior;bug;Four Sepulchers;Escaravelho;Movimento/15/13030.png
+13031;Charm of Corner;81;warrior;construct;Imperial Tomb;Colosso de âmbar;Movimento/04/13031.png
+13032;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13032.png
+13033;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13033.png
+13034;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13034.png
+13035;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13035.png
+13036;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13036.png
+13037;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13037.png
+13038;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13038.png
+13039;Charm of Corner;81;warrior;construct;Pilgrim's Temple, Four Sepulchers;Colosso de âmbar;Movimento/04/13039.png
+13040;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13040.png
+13041;Charm of Corner;81;warrior;construct;Pilgrim's Temple;Colosso de âmbar;Movimento/04/13041.png
+13042;Charm of Corner;81;warrior;construct;Pilgrim's Temple, Four Sepulchers;Colosso de âmbar;Movimento/04/13042.png
+13043;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13043.png
+13044;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13044.png
+13045;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13045.png
+13046;Charm of Corner;81;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13046.png
+13047;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13047.png
+13049;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13049.png
+13050;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13050.png
+13051;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13051.png
+13052;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13052.png
+13053;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13053.png
+13054;Archon of Halisha;81;warrior;demonic;Four Sepulchers;Sentinela solar;Movimento/11/13054.png
+13055;Shaman of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13055.png
+13056;Shaman of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13056.png
+13057;Assassin of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13057.png
+13058;Assassin of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13058.png
+13059;Assassin of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13059.png
+13060;Assassin of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13060.png
+13061;Caster of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13061.png
+13062;Caster of Darkness;81;warrior;demonic;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Diabrete;Movimento/12/13062.png
+13063;Caster of Darkness;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13063.png
+13064;Caster of Darkness;81;warrior;demonic;Four Sepulchers;Diabrete;Movimento/12/13064.png
+13065;Signet of Emperor;81;warrior;bug;Four Sepulchers;Escaravelho;Movimento/15/13065.png
+13078;Statue of Protection;81;warrior;construct;Imperial Tomb, Pilgrim's Temple, Four Sepulchers;Colosso de âmbar;Movimento/04/13078.png
+13091;Halisha's Treasure Box;85;warrior;construct;Imperial Tomb, Four Sepulchers;Colosso de âmbar;Movimento/04/13091.png
+13100;Treasure Box;21;treasure;construct;Mandragora Farm, Town of Dion, Ruins of Despair, Ruins of Agony, Abandoned Camp, Forgotten Temple, Fellmere Lake, Langk Lizardmen Dwellings, Fellmere Harvesting Grounds, Windawood Manor;;
+13101;Treasure Box;24;treasure;construct;Execution Grounds, Fortress of Resistance, Mandragora Farm, Town of Dion, Floran Village, Dion Castle, Plains of Dion, Fortress of Resistance, Ruins of Despair, Ruins of Agony, Wasteland, The Ant Nest, Abandoned Camp, Orc Barracks, Gludio Castle, Red Rock Ridge, Langk Lizardmen Dwellings, Maille Lizardmen Barracks, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator, Arena;;
+13102;Treasure Box;27;treasure;construct;Execution Grounds, Fortress of Resistance, Mandragora Farm, Plains of Dion, Fortress of Resistance, Death Pass, Wasteland, The Ant Nest, Orc Barracks, Forgotten Temple, Red Rock Ridge, Maille Lizardmen Barracks, Ol Mahum Checkpoint, Ant Incubator, Misty Mountains, Arena;;
+13103;Treasure Box;30;treasure;construct;Execution Grounds, Mandragora Farm, Town of Dion, Floran Village, Floran Agricultural Area, Fortress of Resistance, Dragon Valley, Death Pass, Breka's Stronghold, Wasteland, The Ant Nest, Orc Barracks, Forgotten Temple, Red Rock Ridge, Maille Lizardmen Barracks, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator, Misty Mountains;;
+13104;Treasure Box;33;treasure;construct;Execution Grounds, Floran Village, Arena, Breka's Stronghold, Gorgon Flower Garden, Wasteland, The Ant Nest, Forgotten Temple, Red Rock Ridge, Windawood Manor, Ol Mahum Checkpoint, Ant Incubator;;
+13105;Treasure Box;36;treasure;construct;Death Pass, Giran Castle, Gorgon Flower Garden, Wasteland, The Ant Nest, Plains of the Lizardmen, Field of Whispers, Garden of Eva, Heine, Alligator Beach;;
+13106;Treasure Box;39;treasure;construct;Hardin's Academy, Dragon Valley, Death Pass, Plains of the Lizardmen, Misty Mountains, Field of Whispers, Garden of Eva, Heine, Alligator Beach;;
+13107;Treasure Box;42;treasure;construct;Cruma Tower, Fortress of Resistance, Sea of Spores, Oren Castle, The Enchanted Valley, The Forest of Mirrors, Hunters Village, Hunters Valley, Garden of Eva, Alligator Island;;
+13108;Treasure Box;45;treasure;construct;Cruma Tower, Fortress of Resistance, Dragon Valley, Devil's Isle, Breka's Stronghold, Sea of Spores, Bandit Stronghold, Oren Castle, Skyshadow Meadow, The Enchanted Valley, The Forest of Mirrors, Anghel Waterfall, Hunters Village, Aden Castle, Hunters Valley, Plains of Glory, Garden of Eva, Alligator Island;;
+13109;Treasure Box;48;treasure;construct;Hardin's Academy, Dragon Valley, Devil's Isle, Bandit Stronghold, Skyshadow Meadow, The Enchanted Valley, The Forest of Mirrors, Anghel Waterfall, Aden Castle, Plains of Glory, Garden of Eva;;
+13110;Treasure Box;51;treasure;construct;Dragon Valley, Devil's Isle, Bandit Stronghold, Skyshadow Meadow, Outlaw Forest, The Forbidden Gateway, The Enchanted Valley, The Cemetery, The Forest of Mirrors, Anghel Waterfall, Silent Valley;;
+13111;Treasure Box;54;treasure;construct;Hardin's Academy, Antharas' Lair, Devil's Isle, Gorgon Flower Garden, Bandit Stronghold, Outlaw Forest, The Forbidden Gateway, The Enchanted Valley, The Cemetery, The Forest of Mirrors, Anghel Waterfall, Silent Valley;;
+13112;Treasure Box;57;treasure;construct;Hardin's Academy, Antharas' Lair, The Giant's Cave, Forsaken Plains, Silent Valley, Fields of Massacre;;
+13113;Treasure Box;60;treasure;construct;Hardin's Academy, Antharas' Lair, Tower of Insolence, Blazing Swamp, Devastated Castle, The Giant's Cave, Silent Valley, Fields of Massacre, Valley of Saints;;
+13114;Treasure Box;63;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Devastated Castle, The Giant's Cave, Silent Valley, Fields of Massacre, Valley of Saints, Cursed Village;;
+13115;Treasure Box;66;treasure;construct;Antharas' Lair, Tower of Insolence, Western Border Outpost, Valley of Saints, Cursed Village;;
+13116;Treasure Box;69;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Anghel Waterfall, Western Border Outpost, Cursed Village;;
+13117;Treasure Box;72;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Anghel Waterfall, Cursed Village;;
+13118;Treasure Box;75;treasure;construct;Antharas' Lair, Tower of Insolence, Blazing Swamp, Aden Castle, Western Border Outpost;;
+13119;Treasure Box;78;treasure;construct;Garden of Beasts, Ketra Orc Village, Imperial Tomb, Varka Silenos Barracks;;
+13120;Treasure Box;81;treasure;construct;Garden of Beasts, Ketra Orc Village, Imperial Tomb, Pilgrim's Temple, Varka Silenos Barracks, Varka Silenos Village;;
+13121;Treasure Box;84;treasure;construct;Garden of Beasts, Ketra Orc Outpost, Ketra Orc Village, Imperial Tomb, Varka Silenos Barracks, Varka Silenos Village;;
+13122;Fenril Hound Kerinne;81;boss;animal;Hall of Flames;Lobo lunar;Movimento/00/13122.png
+13125;Fenril Hound Freki;82;boss;animal;Hall of Flames;Lobo lunar;Movimento/00/13125.png
+13128;Fenril Hound Uruz;83;boss;animal;Hall of Flames;Lobo lunar;Movimento/00/13128.png
+13129;Fenril Hound Kinaz;84;boss;animal;Hall of Flames;Lobo lunar;Movimento/00/13129.png
+13132;Wings of Flame, Ixion;85;boss;dragon;Hall of Flames;Orbe de lava;Movimento/17/13132.png
+13187;Ghost Chamberlain of Elmoreden;70;warrior;human;Pilgrim's Temple;Espectro;Movimento/03/13187.png
+13188;Ghost Chamberlain of Elmoreden;70;warrior;human;Wall of Argos;Espectro;Movimento/03/13188.png
+13189;Conquerors' Sepulcher Manager;70;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13189.png
+13190;Emperors' Sepulcher Manager;70;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13190.png
+13191;Great Sages' Sepulcher Manager;70;warrior;construct;The Last Imperial Tomb;Colosso de âmbar;Movimento/04/13191.png
+13192;Judges' Sepulcher Manager;70;warrior;construct;Four Sepulchers;Colosso de âmbar;Movimento/04/13192.png
+13213;Otherworldly Invader Food;33;treasure;construct;The Pa'agrio Temple;;
+13214;Otherworldly Invader Food;35;treasure;construct;The Pa'agrio Temple;;
+13215;Dimension Invader Food;43;treasure;construct;The Pa'agrio Temple;;
+13216;Dimension Invader Food;45;treasure;construct;The Pa'agrio Temple;;
+13217;Purgatory Invader Food;53;treasure;construct;The Pa'agrio Temple;;
+13218;Purgatory Invader Food;55;treasure;construct;The Pa'agrio Temple;;
+13219;Forbidden Path Invader Food;63;treasure;construct;The Pa'agrio Temple;;
+13220;Forbidden Path Invader Food;65;treasure;construct;The Pa'agrio Temple;;
+13221;Dark Omen Invader Food;73;treasure;construct;The Pa'agrio Temple;;
+13222;Dark Omen Invader Food;75;treasure;construct;The Pa'agrio Temple;;
+13223;Messenger Invader Food;83;treasure;construct;The Pa'agrio Temple;;
+13224;Messenger Invader Food;85;treasure;construct;The Pa'agrio Temple;;
+27110;Shylassys;36;warrior;beast;Undine Waterfall;Javali;Movimento/13/27110.png
