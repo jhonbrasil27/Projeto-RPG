@@ -2,11 +2,11 @@ const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=ur
 const atlasURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(atlas.split(',')[1]),v=>v.charCodeAt(0))],{type:'image/png'}));document.documentElement.style.setProperty('--atlas','url('+atlasURL+')');
 const bg=image(atlas),heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
-const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','♜','◉'],labels=['ATQ','adena','crítico'];
-let tab=5,signature='',audio=false;
+const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','👕','💍','📿','🛡','🏹','📖','🪖','👢','🧤','🧥','🎗'];
+let tab=0,signature='',audio=false;
 function notice(str){$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
 try{
- const data=JSON.parse(localStorage.getItem(keys));if(data)s=data;
+ const data=JSON.parse(localStorage.getItem(keys));if(data){s=data;migrateGear()}
  else{
  const old=JSON.parse(localStorage.getItem('idle1'));
  if(old){for(const k of ['hero','lv','x','g','w','book','k','a','paused','auto'])s[k]=old[k];s.wins=s.a;if(old.pet>=0)s.party=[old.pet];notice('Progresso do protótipo recuperado.')}
@@ -17,7 +17,7 @@ function commit(){save();render()}
 function party(i){if(s.book[i]<3)return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
 function card(it,bag=false){
  let {j,q,v,uid}=it;
- return '<div class=item style="color:'+tones[q]+'"><div class=art>'+symbols[j]+'</div><span>'+slots[j]+' • '+quality[q]+'<div class=mini>+'+v+(j?'% ':' ')+effects[j]+(bag?' ('+(v-value(j)>=0?'+':'')+(v-value(j))+')':'')+'</div></span>'+(bag?'<button onclick="equip('+uid+');commit()">Usar</button><button onclick="sell('+uid+');commit()">◈ '+v*2+'</button>':'')+'</div>'
+ return '<div class=item style="color:'+tones[q]+'"><div class=art>'+symbols[j]+'</div><span>'+slots[j]+' • '+quality[q]+'<div class=mini>+'+v+([0,7,8,11].includes(j)?' ':'% ')+effects[j]+(bag?' ('+(v-value(j)>=0?'+':'')+(v-value(j))+')':'')+'</div></span>'+(bag?'<button onclick="equip('+uid+');commit()">Usar</button><button onclick="sell('+uid+');commit()">◈ '+v*2+'</button>':'')+'</div>'
 }
 function render(){
  $('gold').textContent='◈ '+num(s.g)+' adena';
@@ -27,7 +27,7 @@ function render(){
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
  $('boss').disabled=s.wins!==8&&(!!s.boss||s.a<s.wins||s.k[s.a]<req());$('boss').className='cta';
- $('boss').textContent=s.wins===8?'✦ Renascer · +35% ATQ':s.boss?'♛ '+bosses[s.a]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
+ $('boss').textContent=s.wins===8?(eligible()?'✦ Renascer · '+num(fee()):'Faltam '+num(fee()-s.g)+' adena'):s.boss?'♛ '+bosses[s.a]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><canvas class=hero width=70 height=65 id=portrait></canvas><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=stats></div><button id=forge></button>';
@@ -48,20 +48,21 @@ function render(){
  $('danger').textContent=s.rest?'Derrota • retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
  $('actions').textContent=loadout().map(i=>spells[i]+(active(i)?' ✦':' '+Math.max(0,(h.next?.[i]||0)-s.turn)).toString()).join(' · ')
  if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
- const hash=[tab,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,tab===3?s.g:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  $('map').innerHTML=areas.map(([n],i)=>'<button '+(s.boss||i>s.wins?'disabled':'')+' class="'+(i===s.a?'on':'')+'" onclick="travel('+i+');s.auto=false;commit()"><i style="background-image:var(--atlas);background-position:'+(i%2?83:17)+'% '+iPos(i)+'%"></i><span>'+n.replace('Talking Island, Eastern Territory','Talking Island East')+'</span>'+(i<s.wins?'✓':i===s.a?'◆':i>s.wins?'⌑':'›')+'</button>').join('');
  $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
- if(!tab)panel.innerHTML='<p><label><input type=checkbox '+(s.smart?'checked':'')+' onchange="s.smart=this.checked;commit()"> Equipar automaticamente peças melhores ao coletar</label></p><div class=slots>'+s.gear.map((g,j)=>g?card(g):'<div class=item><div class=art>'+symbols[j]+'</div><span>'+slots[j]+'<div class=mini>'+nameOf(s.a*3+j)+'</div></span></div>').join('')+'</div>';
+ if(!tab)panel.innerHTML='<p><label><input type=checkbox '+(s.smart?'checked':'')+' onchange="s.smart=this.checked;commit()"> Equipar automaticamente peças melhores ao coletar</label></p><div class="slots kit">'+s.gear.map((g,j)=>g?card(g):'<div class=item><div class=art>'+symbols[j]+'</div><span>'+slots[j]+'<div class=mini>'+effects[j]+' · '+nameOf(s.a*3+j%3)+'</div></span></div>').join('')+'</div>';
  if(tab===1)panel.innerHTML='<p>Use ou venda por adena. Os parênteses mostram a diferença para a peça atual. Limite de 24 itens.</p>'+s.bag.slice().reverse().map(o=>card(o,true)).join('');
- if(tab===2)panel.innerHTML='<p>Recrute com três abates. Cada aliado fica mais forte com a caça.</p><div class=slots>'+s.book.map((n,i)=>'<button class="item '+(s.party.includes(i)?'on':'')+'" onclick="party('+i+')" '+(n<3?'disabled':'')+'><canvas width=64 height=64 data-m="'+i+'"></canvas><span>'+nameOf(i)+'<div class=mini>'+(n<3?n+'/3':(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+labels[i%3])+'</div></span></button>').join('')+'</div>';
+ if(tab===2)panel.innerHTML='<p>Recrute com três abates. Cada aliado fica mais forte com a caça.</p><div class=slots>'+s.book.map((n,i)=>'<button class="item '+(s.party.includes(i)?'on':'')+'" onclick="party('+i+')" '+(n<3?'disabled':'')+'><canvas width=64 height=64 data-m="'+i+'"></canvas><span>'+nameOf(i)+'<div class=mini>'+(n<3?n+'/3':(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+effects[i%3])+'</div></span></button>').join('')+'</div>';
  if(tab===3){
-  const ready=s.wins===8
+  const ready=eligible()
   panel.innerHTML=`<div class=row><h3>Ciclo ${s.cycle+1}</h3><b>${s.wins}/8 guardiões</b></div>
   ${bar(s.wins,8)}
-  <p>${ready?'Orryx foi derrotado. Você pode renascer agora.':'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os oito para renascer.'}</p>
+  <p>${s.wins===8?(ready?'Você pode renascer agora.':'Orryx derrotado. Faltam '+num(fee()-s.g)+' adena.'):'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os oito para renascer.'}</p>
+  <div class=row><b>◈ ${num(s.g)} / ${num(fee())} adena</b><span>Próximo custo • ${num(fee()+1250)}</span></div>${bar(s.g,fee())}
   <div class=row><b>Ataque base +${35*s.cycle}% → +${35*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
  if(tab===5)panel.innerHTML=tree()
@@ -74,15 +75,16 @@ function render(){
 function iPos(i){return Math.floor(i/2)*100/3}
 $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
 function openRebirth(){
- if(s.wins!==8||$('rebirth').open)return
+ if(!eligible()){tab=3;render();return}if($('rebirth').open)return
  $('rebTitle').textContent='Renascer no ciclo '+(s.cycle+2)+'?'
  $('rebBonus').textContent='Ataque base permanente  +'+35*s.cycle+'% → +'+35*(s.cycle+1)+'%'
+ $('rebBonus').textContent+=' • Custo de '+num(fee())+' adena'
  $('rebirth').showModal()
 }
 $('boss').onclick=()=>{if(s.wins===8)return openRebirth();challenge();commit()}
 $('cancelRebirth').onclick=()=>$('rebirth').close()
 $('acceptRebirth').onclick=()=>{
- if(!$('rebirth').open||s.wins!==8)return
+ if(!$('rebirth').open||!eligible())return
  $('rebirth').close()
  ascend();tab=3;commit()
  notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+35*s.cycle+'% de ataque base')

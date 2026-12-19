@@ -15,3 +15,9 @@ A cada 24 turnos começa uma emboscada de nove turnos. Kiting escolhe uma de oit
 Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distribuir em quatro passivas de cinco graus. Cada ramo libera duas ativas nos graus 1 e 3. Até duas podem estar equipadas, com recarga de 12 turnos. A redistribuição devolve a essência investida. Talentos sobrevivem ao renascimento.
 
 Execute `node teste_hunt.cjs` para enumerar e simular as 2.044 combinações completas, testar morte, retorno e persistência dos talentos ao renascer.
+
+## Equipamento e renascimento
+
+Em cada região, cada um dos três monstros pode deixar quatro tipos de peças. A aba Equipar mostra a origem dos espaços vazios. As três posições antigas são preservadas, com Armadura passando a se chamar Roupa.
+
+Após os oito guardiões, o custo para entrar no próximo ciclo é de 2.500 adena mais 1.250 por renascimento anterior. O saldo excedente acompanha o herói. Execute `node teste_itens.cjs` e `python teste_renascer.py` (Playwright com Chromium) para conferir a progressão.

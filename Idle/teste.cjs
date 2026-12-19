@@ -13,7 +13,7 @@ for(let i=0;i<10000;i++){
  assert(s.g>=0&&s.bag.length<=24&&s.a<=s.wins)
  }
  counts[s.wins]++
- if(s.wins===8){times.push(s.turn*.9);ascend();assert.equal(s.cycle,1)}
+ if(s.wins===8){times.push(s.turn*.9);const available=eligible();ascend();assert.equal(s.cycle,Number(available))}
 }
 console.log(counts,times.length,times.sort((a,b)=>a-b)[Math.floor(times.length/2)])
 s=fresh();assert.equal(catchup(s.t+36000000),32000)
@@ -22,6 +22,6 @@ s.paused=true;assert.equal(catchup(s.t+90000),0)
 eval(require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
 s=fresh();guild().jobs=[0,0,2];catchup(s.t+81000)
 assert.deepEqual(guild().stock,[5,0,3])
-upgrade(0);s.wins=8;ascend()
+upgrade(0);s.wins=8;s.g=fee();ascend()
 assert.equal(guild().rank[0],1)
 `)
