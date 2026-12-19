@@ -19,3 +19,9 @@ console.log(counts,times.length,times.sort((a,b)=>a-b)[Math.floor(times.length/2
 s=fresh();assert.equal(catchup(s.t+36000000),32000)
 s.paused=true;assert.equal(catchup(s.t+90000),0)
 `)
+eval(require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
+s=fresh();guild().jobs=[0,0,2];catchup(s.t+81000)
+assert.deepEqual(guild().stock,[5,0,3])
+upgrade(0);s.wins=8;ascend()
+assert.equal(guild().rank[0],1)
+`)

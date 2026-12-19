@@ -31,15 +31,15 @@ function travel(n){if(n<0||n>=8||n>s.wins||s.boss||n===s.a)return;s.a=n;s.left=0
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle}=s;s={...fresh(),book,party,hero,cycle:cycle+1};log('Renascimento • +35% ao ataque base')}
+function ascend(){if(s.wins!==8)return;const {book,party,hero,cycle,guild:legacy}=s;s={...fresh(),guild:legacy,book,party,hero,cycle:cycle+1};log('Renascimento • +35% ao ataque base')}
 function tick(){
- s.turn++;s.charge=Math.min(60,s.charge+1);
+ produce();s.turn++;s.charge=Math.min(60,s.charge+1+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();
  s.damage=atk()*(s.crit?2:1)*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
- s.left=(s.left||hp())-s.damage;
+ if(s.boss)s.damage=Math.round(s.damage*(1+guild().rank[0]*.08));s.left=(s.left||hp())-s.damage;
  if(s.left<=0){
- const g=Math.ceil((5+3*s.a)*(1+(bonus(1)+value(1))/100)*(s.boss?10:1)),xp=(8+s.a*6)*(s.boss?10:1);
+ const g=Math.ceil((5+3*s.a)*(1+guild().rank[1]*.1)*(1+(bonus(1)+value(1))/100)*(s.boss?10:1)),xp=(8+s.a*6)*(s.boss?10:1);
  s.g+=g;s.x+=xp;
  log(nameNow()+'  ·  +'+g+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;log('Nível '+s.lv+' alcançado')}
@@ -62,4 +62,22 @@ function catchup(now){
  const elapsed=Math.floor((now-s.t)/900);if(elapsed<=0)return 0;
  s.t+=elapsed*900;if(s.paused)return 0;
  const n=Math.min(elapsed,32000);for(let i=0;i<n;i++)tick();return n;
+}
+
+function guild(){
+ return s.guild??={jobs:[0,1,2],stock:[0,0,0],rank:[0,0,0],time:[0,0,0]}
+}
+function produce(){
+ const g=guild()
+ for(let i=0;i<3;i++){
+ const j=g.jobs[i]
+ g.time[j]+=i===j?3:2
+ if(g.time[j]>=90){g.time[j]-=90;g.stock[j]++}
+ }
+}
+function upgrade(j){
+ const g=guild(),n=g.rank[j]+1
+ if(n>10||g.stock[j]<n)return
+ g.stock[j]-=n;g.rank[j]=n
+ log(['Ruptura','Colheita','Ímpeto'][j]+' • nível '+n)
 }
