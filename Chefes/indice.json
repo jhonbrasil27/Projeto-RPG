@@ -1,0 +1,50 @@
+{
+  "Varkor": {
+    "ataque": "Sopro da Caldeira",
+    "quadros": 24,
+    "fps": 12,
+    "largura": 192,
+    "altura": 192,
+    "colunas": 6,
+    "impacto": [
+      10,
+      19
+    ],
+    "arquivos": {
+      "espera": "Varkor/espera.png",
+      "especial": "Varkor/especial.png"
+    }
+  },
+  "Náuria": {
+    "ataque": "Maré de Espinhos",
+    "quadros": 24,
+    "fps": 12,
+    "largura": 192,
+    "altura": 192,
+    "colunas": 6,
+    "impacto": [
+      10,
+      19
+    ],
+    "arquivos": {
+      "espera": "Náuria/espera.png",
+      "especial": "Náuria/especial.png"
+    }
+  },
+  "Orryx": {
+    "ataque": "Eclipse Radial",
+    "quadros": 24,
+    "fps": 12,
+    "largura": 192,
+    "altura": 192,
+    "colunas": 6,
+    "impacto": [
+      10,
+      19
+    ],
+    "arquivos": {
+      "espera": "Orryx/espera.png",
+      "especial": "Orryx/especial.png"
+    }
+  }
+}

@@ -20,3 +20,7 @@ A corrida usa 14 quadros por segundo. Para manter o apoio dos pés na escala ori
 [Monstros e movimentos](Monstros/) · [Áreas da C4](Monstros/Mapas.md)
 
 ![Famílias de monstros](Monstros/Bestiario.gif)
+
+## Chefes originais
+
+[Prévia, ataques e arquivos editáveis](Chefes/)
