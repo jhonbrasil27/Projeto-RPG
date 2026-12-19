@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const areas=Array.from({length:8},()=>['Zona',[['A'],['B'],['C']]])
+const areas=Array.from({length:16},()=>['Zona',[['A'],['B'],['C']]])
 eval(require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
 let total=0
 for(let n=0;n<1296;n++){
@@ -20,5 +20,5 @@ console.log('12 pontos e duas ativas',total);assert(total>1000)
 s=fresh();s.life=1;training().kite=false;field().m[0].x=390;field().m[0].y=225;tick();assert.equal(s.rest,12)
 for(let i=0;i<12;i++)tick()
 assert.equal(s.life,maxLife())
-s.wins=8;s.g=fee();training().xp=10;train(0);slot(0);ascend();assert.deepEqual(loadout(),[0])
+s.wins=16;s.g=fee();training().xp=10;train(0);slot(0);ascend();assert.deepEqual(loadout(),[0])
 `)

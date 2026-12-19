@@ -1,23 +1,29 @@
-# Eclipse Idle
+# Eclipse Idle • Império
 
-Abra Idle.html no navegador. O progresso fica salvo localmente por endereço e navegador. O limite de progresso offline é de oito horas.
+Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha agora exige 16 guardiões.
 
-Para editar o jogo, altere motor.js (regras), interface.js (controles e animação), tema.css ou modelo.html e execute `python montar.py` nesta pasta. O gerador usa os recursos das pastas vizinhas no repositório.
+## Classes e escolhas
 
-## Simulação
+Paladino usa espada, peitoral e escudo. Arqueira usa arco, gibão e aljava. Feiticeira usa cajado, túnica e grimório. Cada classe guarda dez peças, talentos, essência e runas próprios. Nível, forja, mochila e coleção são compartilhados. Itens antigos sem classe passam à classe ativa, exceto os três acessórios exclusivos, que vão para a respectiva classe.
 
-Execute `node teste.cjs`. São 10 mil partidas determinísticas, com as três classes alternadas e equipamento automático ligado. A cada 30 golpes, 75% dos personagens resgatam um contrato disponível, gastam o saldo possível na forja e recrutam o primeiro aliado quando disponível. Os demais apenas caçam. Cada partida dura até 27 minutos simulados ou até vencer o último guardião. O relatório mostra a distribuição de 0 a 8 vitórias, o total de conclusões e a mediana em segundos dos que terminaram, arredondada para o próximo bloco de 30 golpes. O teste mede progressão local, sem conexões simultâneas.
+Em Equipar, ative a troca automática por peças melhores. Na Mochila, escolha o limite de raridade da venda ao coletar. Reservas com estrela e lendários ficam protegidos. Com 48 reservas, o sistema guarda a melhor melhoria pendente por posição e classe até uma vaga ser liberada. Outros itens podem ser perdidos. A forja automática só gasta saldo acima da reserva para o renascimento. Em Aliados, escolha Manual, Dano e crítico, Adena ou Equilibrada. Saves antigos podem iniciar com as automações desligadas.
 
-## Caça e talentos
+Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distribuir em quatro passivas de cinco graus. Cada ramo libera duas ativas nos graus 1 e 3. Equipe duas e ajuste a recarga com runas de 9, 12 ou 15 turnos. Selecione uma técnica de classe entre duas opções. O recurso da classe dispara a técnica ao atingir 100.
 
-A cada 24 turnos começa uma emboscada de nove turnos. Kiting escolhe uma de oito direções a partir da distância dos inimigos e dos limites do terreno. A morte interrompe a caça por 12 turnos de 900 ms. O chefe precisa ser desafiado novamente.
+## Campanha
 
-Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distribuir em quatro passivas de cinco graus. Cada ramo libera duas ativas nos graus 1 e 3. Até duas podem estar equipadas, com recarga de 12 turnos. A redistribuição devolve a essência investida. Talentos sobrevivem ao renascimento.
+Oito regiões da Costa e oito do Império, com três espécies por região. Kiting prioriza distância e evita bordas. As emboscadas duram nove turnos a cada 24. O retorno após a morte leva 12 turnos de 900 ms. Com avanço automático, três mortes na mesma área causam recuo por 20 abates, dobrando em repetições até 500. Dois recuos sem forja e sem automação da forja ativam acampamento. O herói caça em área anterior até a reativação do avanço.
 
-Execute `node teste_hunt.cjs` para enumerar e simular as 2.044 combinações completas, testar morte, retorno e persistência dos talentos ao renascer.
+O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O renascimento custa 2.500 adena mais 1.250 por ciclo completo. O saldo excedente passa ao ciclo seguinte. Cada renascimento soma 5% de ataque base, 23% de PV inimigo, 8% de dano inimigo e dois abates por região. As porcentagens são aditivas sobre a base. Todos os equipamentos e estoques de itens reiniciam. Talentos, coleção e expedições ficam.
 
-## Equipamento e renascimento
+## Desenvolvimento e testes
 
-Em cada região, cada um dos três monstros pode deixar quatro tipos de peças. A aba Equipar mostra a origem dos espaços vazios. As três posições antigas são preservadas, com Armadura passando a se chamar Roupa.
+Edite motor.js, interface.js, tema.css ou modelo.html e execute `python montar.py` nesta pasta. O gerador usa recursos das pastas vizinhas. Os comandos de navegador usam Playwright e Chromium em /usr/bin/chromium.
 
-Após os oito guardiões, o custo para entrar no próximo ciclo é de 2.500 adena mais 1.250 por renascimento anterior. O saldo excedente acompanha o herói. Execute `node teste_itens.cjs` e `python teste_renascer.py` (Playwright com Chromium) para conferir a progressão.
+- `node teste_hunt.cjs` enumera 2.044 combinações de pontos e pares de ativas sem contar técnicas ou runas, além de testar morte e retorno.
+- `node teste_itens.cjs` testa migração, compatibilidade de equipamento, vendas, aliados e custos por 20 ciclos.
+- `python teste_renascer.py` testa o diálogo incorporado e a persistência. `python teste_web.py` testa a interface e gera imagens com estado de demonstração.
+- `node teste.cjs 10000` simula a abertura por 27 minutos. abertura.txt registra a rodada intermediária anterior ao acampamento. Os índices de 0 a 16 contam guardiões vencidos. Três quartos usam forja e contratos a cada 30 turnos. Nenhum perfil desse teste distribui talentos.
+- `node bots.cjs 10 4800 > final.csv` e `node bots.cjs 10 10000 > longo.csv` medem os perfis em até 72 e 150 minutos. antes.csv é a primeira rodada com 16 mapas. `python relatorio.py` compila as tabelas para Relatorio.html. Os comentários editoriais no relatório são da rodada entregue e devem ser revisados se mudar os dados.
+
+São testes locais determinísticos. Não medem satisfação humana ou conexões simultâneas.

@@ -34,3 +34,20 @@
 .kit .art{background:#202e48;border-radius:7px;padding:5px;font-size:20px}
 .kit .mini{font-size:12px}
 @media(min-width:1250px){.kit{grid-template-columns:repeat(3,1fr)}}
+#summary,#advice,#meter,.sectionTop{font-size:13px;line-height:1.55;color:#bfcee6}
+#advice{margin-top:10px;padding:8px 10px;border-left:2px solid #efb565;background:#10182b}
+#meter{margin-top:8px}#energy .bar{height:4px;margin:3px 0 6px}
+#track .bar{height:5px}#chapters,.schools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+#chapters button{font-size:12px;padding:7px 3px}
+.schools button{text-align:left;padding:12px;line-height:1.45}
+.schools button span{display:block;font-size:12px;color:#c7d5e9;margin-top:6px}
+.loot{display:block;flex:none;height:42px;width:42px;border-radius:7px;background-image:var(--gear);background-size:400% 400%;image-rendering:pixelated}
+.piece{border-color:color-mix(in srgb,currentColor 32%,#11192b)}
+.empty{background:#131c2c;color:#96a7c5}.empty i{opacity:.54;filter:saturate(.55)}
+#panel:has(.schools){max-height:none}.sectionTop{flex-wrap:wrap;margin-bottom:8px}
+#panel h2{font:600 17px dm;color:#ffd187}
+#panel select{font-size:12px;max-width:100%}
+#actions{margin-bottom:5px}
+#guide{overflow:auto;color:#e4ecff}
+@media(max-width:700px){.piece{flex-wrap:wrap}.piece span{min-width:110px}.kit{grid-template-columns:1fr 1fr}.kit .item{flex-direction:column;text-align:center}.kit .item span{min-width:0}.schools button{padding:7px}.schools b{font-size:12px}#meter,#advice{font-size:11px}}
+.smith{display:block;margin:12px 0 4px}.piece span{min-width:0}.kit .empty .mini{word-break:normal}.kit .item{overflow-wrap:anywhere}
