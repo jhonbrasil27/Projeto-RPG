@@ -65,7 +65,11 @@ const Art=(()=>{
   }else{
    c.beginPath();c.arc(0,0,h.r,0,TAU);c.fill();c.stroke();
    if(ready){
-    if(boss){
+    if(boss&&stage===2){
+     const v=(1-h.life/h.lasting);
+     circle(0,0,h.r*(.22+v*.78),'#fff4fc',2);
+     for(let i=0;i<8;i++)spark(Math.cos(i*pi/4)*v*h.r,Math.sin(i*pi/4)*v*h.r,'#fff2ff',3);
+    }else if(boss){
      const rise=Math.sin(pi*h.life/(h.lasting+1));
      for(let k=-1;k<=1;k++){
       c.fillStyle=color;c.beginPath();c.moveTo(k*16-9,4);c.lineTo(k*16,-rise*(k?31:52));c.lineTo(k*16+8,6);c.fill();c.stroke()
@@ -134,6 +138,10 @@ const Art=(()=>{
    const key=(e.casting?'especial':'espera')+s.stage;
    const frame=e.casting?Math.floor((60-e.casting)*.4):Math.floor(s.time*.4)%24;
    glow(x,y-23,78,Eclipse.stages[s.stage].color+'40');
+   // Keep a subtle link between the caster and the point of origin.
+   if(e.casting) {
+    circle(x,y-6,37+Math.sin(e.casting*.2)*4,Eclipse.stages[s.stage].color+'8c',1.4);
+   }
    sprite(key,192,frame,0,x-69,y-96,.72,6)
   }else{
    let frame=e.casting?2:Math.floor(s.time/3+e.id)%8;
@@ -152,6 +160,10 @@ const Art=(()=>{
   const row=s.phase==='lost'?12:swing?action:walking||p.dashTime?4+p.face:0;
   const frame=row===12?7:row>=9?Math.floor((row===10?12-swing:8-swing)*8/(row===10?12:8)):row?Math.floor(pose)%8:Math.floor(s.tick/6)%8;
   if(p.inv)circle(x,y-13,24+2*Math.sin(s.tick*.43),color,1.4);
+  if(p.dashTime){
+   c.globalAlpha=.32;
+   sprite('hero'+s.hero,80,frame,row,x-40-14*p.dx,y-61-14*p.dy);
+  }
   c.globalAlpha=p.inv&&s.tick%4===0?.7:1;
   sprite('hero'+s.hero,80,frame,row,x-40,y-61);
   c.globalAlpha=1;

@@ -1,4 +1,9 @@
 # Projeto RPG
+ 
+**[Eclipse • Os Três Selos — jogo e controles](Jogo/)** · [Resultados dos testes](Jogo/testes/RELATORIO.md)
+
+![Eclipse](Jogo/Capa.png)
+
 ![Seleção de personagens](Amostra.png)
 
 A coleção reúne 178 sprites originais de 48 × 48 pixels, em pose estática, inspirados nas [89 classes da C4](https://lineage2wiki.org/c4/class/).

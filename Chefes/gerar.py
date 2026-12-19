@@ -3,7 +3,7 @@ from math import sin,cos,pi
 from pathlib import Path
 import json,random
 D='#100d22';G='#faba52';B='#8d4530';W='#fffad3';C='#67fff3';P='#ec93ff';R='#ff531c'
-def sprite(k,t,attack):
+def sprite(k,t,attack,projectiles=True):
  im=Image.new('RGBA',(192,192));d=ImageDraw.Draw(im)
  a=2*pi*t/24;u=sin(a);b=cos(a);y=86+round(u*4)
  power=min(1,t/9,(23-t)/6) if attack else 0
@@ -63,7 +63,7 @@ def sprite(k,t,attack):
   gap=round(3+power*12);e(D,0,-6,13,gap)
   for x in range(-10,11,4):p(W,x-1,-6-gap/2,x+1,-6-gap/2,x,-2-gap/2)
   if power:e(F,0,-3,8*power);e(W,0,-3,5*power)
-  if fire:
+  if fire and projectiles:
    for c,f in [(R,1),(F,.72),(W,.38)]:
     for j in range(37,0,-1):
      x=j*.3*sin(j*.27+a*4);z=j*2-4;r=(4+j*.36)*(1+.2*sin(j+t*5))
@@ -96,7 +96,7 @@ def sprite(k,t,attack):
    for i in range(13):e(G,31+sin(a)*i*.3,-18+i*3,1)
    jewel(31+u*4,24,3,C)
   p(D,-11,-12,0,-18,11,-12,0,-7);e(C,0,-12,2+power*6,4);e(W,0,-12,1,4)
-  if fire:
+  if fire and projectiles:
    for v in [-1,1]:
     for j in range(6):
      x=12+j*13;h=round(max(0,1-abs(t-12-j)*.3)*60)
@@ -124,7 +124,7 @@ def sprite(k,t,attack):
   for j in range(8):
    h=j*pi/4-a;x=75*cos(h);z=69*sin(h);jewel(x,z,5,P);star(x-2,z-4,3,W)
   if power:e(P,0,0,15*power);e(W,0,0,10*power)
-  if fire:
+  if fire and projectiles:
    for j in range(6):
     h=j*pi/3+a
     for c,w in [('#9a38e3',8),(P,5),(W,2)]:l(c,w,0,0,78*cos(h),78*sin(h))

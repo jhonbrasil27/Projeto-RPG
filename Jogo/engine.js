@@ -2,14 +2,14 @@
 (function (root) {
 'use strict';
 const heroes = [
- {name:'Paladino',hp:185,range:63,damage:25,interval:14,skill:'Égide solar',spell:'Atinge inimigos próximos e protege por 1,5 s.',color:'#ffca63',weapon:'Espada • corpo a corpo'},
- {name:'Arqueira',hp:122,range:218,damage:13,interval:10,skill:'Chuva de flechas',spell:'Uma salva contra todos os inimigos na arena.',color:'#61f3b0',weapon:'Arco • longa distância'},
- {name:'Feiticeira',hp:108,range:165,damage:25,interval:19,skill:'Fenda lunar',spell:'Congela os inimigos e causa dano em área.',color:'#d5a2ff',weapon:'Cajado • explosão em área'}
+ {name:'Paladino',hp:168,range:63,damage:25,interval:14,skill:'Égide solar',spell:'Atinge inimigos próximos e protege por 1,5 s.',color:'#ffca63',weapon:'Espada • corpo a corpo'},
+ {name:'Arqueira',hp:134,range:218,damage:14,interval:10,skill:'Chuva de flechas',spell:'Uma salva contra todos os inimigos na arena.',color:'#61f3b0',weapon:'Arco • longa distância'},
+ {name:'Feiticeira',hp:126,range:165,damage:27,interval:19,skill:'Fenda lunar',spell:'Congela os inimigos e causa dano em área.',color:'#d5a2ff',weapon:'Cajado • explosão em área'}
 ];
 const stages=[
- {name:'Santuário das Marés',boss:'Náuria',move:'Maré de Espinhos',color:'#68f3da',mobs:[5,1,0,9,8],story:'A maré engoliu o templo. Por trás da máscara de Náuria, a primeira luz ainda respira.',hint:'Atravesse a onda entre os círculos.'},
- {name:'Forja das Cinzas',boss:'Varkor',move:'Sopro da Caldeira',color:'#ffa85f',mobs:[12,13,2,4,17],story:'Varkor fez da forja o seu ninho. Uma segunda chama arde entre as escamas.',hint:'Saia da faixa antes que o fogo se espalhe.'},
- {name:'Observatório Astral',boss:'Orryx',move:'Eclipse Radial',color:'#e1a4ff',mobs:[6,18,3,7,14],story:'O último selo mantém o sol cativo. No alto do observatório, o olho de Orryx se abre.',hint:'Procure o espaço entre os raios.'}
+ {name:'Santuário das Marés',boss:'Náuria',move:'Maré de Espinhos',color:'#68f3da',mobs:[5,1,0,9,8],story:'A maré engoliu o templo. Por trás da máscara de Náuria, a primeira luz ainda respira.',hint:'Saia da linha de gêiseres. As ondas alternam entre fileiras e colunas.'},
+ {name:'Forja das Cinzas',boss:'Varkor',move:'Sopro da Caldeira',color:'#ffa85f',mobs:[12,13,2,4,17],story:'Varkor fez da forja o seu ninho. Uma segunda chama arde entre as escamas.',hint:'Desvie do sopro e escape da chuva de brasas pela diagonal.'},
+ {name:'Observatório Astral',boss:'Orryx',move:'Eclipse Radial',color:'#e1a4ff',mobs:[6,18,3,7,14],story:'O último selo mantém o sol cativo. No alto do observatório, o olho de Orryx se abre.',hint:'Saia do pulso e fique entre os raios. Na segunda descarga os ângulos mudam.'}
 ];
 const relics=[
  {id:'power',name:'Lâmina do alvorecer',desc:'+22% de dano base nos ataques e especiais.'},
@@ -81,7 +81,7 @@ function buy(s,id){
  return false;
 }
 function choose(s,index){
- if(s.phase!=='choice'||!s.choices[index])return false;
+ if(s.phase!=='choice'||!Number.isInteger(index)||!s.choices[index])return false;
  const p=s.p,id=s.choices[index].id;s.bag.push(id);
  switch(id){
  case 'power':p.damage+=.22;break;
@@ -107,16 +107,35 @@ function inside(h,x,y,pad=0){
  return dx*dx+dy*dy<=(h.r+pad)*(h.r+pad);
 }
 function warn(s,e,x,y,r,delay,life,damage,angle=null,len=0){
+ if(s.difficulty){delay=Math.max(10,delay-4);life+=2}
  const h={x,y,r,delay,life,damage,total:delay,lasting:life,source:e.id,shape:angle===null?'circle':'line',
   ux:angle===null?0:Math.cos(angle),uy:angle===null?0:Math.sin(angle),len};
- s.hazards.push(h);
+ if(Math.abs(x-320)<=275+r&&Math.abs(y-193)<=116+r)s.hazards.push(h);
 }
 function cast(s,e){
  const p=s.p,direction=Math.atan2(p.y-e.y,p.x-e.x);
  const enraged=e.hp<e.maxHp*.5;
- const damage=31+6*s.stage;
+ const damage=[28,35,45][s.stage];
  e.casting=60;e.cd=(enraged?73:93)-s.difficulty*7;
  event(s,'warn',e.x,e.y,s.stage);
+ // Alternating patterns punish camping without locking down the whole arena.
+ if(e.cycle%2===1&&s.stage===0){
+  const x=clamp(p.x,65,575);
+  for(let i=-2;i<=2;i++){
+   const y=clamp(p.y,102,283)+i*55;
+   if(y>=60 && y<=322)warn(s,e,x,y,42,22+Math.abs(i)*5,15,damage);
+  }
+  if(enraged||s.difficulty)for(let v of [-1,1])warn(s,e,x+v*104,p.y,46,41,14,damage);
+  e.cycle++;return;
+ }
+ if(e.cycle%2===1&&s.stage===1){
+  for(let j=0;j<8;j++){
+   const h=direction+j*Math.PI/4;
+   warn(s,e,p.x+112*Math.cos(h),p.y+90*Math.sin(h),s.difficulty?40:34,38,15,damage)
+  }
+  warn(s,e,p.x,p.y,51,24,19,damage);
+  e.cycle++;return;
+ }
  if(s.stage===0){
   const x=clamp(p.x,80,560),y=clamp(p.y,95,290);
   for(let j=-4;j<=4;j++){
@@ -125,14 +144,23 @@ function cast(s,e){
   }
   if(enraged)warn(s,e,x,clamp(y+(p.y<193?92:-92),82,304),48,39,12,damage);
  }else if(s.stage===1){
-  warn(s,e,e.x,e.y,32,26,24,damage,direction,650);
-  for(let v of [-1,1])warn(s,e,e.x,e.y,13,34,15,damage,direction+v*(enraged?.49:.33),410);
-  if(enraged)warn(s,e,p.x,p.y,47,23,16,damage);
+  warn(s,e,e.x,e.y,29,29,19,damage,direction,650);
+  for(let v of [-1,1])warn(s,e,e.x,e.y,12,37,13,damage,direction+v*(enraged?.49:.33),410);
+  if(enraged)warn(s,e,p.x,p.y,39,27,12,damage);
  }else{
   for(let i=0;i<6;i++){
-   warn(s,e,e.x,e.y,12,26,11,damage,direction+i*Math.PI/3,650);
-   if(enraged)warn(s,e,e.x,e.y,9,48,9,damage,direction+(i+.5)*Math.PI/3,650);
+   warn(s,e,e.x,e.y,15,26,14,damage,direction+i*Math.PI/3,650);
+   if(enraged||s.difficulty)warn(s,e,e.x,e.y,13,48,12,damage,direction+(i+.5)*Math.PI/3,650);
   }
+  if(e.cycle%2===1){
+   // An eclipse ring closes around the player. Stay in the first gap or dash out.
+   for(let i=0;i<6;i++){
+    const ang=i*Math.PI/3+direction;
+    warn(s,e,p.x+95*Math.cos(ang),p.y+95*Math.sin(ang),32,41,12,damage);
+   }
+  }
+  // A separate pulse at the last position breaks fixed orbits in the finale.
+  warn(s,e,p.x,p.y,51,21,15,damage);
  }
  e.cycle++;
 }
@@ -173,7 +201,7 @@ function moveEnemies(s){
  for(let i=0;i<enemies.length;i++){
   let e=enemies[i];
   if(e.flash)e.flash--;
-  if(e.freeze){e.freeze--;continue}
+  if(e.freeze){e.freeze--;if(e.casting)e.casting--;continue}
   const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;
   if(e.cd)e.cd--;
   if(e.casting)e.casting--;
@@ -181,7 +209,7 @@ function moveEnemies(s){
    if(!e.raised&&e.hp<e.maxHp*.5){
     e.raised=true;event(s,'summon',e.x,e.y);
     for(const sign of [-1,1]){
-     const hp=58+s.stage*25;
+     const hp=Math.round((58+s.stage*25)*(1+s.difficulty*.45));
      enemies.push({id:++s.counter,x:320+sign*184,y:108,r:12,speed:1.62,mob:stages[s.stage].mobs[sign>0?0:2],
       boss:false,heavy:false,ranged:false,face:1,hp,maxHp:hp,casting:0,cycle:0,flash:0,freeze:0,cd:24});
     }
@@ -189,7 +217,7 @@ function moveEnemies(s){
    if(!e.cd)cast(s,e);
    else if(!e.casting&&d>80){
     const speed=.8+s.stage*.24;
-    e.x+=dx/d*speed;e.y+=dy/d*speed;
+    e.x+=dx/d*speed;e.y=clamp(e.y+dy/d*speed,124,270);
    }
    continue;
   }

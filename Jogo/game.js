@@ -48,7 +48,28 @@ let held=new Set(),pending={},joy=null,mouseDown=false,stick=null,timer,frame=0,
 const auto={on:read('auto')??touch};
 if(touch)stage.classList.add('touch');
 const classIcon=['sword','bow','staff'];
-const dirtySave=()=>saved?.s&&['play','choice','lost'].includes(saved.s.phase);
+function validState(g){
+ if(!g || !['play','choice','lost'].includes(g.phase) ||
+   ![g.stage,g.wave,g.hero].every(i=>Number.isInteger(i)&&i>=0&&i<3) ||
+   ![0,1].includes(g.difficulty))return false;
+ const ref=E.create(g.hero,1);
+ const numeric=(obj,example)=>obj && Object.entries(example).every(([k,v])=>typeof v!=='number'||Number.isFinite(obj[k]));
+ if(!numeric(g,ref)||!numeric(g.p,ref.p)||!numeric(g.stats,ref.stats)||g.p.maxHp<=0||
+   g.p.hp<0||g.p.hp>g.p.maxHp||![1,2,3,4].includes(g.p.face))return false;
+ if(!['events','bag','enemies','hazards','drops','choices'].every(k=>Array.isArray(g[k])))return false;
+ if(!g.bag.every(id=>E.relics.some(r=>r.id===id)))return false;
+ if(g.phase==='choice'&&g.choices.length!==3)return false;
+ g.choices=g.choices.map(item=>E.relics.find(r=>r.id===item?.id));
+ if(g.choices.some(item=>!item))return false;
+ if(!g.enemies.every(m=>numeric(m,ref.enemies[0])&&(m.boss||stages[g.stage].mobs.includes(m.mob))))return false;
+ return [...g.drops,...g.hazards].every(m=>m&&Number.isFinite(m.x)&&Number.isFinite(m.y));
+}
+let invalidSave=false;
+if(saved&&(!validState(saved.s)||!validState(saved.checkpoint)||saved.checkpoint.phase!=='play')){
+ invalidSave=true;saved=null;
+}
+if(!Number.isSafeInteger(record.wins)||!Number.isFinite(record.fast))record={wins:0,fast:0};
+const dirtySave=()=>Boolean(saved?.s);
 const format=t=>Math.floor(t/1800)+':'+String(Math.floor(t/30)%60).padStart(2,'0');
 function save(){
  if(!s||s.phase==='won')return;
@@ -109,7 +130,7 @@ function power(id,icon,key,text,color){
 function play(){
  show('play');Sound.scene(s.stage);Sound.boss(s.wave===2);
  const h=heroes[s.hero];
- hud.innerHTML='<div class="bar"><div class="status"><canvas id="face" width="40" height="40"></canvas><div><div class="row" style="justify-content:space-between"><b>'+h.name+' · '+s.level+'</b><span id="hp"></span></div><div class="life"><i id="hpbar"></i></div></div></div><div class="objective" id="obj"></div><div class="coins">'+coin+'<span id="gold"></span></div></div><div id="stick"><i id="knob"></i></div><div id="powers">'+power('attack',classIcon[s.hero],'Espaço','Atacar',h.color)+power('skill','bolt','Q','Especial','#dda5ff')+power('dash','dash','Shift','Esquiva','#8aeaff')+power('heal','potion','E','Poção','#ff8891')+'</div>';
+ hud.innerHTML='<div class="bar"><div class="status"><canvas id="face" width="40" height="40"></canvas><div><div class="row" style="justify-content:space-between"><b>'+h.name+' · Nv. '+s.level+'</b><span id="hp"></span></div><div class="life"><i id="hpbar"></i></div></div></div><div class="objective" id="obj"></div><div class="coins">'+coin+'<span id="gold"></span></div></div><div id="stick"><i id="knob"></i></div><div id="powers">'+power('attack',classIcon[s.hero],'Espaço','Atacar',h.color)+power('skill','bolt','Q','Especial','#dda5ff')+power('dash','dash','Shift','Esquiva','#8aeaff')+power('heal','potion','E','Poção','#ff8891')+'</div>';
  const f=$('face');let tmp=document.createElement('canvas');tmp.width=tmp.height=60;Art.preview(tmp,'hero'+s.hero,0);
  f.getContext('2d').drawImage(tmp,10,4,40,40,0,0,40,40);
  updateHud()
@@ -147,7 +168,7 @@ function end(){
 }
 function resume(){
  s=saved.s;checkpoint=saved.checkpoint;chosen=s.hero;mode=s.difficulty;Art.clear();Sound.scene(s.stage);
- if(s.phase==='lost')end();else if(s.phase==='choice')choice();else if(!s.time)enter();else play()
+ if(s.phase==='lost')end();else if(s.phase==='choice')choice();else if(!s.time)enter();else pause()
 }
 function act(id){
  Sound.start();Sound.play('ui');
@@ -226,7 +247,10 @@ function tick(){
  Art.events(s,moving);
  for(const ev of s.events){
   if(ev.type==='summon')flash('O guardião chamou reforços!');
-  if(ev.type==='warn'&&s.time<65)flash(stages[s.stage].move);
+  if(ev.type==='warn'){
+   const second=s.enemies.some(m=>m.boss&&m.cycle%2===0);
+   flash(second?['Corrente abissal','Chuva de brasas','Coroa do vazio'][s.stage]:stages[s.stage].move);
+  }
  }
  if(input.skill&&!s.p.skillCd)flash('Aproxime-se para usar o especial');
  if(input.heal&&!s.events.some(e=>e.type==='heal'))flash(s.p.potions?'Vida cheia':'Sem poções');
@@ -245,7 +269,7 @@ function loop(ms){
  requestAnimationFrame(loop);
 }
 Sound.mute(muted);
-Promise.all([Art.load(),document.fonts.ready]).then(()=>{$('boot').remove();home();requestAnimationFrame(loop)}).catch(err=>{
+Promise.all([Art.load(),document.fonts.ready]).then(()=>{home();$('boot').remove();if(invalidSave)flash('Salvamento incompatível. Inicie outra jornada.');requestAnimationFrame(loop)}).catch(err=>{
  $('boot').textContent='Não foi possível carregar as artes. Use o arquivo completo de Eclipse.';console.error(err)
 });
 })();

@@ -107,3 +107,19 @@ kbd{font:600 1.16cqw Pixel;background:#2d3451;box-shadow:0 .19cqw #050c1d;color:
 .heroIntro .row{justify-content:flex-start}
 @media(orientation:portrait){.rotate{display:block;font-size:14px;position:absolute;bottom:9vh;padding:0 1em;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(pointer:coarse){
+ .power,.status b,.status span,.objective,.coins{font-size:1.53cqw}
+ .tool{width:4.75cqw;height:4.75cqw}
+ .coins{margin-right:16cqw}
+ .tool svg{width:2.4cqw;height:2.4cqw}
+ .btn{min-height:5.6cqw;font-size:1.98cqw}
+ .actions{width:27cqw}
+ .small,p.small,.card .small,.shop button,.tabs button,.ghost{font-size:1.5cqw}
+ .card{width:25.4cqw}
+ .card h2{font-size:2.2cqw}
+ p,.guides{font-size:1.64cqw}
+ .status .life{width:21cqw}
+ .status span{font-size:1.32cqw}
+ .touch #powers{right:1%}
+ .touch .power{width:10.8cqw}
+}
