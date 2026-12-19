@@ -10,3 +10,7 @@
 .agent small{color:#99e6cb;letter-spacing:0;text-transform:none}
 .agent .bar{margin:6px auto;width:85%}
 @media(max-width:600px){.squad{gap:3px}.agent small,.agent button,.agent select{font-size:10px}.land{height:76px}#panel:has(.squad){max-height:none}}
+#victim{top:8px;right:8px;width:auto;min-width:24%;max-width:48%;font:600 clamp(11px,1vw,15px) dm}
+.scene:fullscreen{background:#070b12;display:grid;place-items:center}
+.scene:fullscreen canvas{max-height:100vh;object-fit:contain}
+#expand{position:absolute;left:9px;top:9px;background:#091125cc;color:white;padding:6px 10px}

@@ -7,7 +7,7 @@
 <div class="center">
 <section class="arena">
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
-<div class="scene"><canvas id="fight" width="768" height="256"></canvas><div id="victim"></div></div>
+<div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
 <div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="track"></div>
 <div class="row"><button id="boost"></button><button id="boss"></button></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
