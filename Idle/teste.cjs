@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict')
+const areas=Array.from({length:8},()=>['Zona',[['A'],['B'],['C']]])
+eval(require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
+const times=[],counts=Array(9).fill(0)
+for(let i=0;i<10000;i++){
+ s=fresh();s.seed=i;s.hero=i%3;s.smart=true
+ for(let j=0;j<60&&s.wins<8;j++){
+ catchup(s.t+27000)
+ if(i%4){
+ claim();while(s.g>=cost())forge()
+ if(!s.party.length&&s.book[0]>=3)s.party=[0]
+ }
+ assert(s.g>=0&&s.bag.length<=24&&s.a<=s.wins)
+ }
+ counts[s.wins]++
+ if(s.wins===8){times.push(s.turn*.9);ascend();assert.equal(s.cycle,1)}
+}
+console.log(counts,times.length,times.sort((a,b)=>a-b)[Math.floor(times.length/2)])
+s=fresh();assert.equal(catchup(s.t+36000000),32000)
+s.paused=true;assert.equal(catchup(s.t+90000),0)
+`)

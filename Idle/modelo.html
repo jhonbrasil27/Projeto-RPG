@@ -1,80 +1,21 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle</title>
-<style>
-@font-face{font-family:d;src:url(FONT1)}@font-face{font-family:p;src:url(FONT2)}
-*{box-sizing:border-box}body{margin:0;background:#0c111b;color:#f4eee3;font:15px d}main{width:min(1200px,95%);margin:auto}header,aside,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0}h1,h2{font:700 27px p;margin:0}h1,b{color:#ffd37b}h2{font-size:20px}small{color:#a9b7cb;font-size:13px}button{color:#f5eddc;font:600 14px d;border:1px solid #354259;background:#202b40;border-radius:7px;padding:10px;cursor:pointer}button:hover,button.on{border-color:#eabe72;color:#ffd176}button:disabled{opacity:.55;cursor:default}.gold{background:#ffc365;color:#291d19}.gold:hover{color:#000;background:#ffdb98}section,article{background:#151e2e;padding:18px;border:1px solid #2a374c;border-radius:12px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}summary{cursor:pointer}progress{width:100%;height:10px;accent-color:#6be0b9}canvas{width:100%;display:block;border-radius:9px;image-rendering:pixelated;margin:14px 0}aside{padding:4px 0 14px}nav{justify-content:start;flex-wrap:wrap;margin-bottom:12px}.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}.list button{text-align:left;line-height:1.7}.muted{color:#8be4c2}#log{line-height:1.9;margin:10px 0;color:#abbad2}#notice{color:#ffdc96}#notice:not(:empty){padding:12px;background:#392e24;margin-bottom:14px}select{font:inherit;color:white;background:#172235;border:1px solid #465471;border-radius:5px;padding:6px}article{margin-bottom:14px}#life{accent-color:#f87171}@media(max-width:720px){section{grid-template-columns:1fr 1fr;padding:10px;gap:9px}section div:last-child{grid-column:span 2}h1{font-size:19px}body,small,button{font-size:12px}article{padding:10px}aside{flex-wrap:wrap}h2{font-size:16px}nav{gap:4px}button{padding:8px}.list{grid-template-columns:1fr 1fr}}
-</style>
-<main><header><h1>✦ ECLIPSE <small>IDLE</small></h1><b id=money></b><button id=toggle></button></header><div id=notice></div>
-<section><div><select id=hero><option>Paladino</option><option>Arqueira</option><option>Feiticeira</option></select> <b id=level></b><progress id=xp></progress><small id=stats></small></div>
-<div><h2 id=enemy></h2><progress id=life></progress><small id=hp></small></div>
-<div><h2 id=zone></h2><progress id=quest></progress><small id=target></small></div></section>
-<canvas id=field width=800 height=280></canvas>
-<aside><span class=muted id=state></span><small id=bonus></small><label><input type=checkbox id=auto> Avançar de área</label></aside>
-<article><nav id=tabs></nav><div id=body></div></article>
-<article><h2>Diário de caça</h2><div id=log></div><small>Salvamento neste navegador · Até 8 horas de progresso por ausência · A troca de classe mantém os níveis do grupo.</small></article></main>
-<script>
-const [areas,chars,scenes]=ASSETS,$=id=>document.getElementById(id),key='idle1';
-const img=url=>{let i=new Image();i.src=url;return i},actors=chars.map(img),bg=scenes.map(img),mobs=areas.flatMap(a=>a[1].map(m=>img(m[1])));
-let s={hero:0,t:Date.now(),a:0,k:Array(8).fill(0),lv:1,x:0,g:0,w:0,book:Array(24).fill(0),pet:-1,left:0,turn:0,paused:false,auto:true,log:[]},tab=0;
-try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
-const id=()=>s.a*3+s.k[s.a]%3,monster=()=>areas[s.a][1][id()%3][0],max=()=>Math.round((36+id()%3*10)*2.15**s.a),need=()=>50*s.lv,cost=()=>Math.ceil(25*1.42**s.w),pet=()=>s.pet<0?0:10+Math.floor(Math.sqrt(s.book[s.pet]))*3;
-function hit(){return Math.ceil((7+2*s.lv)*1.22**s.w*(1+pet()/100)*([1.15,1,0.94][s.hero]))}
-function log(txt){s.log.unshift(txt);s.log.length=Math.min(4,s.log.length)}
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('notice').textContent='Salvamento indisponível neste navegador.'}}
-function tick(){
- let dmg=hit();s.turn++;if(s.turn%[5,3,4][s.hero]===0)dmg*=[2,2,3][s.hero];
- s.left=(s.left||max())-dmg;
- if(s.left<=0){
- let i=id(),gold=4+3*s.a+i%3,exp=8+4*s.a;
- s.book[i]++;s.k[s.a]++;s.g+=gold;s.x+=exp;
- log(monsterName(i)+' · +'+gold+' adena · +'+exp+' XP'+(s.book[i]===3?' · Companheiro disponível!':''));
- while(s.x>=need()){s.x-=need();s.lv++;log('Grupo alcançou o nível '+s.lv)}
- if(s.k[s.a]===12)log(s.a===7?'Todas as regiões dominadas!':'Região liberada · '+areas[s.a+1][0]);
- if(s.auto&&s.k[s.a]>=12&&s.a<7)s.a++;
- s.left=max();return true
- }return false
-}
-function monsterName(i){return areas[Math.floor(i/3)][1][i%3][0]}
-function update(){
- let n=Math.floor((Date.now()-s.t)/900);if(n<1)return;
- s.t+=n*900;if(s.paused)return;
- const gold=s.g;let count=0;
- for(let i=0;i<Math.min(n,32000);i++)count+=Number(tick());
- if(n>30)$('notice').textContent='Enquanto você estava fora · '+count+' abates · +'+(s.g-gold)+' adena';
- save();render()
-}
-function bar(name,x,max){$(name).max=max;$(name).value=x}
-function text(name,t){$(name).textContent=t}
-function render(){
- $('hero').value=['Paladino','Arqueira','Feiticeira'][s.hero];$('auto').checked=s.auto;
- text('level','Nv. '+s.lv);text('money','◈ '+s.g+' adena');text('toggle',s.paused?'▶ Retomar':'Ⅱ Pausar');
- text('stats',s.x+' / '+need()+' XP  ·  '+hit()+' ATQ');bar('xp',s.x,need());
- text('enemy',monster());bar('life',s.left||max(),max());text('hp',(s.left||max())+' / '+max()+' PV');
- text('zone',areas[s.a][0]);bar('quest',s.k[s.a],12);text('target',s.k[s.a]>=12?'Área dominada · '+s.k[s.a]+' abates':s.k[s.a]+' / 12 abates para dominar');
- text('state',s.paused?'Ⅱ Caça pausada':'● Caça automática');text('bonus',['Golpe duplo a cada 5 ataques','Flecha dupla a cada 3 ataques','Explosão tripla a cada 4 ataques'][s.hero]);
- $('log').innerHTML=s.log.join('<br>')||'A caça já começou. Derrote três inimigos da mesma espécie para recrutá-la.';
- $('tabs').innerHTML=['Regiões','Forja +'+s.w,'Companheiros · '+s.book.filter(n=>n>=3).length+'/24'].map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('');
- $('body').innerHTML=tab===0?'<div class=list>'+areas.map(([n,m],i)=>'<button '+(i&&s.k[i-1]<12?'disabled':'')+' class="'+(s.a===i?'on':'')+'" onclick="travel('+i+')">'+(i+1)+' · '+n+'<br><small>'+(i&&s.k[i-1]<12?'Bloqueada':s.k[i]+' abates')+'</small></button>').join('')+'</div>':tab===1?'<div class=line><span>Arma do grupo +'+s.w+'<br><small>+22% de ataque por melhoria</small></span><button class=gold onclick="forge()" '+(s.g<cost()?'disabled':'')+'>Melhorar · '+cost()+' adena</button></div>':'<p>Recrute com 3 abates. Escolha um aliado para aumentar o ataque. O bônus cresce com a caça.</p><div class=list>'+s.book.map((n,i)=>'<button '+(n<3?'disabled':'')+' class="'+(s.pet===i?'on':'')+'" onclick="s.pet='+i+';commit()">'+monsterName(i)+'<br><small>'+(n<3?n+'/3':(s.pet===i?'Equipado · ':'')+'+'+(10+Math.floor(Math.sqrt(n))*3)+'% ATQ')+'</small></button>').join('')+'</div>';
-}
-function commit(){save();render()}
-function travel(i){if(s.a!==i){s.a=i;s.left=0;s.auto=false;commit()}}
-function forge(){if(s.g>=cost()){s.g-=cost();s.w++;commit()}}
-$('hero').onchange=e=>{s.hero=e.target.selectedIndex;commit()};
-$('toggle').onclick=()=>{update();s.paused=!s.paused;s.t=Date.now();commit()};
-$('auto').onchange=e=>{s.auto=e.target.checked;commit()};
-const c=$('field').getContext('2d');c.imageSmoothingEnabled=false;
-function draw(){
- update();let t=s.paused?0:(Date.now()-s.t)/900;
- const scene=bg[[0,0,1,2,1,2,2,3][s.a]];
- if(scene.naturalWidth)c.drawImage(scene,0,0,800,280);
- function unit(im,x,w,size,frame,row){
- if(!im.naturalWidth)return;
- c.fillStyle='#11172266';c.beginPath();c.ellipse(x,207,w*.18,9,0,0,7);c.fill();
- c.drawImage(im,frame*size,row*size,size,size,x-w/2,208-w*.79,w,w)}
- unit(actors[s.hero],215+Math.sin(Math.PI*t)*39,184,80,Math.floor(8*t),s.paused?0:s.hero===2?10:9);
- unit(mobs[id()],568+Math.sin(Math.PI*t)*10,175,64,Math.floor(8*t),1);
- if(s.pet>=0)unit(mobs[s.pet],120,92,64,Math.floor(t*8),2);
- if(!s.paused){c.fillStyle='#fff6bd';c.beginPath();c.arc(270+290*Math.min(1,t*1.4),153,6,0,7);c.fill()}
- requestAnimationFrame(draw)
-}
-update();commit();draw();window.onpagehide=save;
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Expedições</title>
+<style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*/</style>
+<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
+<main><div id="notice" hidden></div>
+<div class="grid">
+<aside><section id="char"></section><section id="quest"></section></aside>
+<div class="center">
+<section class="arena">
+<div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
+<div class="scene"><canvas id="fight" width="768" height="256"></canvas><div id="victim"></div></div>
+<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div id="track"></div>
+<div class="row"><button id="boost"></button><button id="boss"></button></div></div></section>
+<section><nav id="tabs"></nav><div id="panel"></div></section>
+</div>
+<aside class="right"><section><h3>◇ &nbsp;Rota de caça</h3><div id="map"></div></section><section><h3>Diário de caça</h3><div id="log"></div></section></aside>
+</div></main><dialog id="guide"><h2>Guia de caça</h2><p>Seu herói luta sozinho. Faça contratos e melhore a arma com adena. Os três monstros da região deixam arma, armadura e anel, respectivamente. O primeiro item de cada espaço é equipado automaticamente. Com 24 itens na mochila, a próxima coleta vende uma peça de baixa pontuação.</p><p>Após três abates de uma espécie, ela pode acompanhar você. Escolha até dois aliados. Ative a Fúria para dobrar o dano por dez golpes.</p><p>Um guardião precisa cair em 15 golpes. Se falhar, a caça continua. No automático, você tenta novamente depois de seis abates. Derrote Orryx para renascer com sua coleção e um bônus permanente.</p><p>Progresso salvo neste navegador. Até 8 horas de caça por ausência, inclusive chefes se o avanço estiver ativo.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
+<script>const [areas,chars,atlas,giants]=ASSETS;
+/*musica*/
+/*motor*/
+/*interface*/
 </script></html>
