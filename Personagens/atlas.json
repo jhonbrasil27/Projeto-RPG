@@ -1,0 +1,1430 @@
+{
+  "largura": 48,
+  "altura": 48,
+  "sprites": [
+    {
+      "classe": "Fighter",
+      "raca": "Humanos",
+      "etapa": 0,
+      "arquivo": "Humanos/0 - Fighter/M.png",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "classe": "Fighter",
+      "raca": "Humanos",
+      "etapa": 0,
+      "arquivo": "Humanos/0 - Fighter/F.png",
+      "x": 48,
+      "y": 0
+    },
+    {
+      "classe": "Mage",
+      "raca": "Humanos",
+      "etapa": 0,
+      "arquivo": "Humanos/0 - Mage/M.png",
+      "x": 96,
+      "y": 0
+    },
+    {
+      "classe": "Mage",
+      "raca": "Humanos",
+      "etapa": 0,
+      "arquivo": "Humanos/0 - Mage/F.png",
+      "x": 144,
+      "y": 0
+    },
+    {
+      "classe": "Warrior",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Warrior/M.png",
+      "x": 192,
+      "y": 0
+    },
+    {
+      "classe": "Warrior",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Warrior/F.png",
+      "x": 240,
+      "y": 0
+    },
+    {
+      "classe": "Knight",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Knight/M.png",
+      "x": 288,
+      "y": 0
+    },
+    {
+      "classe": "Knight",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Knight/F.png",
+      "x": 336,
+      "y": 0
+    },
+    {
+      "classe": "Rogue",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Rogue/M.png",
+      "x": 384,
+      "y": 0
+    },
+    {
+      "classe": "Rogue",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Rogue/F.png",
+      "x": 432,
+      "y": 0
+    },
+    {
+      "classe": "Wizard",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Wizard/M.png",
+      "x": 0,
+      "y": 48
+    },
+    {
+      "classe": "Wizard",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Wizard/F.png",
+      "x": 48,
+      "y": 48
+    },
+    {
+      "classe": "Cleric",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Cleric/M.png",
+      "x": 96,
+      "y": 48
+    },
+    {
+      "classe": "Cleric",
+      "raca": "Humanos",
+      "etapa": 1,
+      "arquivo": "Humanos/1 - Cleric/F.png",
+      "x": 144,
+      "y": 48
+    },
+    {
+      "classe": "Warlord",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Warlord/M.png",
+      "x": 192,
+      "y": 48
+    },
+    {
+      "classe": "Warlord",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Warlord/F.png",
+      "x": 240,
+      "y": 48
+    },
+    {
+      "classe": "Dreadnought",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Dreadnought/M.png",
+      "x": 288,
+      "y": 48
+    },
+    {
+      "classe": "Dreadnought",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Dreadnought/F.png",
+      "x": 336,
+      "y": 48
+    },
+    {
+      "classe": "Gladiator",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Gladiator/M.png",
+      "x": 384,
+      "y": 48
+    },
+    {
+      "classe": "Gladiator",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Gladiator/F.png",
+      "x": 432,
+      "y": 48
+    },
+    {
+      "classe": "Duelist",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Duelist/M.png",
+      "x": 0,
+      "y": 96
+    },
+    {
+      "classe": "Duelist",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Duelist/F.png",
+      "x": 48,
+      "y": 96
+    },
+    {
+      "classe": "Paladin",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Paladin/M.png",
+      "x": 96,
+      "y": 96
+    },
+    {
+      "classe": "Paladin",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Paladin/F.png",
+      "x": 144,
+      "y": 96
+    },
+    {
+      "classe": "Phoenix Knight",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Phoenix Knight/M.png",
+      "x": 192,
+      "y": 96
+    },
+    {
+      "classe": "Phoenix Knight",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Phoenix Knight/F.png",
+      "x": 240,
+      "y": 96
+    },
+    {
+      "classe": "Dark Avenger",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Dark Avenger/M.png",
+      "x": 288,
+      "y": 96
+    },
+    {
+      "classe": "Dark Avenger",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Dark Avenger/F.png",
+      "x": 336,
+      "y": 96
+    },
+    {
+      "classe": "Hell Knight",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Hell Knight/M.png",
+      "x": 384,
+      "y": 96
+    },
+    {
+      "classe": "Hell Knight",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Hell Knight/F.png",
+      "x": 432,
+      "y": 96
+    },
+    {
+      "classe": "Hawkeye",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Hawkeye/M.png",
+      "x": 0,
+      "y": 144
+    },
+    {
+      "classe": "Hawkeye",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Hawkeye/F.png",
+      "x": 48,
+      "y": 144
+    },
+    {
+      "classe": "Sagittarius",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Sagittarius/M.png",
+      "x": 96,
+      "y": 144
+    },
+    {
+      "classe": "Sagittarius",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Sagittarius/F.png",
+      "x": 144,
+      "y": 144
+    },
+    {
+      "classe": "Treasure Hunter",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Treasure Hunter/M.png",
+      "x": 192,
+      "y": 144
+    },
+    {
+      "classe": "Treasure Hunter",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Treasure Hunter/F.png",
+      "x": 240,
+      "y": 144
+    },
+    {
+      "classe": "Adventurer",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Adventurer/M.png",
+      "x": 288,
+      "y": 144
+    },
+    {
+      "classe": "Adventurer",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Adventurer/F.png",
+      "x": 336,
+      "y": 144
+    },
+    {
+      "classe": "Sorcerer",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Sorcerer/M.png",
+      "x": 384,
+      "y": 144
+    },
+    {
+      "classe": "Sorcerer",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Sorcerer/F.png",
+      "x": 432,
+      "y": 144
+    },
+    {
+      "classe": "Archmage",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Archmage/M.png",
+      "x": 0,
+      "y": 192
+    },
+    {
+      "classe": "Archmage",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Archmage/F.png",
+      "x": 48,
+      "y": 192
+    },
+    {
+      "classe": "Necromancer",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Necromancer/M.png",
+      "x": 96,
+      "y": 192
+    },
+    {
+      "classe": "Necromancer",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Necromancer/F.png",
+      "x": 144,
+      "y": 192
+    },
+    {
+      "classe": "Soultaker",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Soultaker/M.png",
+      "x": 192,
+      "y": 192
+    },
+    {
+      "classe": "Soultaker",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Soultaker/F.png",
+      "x": 240,
+      "y": 192
+    },
+    {
+      "classe": "Warlock",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Warlock/M.png",
+      "x": 288,
+      "y": 192
+    },
+    {
+      "classe": "Warlock",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Warlock/F.png",
+      "x": 336,
+      "y": 192
+    },
+    {
+      "classe": "Arcana Lord",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Arcana Lord/M.png",
+      "x": 384,
+      "y": 192
+    },
+    {
+      "classe": "Arcana Lord",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Arcana Lord/F.png",
+      "x": 432,
+      "y": 192
+    },
+    {
+      "classe": "Bishop",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Bishop/M.png",
+      "x": 0,
+      "y": 240
+    },
+    {
+      "classe": "Bishop",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Bishop/F.png",
+      "x": 48,
+      "y": 240
+    },
+    {
+      "classe": "Cardinal",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Cardinal/M.png",
+      "x": 96,
+      "y": 240
+    },
+    {
+      "classe": "Cardinal",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Cardinal/F.png",
+      "x": 144,
+      "y": 240
+    },
+    {
+      "classe": "Prophet",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Prophet/M.png",
+      "x": 192,
+      "y": 240
+    },
+    {
+      "classe": "Prophet",
+      "raca": "Humanos",
+      "etapa": 2,
+      "arquivo": "Humanos/2 - Prophet/F.png",
+      "x": 240,
+      "y": 240
+    },
+    {
+      "classe": "Hierophant",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Hierophant/M.png",
+      "x": 288,
+      "y": 240
+    },
+    {
+      "classe": "Hierophant",
+      "raca": "Humanos",
+      "etapa": 3,
+      "arquivo": "Humanos/3 - Hierophant/F.png",
+      "x": 336,
+      "y": 240
+    },
+    {
+      "classe": "Elven Fighter",
+      "raca": "Elfos",
+      "etapa": 0,
+      "arquivo": "Elfos/0 - Elven Fighter/M.png",
+      "x": 384,
+      "y": 240
+    },
+    {
+      "classe": "Elven Fighter",
+      "raca": "Elfos",
+      "etapa": 0,
+      "arquivo": "Elfos/0 - Elven Fighter/F.png",
+      "x": 432,
+      "y": 240
+    },
+    {
+      "classe": "Elven Mage",
+      "raca": "Elfos",
+      "etapa": 0,
+      "arquivo": "Elfos/0 - Elven Mage/M.png",
+      "x": 0,
+      "y": 288
+    },
+    {
+      "classe": "Elven Mage",
+      "raca": "Elfos",
+      "etapa": 0,
+      "arquivo": "Elfos/0 - Elven Mage/F.png",
+      "x": 48,
+      "y": 288
+    },
+    {
+      "classe": "Elven Knight",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Knight/M.png",
+      "x": 96,
+      "y": 288
+    },
+    {
+      "classe": "Elven Knight",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Knight/F.png",
+      "x": 144,
+      "y": 288
+    },
+    {
+      "classe": "Elven Scout",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Scout/M.png",
+      "x": 192,
+      "y": 288
+    },
+    {
+      "classe": "Elven Scout",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Scout/F.png",
+      "x": 240,
+      "y": 288
+    },
+    {
+      "classe": "Elven Wizard",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Wizard/M.png",
+      "x": 288,
+      "y": 288
+    },
+    {
+      "classe": "Elven Wizard",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Elven Wizard/F.png",
+      "x": 336,
+      "y": 288
+    },
+    {
+      "classe": "Oracle",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Oracle/M.png",
+      "x": 384,
+      "y": 288
+    },
+    {
+      "classe": "Oracle",
+      "raca": "Elfos",
+      "etapa": 1,
+      "arquivo": "Elfos/1 - Oracle/F.png",
+      "x": 432,
+      "y": 288
+    },
+    {
+      "classe": "Temple Knight",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Temple Knight/M.png",
+      "x": 0,
+      "y": 336
+    },
+    {
+      "classe": "Temple Knight",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Temple Knight/F.png",
+      "x": 48,
+      "y": 336
+    },
+    {
+      "classe": "Eva's Templar",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Eva's Templar/M.png",
+      "x": 96,
+      "y": 336
+    },
+    {
+      "classe": "Eva's Templar",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Eva's Templar/F.png",
+      "x": 144,
+      "y": 336
+    },
+    {
+      "classe": "Swordsinger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Swordsinger/M.png",
+      "x": 192,
+      "y": 336
+    },
+    {
+      "classe": "Swordsinger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Swordsinger/F.png",
+      "x": 240,
+      "y": 336
+    },
+    {
+      "classe": "Sword Muse",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Sword Muse/M.png",
+      "x": 288,
+      "y": 336
+    },
+    {
+      "classe": "Sword Muse",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Sword Muse/F.png",
+      "x": 336,
+      "y": 336
+    },
+    {
+      "classe": "Silver Ranger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Silver Ranger/M.png",
+      "x": 384,
+      "y": 336
+    },
+    {
+      "classe": "Silver Ranger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Silver Ranger/F.png",
+      "x": 432,
+      "y": 336
+    },
+    {
+      "classe": "Moonlight Sentinel",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Moonlight Sentinel/M.png",
+      "x": 0,
+      "y": 384
+    },
+    {
+      "classe": "Moonlight Sentinel",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Moonlight Sentinel/F.png",
+      "x": 48,
+      "y": 384
+    },
+    {
+      "classe": "Plains Walker",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Plains Walker/M.png",
+      "x": 96,
+      "y": 384
+    },
+    {
+      "classe": "Plains Walker",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Plains Walker/F.png",
+      "x": 144,
+      "y": 384
+    },
+    {
+      "classe": "Wind Rider",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Wind Rider/M.png",
+      "x": 192,
+      "y": 384
+    },
+    {
+      "classe": "Wind Rider",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Wind Rider/F.png",
+      "x": 240,
+      "y": 384
+    },
+    {
+      "classe": "Spellsinger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Spellsinger/M.png",
+      "x": 288,
+      "y": 384
+    },
+    {
+      "classe": "Spellsinger",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Spellsinger/F.png",
+      "x": 336,
+      "y": 384
+    },
+    {
+      "classe": "Mystic Muse",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Mystic Muse/M.png",
+      "x": 384,
+      "y": 384
+    },
+    {
+      "classe": "Mystic Muse",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Mystic Muse/F.png",
+      "x": 432,
+      "y": 384
+    },
+    {
+      "classe": "Elemental Summoner",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Elemental Summoner/M.png",
+      "x": 0,
+      "y": 432
+    },
+    {
+      "classe": "Elemental Summoner",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Elemental Summoner/F.png",
+      "x": 48,
+      "y": 432
+    },
+    {
+      "classe": "Elemental Master",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Elemental Master/M.png",
+      "x": 96,
+      "y": 432
+    },
+    {
+      "classe": "Elemental Master",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Elemental Master/F.png",
+      "x": 144,
+      "y": 432
+    },
+    {
+      "classe": "Elder",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Elder/M.png",
+      "x": 192,
+      "y": 432
+    },
+    {
+      "classe": "Elder",
+      "raca": "Elfos",
+      "etapa": 2,
+      "arquivo": "Elfos/2 - Elder/F.png",
+      "x": 240,
+      "y": 432
+    },
+    {
+      "classe": "Eva's Saint",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Eva's Saint/M.png",
+      "x": 288,
+      "y": 432
+    },
+    {
+      "classe": "Eva's Saint",
+      "raca": "Elfos",
+      "etapa": 3,
+      "arquivo": "Elfos/3 - Eva's Saint/F.png",
+      "x": 336,
+      "y": 432
+    },
+    {
+      "classe": "Dark Fighter",
+      "raca": "Elfos Negros",
+      "etapa": 0,
+      "arquivo": "Elfos Negros/0 - Dark Fighter/M.png",
+      "x": 384,
+      "y": 432
+    },
+    {
+      "classe": "Dark Fighter",
+      "raca": "Elfos Negros",
+      "etapa": 0,
+      "arquivo": "Elfos Negros/0 - Dark Fighter/F.png",
+      "x": 432,
+      "y": 432
+    },
+    {
+      "classe": "Dark Mage",
+      "raca": "Elfos Negros",
+      "etapa": 0,
+      "arquivo": "Elfos Negros/0 - Dark Mage/M.png",
+      "x": 0,
+      "y": 480
+    },
+    {
+      "classe": "Dark Mage",
+      "raca": "Elfos Negros",
+      "etapa": 0,
+      "arquivo": "Elfos Negros/0 - Dark Mage/F.png",
+      "x": 48,
+      "y": 480
+    },
+    {
+      "classe": "Palus Knight",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Palus Knight/M.png",
+      "x": 96,
+      "y": 480
+    },
+    {
+      "classe": "Palus Knight",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Palus Knight/F.png",
+      "x": 144,
+      "y": 480
+    },
+    {
+      "classe": "Assassin",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Assassin/M.png",
+      "x": 192,
+      "y": 480
+    },
+    {
+      "classe": "Assassin",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Assassin/F.png",
+      "x": 240,
+      "y": 480
+    },
+    {
+      "classe": "Dark Wizard",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Dark Wizard/M.png",
+      "x": 288,
+      "y": 480
+    },
+    {
+      "classe": "Dark Wizard",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Dark Wizard/F.png",
+      "x": 336,
+      "y": 480
+    },
+    {
+      "classe": "Shillien Oracle",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Shillien Oracle/M.png",
+      "x": 384,
+      "y": 480
+    },
+    {
+      "classe": "Shillien Oracle",
+      "raca": "Elfos Negros",
+      "etapa": 1,
+      "arquivo": "Elfos Negros/1 - Shillien Oracle/F.png",
+      "x": 432,
+      "y": 480
+    },
+    {
+      "classe": "Shillien Knight",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Shillien Knight/M.png",
+      "x": 0,
+      "y": 528
+    },
+    {
+      "classe": "Shillien Knight",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Shillien Knight/F.png",
+      "x": 48,
+      "y": 528
+    },
+    {
+      "classe": "Shillien Templar",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Shillien Templar/M.png",
+      "x": 96,
+      "y": 528
+    },
+    {
+      "classe": "Shillien Templar",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Shillien Templar/F.png",
+      "x": 144,
+      "y": 528
+    },
+    {
+      "classe": "Bladedancer",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Bladedancer/M.png",
+      "x": 192,
+      "y": 528
+    },
+    {
+      "classe": "Bladedancer",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Bladedancer/F.png",
+      "x": 240,
+      "y": 528
+    },
+    {
+      "classe": "Spectral Dancer",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Spectral Dancer/M.png",
+      "x": 288,
+      "y": 528
+    },
+    {
+      "classe": "Spectral Dancer",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Spectral Dancer/F.png",
+      "x": 336,
+      "y": 528
+    },
+    {
+      "classe": "Phantom Ranger",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Phantom Ranger/M.png",
+      "x": 384,
+      "y": 528
+    },
+    {
+      "classe": "Phantom Ranger",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Phantom Ranger/F.png",
+      "x": 432,
+      "y": 528
+    },
+    {
+      "classe": "Ghost Sentinel",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Ghost Sentinel/M.png",
+      "x": 0,
+      "y": 576
+    },
+    {
+      "classe": "Ghost Sentinel",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Ghost Sentinel/F.png",
+      "x": 48,
+      "y": 576
+    },
+    {
+      "classe": "Abyss Walker",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Abyss Walker/M.png",
+      "x": 96,
+      "y": 576
+    },
+    {
+      "classe": "Abyss Walker",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Abyss Walker/F.png",
+      "x": 144,
+      "y": 576
+    },
+    {
+      "classe": "Ghost Hunter",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Ghost Hunter/M.png",
+      "x": 192,
+      "y": 576
+    },
+    {
+      "classe": "Ghost Hunter",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Ghost Hunter/F.png",
+      "x": 240,
+      "y": 576
+    },
+    {
+      "classe": "Spellhowler",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Spellhowler/M.png",
+      "x": 288,
+      "y": 576
+    },
+    {
+      "classe": "Spellhowler",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Spellhowler/F.png",
+      "x": 336,
+      "y": 576
+    },
+    {
+      "classe": "Storm Screamer",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Storm Screamer/M.png",
+      "x": 384,
+      "y": 576
+    },
+    {
+      "classe": "Storm Screamer",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Storm Screamer/F.png",
+      "x": 432,
+      "y": 576
+    },
+    {
+      "classe": "Phantom Summoner",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Phantom Summoner/M.png",
+      "x": 0,
+      "y": 624
+    },
+    {
+      "classe": "Phantom Summoner",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Phantom Summoner/F.png",
+      "x": 48,
+      "y": 624
+    },
+    {
+      "classe": "Spectral Master",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Spectral Master/M.png",
+      "x": 96,
+      "y": 624
+    },
+    {
+      "classe": "Spectral Master",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Spectral Master/F.png",
+      "x": 144,
+      "y": 624
+    },
+    {
+      "classe": "Shillien Elder",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Shillien Elder/M.png",
+      "x": 192,
+      "y": 624
+    },
+    {
+      "classe": "Shillien Elder",
+      "raca": "Elfos Negros",
+      "etapa": 2,
+      "arquivo": "Elfos Negros/2 - Shillien Elder/F.png",
+      "x": 240,
+      "y": 624
+    },
+    {
+      "classe": "Shillien Saint",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Shillien Saint/M.png",
+      "x": 288,
+      "y": 624
+    },
+    {
+      "classe": "Shillien Saint",
+      "raca": "Elfos Negros",
+      "etapa": 3,
+      "arquivo": "Elfos Negros/3 - Shillien Saint/F.png",
+      "x": 336,
+      "y": 624
+    },
+    {
+      "classe": "Orc Fighter",
+      "raca": "Orcs",
+      "etapa": 0,
+      "arquivo": "Orcs/0 - Orc Fighter/M.png",
+      "x": 384,
+      "y": 624
+    },
+    {
+      "classe": "Orc Fighter",
+      "raca": "Orcs",
+      "etapa": 0,
+      "arquivo": "Orcs/0 - Orc Fighter/F.png",
+      "x": 432,
+      "y": 624
+    },
+    {
+      "classe": "Orc Mage",
+      "raca": "Orcs",
+      "etapa": 0,
+      "arquivo": "Orcs/0 - Orc Mage/M.png",
+      "x": 0,
+      "y": 672
+    },
+    {
+      "classe": "Orc Mage",
+      "raca": "Orcs",
+      "etapa": 0,
+      "arquivo": "Orcs/0 - Orc Mage/F.png",
+      "x": 48,
+      "y": 672
+    },
+    {
+      "classe": "Orc Raider",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Raider/M.png",
+      "x": 96,
+      "y": 672
+    },
+    {
+      "classe": "Orc Raider",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Raider/F.png",
+      "x": 144,
+      "y": 672
+    },
+    {
+      "classe": "Orc Monk",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Monk/M.png",
+      "x": 192,
+      "y": 672
+    },
+    {
+      "classe": "Orc Monk",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Monk/F.png",
+      "x": 240,
+      "y": 672
+    },
+    {
+      "classe": "Orc Shaman",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Shaman/M.png",
+      "x": 288,
+      "y": 672
+    },
+    {
+      "classe": "Orc Shaman",
+      "raca": "Orcs",
+      "etapa": 1,
+      "arquivo": "Orcs/1 - Orc Shaman/F.png",
+      "x": 336,
+      "y": 672
+    },
+    {
+      "classe": "Destroyer",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Destroyer/M.png",
+      "x": 384,
+      "y": 672
+    },
+    {
+      "classe": "Destroyer",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Destroyer/F.png",
+      "x": 432,
+      "y": 672
+    },
+    {
+      "classe": "Titan",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Titan/M.png",
+      "x": 0,
+      "y": 720
+    },
+    {
+      "classe": "Titan",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Titan/F.png",
+      "x": 48,
+      "y": 720
+    },
+    {
+      "classe": "Tyrant",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Tyrant/M.png",
+      "x": 96,
+      "y": 720
+    },
+    {
+      "classe": "Tyrant",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Tyrant/F.png",
+      "x": 144,
+      "y": 720
+    },
+    {
+      "classe": "Grand Khavatari",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Grand Khavatari/M.png",
+      "x": 192,
+      "y": 720
+    },
+    {
+      "classe": "Grand Khavatari",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Grand Khavatari/F.png",
+      "x": 240,
+      "y": 720
+    },
+    {
+      "classe": "Overlord",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Overlord/M.png",
+      "x": 288,
+      "y": 720
+    },
+    {
+      "classe": "Overlord",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Overlord/F.png",
+      "x": 336,
+      "y": 720
+    },
+    {
+      "classe": "Dominator",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Dominator/M.png",
+      "x": 384,
+      "y": 720
+    },
+    {
+      "classe": "Dominator",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Dominator/F.png",
+      "x": 432,
+      "y": 720
+    },
+    {
+      "classe": "Warcryer",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Warcryer/M.png",
+      "x": 0,
+      "y": 768
+    },
+    {
+      "classe": "Warcryer",
+      "raca": "Orcs",
+      "etapa": 2,
+      "arquivo": "Orcs/2 - Warcryer/F.png",
+      "x": 48,
+      "y": 768
+    },
+    {
+      "classe": "Doomcryer",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Doomcryer/M.png",
+      "x": 96,
+      "y": 768
+    },
+    {
+      "classe": "Doomcryer",
+      "raca": "Orcs",
+      "etapa": 3,
+      "arquivo": "Orcs/3 - Doomcryer/F.png",
+      "x": 144,
+      "y": 768
+    },
+    {
+      "classe": "Dwarven Fighter",
+      "raca": "Anões",
+      "etapa": 0,
+      "arquivo": "Anões/0 - Dwarven Fighter/M.png",
+      "x": 192,
+      "y": 768
+    },
+    {
+      "classe": "Dwarven Fighter",
+      "raca": "Anões",
+      "etapa": 0,
+      "arquivo": "Anões/0 - Dwarven Fighter/F.png",
+      "x": 240,
+      "y": 768
+    },
+    {
+      "classe": "Scavenger",
+      "raca": "Anões",
+      "etapa": 1,
+      "arquivo": "Anões/1 - Scavenger/M.png",
+      "x": 288,
+      "y": 768
+    },
+    {
+      "classe": "Scavenger",
+      "raca": "Anões",
+      "etapa": 1,
+      "arquivo": "Anões/1 - Scavenger/F.png",
+      "x": 336,
+      "y": 768
+    },
+    {
+      "classe": "Artisan",
+      "raca": "Anões",
+      "etapa": 1,
+      "arquivo": "Anões/1 - Artisan/M.png",
+      "x": 384,
+      "y": 768
+    },
+    {
+      "classe": "Artisan",
+      "raca": "Anões",
+      "etapa": 1,
+      "arquivo": "Anões/1 - Artisan/F.png",
+      "x": 432,
+      "y": 768
+    },
+    {
+      "classe": "Bounty Hunter",
+      "raca": "Anões",
+      "etapa": 2,
+      "arquivo": "Anões/2 - Bounty Hunter/M.png",
+      "x": 0,
+      "y": 816
+    },
+    {
+      "classe": "Bounty Hunter",
+      "raca": "Anões",
+      "etapa": 2,
+      "arquivo": "Anões/2 - Bounty Hunter/F.png",
+      "x": 48,
+      "y": 816
+    },
+    {
+      "classe": "Fortune Seeker",
+      "raca": "Anões",
+      "etapa": 3,
+      "arquivo": "Anões/3 - Fortune Seeker/M.png",
+      "x": 96,
+      "y": 816
+    },
+    {
+      "classe": "Fortune Seeker",
+      "raca": "Anões",
+      "etapa": 3,
+      "arquivo": "Anões/3 - Fortune Seeker/F.png",
+      "x": 144,
+      "y": 816
+    },
+    {
+      "classe": "Warsmith",
+      "raca": "Anões",
+      "etapa": 2,
+      "arquivo": "Anões/2 - Warsmith/M.png",
+      "x": 192,
+      "y": 816
+    },
+    {
+      "classe": "Warsmith",
+      "raca": "Anões",
+      "etapa": 2,
+      "arquivo": "Anões/2 - Warsmith/F.png",
+      "x": 240,
+      "y": 816
+    },
+    {
+      "classe": "Maestro",
+      "raca": "Anões",
+      "etapa": 3,
+      "arquivo": "Anões/3 - Maestro/M.png",
+      "x": 288,
+      "y": 816
+    },
+    {
+      "classe": "Maestro",
+      "raca": "Anões",
+      "etapa": 3,
+      "arquivo": "Anões/3 - Maestro/F.png",
+      "x": 336,
+      "y": 816
+    }
+  ]
+}
