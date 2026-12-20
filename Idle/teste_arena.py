@@ -19,7 +19,7 @@ with sync_playwright() as w:
  p.click('#pause')
  p.wait_for_timeout(1800)
  p.screenshot(path=out/'CampoAmpliado.png')
- p.click('#groupOpen')
+ p.click('#groupOpen');p.click('#soloRaid')
  p.locator('#raidPick button').nth(1).click()
  p.click('#begin')
  p.wait_for_function('raid.round===3')
@@ -44,7 +44,7 @@ with sync_playwright() as w:
   print(width,r,flush=True)
   assert r[0]<=width and r[1]==1
   if width==390:
-   p.click('#groupOpen');p.locator('#raids').screenshot(path='../../party-m.png');p.click('#leave')
+   p.click('#groupOpen');p.click('#soloRaid');p.locator('#raids').screenshot(path='../../party-m.png');p.click('#leave')
    p.click('#statOpen');p.locator('#statsDialog').screenshot(path='../../status-m.png');p.keyboard.press('Escape')
  assert not errors,errors[:4]
  print('OK')

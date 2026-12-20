@@ -42,6 +42,9 @@ async function online(req,db,ms){
 export default {
  async fetch(req,env){
   const path=new URL(req.url).pathname
+  if(path==='/grupo'){
+   try{return await partyRequest(req,env.DB,Date.now())}catch{return reply({error:'Falha ao consultar a sala. Tente reconectar.'},503)}
+  }
   if(path==='/cofre'){
    try{return await vaultRequest(req,env.DB,Date.now())}catch{return reply({error:'Cofre indisponível. Atualize antes de repetir a ação.'},503)}
   }

@@ -1,9 +1,10 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Caminho Infinito</title>
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Vigília das Cinzas</title>
 <style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*/</style>
 <header id=ribbon>
  <button id=heroOpen onclick="togglePane('hero')" aria-label="Herói e forja"><span id=headshot></span><span class=badgeName><strong id=hName></strong><span id=hLevel></span><span id=hXP></span><b id=gold></b></span></button>
  <nav id=topTabs aria-label="Menu do jogo">
   <button id=huntOpen onclick="togglePane('hunt')">Caça</button>
+  <button id=flaskOpen onclick="togglePane('flask')">Poções</button>
   <button id=routeOpen onclick="togglePane('route')">Rotas</button>
   <button id=statOpen>Atributos</button>
   <button id=kitOpen onclick="bookPane(0)">Equipar</button>
@@ -26,8 +27,8 @@
   <button id=location onclick="togglePane('route')"><span id=region></span><b id=zone></b><span id=advanceLabel></span><span id=phaseBar></span></button>
   <div id=victim></div>
   <button id=expand aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶</button>
-  <div id=compass><canvas width=300 height=192 id=radar aria-label="Minimapa. Clique para marcar um destino."></canvas><button id=follow onclick="followRoad()"></button></div>
-  <div id=quickPlay><button id=pause></button><button id=boost></button><button id=challenge onclick="$('boss').click()" hidden></button></div>
+  <div id=zoomKeys><button onclick="alterZoom(1)" aria-label="Aproximar a câmera">+</button><button onclick="alterZoom(-1)" aria-label="Afastar a câmera">−</button></div><div id=compass><canvas width=300 height=192 id=radar aria-label="Minimapa. Clique para marcar um destino."></canvas><button id=follow onclick="followRoad()"></button></div>
+  <button id=smallFlasks onclick="togglePane('flask')" aria-label="Comprar e configurar poções"></button><div id=quickPlay><button id=pause></button><button id=boost></button><button id=challenge onclick="$('boss').click()" hidden></button></div>
   <button id=parry hidden></button>
   <div id=notice hidden role=status></div>
   <div id=campPanel hidden><b>Acampamento seguro</b> · Seus troféus estão guardados. Volte com a forja automática ligada e 75 turnos de proteção.<button id=returnCamp onclick="returnCamp();commit()"></button></div>
@@ -45,7 +46,9 @@
 <div class="row"><button id="boss"></button></div><div id="advice"></div>
 <div id=portal><span id=infoRift></span><button id=enterRift></button></div>
 </div></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
-   <div id=routePane hidden><section><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
+   <div id=flaskPane hidden><section><div class=row><h3>Boticário</h3><strong id=shopGold></strong></div><div id=flaskCards></div>
+ <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
+ <div id=routePane hidden><section><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
 <button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div></section></div>
    <div id=bookPane hidden><section><nav id="tabs"></nav><div id="panel"></div></section></div>
    <div id=morePane hidden><div id=fullMenu></div><div class="row"><button id=sound>Som desligado</button><button id=help>Guia de caça</button><button onclick="document.getElementById('expand').click()">Tela cheia</button></div></div>
@@ -98,6 +101,31 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=statNote></div><div class=row><b id=budget></b><label>Por clique <select id=amount><option>1</option><option>5</option><option>10</option></select></label></div>
 <div id=rows></div><div id=previewStats></div>
 <div class="row statFoot"><button id=clearStats>Redistribuir</button><button id=suggest>Sugerir</button><button class=cta id=setStats>Aplicar pontos</button></div></dialog>
+<dialog id=hall aria-label="Grupo e hordas">
+ <div class="row partyHeader"><div><small id=roomTag></small><h2>Vigília das Cinzas</h2></div><button id=closeHall onclick="$('hall').close()">Voltar à caça</button></div>
+ <div id=partyStart>
+  <div class=partyCover><div><strong>Hordas · Nível 100</strong><p>2 a 5 jogadores · 3 ondas · 68 inimigos</p><span id=roomGoal></span></div></div>
+  <p id=accessNote></p>
+  <div class=partyRow><button id=createHall class=cta onclick="roomSend('create')">Criar sala</button>
+   <input type=text id=joinCode aria-label="Código da sala" autocomplete=off placeholder="Código da sala" maxlength=8>
+   <button id=joinHall onclick="roomSend('join')">Entrar</button>
+   <button id=restoreHall onclick="roomSend('watch')">Reconectar</button></div>
+  <p>Convide um Mago de Cura e pelo menos um combatente. Ataques e curas básicas são automáticos. Use a barreira antes do pulso do capitão. Na sala, cada jogador leva até três poções por tipo ativo. O uso é automático com até 45% de vida ou 30% de mana. A vitória online rende 5.000 adena por jogador.</p>
+  <div class=partyRow><button id=practiceHall onclick="trainHorde()">Treinar hordas · bots</button><button id=soloRaid onclick="$('hall').close();openTraining()">Treinar chefes · bots</button></div>
+ </div>
+ <div id=partyLive hidden>
+  <div class="row roomTop"><strong id=roomNumber></strong><button id=copyCode onclick="copyPartyCode()">Copiar código</button><span id=waveCount></span></div>
+  <div id=roster></div>
+  <div class=partyField><canvas width=1280 height=620 id=swarm></canvas></div>
+  <div id=partyTip></div><div id=pulseTime aria-hidden=true></div>
+  <div class=partyRow>
+   <button id=beginWave class=cta onclick="roomSend('start')">Iniciar hordas</button>
+   <button id=burstWave onclick="roomSend('burst')"></button>
+   <button id=blockWave onclick="roomSend('block')">Barreira · 30 MP</button>
+   <button id=leaveHall onclick="roomSend('leave')">Sair do grupo</button></div>
+ </div>
+ <div id=roomError role=status></div>
+</dialog>
 <dialog id=raids aria-label="Arena de grupo">
 <div class=row><div><small>Chefe mundial · grupo local</small><h2 id=raidTitle></h2></div><button id=leave>Voltar à caça</button></div>
 <div id=raidPick></div>
@@ -117,16 +145,16 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
 <div id="rebBonus"></div><div id=rebReq></div>
 <p><b>Você mantém</b> o arsenal permanente, a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
-<p><b>Você volta</b> ao nível 1 na próxima fase ainda não vencida. Troféus de mapa, equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
+<p><b>Você volta</b> ao nível 1, fase 1 e primeiro mapa da campanha. Troféus de mapa, equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
-</dialog><dialog id="guide"><h2>Guia de caça</h2><p>O herói patrulha sozinho. Clique ou toque no terreno ou no minimapa para ir a um ponto. Use as setas ou WASD para guiar a marcha. A postura defensiva, os chefes, as Fendas, o acampamento e a pausa interrompem a viagem.</p><p>O retrato abre a troca de classe e a forja. Use Caça para ajustar a estratégia e Rotas para mudar de fase. Feche a janela com ×, Esc ou clicando fora. Os painéis da barra mantêm a caçada em andamento.</p><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance base por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Há nove classes. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
+</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Escolha a dificuldade em Rotas e o consumo de poções em Poções. A barra azul é a mana. Com o Mago de Cura, Luz peregrina acerta inimigos próximos ao alvo a cada quatro turnos solo e recupera vida se você estiver ferido. A partir do nível 100, abra Grupo para enfrentar hordas. Renascer volta ao nível 1 e fecha o acesso até subir novamente.</p><p>O herói patrulha sozinho. Clique ou toque no terreno ou no minimapa para ir a um ponto. Use as setas ou WASD para guiar a marcha. A postura defensiva, os chefes, as Fendas, o acampamento e a pausa interrompem a viagem.</p><p>O retrato abre a troca de classe e a forja. Use Caça para ajustar a estratégia e Rotas para mudar de fase. Feche a janela com ×, Esc ou clicando fora. Os painéis da barra mantêm a caçada em andamento.</p><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance base por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Há nove classes. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
 <p>No plano Buscar peça, 60% das vezes você direciona o equipamento comum para o espaço escolhido se o monstro puder deixá-lo. Em Preparar chefe, vença cinco monstros adicionais para começar a luta com vida cheia e proteção. Em Permanentes, receba as cinco peças da conta e abra baús de expedição. Elas também valem na campanha e continuam após o renascimento. No modo iniciante com avanço automático, três mortes a partir da segunda fase já permitem o resgate no acampamento se a arma ainda estiver sem forja. A partir da quarta fase, bloqueios seguidos em menos de 20 turnos cansam a guarda. Espere a contagem de emboscada chegar a 1 para defender tudo.</p><p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
 <p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Sem forja, o herói acampa no primeiro recuo no modo iniciante e no segundo nos demais modos. Melhore a arma e reative o avanço.</p>
 <p>Em Atributos, ative Modo iniciante e confirme em Aplicar pontos para automatizar a distribuição por classe, inclusive durante ausências. Se preferir, distribua pontos de nível e permanentes por classe. Sugerir reparte os pontos livres conforme a classe. Confirme em Aplicar pontos.</p>
-<p>O quarto e o oitavo guardiões resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
-<p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 8 vitórias, o portal exige renascimento. Você pode continuar caçando para juntar adena. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os 16 cenários se repetem em fases sem fim, com condições especiais a partir da fase 17.</p>
+<p>Os guardiões 4, 8, 12 e 16 resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
+<p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 16 vitórias, continue caçando ou renasça no primeiro mapa. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os ciclos se repetem a partir do mapa 1.</p>
 <p>Em Acervo, confira as cartas dos monstros e ative até duas relíquias. Cada abate fora das Fendas dá progresso para a próxima chave, até o limite de três.</p><p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
-<script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,orders,arenaImages,attacks,landArt]=ASSETS;
+<script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,orders,arenaImages,attacks,landArt,actorsArt]=ASSETS;
 /*musica*/
 /*motor*/
 /*interface*/
@@ -139,6 +167,8 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 /*permanentes*/
 /*reservas*/
 /*mundo*/
+/*hordas*/
+/*vigilia*/
 startWorld()
 initVault()
 advance();commit();draw();window.onpagehide=save;

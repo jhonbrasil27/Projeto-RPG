@@ -1,0 +1,17 @@
+Perfil;Jogadores;Testes;Vitórias;Taxa;Abates médios;Cura média;Duração média (s)
+Só automático;2;625;0;0.0%;30.9;1505;32.7
+Só automático;3;625;0;0.0%;33.8;1785;32.4
+Só automático;4;625;0;0.0%;34.8;1920;32.7
+Só automático;5;625;0;0.0%;35.2;2100;33.8
+Ataque prioritário;2;625;17;2.7%;45.4;2947;42.2
+Ataque prioritário;3;625;37;5.9%;51.6;3496;43.8
+Ataque prioritário;4;625;83;13.3%;54.7;4420;45.1
+Ataque prioritário;5;625;71;11.4%;55.7;5056;45.6
+Reação ocasional;2;625;62;9.9%;48.6;3895;51.2
+Reação ocasional;3;625;156;25.0%;56.2;5375;54.4
+Reação ocasional;4;625;278;44.5%;60.5;7048;57.2
+Reação ocasional;5;625;365;58.4%;62.7;8528;58.1
+Grupo coordenado;2;625;375;60.0%;61.6;5674;66.8
+Grupo coordenado;3;625;486;77.8%;65.8;6697;63.1
+Grupo coordenado;4;625;561;89.8%;67.2;8080;61.4
+Grupo coordenado;5;625;570;91.2%;67.5;9364;59.8

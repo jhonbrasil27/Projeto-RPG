@@ -636,3 +636,84 @@ body{min-height:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1f
 body{grid-template-columns:minmax(0,1fr)}
 #world,#ribbon,#topTabs,#shade,#drawer,#paneScroll{min-width:0}
 #shade{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+
+/* Vigília das Cinzas */
+#ribbon{height:68px}
+#ribbon #topTabs button{font-size:11px}
+#ribbon #topTabs :is(i,.face){width:30px;height:30px}
+#ribbon #topTabs .flaskArt,.flaskArt{display:inline-block;background:radial-gradient(#353a58,#0a1326);width:38px;height:38px;border-radius:5px}
+.bottle0{color:#f44962}.bottle1{color:#489aff}
+#smallFlasks,#zoomKeys{display:flex;align-items:center;position:absolute;gap:6px;color:white}
+#smallFlasks{left:69px;bottom:19px;background:#0d1627e6;border:1px solid #b18b59;padding:6px 10px;min-height:42px}
+#smallFlasks i{width:25px;height:25px}
+#smallFlasks small{font-size:11px;color:#88ceff}
+#zoomKeys{right:182px;bottom:19px;flex-direction:column}
+#zoomKeys button{background:#0f1528e8;color:#ffdf96;border:1px solid #a89163;font-size:18px;width:34px;height:35px;padding:0}
+#drawer[data-open=flask]{width:min(750px,100%)}
+#flaskCards{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:15px}
+#flaskCards article,#levelPicker{border:1px solid #43516c;border-radius:6px;padding:12px;background:#10172b}
+#flaskCards label{display:flex;align-items:center;justify-content:space-between}
+#flaskCards strong{margin-right:auto}
+#flaskCards b,#shopGold{color:#ffcf7d}
+.buyRow,#levelPicker{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0}
+.buyRow button,#levelPicker button{flex:auto;padding:9px 6px}
+.buyRow b{display:block}
+#routePane .journey{margin:10px 0 12px;border-radius:6px}
+#hall{width:min(96vw,1140px);max-width:none;max-height:96dvh;color:#f2f6ff;background:linear-gradient(#1e2a42,#101625);overflow:auto;padding:14px;border:1px solid #9a835b}
+#hall [hidden]{display:none!important}
+#hall:has(#partyLive[hidden]){width:min(94vw,740px)}
+#hall h2{font-size:23px;color:#ffe4ac}
+#hall small{font-weight:bold;color:#96b9ea;font-size:11px}
+.partyCover{margin:14px 0;background:linear-gradient(90deg,#080e22fa,#10152d90 54%,#060e1a00),var(--front);background-size:cover,200% 400%;background-position:center,100% 66.66%;padding:28px 22px;border:1px solid #8a765a;border-radius:8px}
+.partyCover strong{font:22px px;color:#ffdc91}
+.partyCover span{color:#91efcd}
+.partyRow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
+#joinCode{font:600 14px dm;letter-spacing:1px;text-transform:uppercase;color:#fff;border-radius:5px;background:#0d1321;border:1px solid #576989;padding:9px;width:175px;max-width:100%}
+#roomError,#partyTip{text-align:center;color:#ffb78c;margin-top:5px}
+#partyTip{font-size:14px;color:#badafa;background:#0b1324;border-radius:6px;padding:6px}
+#partyTip.alert{color:#ffdc99;background:#632837}
+#roomNumber{color:#ffdf94;user-select:text}
+.roomTop{justify-content:flex-start;flex-wrap:wrap;margin:5px 0}
+.roomTop button{padding:4px 8px;font-size:12px}
+#waveCount{margin-left:auto}
+#roster{display:flex;gap:6px;margin:7px 0;overflow:auto}
+.member{display:flex;flex:1;align-items:center;border:1px solid #465674;min-width:149px;background:#0d1527;padding:6px;border-radius:6px;gap:9px}
+.member.myRole{border-color:#cda45d}
+.member.fallen{opacity:.5}
+.member .face{flex:none;width:40px;border-radius:5px}
+.member>div{flex:1;min-width:0}
+.member b,.member span{display:block;font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member .bar{margin:2px 0;height:4px}
+.partyField{background:#070c18;border-radius:6px;overflow:hidden}
+#swarm{max-height:calc(96dvh - 304px);min-height:175px;object-fit:contain}
+@media(max-width:860px){
+ #ribbon{height:62px}
+ #smallFlasks{bottom:70px;left:10px;padding:4px;gap:3px;min-height:32px}
+ #smallFlasks i{width:20px;height:20px}
+ #zoomKeys{right:10px;bottom:128px;gap:4px}
+ #hall{padding:9px}
+ #hall h2{font-size:17px}
+ #hall button{font-size:12px}
+ .member{min-width:122px;gap:4px}.member .face{width:26px}
+}
+@media(max-width:620px){
+ #flaskCards{grid-template-columns:1fr}
+ #zoomKeys{bottom:176px}
+ #zoomKeys button{height:30px;width:30px}
+ #world #smallFlasks{bottom:12px;font-size:10px;gap:0}
+ #smallFlasks small,#smallFlasks .bottle1,#smallFlasks b:last-of-type{display:none}
+ #quickPlay:has(#challenge:not([hidden]))~#smallFlasks,.scene:has(#challenge:not([hidden])) #smallFlasks{display:none}
+ #hall .partyRow button{flex:auto}
+ #partyTip{font-size:12px}
+ #waveCount{font-size:11px}
+ .partyCover{padding:15px}
+ .partyCover strong{font-size:16px}
+ #hall .partyHeader button{padding:6px 8px}
+}
+@media(max-height:530px){#ribbon{height:56px}#zoomKeys{display:none}}
+#pulseTime{height:4px;background:linear-gradient(90deg,var(--tint) var(--left),#38435c var(--left));border-radius:2px;margin:4px 0}
+#hall #roomTag{letter-spacing:1px;line-height:1.25}
+#hall .partyHeader{line-height:1.15}
+#hall .partyHeader button{white-space:nowrap}
+#hall .member>div>span{font-size:11px}
+@media(max-width:510px){#roomTag{font-size:10px}#hall .partyHeader h2{font:600 16px dm}#roster .member{min-width:144px}#hall #waveCount{font-size:12px}}

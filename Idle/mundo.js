@@ -1,5 +1,5 @@
 // Uma janela por vez. A barra e as ações urgentes continuam acessíveis sobre o mapa.
-const paneNames={hero:'Personagem e forja',route:'Rotas de caça',hunt:'Caça e estratégia',book:'Inventário',more:'Menu do jogo'}
+const paneNames={flask:'Poções automáticas',hero:'Personagem e forja',route:'Rotas de caça',hunt:'Caça e estratégia',book:'Inventário',more:'Menu do jogo'}
 const bookNames=['Equipamentos','Mochila','Aliados','Legado','Expedições','Talentos','Acervo']
 const bookButtons=['kitOpen','bagOpen','allyOpen','','','talentOpen','archiveOpen']
 const landscapes=landArt.map(image)
@@ -25,7 +25,8 @@ function bookPane(i,force=false){
  tab=i;signature='';render();togglePane('book',true)
 }
 function startWorld(){
- const art=[skillIcon(1),token(0),skillIcon(11),icon(0,0),icon(10),skillIcon(10),face(10),icon(4),token(7),token(15),token(3),token(5),token(11),skillIcon(3)]
+ initShop()
+ const art=[skillIcon(1),flaskIcon(0),token(0),skillIcon(11),icon(0,0),icon(10),skillIcon(10),face(10),icon(4),token(7),token(15),token(3),token(5),token(11),skillIcon(3)]
  const buttons=[...$('topTabs').children]
  buttons.forEach((b,i)=>{
   b.insertAdjacentHTML('afterbegin',art[i])
@@ -41,7 +42,7 @@ function startWorld(){
  const canvas=$('fight')
  canvas.addEventListener('click',e=>{
   if(!viewPoint)return
-  walkTo(viewPoint.x+(e.offsetX/canvas.clientWidth-.5)*canvas.width,viewPoint.y+(e.offsetY/canvas.clientHeight-.5)*canvas.height)
+  walkTo(viewPoint.x+(e.offsetX/canvas.clientWidth-.5)*canvas.width/cameraScale(),viewPoint.y+(e.offsetY/canvas.clientHeight-.5)*canvas.height/cameraScale())
  })
  $('radar').onclick=e=>walkTo(landW*e.offsetX/e.target.clientWidth,landH*e.offsetY/e.target.clientHeight)
  document.addEventListener('keydown',e=>{
@@ -76,6 +77,7 @@ function followRoad(){
  else notice('Toque no terreno ou no minimapa para caminhar. No teclado, use WASD ou as setas.')
 }
 function worldHud(){
+ refreshShop()
  if($('headshot').dataset.hero!==String(s.hero)){
   $('headshot').innerHTML=face(s.hero)
   $('headshot').dataset.hero=s.hero
@@ -103,15 +105,18 @@ function terrain(zone){
 }
 function paintWorld(d,mix,X,Y,now){
  const a=explorer(),x=mix(a.ox,a.x),y=mix(a.oy,a.y)
- const W=d.canvas.width,H=d.canvas.height,cx=W*.5,cy=H*.54
- const camX=x,camY=y+H*.5-cy,land=terrain(region())
+ const W=d.canvas.width,H=d.canvas.height,z=cameraScale(),land=terrain(region())
+ const vw=W/z,vh=H/z
+ const camX=Math.max(vw/2-750,Math.min(landW+750-vw/2,x))
+ const camY=Math.max(vh/2-570,Math.min(landH+570-vh/2,y-vh*.04))
+ const cx=vw*.5+x-camX,cy=vh*.5+y-camY
  viewPoint={x:camX,y:camY}
  if(land[0].naturalWidth){
   const [,lx,ly,lw,lh]=land,sx=lw/(landW+1500),sy=lh/(landH+1140)
   d.imageSmoothingEnabled=false
-  d.drawImage(land[0],lx+(x+750-cx)*sx,ly+(y+570-cy)*sy,W*sx,H*sy,0,0,W,H)
+  d.drawImage(land[0],lx+(x+750-cx)*sx,ly+(y+570-cy)*sy,vw*sx,vh*sy,0,0,W,H)
   // Sombrear a periferia mantém os inimigos legíveis sobre as áreas claras.
-  const glow=d.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.54)
+  const glow=d.createRadialGradient(cx*z,cy*z,0,cx*z,cy*z,Math.hypot(W,H)*.54)
   glow.addColorStop(0,'#0e142312');glow.addColorStop(.67,'#08132c39');glow.addColorStop(1,'#060b20aa')
   d.fillStyle=glow;d.fillRect(0,0,W,H)
   const m=$('radar').getContext('2d')
@@ -119,7 +124,7 @@ function paintWorld(d,mix,X,Y,now){
   m.drawImage(land[0],lx+750*sx,ly+570*sy,landW*sx,landH*sy,0,0,300,192)
   m.fillStyle='#08102852';m.fillRect(0,0,300,192)
   m.strokeStyle='#ffedb7';m.lineWidth=2
-  m.strokeRect((x-cx)/12,(y-cy)/12,W/12,H/12)
+  m.strokeRect((x-cx)/12,(y-cy)/12,vw/12,vh/12)
   function dot(x,y,sz,color){
    m.fillStyle='#0a1328';m.fillRect(x/12-sz-2,y/12-sz-2,2*sz+4,2*sz+4)
    m.fillStyle=color;m.fillRect(x/12-sz,y/12-sz,2*sz,2*sz)
@@ -127,6 +132,7 @@ function paintWorld(d,mix,X,Y,now){
   if(a.pin)dot(...a.pin,5,'#ffac58')
   dot(x,y,6,'#6dfff5')
  }
+ d.scale(z,z)
  if(a.pin||a.star){
   const [px,py]=a.star?[a.star.x,a.star.y]:a.pin
   d.save();d.translate(px-x+cx,py-y+cy)

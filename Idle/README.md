@@ -1,6 +1,28 @@
-# Eclipse Idle • Caminho infinito
+# Eclipse Idle • Vigília das Cinzas
 
-Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha intercala 16 cenários sem limite de fases. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
+Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. Cada rota tem 16 mapas e pode ser repetida em novos ciclos. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
+
+## Vigília das Cinzas
+
+Em **Grupo** a partir do nível 100, crie uma sala e compartilhe o código com até quatro pessoas que já têm acesso ao site. Cada participante precisa usar sua própria conta. É preciso ter ao menos um Mago de Cura e uma classe de combate. O líder inicia a caçada. Salas de espera expiram em 15 minutos. O combate e os resultados ficam disponíveis por 10 minutos a partir da largada. Fechar a janela não abandona a partida online. Volte em Grupo para reconectar. O botão Sair do grupo libera a vaga na espera. Durante a luta, abandonar retira o personagem sem substituição.
+
+São 16, 22 e 30 monstros. A cada quinto turno, o capitão emite um pulso. A barreira cobre dois turnos. Revezem a defesa para não desperdiçar mana. O curandeiro recupera o aliado mais ferido e aplica uma cura menor ao grupo. A técnica de cura coletiva restaura 31% de vida. Outras classes recebem ataque em área. As técnicas manuais gastam 30 MP e têm quatro turnos de recarga. Todas as classes usam atributos de combate padronizados por função. Uma vitória online dá 5.000 adena na campanha local. O treino de hordas usa o mesmo simulador e não consome estoque nem dá recompensas.
+
+O servidor autentica as contas, controla o código, as vagas e os turnos da sala e resolve dano, cura, vitória e derrota. A campanha atual ainda é local. O nível e a disponibilidade de poções são informados pelo cliente. O servidor recusa níveis declarados abaixo de 100 e limita as poções por tipo. Isso não protege contra alteração de um save local. Antes de uma competição com prêmio real, leve a progressão e a economia ao servidor.
+
+## Campanha solo
+
+Use **Rotas** para escolher Fácil, Normal, Difícil ou Inferno. As dificuldades afetam a resistência, o dano e a quantidade de inimigos, a experiência e a adena. Alterar o modo recupera a vida dos monstros na tela. A troca é bloqueada durante chefes, avisos de emboscada, Fendas e recuperação. O Mago de Cura usa Luz peregrina em área a cada quatro turnos contra monstros comuns. Há quatro distâncias de câmera nos botões de zoom.
+
+Em **Poções**, cada unidade de vida custa 16 adena e recupera 36%. Cada unidade de mana custa 10 adena e recupera 52%. Escolha o percentual de uso automático na campanha ou desligue cada tipo. Compras são manuais. Técnicas de classe gastam 18 MP e habilidades ativas equipadas gastam 8 MP. Sem mana, os golpes normais continuam. A regeneração é de 2 MP por turno. Na sala, cada jogador leva até três unidades de cada tipo ativado. Os limites da sala são 45% de vida e 30% de mana.
+
+## Verificação desta versão
+
+- `node teste_salas.cjs` testa as regras, as identidades simuladas, a lotação, o prazo de validade e a concorrência usando SQLite em memória.
+- `python -B teste_pt.py` abre duas sessões isoladas no Chromium em loopback. A simulação usa o mesmo código de sala do servidor, com autenticação e banco de teste. Não altera a audiência nem a base publicada.
+- `python -B teste_cacada.py` testa poções, adena, câmera, dificuldade, reinício e bloqueio da sala pelo nível.
+- `node simular_nivel.cjs > Nivel100.csv` roda 108 campanhas com status de iniciante, forja, compras de poções, contratos, treino, Fúria e bloqueio. O tempo é de jogo simulado.
+- `node simular_hordas.cjs > Hordas.csv` executa 10.000 lutas, 625 por combinação de comportamento e tamanho da equipe. Os resultados medem as estratégias programadas. Não houve pesquisa com pessoas.
 
 ## Exploração e barra superior
 
@@ -36,7 +58,7 @@ No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de
 
 **Campanha.** A partir da segunda região, ou já na primeira com risco ativo, bloqueie a emboscada durante o aviso. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
 
-Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 5 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
+Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 9 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
 
 **Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. Cada pessoa ganha um apelido semanal. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
 
@@ -92,7 +114,7 @@ Abra **Atributos** acima do mapa ou **Distribuir pontos** no painel do herói. C
 | Inteligência | Amplifica as técnicas de domínio e o ataque da Feiticeira, do Mago de Cura, do Necromante e da Barda. Recebe os pontos de Foco dos saves antigos. |
 | Agilidade | Melhora a velocidade de movimento e a chance de esquiva. Na arena de grupo, reduz o dano recebido. |
 
-O campo de caça mede 1.152 × 600. **Grupo** abre uma arena de 1.280 × 720 com o herói e quatro aliados controlados pelo jogo. É uma simulação local, sem servidor multijogador. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
+Em **Grupo → Treinar chefes**, a arena de 1.280 × 720 usa o herói e quatro aliados controlados pelo jogo. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
 
 Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa segura para deslocar toda a equipe. A cada cinco turnos, o chefe atinge as outras duas faixas. Vença em até 40 turnos para ganhar 2, 4 ou 6 unidades de pó, respectivamente, na primeira vitória contra cada chefe por ciclo. Recuar ou perder preserva seus itens.
 
@@ -100,15 +122,15 @@ Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa seg
 
 Oito regiões da Costa e oito do Império, com três espécies por região. Kiting prioriza distância e evita bordas. As emboscadas duram nove turnos a cada 24. O retorno após a morte leva 12 turnos de 900 ms. Com avanço automático, três mortes na mesma área causam recuo por 20 abates, dobrando em repetições até 500. Dois recuos sem forja e sem automação da forja ativam acampamento. O herói caça em área anterior até a reativação do avanço.
 
-O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. Vença quatro guardiões no ciclo ou alcance o nível 12. O custo inicial é de 4.200 adena, 16 fragmentos astrais e 1 núcleo ancestral. O preço em adena após n renascimentos é 4.200 + 2.250 × n + 150 × n × min(n,10). Os fragmentos aumentam em dois por ciclo até 40. Os núcleos aumentam em um no segundo, quarto e sexto ciclos até 4. Você recebe +5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Após a oitava vitória, o portal fecha para avanço, inclusive offline. A caça continua para obter recursos.
+O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. Vença quatro guardiões no ciclo ou alcance o nível 12. O custo inicial é de 4.200 adena, 16 fragmentos astrais e 1 núcleo ancestral. O preço em adena após n renascimentos é 4.200 + 2.250 × n + 150 × n × min(n,10). Os fragmentos aumentam em dois por ciclo até 40. Os núcleos aumentam em um no segundo, quarto e sexto ciclos até 4. Você recebe +5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Após a 16ª vitória, a rota está completa. A caça continua para obter recursos.
 
-O quarto guardião tem 2,2 vezes a vida padrão. O oitavo guardião tem 4,25 vezes a vida de um guardião comum da mesma fase e, assim como o quarto, resiste até o primeiro impacto. Ambos preparam a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
+O quarto e o décimo segundo guardiões têm 2,2 vezes a vida padrão. O oitavo e o décimo sexto têm 4,25 vezes a vida de um guardião comum da mesma fase e resistem até o primeiro impacto. Os quatro preparam a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
 
 Um monstro comum tem 10% de chance de deixar um fragmento. O décimo abate seguido sem fragmento garante um. Você ganha 1 núcleo a cada 120 monstros e a cada 3 guardiões. O botão Renascer exibe o progresso. Os materiais são pessoais e consumidos ao confirmar, inclusive se o personagem volta ao nível 1 na mesma região. A coleta para quando o requisito de cada material é atingido. Saves antigos recebem crédito proporcional aos abates e guardiões do ciclo.
 
-Ao confirmar, a próxima fase é a primeira ainda não vencida, mesmo se você estiver caçando em uma fase anterior. O nível volta para 1. Os equipamentos, contratos, mochila, pontos de nível e forja reiniciam. Permanecem o saldo excedente, os pontos permanentes, as cartas, as relíquias, os talentos, os aliados e as expedições. A rota de viagem mostra o ciclo atual.
+Ao confirmar, a campanha volta ao nível 1, fase 1 e mapa 1. Todos os caminhos precisam ser liberados de novo. As poções compradas permanecem. Os equipamentos, contratos, mochila, pontos de nível e forja reiniciam. Permanecem o saldo excedente, os pontos permanentes, as cartas, as relíquias, os talentos, os aliados e as expedições. A rota de viagem mostra o ciclo atual.
 
-Após a fase 16, os cenários voltam com modificadores que alternam entre Maré rubra, Fortaleza e Eclipse. A resistência cresce dentro do ciclo. A cada renascimento, a vida base inimiga cresce 23% nos dez primeiros ciclos e 5% nos seguintes. O acréscimo de dano dos inimigos para em 80%. Os ganhos de adena de combate sobem 25% por renascimento, antes dos bônus de cada fase.
+Personagens de versões antigas que estavam depois da fase 16 mantêm os modificadores até o primeiro renascimento nesta versão. A resistência cresce dentro do ciclo. A cada renascimento, a vida base inimiga cresce 23% nos dez primeiros ciclos e 5% nos seguintes. O acréscimo de dano dos inimigos para em 80%. Os ganhos de adena de combate sobem 25% por renascimento, antes dos bônus de cada fase.
 
 ## Galeria, iniciantes e mercado
 

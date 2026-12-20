@@ -10,8 +10,40 @@ const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
 const fee=(n=s.cycle)=>4200+2250*n+150*n*Math.min(10,n)
-// A fase global sobrevive ao ciclo. Os índices de combate contam a partir do último renascimento.
-const GATE=8
+// Respeitar a fase de um save antigo até o primeiro novo renascimento.
+const GATE=N
+const levelsOfHunt=[
+ ['Fácil',.76,.72,.85,.9,0],
+ ['Normal',1,1,1,1,0],
+ ['Difícil',1.85,1.75,1.42,1.45,2],
+ ['Inferno',3.4,2.65,1.98,1.88,4]
+]
+const degree=()=>levelsOfHunt[s.difficulty]||levelsOfHunt[1]
+function chooseDegree(i){
+ if(!Number.isInteger(i)||!levelsOfHunt[i]||s.boss||s.rest||s.rift||incoming()||i===(s.difficulty??1))return false
+ s.difficulty=i
+ // Não reiniciar o relógio de emboscada nem dar crédito por um alvo quase morto.
+ s.left=0;for(const m of field().m)delete m.life
+ log('Dificuldade · '+degree()[0]);return true
+}
+const vialTypes=[['Vida',16,36,9],['Mana',10,52,7]]
+const supplies=()=>s.vials??=[{qty:0,trigger:50,next:0},{qty:0,trigger:30,next:0}]
+function buyVials(j,count){
+ if(![0,1].includes(j)||!Number.isSafeInteger(count)||count<1||count>999)return false
+ const cost=vialTypes[j][1]*count,v=supplies()[j]
+ if(s.g<cost||v.qty+count>9999)return false
+ s.g-=cost;v.qty+=count;return true
+}
+function sip(j){
+ const v=supplies()[j],hp=!j,cap=hp?maxLife():100,n=hp?s.life:s.mp
+ if((!n&&hp)||n==null||s.rest||s.camp||!v.trigger||!v.qty||v.next>s.turn||n*100>cap*v.trigger)return
+ const gain=Math.min(cap-n,Math.ceil(cap*vialTypes[j][2]/100))
+ if(!gain)return
+ if(hp)s.life+=gain
+ else s.mp+=gain
+ v.next=s.turn+vialTypes[j][3];v.qty--
+ s.drink={j,gain,at:s.turn};log('Poção de '+vialTypes[j][0]+' · +'+gain)
+}
 const baseStage=()=>s.completed??s.cycle*N
 const cleared=()=>baseStage()+s.wins
 const stage=(i=s.a)=>baseStage()+i+1
@@ -31,7 +63,7 @@ function condition(i=s.a){
  const n=stage(i)-1
  return conditions[n<N?0:1+(n*7+Math.floor(n/N))%3]
 }
-const adenaScale=()=>condition()[4]*(1+s.cycle*.25)
+const adenaScale=()=>degree()[4]*condition()[4]*(1+s.cycle*.25)
 
 const fresh=()=>({version:3,smart:true,sale:1,assist:3,t:Date.now(),hero:0,a:0,k:Array(N).fill(0),lv:1,x:0,g:0,w:0,book:Array(N*3).fill(0),party:[],left:0,turn:0,paused:false,auto:true,log:[],wins:0,cycle:0,gear:Array(slots.length).fill(0),bag:[],uid:0,quest:0,boss:0,retreat:0,seed:Date.now()>>>0,boost:0,charge:0,damage:0,crit:false});
 let s=fresh();
@@ -58,10 +90,11 @@ function learn(){
  s.failures[s.a]=Math.min(10,insight()+1)
 }
 const tier=()=>(1+.05*s.cycle+.18*Math.min(10,s.cycle))*(s.rift?1.5:1)
-const pressure=()=>(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
-const phaseHealth=()=>1.61**s.a*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
+const pressure=()=>degree()[2]*(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
+const phaseHealth=()=>degree()[1]*1.61**Math.min(7,s.a)*1.36**Math.max(0,s.a-7)*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
 const mobHP=n=>Math.ceil((77+19*(n%3))*phaseHealth())
-const bossLife=()=>420*(s.a===GATE-1?4.25:s.a===3?2.2:1)
+const milestone=()=>s.a%4===3
+const bossLife=()=>420*(s.a%8===7?4.25:milestone()?2.2:1)
 const hp=()=>Math.ceil((s.boss?bossLife():77+19*(id()%3))*phaseHealth())
 const mainHand=['Espada','Arco','Cajado','Lâminas gêmeas','Cetro','Adagas','Orbe','Machado','Harpa'], armor=['Peitoral','Gibão','Túnica','Cota de duelo','Veste sagrada','Traje furtivo','Manto ritual','Couraça','Casaca']
 const affinity=[0,1,2,0,2,1,2,0,1]
@@ -172,7 +205,7 @@ function selectParty(){
 // A Ruptura é anunciada nos três turnos anteriores ao impacto.
 function rupture(){
  if(!s.boss)return incoming()
- if(s.a!==GATE-1&&s.a!==3)return 0
+ if(!milestone())return 0
  const turns=(s.boss-2)%5
  return turns>=1&&turns<=3?turns:0
 }
@@ -194,7 +227,7 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=0,legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 // Deslocamento no continente, independente da simulação tática e do sorteio de loot.
 const landW=3600,landH=2300,patrolSize=10
 function explorer(){
@@ -242,6 +275,10 @@ function tick(){exploreTurn();riftTick()
 function combatTurn(){
  s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=fee()+cost())forge()
+ if(!s.rest){
+  s.mp=Math.min(100,(s.mp??100)+2)
+  sip(0);sip(1)
+ }
  if(!hunt()){
   if(s.rest===12&&!s.rift){
    s.streak=(s.streak||0)+1
@@ -259,7 +296,7 @@ function combatTurn(){
    }
   }
   return
- }cast();s.charge=Math.min(60,s.charge+1+(s.turn*value(10)%100<value(10)?1:0)+(s.turn%10<guild().rank[2]?1:0));
+ }sip(0);cast();s.charge=Math.min(60,s.charge+1+(s.turn*value(10)%100<value(10)?1:0)+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();const surge=ultimate();
  s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100+(worn(9) ? .35:0):1))*(s.turn%burstPeriod[s.hero]===0?burstPower[s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
@@ -269,16 +306,16 @@ function combatTurn(){
  }
  volley()
  s.left=(s.left||hp())-s.damage;
- if((s.a===GATE-1||s.a===3)&&s.boss>=13)s.left=Math.max(1,s.left)
+ if(milestone()&&s.boss>=13)s.left=Math.max(1,s.left)
  if(s.left<=0){
  reward(id(),!!s.boss)
  if(s.boss){
-  if((s.a===GATE-1||s.a===3)&&s.parried){
+  if(milestone()&&s.parried){
    archive().dust+=3;recordDrop('Ruptura bloqueada • +3 de pó')
   }
   s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
   if(s.auto&&!gateClosed())travel(s.wins);
-  log(gateClosed()?'Portal selado • renasça para seguir à fase '+(cleared()+1):'Vitória! Fase '+(cleared()+1)+' • '+areas[region(s.wins)][0])
+  log(gateClosed()?'Rota completa • renasça na fase 1 ou siga caçando':'Vitória! Fase '+(cleared()+1)+' • '+areas[region(s.wins)][0])
  }else{
   s.field.m.shift()
  }
@@ -293,7 +330,7 @@ const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss){
  if(s.rift)s.rift.kills++
  ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
- const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round(degree()[3]*(8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
  let xp=xpBase
  if(paidVIP()){const fifths=xpBase+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
@@ -348,7 +385,7 @@ function field(){
  if(s.field?.key!==key)s.field={key,x:384,y:224,ox:384,oy:224,m:[],age:0}
  const f=s.field
  f.ambush=!s.boss&&f.age%24<9
- const count=s.boss?1:f.ambush?9:5
+ const count=s.boss?1:(f.ambush?9:5)+degree()[5]
  if(f.m.length>count)f.m.length=count
  while(f.m.length<count){
   f.seq??=Math.max(s.k[s.a],...f.m.map(u=>u.n+1))
@@ -363,7 +400,7 @@ function hunt(){
  const h=training(),f=field()
  s.hit=0;s.life??=maxLife()
  if(s.rest){
-  if(!--s.rest){s.life=maxLife();delete s.field;log('De volta à caça')}
+  if(!--s.rest){s.life=maxLife();s.mp=100;delete s.field;log('De volta à caça')}
   return false
  }
  f.ox=f.x;f.oy=f.y
@@ -387,10 +424,10 @@ function hunt(){
  }
  if(region()>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
  if(s.boss){
-  if((s.a===GATE-1||s.a===3)&&s.boss%5===2){
+  if(milestone()&&s.boss%5===2){
    if(s.parry){s.parried=true;log('Ruptura bloqueada • vença para ganhar +3 de pó')}
    else{
-    s.hit+=Math.ceil(maxLife()*(s.a===3 ? .57-.04*insight():.78-.055*insight()))
+    s.hit+=Math.ceil(maxLife()*(s.a%8===3 ? .57-.04*insight():.78-.055*insight()))
     log('Ruptura • bloqueie o próximo impacto')
    }
    s.parry=false
@@ -418,7 +455,7 @@ function hunt(){
  if(s.life)return true
  s.flash=null;s.parry=false
  s.losses??=[]
- s.losses.unshift({zone:region(),stage:stage(),mob:nameNow(),d:s.hit,turn:s.turn,hero:s.hero,cause:ambush?'Emboscada':s.boss&&s.boss%5===2&&(s.a===3||s.a===7)?'Ruptura':s.boss?'Guardião':'Cerco'})
+ s.losses.unshift({zone:region(),stage:stage(),mob:nameNow(),d:s.hit,turn:s.turn,hero:s.hero,cause:ambush?'Emboscada':s.boss&&s.boss%5===2&&milestone()?'Ruptura':s.boss?'Guardião':'Cerco'})
  s.losses.length=Math.min(12,s.losses.length)
  if(s.boss)learn();s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
  log('Você caiu • retorno em 11 s')
@@ -457,6 +494,8 @@ function ultimate(){
  s.flash=null
  s.meter=(s.meter||0)+[14+(s.hit?14:0),12+(s.crit?18:0),14+(h.casting?22:0),16+(s.crit?9:0),13+(s.hit?7:0),14+(s.crit?14:0),17,14+(s.hit?12:0),18][s.hero]
  if(s.meter<100)return 1
+ if((s.mp??100)<18){s.meter=100;return 1}
+ s.mp=(s.mp??100)-18
  s.meter-=100
  s.flash=pathsByClass[s.hero][p][0]
  log('✦ '+s.flash)
@@ -496,6 +535,8 @@ function cast(){
   if(i===0&&(!s.left||s.left>hp()/2))continue
   if(i===3&&s.life>maxLife()*.65)continue
   if(i===6&&!s.hit)continue
+  if((s.mp??100)<8)continue
+  s.mp=(s.mp??100)-8
   if(i===3)s.life=Math.min(maxLife(),s.life+Math.ceil(maxLife()*(rune(i)===2 ? .55 : .35)))
   h.next[i]=s.turn+cooldown(i)
   h.effects[i]=s.turn+([2,4,5].includes(i)?5:4)+[0,-1,3][rune(i)]
@@ -611,6 +652,11 @@ function volley(){
    if(has(19))heal(.06)
   }
  }else if(h>=3){
+  // O curandeiro converte a cura em dano de área só nas caçadas individuais.
+  if(h===4&&!s.boss&&!s.raid&&s.turn%4===0){
+   circle(t,238,.98,'Luz peregrina')
+   if(s.life<maxLife()*.7)heal(.045)
+  }
   combatSchools[h-3].forEach(([tag,cd,coef,kind],index)=>{
    const n=index*5
    if(!due(n,cd-(has(n+1)?1:0)))return

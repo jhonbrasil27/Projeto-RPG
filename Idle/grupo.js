@@ -92,7 +92,7 @@ function setArena(i){
  if(raid?.live&&!raid.done)return
  raid=raidStart(i);raidUI()
 }
-$('groupOpen').onclick=()=>{
+function openTraining(){
  if(s.boss||s.rest||s.rift)return
  raid=null;setArena(0)
  $('raids').showModal();raidAnimation=requestAnimationFrame(paintRaid)

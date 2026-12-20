@@ -66,8 +66,8 @@ function route(){
 }
 function roadView(){
  const sealed=gateClosed()
- $('roadTitle').textContent=sealed?'Portal selado':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+GATE
- $('roadHint').textContent=sealed?'Renasça para abrir a fase '+(cleared()+1):!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':!gathered()?'Reúna os materiais':'+'+inheritance()+' pontos permanentes'
+ $('roadTitle').textContent=sealed?'Rota completa':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+GATE
+ $('roadHint').textContent=sealed?'Renascer reinicia no mapa 1':!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':!gathered()?'Reúna os materiais':'+'+inheritance()+' pontos permanentes'
  const key=[s.cycle,s.wins,s.a,baseStage()].join('-')
  if($('road').dataset.key!==key){
   $('road').dataset.key=key
@@ -92,7 +92,7 @@ function rebRequirements(){
  <div class=mini>10% por monstro · ${r.shards>=sh?'Completo':'garantido em até '+(10-r.dry)+' abates'}</div></div>
  <div><b>◆ Núcleo ancestral · ${Math.min(r.cores,co)}/${co}</b><div class=mini>A cada 3 guardiões ou 120 monstros · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
  <div class=mini>Os materiais são consumidos ao renascer. Próximo custo · ${num(fee(s.cycle+1))} adena.</div>
- <p>${gateClosed()?'Você conquistou este trecho. Renasça para abrir a próxima fase ou continue caçando aqui.':'Você pode renascer antes do portal. Cada guardião do quinto ao oitavo concede mais um ponto permanente.'}</p>`
+ <p>${gateClosed()?'Você concluiu a rota. Renasça na fase 1 ou continue caçando para alcançar o nível 100.':'Você pode renascer antes do portal. Do quinto ao oitavo guardião, ganhe um ponto permanente por vitória.'}</p>`
 }
 function render(){
  roadView()
@@ -101,7 +101,7 @@ function render(){
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'❚❚ Pausar';
  $('region').title=condition()[1]
- $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+(stage()>N?condition()[0]:'Caminho infinito');
+ $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
  $('parry').hidden=!rupture()
  $('parry').disabled=s.paused||!!s.parry
  $('parry').textContent=s.parry?(s.partial?'◐ Defesa parcial':'✓ Defesa preparada'):(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
@@ -180,8 +180,8 @@ $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
 function openRebirth(){
  if(s.boss||s.rift||s.rest||$('rebirth').open)return
  $('rebTag').textContent=gateClosed()?'✦ PORTAL SELADO':'✦ RENASCIMENTO · CICLO '+(s.cycle+1)
- $('rebTitle').textContent='Ciclo '+(s.cycle+2)+' · Fase '+num(cleared()+1)
- const next=region(s.wins)
+ $('rebTitle').textContent='Ciclo '+(s.cycle+2)+' · Nível 1 · Fase 1'
+ const next=0
  $('rebScene').style.backgroundImage='linear-gradient(90deg,#12162efa 5%,#1a2548c2 48%,#090b2540),var(--'+(next>=8?'front':'atlas')+')'
  $('rebScene').style.backgroundPosition='center,'+(next%2?90:10)+'% '+iPos(next%8)+'%'
  $('nextRegion').textContent=areas[next][0]+' · '+bosses[next]
@@ -204,7 +204,7 @@ $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=f
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
- if($('eternal').open||$('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
+ if($('hall').open||$('eternal').open||$('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
@@ -228,6 +228,7 @@ let pack=[],fieldKey='',frozen=performance.now(),lastPaint=frozen,impact=null
 function draw(){
  const turn=s.turn,prev=pack[0],beforeZone=region(),wasBoss=s.boss
  advance()
+ if($('hall').open){requestAnimationFrame(draw);return}
  if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now(),zone:beforeZone,idx:wasBoss?bossArt[beforeZone]:3*beforeZone+prev.n%3,enemy:prev.n,boss:!!wasBoss}
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()
@@ -242,7 +243,7 @@ function draw(){
   const tint=c.createLinearGradient(0,0,0,600)
   tint.addColorStop(0,['','#f02a3b6e','#759fff80','#57108792'][conditions.indexOf(condition())])
   tint.addColorStop(.65,'#09122400');tint.addColorStop(1,'#14133661')
-  c.fillStyle=tint;c.fillRect(0,0,c.canvas.width,c.canvas.height)
+  c.fillStyle=tint;c.fillRect(0,0,c.canvas.width/cameraScale(),c.canvas.height/cameraScale())
  }
  c.translate(motion.cx-X,motion.cy-Y)
  c.imageSmoothingEnabled=false
@@ -264,15 +265,15 @@ function draw(){
   const to=1;m.p=active(5)||s.rest?1:0.5
   const idx=s.boss?bossArt[zone]:3*zone+m.n%3
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
-  const w=s.boss?155:j?86:102
+  const w=s.boss?147:j?79:91
   sprites.push([m.y,()=>{
    if(j&&m.life){c.fillStyle='#080c17';c.fillRect(m.x-16,m.y+6,32,6);c.fillStyle='#ff715e';c.fillRect(m.x-15,m.y+7,30*m.life/mobHP(m.n),4)}
    if(m.bind>=s.turn)ring(m.x,m.y,24,'#68deff')
    if(!j)ring(m.x,m.y,28+Math.sin(now/130)*3,'#ff5145',4)
    const f=Math.floor(now/90)%24
    if(idx<0)unit(big[-idx-1],m.x,m.y,w,192,f%6,Math.floor(f/6))
-   else unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
-   if(!j||field().ambush&&field().age%24<3){
+   else if(!paintFoe(c,idx,m.x,m.y,w,dx>0,m.p<to?walk+j:1))unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
+   if(!j&&s.boss){
     c.font='bold 24px dm';c.lineWidth=5;c.strokeStyle='#45112b';c.fillStyle='#ffdd76';c.textAlign='center'
     c.strokeText('!',m.x,m.y-w*.68);c.fillText('!',m.x,m.y-w*.68)
    }
@@ -284,11 +285,12 @@ function draw(){
   ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
   if(guarded())ring(X,Y,40,'#ffcc69',5)
   if(active(2)||s.ward)ring(X,Y,46,'#69bfff')
-  const dx=motion.dx||f.x-f.ox,dy=motion.dy||f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
+  const dx=motion.dx,dy=motion.dy,moving=!s.rest&&!s.paused&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
-  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
+  const attacking=!s.paused&&t>.32&&t<.59
+  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a),76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
- s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
+ s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');if(!paintFoe(c,i,X-46+92*j,Y+52,59,motion.dx<0,walk))unit(monsters[i],X-46+92*j,Y+52,64,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
  if(!s.rest&&!s.paused&&s.turn&&impact&&impact.zone===zone&&now-impact.time<920){
   const gone=target.n!==impact.enemy||!!s.boss!==impact.boss
@@ -296,13 +298,13 @@ function draw(){
   if(gone&&t<.65){
    c.save();c.globalAlpha=unitTime((.65-t)*5)
    const n=impact.idx
-   unit(n<0?big[-1-n]:monsters[n],ux,uy,impact.boss?155:102,n<0?192:64,0,0);c.restore()
+   if(n<0||!paintFoe(c,n,ux,uy,impact.boss?147:91,ux>X,0))unit(n<0?big[-1-n]:monsters[n],ux,uy,impact.boss?155:102,n<0?192:64,0,0);c.restore()
   }
   attackFX(c,s.hero,X,Y-32,ux,uy-30,t,!!s.flash||s.crit)
  }
  if(s.rift){
   c.save();c.lineWidth=9;c.shadowBlur=24;c.shadowColor=c.strokeStyle=s.rift.mode?'#ff8955':'#bb77ff'
-  c.strokeRect(X-motion.cx,Y-motion.cy,c.canvas.width,c.canvas.height);c.restore()
+  c.strokeRect(X-motion.cx,Y-motion.cy,c.canvas.width/cameraScale(),c.canvas.height/cameraScale());c.restore()
  }
  if(!s.rest&&s.events?.length){
   c.save()
@@ -346,6 +348,13 @@ function draw(){
  c.save()
  c.fillStyle='#08152a';c.fillRect(X-26,Y+12,52,7)
  c.fillStyle='#45edac';c.fillRect(X-25,Y+13,50*(s.life??maxLife())/maxLife(),5)
+ c.fillStyle='#08152a';c.fillRect(X-26,Y+19,52,6)
+ c.fillStyle='#64bbff';c.fillRect(X-25,Y+20,50*(s.mp??100)/100,4)
+ if(s.drink?.at===s.turn&&!s.paused){
+  c.font='bold 19px dm';c.fillStyle=s.drink.j?'#85dcff':'#9bffb0';c.textAlign='center';c.strokeStyle='#071632';c.lineWidth=4
+  const word='+'+s.drink.gain+(s.drink.j?' MP':' PV')
+  c.strokeText(word,X+56,Y-48-30*t);c.fillText(word,X+56,Y-48-30*t)
+ }
  if(s.hit||s.rest){
  c.textAlign='center';c.font='bold 18px dm';c.lineWidth=4;c.strokeStyle='#250922';c.fillStyle='#ff9386'
  const label=s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':'−'+s.hit+' PV'
@@ -360,7 +369,7 @@ function draw(){
  }
  if($('gallery').open)previewAttack(artHero,(performance.now()%1350)/1350)
  if($('rebirth').open){
-  const target=bossArt[region(s.wins)],im=target<0?big[-1-target]:monsters[target]
+  const target=bossArt[0],im=target<0?big[-1-target]:monsters[target]
   if(im.naturalWidth){
    const d=$('guardian').getContext('2d'),size=target<0?192:64
    const k=Math.floor(performance.now()/135)%(target<0?24:8)
