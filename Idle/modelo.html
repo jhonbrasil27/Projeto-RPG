@@ -7,8 +7,8 @@
 <div class="center">
 <section class="arena">
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
-<div class="row pad hunt"><b id="health"></b><b id="danger"></b><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
-<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div class="row" id="meter"></div><div id="energy"></div><div id="actions"></div><div id="track"></div>
+<div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
+<div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div class="row" id="meter"></div><div id="energy"></div><b id="burst"></b><div id="actions"></div><div id="track"></div>
 <div class="row"><button id="boost"></button><button id="boss"></button></div><div id="advice"></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
@@ -21,12 +21,12 @@
 <p><b>Você mantém</b> a classe, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na primeira região. Equipamentos, mochila, forja e contratos reiniciam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
-</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente.</p>
+</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
 <p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
 <p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Após dois recuos sem investir na forja, o herói acampa. Melhore a arma e reative o avanço.</p>
 <p>Vença 16 guardiões e pague 2.500 adena mais 1.250 por renascimento anterior. Cada renascimento soma 5% de ataque base. Os inimigos ganham 23% de PV e 8% de dano. Cada região exige mais dois abates por ciclo.</p>
 <p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
-<script>const [areas,chars,atlas,giants,front,gearArt]=ASSETS;
+<script>const [areas,chars,atlas,giants,front,gearArt,skillArt]=ASSETS;
 /*musica*/
 /*motor*/
 /*interface*/

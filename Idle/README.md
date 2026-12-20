@@ -27,3 +27,21 @@ Edite motor.js, interface.js, tema.css ou modelo.html e execute `python montar.p
 - `node bots.cjs 10 4800 > final.csv` e `node bots.cjs 10 10000 > longo.csv` medem os perfis em até 72 e 150 minutos. antes.csv é a primeira rodada com 16 mapas. `python relatorio.py` compila as tabelas para Relatorio.html. Os comentários editoriais no relatório são da rodada entregue e devem ser revisados se mudar os dados.
 
 São testes locais determinísticos. Não medem satisfação humana ou conexões simultâneas.
+
+## Árvore de domínio
+
+Talentos contém uma árvore radial original para cada classe. A ideia de partir do centro até especializações foi informada pela [descrição do Destiny Board no guia da comunidade de Albion](https://steamcommunity.com/sharedfiles/filedetails/?id=2139375080) e pela [página do jogo na Steam](https://store.steampowered.com/app/761890/Albion_Online/). Os nomes das técnicas, regras e ilustrações do Eclipse são próprios.
+
+Cada árvore tem 20 nós em quatro ramos. A técnica inicial abre dois caminhos. Os dois finais do mesmo ramo são mutuamente exclusivos. Cada personagem começa com as duas primeiras técnicas aprendidas e recebe mais um ponto de domínio a cada 15 essências ganhas, até dez pontos. O cálculo inclui essência já investida em atributos. Refazer árvore remove as técnicas, libera os pontos e desativa a postura. O botão Redistribuir na seção seguinte afeta somente os atributos e habilidades básicas.
+
+- Paladino começa com Postura e Reflexo. O botão na arena suspende o kiting e mantém a preferência anterior para quando a postura for desativada. O reflexo atinge os próprios agressores de contato e funciona também fora da postura.
+- Arqueira começa com Saraivada e Ricochete. Os saltos escolhem o inimigo mais próximo ainda não atingido, em até 260 unidades por salto. O final Duelo permite o retorno ao alvo principal quando não há outro ao alcance.
+- Feiticeira começa com Meteoro centrado no alvo e Nova glacial ao redor da própria personagem. A imobilização impede deslocamento, mas o inimigo ainda pode acertar golpes de perto.
+
+Os inimigos secundários conservam os PV enquanto estiverem no campo e rendem recompensas individuais. Contra guardiões, o dano das técnicas de domínio é reduzido em 45%. No segundo capítulo o requisito de abates aumenta também em quatro por região a partir da nona.
+
+### Verificação desta atualização
+
+Execute `node teste_dominio.cjs` para conferir os ramos, a postura e o combate em grupo. `node perfis.cjs > dominio.csv` repete a avaliação da nova árvore. Os dados de Relatorio.html e as outras séries de CSV são históricos, anteriores ao sistema de domínio.
+
+Usamos dez sementes por classe em três configurações de domínio, com 90 sessões simuladas de até 90 minutos. Cada agente usa forja, expedições, os atributos básicos e duas ativas. O perfil especialista investe os pontos de domínio ao longo da partida. Os demais ficam com os dois nós iniciais ou sem domínio. Esse teste compara tempo até cumprir os requisitos do renascimento e mortes. Os resultados não medem satisfação humana.

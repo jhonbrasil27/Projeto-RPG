@@ -1,0 +1,10 @@
+classe,perfil,sessoes,minutos_medios,mortes_medias,vitorias
+Paladino,sem_nos,10,54.01,0,10
+Paladino,iniciais,10,53.32,0,10
+Paladino,especialista,10,30.03,0,10
+Arqueira,sem_nos,10,47.55,1.5,10
+Arqueira,iniciais,10,36.08,0.2,10
+Arqueira,especialista,10,27.24,0,10
+Feiticeira,sem_nos,10,45.22,1.2,10
+Feiticeira,iniciais,10,34.53,0,10
+Feiticeira,especialista,10,24.61,0,10
