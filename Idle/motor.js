@@ -13,9 +13,9 @@ const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*s.cycle, need=()=>50*s.lv,cost=()=>
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
-const atk=()=>Math.round((9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+const atk=()=>Math.round((1+powerBonus())*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
-const critical=()=>Math.min(75,6+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
+const critical=()=>Math.min(75,6+.3*attributes()[2]+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
  s.failures??={}
@@ -218,7 +218,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>Math.round((130+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
+const maxLife=()=>Math.round((130+4*attributes()[1]+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -236,7 +236,7 @@ function field(){
  while(f.m.length<count){
   f.seq??=Math.max(s.k[s.a],...f.m.map(u=>u.n+1))
   const n=f.seq++,a=n*2.4+s.a*.81+.23
-  const x=384+325*Math.cos(a),y=222+151*Math.sin(a)
+  const x=384+506*Math.cos(a),y=222+239*Math.sin(a)
   f.m.push({n,x,y,ox:x,oy:y})
  }
  return f
@@ -254,7 +254,7 @@ function hunt(){
   let best=-Infinity
   for(const [dx,dy] of paths){
    const speed=(active(4)?90:56)+value(8)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
-   if(x<82||x>686||y<105||y>350)continue
+   if(x< -98||x>866||y<18||y>407)continue
    let score=-((x-384)**2+(y-220)**2)*.00018
    for(const m of f.m)score-=1e6/(1800+(x-m.x)**2+(y-m.y)**2)
    if(score>best){best=score;f.x=x;f.y=y}
@@ -263,7 +263,7 @@ function hunt(){
  for(const [j,m] of f.m.entries()){
   m.ox=m.x;m.oy=m.y;m.contact=0
   const dx=f.x-m.x,dy=f.y-m.y,d=Math.sqrt(dx*dx+dy*dy)||1
-  const speed=(active(5)||s.frost>s.turn||m.bind>=s.turn)?0:((s.boss?78:j===0?61:24+j%3*4)+s.a*2)*(guarded()&&has(2)?1.25:1)
+  const speed=(active(5)||s.frost>s.turn||m.bind>=s.turn)?0:((s.boss?78:j===0?61:24+j%3*4)+s.a*2)*1.24*(guarded()&&has(2)?1.25:1)
   const step=Math.min(speed,Math.max(0,d-(s.boss?73:46)))
   m.x+=dx*step/d;m.y+=dy*step/d
   if((j===0||f.age%3===j%3)&&d-step<=(s.boss?91:57))s.hit+=m.contact=Math.ceil((3+s.a*.87)*pressure()*(s.boss?1.7:1)/(1+value(4)/100+h.r[3]*.14))
@@ -276,7 +276,7 @@ function hunt(){
  }
  f.age++
  if(guarded()&&has(3))s.life=Math.min(maxLife(),s.life+Math.ceil(.02*maxLife()))
- s.hit=Math.round(s.hit*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
+ s.hit=Math.round(s.hit*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
  if(s.life)return true
  s.flash=null
  if(s.boss)learn();s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
@@ -320,8 +320,8 @@ function ultimate(){
   case 2:s.crit=true;return 2.5
   case 3:
    for(const m of s.field.m){
-    m.x=Math.max(32,Math.min(736,m.x+(m.x-s.field.x)*1.6))
-    m.y=Math.max(65,Math.min(370,m.y+(m.y-s.field.y)*1.6))
+    m.x=Math.max(-140,Math.min(908,m.x+(m.x-s.field.x)*1.6))
+    m.y=Math.max(0,Math.min(456,m.y+(m.y-s.field.y)*1.6))
    }
    heal(.14);return 2
   case 4:s.storm=s.turn+5;return 1
@@ -387,7 +387,7 @@ function volley(){
  const h=s.hero,f=s.field,m=f.m,t=m[0],power=atk(),events=[]
  const heal=p=>s.life=Math.min(maxLife(),s.life+Math.ceil(p*maxLife()))
  function strike(u,d,tag,freeze=0){
-  const amount=Math.round(d*(s.boss ? .55 : 1))
+  const amount=Math.round(d*(1+focusBonus())*(s.boss ? .55 : 1))
   if(freeze)u.bind=s.turn+freeze
   u.extra=(u.extra||0)+amount
   events.push({x:u.x,y:u.y,d:amount,tag})
@@ -558,4 +558,68 @@ function riftTick(){
  else if(r.seals<2&&r.age>=r.seals*11+8)endRift('Selo expirado')
  else if(r.seals===2&&r.kills>=8)endRift()
  else if(r.age>=28)endRift('Tempo esgotado')
+}
+
+// Distribuição por classe. O orçamento acompanha o nível do ciclo atual.
+const statusBudget=()=>5+3*(s.lv-1)
+function attributes(){
+ s.attributes??=[]
+ return s.attributes[s.hero]??=[0,0,0,0,0]
+}
+const spent=build=>build.reduce((sum,n)=>sum+n,0)
+const reduction=()=>1-1/(1+.009*attributes()[3])
+const powerBonus=()=>.40*attributes()[0]/(attributes()[0]+40)
+const focusBonus=()=>.6*attributes()[4]/(attributes()[4]+35)
+function applyStatus(build){
+ if(s.boss||s.rift||s.rest||!Array.isArray(build)||build.length!==5||
+   !build.every(n=>Number.isInteger(n)&&n>=0)||spent(build)>statusBudget())return false
+ const oldHP=maxLife(),hpNow=s.life??oldHP
+ attributes()
+ s.attributes[s.hero]=build.slice()
+ s.life=Math.max(1,Math.floor(hpNow*maxLife()/oldHP))
+ return true
+}
+
+// Combate de grupo separado da caça. Uma equipe de cinco ocupa uma das três rotas.
+const raidNames=['Náuria','Varkor','Orryx']
+const raidSkills=['Maré de Espinhos','Sopro da Caldeira','Eclipse Radial']
+const routes=['Esquerda','Centro','Direita']
+// Cada chefe segue uma sequência de faixas seguras. Uma posição por impacto.
+const safePatterns=[[2,1,0,1],[0,2,1,2,0,1],[1,0,2,0,1,2,1,0]]
+function raidHealth(i){return Math.round([1700,14000,115000][i]*tier())}
+function raidStart(i){
+ if(!Number.isInteger(i)||i<0||i>2||s.rest||s.rift||s.boss)return null
+ const cap=maxLife()
+ return {i,round:0,lane:1,prev:1,safe:safePatterns[i][0],hp:raidHealth(i),max:raidHealth(i),cap,
+ members:[cap,cap,cap,cap,cap],done:false,won:false,loss:0,hit:0,dodged:0,prize:0}
+}
+function raidStep(r){
+ if(r.done)return
+ r.round++;r.loss=0
+ const attack=atk()*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
+ const factor=r.members.reduce((a,n,i)=>a+(n>0?[1,.55,.68,.48,.76][i]:0),0)
+ const burst=r.round%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1
+ r.hit=Math.round(attack*(factor+burst-1)*(1+critical()/100*(1+value(5)/100))*(1+focusBonus()*.5))
+ r.hp=Math.max(0,r.hp-r.hit)
+ if(r.hp===0){
+  r.done=r.won=true
+  s.raidWins??=[false,false,false]
+  if(!s.raidWins[r.i]){
+   s.raidWins[r.i]=true;r.prize=2+2*r.i;archive().dust+=r.prize
+   recordDrop(raidNames[r.i]+' • +'+r.prize+' de pó')
+  }
+  return
+ }
+ const impact=r.round%5===0
+ const missed=impact&&r.lane!==r.safe
+ if(impact&&!missed)r.dodged++
+ r.loss=Math.ceil(([2,5,10][r.i]+(missed?r.cap*.44:0))*pressure()*(1-reduction())*(worn(4) ? .88 : 1))
+ r.members=r.members.map((v,i)=>Math.max(0,v-Math.ceil(r.loss*[1,.70,1.15,1.05,1.1][i])))
+ if(r.round%4===0&&r.members[3]>0)r.members=r.members.map(v=>v?Math.min(r.cap,v+Math.ceil(r.cap*.06)):0)
+ if(!r.members[0]||r.round===40)r.done=true
+ if(impact){
+  r.missed=missed
+  const path=safePatterns[r.i]
+  r.safe=path[r.round/5%path.length]
+ }
 }

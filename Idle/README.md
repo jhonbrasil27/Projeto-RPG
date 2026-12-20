@@ -10,6 +10,14 @@ Em Equipar, ative a troca automática por peças melhores. Na Mochila, escolha o
 
 Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distribuir em quatro passivas de cinco graus. Cada ramo libera duas ativas nos graus 1 e 3. Equipe duas e ajuste a recarga com runas de 9, 12 ou 15 turnos. Selecione uma técnica de classe entre duas opções. O recurso da classe dispara a técnica ao atingir 100.
 
+## Status e arena de grupo
+
+Abra **Status** acima do mapa. Cada classe tem seu próprio saldo de 5 pontos no nível 1 e recebe 3 por nível adicional, inclusive em personagens antigos. Força aumenta o ataque, Vitalidade acrescenta PV, Destreza aumenta a chance de crítico, Defesa reduz o dano recebido e Foco melhora o dano de domínio. Você pode testar ajustes de 1, 5 ou 10 pontos e conferir a prévia. Use **Redistribuir** para desfazer a alocação sem custo, depois **Aplicar pontos** para confirmar. A vida é ajustada proporcionalmente. Renascer reinicia o nível e os pontos. Cartas e relíquias permanecem.
+
+O campo de caça mede 1.152 × 600. **Grupo** abre uma arena de 1.280 × 720 com o herói e quatro aliados controlados pelo jogo. É uma simulação local, sem servidor multijogador. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
+
+Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa segura para deslocar toda a equipe. A cada cinco turnos, o chefe atinge as outras duas faixas. Vença em até 40 turnos para ganhar 2, 4 ou 6 unidades de pó, respectivamente, na primeira vitória contra cada chefe por ciclo. Recuar ou perder preserva seus itens.
+
 ## Campanha
 
 Oito regiões da Costa e oito do Império, com três espécies por região. Kiting prioriza distância e evita bordas. As emboscadas duram nove turnos a cada 24. O retorno após a morte leva 12 turnos de 900 ms. Com avanço automático, três mortes na mesma área causam recuo por 20 abates, dobrando em repetições até 500. Dois recuos sem forja e sem automação da forja ativam acampamento. O herói caça em área anterior até a reativação do avanço.
@@ -18,8 +26,10 @@ O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tent
 
 ## Desenvolvimento e testes
 
-Edite motor.js, interface.js, tema.css ou modelo.html e execute `python montar.py` nesta pasta. O gerador usa recursos das pastas vizinhas. Os comandos de navegador usam Playwright e Chromium em /usr/bin/chromium.
+Edite motor.js, interface.js, grupo.js, tema.css ou modelo.html e execute `python montar.py` nesta pasta. O gerador usa recursos das pastas vizinhas. Os comandos de navegador usam Playwright e Chromium em /usr/bin/chromium.
 
+- `node simular_grupo.cjs` simula 10.000 lutas locais nos níveis 2, 16 e 37, com forja 0, 9 e 20 respectivamente. Cada perfil tem 1.250 lutas com os mesmos chefes, classes e sementes, combinando quatro taxas de esquiva com pontos livres ou distribuídos. O perfil que erra escolhe uma faixa perigosa deliberadamente.
+- `node teste_grupo.cjs` verifica distribuição, troca de classe, renascimento, esquivas e recompensas. `python teste_arena.py` testa os controles e mede a estabilidade do campo e dos botões em cinco larguras de tela.
 - `node teste_hunt.cjs` enumera 2.044 combinações de pontos e pares de ativas sem contar técnicas ou runas, além de testar morte e retorno.
 - `node teste_itens.cjs` testa migração, compatibilidade de equipamento, vendas, aliados e custos por 20 ciclos.
 - `python teste_renascer.py` testa o diálogo incorporado e a persistência. `python teste_web.py` testa a interface e gera imagens com estado de demonstração.

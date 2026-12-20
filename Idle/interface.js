@@ -61,6 +61,9 @@ function route(){
  $('map').innerHTML=list
 }
 function render(){
+ const pointsLeft=statusBudget()-spent(attributes())
+ $('statOpen').textContent='Status'+(pointsLeft?' +'+pointsLeft:'')
+ $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'Ⅱ  Caçando';
  $('zone').textContent=areas[s.a][0];$('region').textContent='Ciclo '+(s.cycle+1)+' · Região '+(s.a+1)+' / '+N;
@@ -78,7 +81,7 @@ function render(){
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
- $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+critical()+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
@@ -92,13 +95,13 @@ function render(){
  $('guard').textContent=guarded()?'Soltar escudo':'Postura'
  $('guard').classList.toggle('on',guarded())
  $('guard').setAttribute('aria-pressed',guarded())
- $('burst').textContent=[...new Set((s.events||[]).map(e=>e.tag))].join(' · ')
+ $('burst').textContent=loadout().length?'Ativas':'Técnica · '+pathsByClass[s.hero][h.path||0][0]
  $('health').innerHTML='♥ '+(s.life??maxLife())+' / '+maxLife()+bar(s.life??maxLife(),maxLife(),'#59e8aa')
- $('danger').textContent=s.rest?'Derrota • retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
+ $('danger').textContent=s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
  $('actions').textContent=loadout().map(i=>spells[i]+(active(i)?' ✦':' '+Math.max(0,(h.next?.[i]||0)-s.turn)).toString()).join(' · ')
  if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
- $('meter').innerHTML='<span>'+resource[s.hero]+' '+(s.meter||0)+'/100</span><b>'+(s.flash?'✦ ':'')+pathsByClass[s.hero][h.path||0][0]+'</b>'
- $('energy').innerHTML=bar(s.meter||0,100,['#fbcc62','#59eac2','#b293ff'][s.hero])
+ $('meter').textContent=resource[s.hero]+' '+(s.meter||0)+'/100'
+
  $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[s.a%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':s.wins===N?'Império conquistado • confira o Legado.':bosses[s.a]+' • '+traits[s.a%4]
  $('summary').innerHTML='<b>'+s.wins+'/16 guardiões</b> · '+h.deaths+' derrotas<br>Inimigos • +'+23*s.cycle+'% PV · +'+8*s.cycle+'% dano'
  updateRift()
@@ -151,6 +154,7 @@ $('auto').onchange=e=>{s.auto=e.target.checked;chapter=null;s.recover=0;s.backof
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
+ if($('raids').open||$('statsDialog').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const area=s.a,n=catchup(Date.now());if(s.a!==area)chapter=null;
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
@@ -182,7 +186,9 @@ function draw(){
  const X=mix(f.ox,f.x),Y=mix(f.oy,f.y)
  pack=f.m.map(m=>({...m,x:mix(m.ox,m.x),y:mix(m.oy,m.y)}))
  const bg=grounds[s.a>>3]
- if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+68,((s.a%8)>>1)*256+4,632,248,0,0,768,400)
+ c.setTransform(1,0,0,1,0,0)
+ if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+3,((s.a%8)>>1)*256+4,762,248,0,0,1152,600)
+ c.translate(192,100)
  c.imageSmoothingEnabled=false
  function ring(x,y,r,color,w=3){
   c.beginPath();c.ellipse(x,y,r,r*.48,0,0,7);c.lineWidth=w;c.strokeStyle=color;c.stroke()
@@ -201,7 +207,7 @@ function draw(){
   const to=1;m.p=active(5)||s.rest?1:0.5
   const idx=s.boss?bossArt[s.a]:3*s.a+m.n%3
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
-  const w=s.boss?129:j?75:91
+  const w=s.boss?155:j?86:102
   sprites.push([m.y,()=>{
    if(j&&m.life){c.fillStyle='#080c17';c.fillRect(m.x-16,m.y+6,32,6);c.fillStyle='#ff715e';c.fillRect(m.x-15,m.y+7,30*m.life/mobHP(m.n),4)}
    if(m.bind>=s.turn)ring(m.x,m.y,24,'#68deff')
@@ -223,7 +229,7 @@ function draw(){
   if(active(2)||s.ward)ring(X,Y,46,'#69bfff')
   const dx=f.x-f.ox,dy=f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
-  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),98,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:s.hero===2?10:9,!moving&&target.x>X)
+  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:s.hero===2?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
@@ -234,7 +240,7 @@ function draw(){
  }
  if(s.rift){
   c.save();c.lineWidth=9;c.shadowBlur=24;c.shadowColor=c.strokeStyle=s.rift.mode?'#ff8955':'#bb77ff'
-  c.strokeRect(0,0,768,400);c.restore()
+  c.strokeRect(-192,-100,1152,600);c.restore()
  }
  if(!s.rest&&s.events?.length){
   c.save()

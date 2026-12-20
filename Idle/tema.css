@@ -103,3 +103,79 @@
 .rank{color:var(--tone);font-size:12px;margin:8px 0}.deck strong,.deck span{display:block;margin:5px;overflow-wrap:anywhere}.deck span{color:var(--tone);font-size:13px}
 .deck .mini{margin:6px 0}.deck button{font-size:12px;padding:6px}
 @media(max-width:580px){.perks{grid-template-columns:1fr 1fr}.deck{gap:4px}.deck strong,.deck span,.deck .mini,.deck button{font-size:11px}.scenery small{font-size:8px;padding:4px}.bonds>*{flex-direction:column;font-size:12px}.vaultHead button{padding:7px}.hoard{grid-template-columns:1fr 1fr}}
+/* Campo ampliado, informações de combate com alturas estáveis. */
+header>div,main{width:min(1560px,97%)}
+header>div{padding:11px 0}
+main{padding-top:12px}
+.grid{grid-template-columns:clamp(218px,18vw,262px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
+.center{grid-area:1 / 2 / 3 / 3;min-width:0}
+.right{display:block;grid-area:2 / 1}
+#map{display:block}
+.hero{width:118px}
+.arena>.pad{padding:10px 14px}
+.arena>.hunt{padding-top:0;gap:10px}
+#health{flex:1;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+#health .bar{width:clamp(65px,18vw,220px);margin:0}
+#groupOpen{background:#44342a;color:#ffdb9a;border-color:#b5844e}
+#statOpen{color:#8bead5}
+#victim{min-width:20%;width:auto;font-size:14px;top:12px;right:12px}
+.combatInfo{display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-variant-numeric:tabular-nums}
+.combatInfo>.row:first-child{height:22px;grid-row:1;grid-column:1/3}
+#track{grid-column:1/3;grid-row:2}
+#track .bar{margin:0;height:4px}
+#meter{grid-row:3;grid-column:2;margin:0;color:#f5dc93}
+#energy{display:none}
+.readSkills{height:22px;line-height:22px;display:flex;gap:10px;white-space:nowrap;overflow:hidden}
+#actions{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.combatInfo>.row:has(#boost),#advice,#portal,#ritual{grid-column:1/3;margin:0}
+.combatInfo>.row:has(#boost){height:40px}
+#boost,#boss{min-height:38px}
+#advice{height:38px;line-height:19px;overflow:auto;padding:9px 12px}
+#portal:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;height:60px}
+#infoRift{max-height:40px;overflow:auto}
+#statsDialog,#raids{max-height:96dvh;overflow:auto;color:#edf4ff}
+#statsDialog{width:min(94vw,560px);max-width:none}
+#statsDialog h2{margin:0}
+#statsDialog>.row{margin:8px 0}
+#rows>.row{border-top:1px solid #36445d;padding:10px 0}
+#rows button{font-size:17px;padding:6px 13px}
+#rows strong{min-width:34px;text-align:center}
+#previewStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px;padding:10px;background:#0e1629;border-radius:8px;font-size:12px}
+#statsDialog p{font-size:13px}
+#raids{width:min(97vw,1280px,calc((100dvh - 220px)*1.78));min-width:min(94vw,650px);max-width:none;padding:12px}
+#raidPick,#command{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}
+#raidPick button,#command button{flex:1;padding:8px 4px}
+.raidScene{margin-top:8px}
+#raidInfo{margin:8px auto;color:#ffda93;text-align:center;font-size:13px;min-height:22px}
+@media(max-width:900px){
+ .grid{display:flex;flex-direction:column}
+ .center{order:-1}
+ .right{display:block}
+ #map{display:grid;grid-template-columns:1fr 1fr}
+ .arena>.pad{padding:9px}
+ .arena .hunt{padding-top:0}
+ #victim{font-size:11px}
+}
+@media(max-width:620px){
+ .arena>.row:first-child{flex-direction:column;align-items:stretch;gap:6px}
+ .tools button{flex:1;line-height:15px;height:34px;padding:4px}
+ .tools{gap:4px}
+ .arena .hunt{flex-wrap:nowrap;gap:5px;min-height:45px}
+ #health{display:block;min-width:64px;white-space:nowrap;font-size:10px}
+ #danger{width:78px;text-align:center;font-size:10px}
+ #guard{padding:6px 5px;font-size:11px}
+ #health .bar{margin-top:4px}
+ #victim{top:5px;right:6px}
+ #meter{font-size:11px}
+ .readSkills{gap:4px}
+ .combatInfo{gap:5px}
+ #advice{height:48px;padding:5px 8px;line-height:18px}
+ .combatInfo>.row:has(#boost){height:48px}
+ #boss,#boost{font-size:11px;padding:4px}
+ #portal:not([hidden]){height:68px;padding:8px}
+ #infoRift{font-size:11px;max-height:48px}
+ #command button,#raidPick button{font-size:11px}
+ #begin{min-width:100%}
+ #raids{padding:8px}
+ #raidInfo{min-height:62px}
+}
