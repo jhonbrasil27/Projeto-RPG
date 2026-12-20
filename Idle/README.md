@@ -45,3 +45,17 @@ Os inimigos secundários conservam os PV enquanto estiverem no campo e rendem re
 Execute `node teste_dominio.cjs` para conferir os ramos, a postura e o combate em grupo. `node perfis.cjs > dominio.csv` repete a avaliação da nova árvore. Os dados de Relatorio.html e as outras séries de CSV são históricos, anteriores ao sistema de domínio.
 
 Usamos dez sementes por classe em três configurações de domínio, com 90 sessões simuladas de até 90 minutos. Cada agente usa forja, expedições, os atributos básicos e duas ativas. O perfil especialista investe os pontos de domínio ao longo da partida. Os demais ficam com os dois nós iniciais ou sem domínio. Esse teste compara tempo até cumprir os requisitos do renascimento e mortes. Os resultados não medem satisfação humana.
+
+## Acervo e Fendas
+
+O acervo é compartilhado pelas classes do mesmo salvamento local e permanece ao renascer. Não há conta sincronizada com servidor. Abrir outra cópia em outro endereço ou limpar os dados do navegador pode deixar o acervo indisponível.
+
+Cada região tem três cartas. A chance por abate da espécie é de 2%, 1% ou 0,5%, conforme a carta. O Olho do Oráculo equipado multiplica essas taxas por 1,5. O atributo da carta é passivo. Uma repetida rende um pó. Para avançar ao grau II, use 3 pós. Para o grau III, use mais 7. Os bônus de grau II e III valem duas e três vezes o bônus base.
+
+Existem 16 relíquias, uma por região. As taxas independentes são 0,04% por abate comum, 8% por guardião e 20% por vitória na Fenda do Cofre. Após quatro vitórias no Cofre sem receber relíquia, a próxima garante a peça da região escolhida. O contador é compartilhado entre regiões e persiste após renascer. Uma repetida vira 8 pós. Até duas relíquias podem estar equipadas. As trocas são bloqueadas durante guardiões e Fendas.
+
+O jogador começa com uma chave e ganha outra a cada 40 abates de monstros fora das Fendas, até três. A chave é consumida ao abrir. Cada Fenda exige oito abates em 28 turnos e dois selos corretos. Cada selo aceita resposta por oito turnos, o primeiro ao abrir e o segundo após 11 turnos. O desafio expira se o jogador sair sem pausar. Monstros têm 50% mais vida e causam 35% ou 70% mais dano dependendo da escolha. A Fenda das Cartas garante uma inédita da região ou 3 pós com o trio completo. A do Cofre dá 2 pós e uma tentativa de relíquia.
+
+- `node teste_acervo.cjs` verifica evolução, repetidas, chaves, desafios, troca de classe, garantia e persistência.
+- `python teste_coleta.py` testa a interface incorporada via Chromium e captura exemplos com dados de demonstração em output. O teste usa uma rota local simulada.
+- `node coleta.cjs > coleta.csv` simula 40 primeiras campanhas por classe com um limite de 78 minutos cada, sem Fendas ou evolução das cartas. São testes locais de progressão.

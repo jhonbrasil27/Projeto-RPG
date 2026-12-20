@@ -9,24 +9,34 @@
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><button id="pause"></button></div>
 <div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="768" height="400"></canvas><div id="victim"></div></div>
 <div class="pad"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div class="row" id="meter"></div><div id="energy"></div><b id="burst"></b><div id="actions"></div><div id="track"></div>
-<div class="row"><button id="boost"></button><button id="boss"></button></div><div id="advice"></div></div></section>
+<div class="row"><button id="boost"></button><button id="boss"></button></div><div id="advice"></div>
+<div id=portal><span id=infoRift></span><button id=enterRift></button></div>
+<div id=ritual hidden><small id=countRift></small><b id=callRift></b><div id=choices></div></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
 <aside class="right"><section><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><div id="chapters"></div><div id="map"></div></section><section><h3>Diário de caça</h3><div id="log"></div></section></aside>
 </div></main>
+<dialog id=riftDialog>
+<small>Fenda · 1 chave</small><h2 id=riftZone></h2>
+<p>Derrote 8 monstros em até 28 turnos. Toque no símbolo pedido duas vezes, no início e no turno 11. Cada selo dura 8 turnos. Escolher o símbolo errado, morrer ou deixar o tempo acabar consome a chave sem prêmio.</p>
+<p>Os monstros têm +50% de PV. A região e a classe ficam travadas. O desafio continua se você sair. Pause na arena para interromper o relógio.</p>
+<button id=cardTrial onclick="startTrial(0)"><b>Fenda das Cartas • +35% de dano inimigo</b><br>Ganhe uma carta local inédita ou 3 de pó se já tiver as três.</button>
+<button id=relicTrial onclick="startTrial(1)"><b>Fenda do Cofre • +70% de dano inimigo</b><br>Ganhe 2 de pó e <span id=rate></span> de obter <span id=prize></span></button>
+<p id=badluck></p><p>Uma chave a cada 40 abates comuns fora das Fendas, até três. O primeiro acesso já inclui uma chave.</p>
+<button onclick="this.parentElement.close()">Voltar sem gastar</button></dialog>
 <dialog id="rebirth" aria-labelledby="rebTitle">
 <small>✦ TORRE CONQUISTADA</small>
 <h2 id="rebTitle"></h2>
 <div id="rebBonus"></div>
-<p><b>Você mantém</b> a classe, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
+<p><b>Você mantém</b> a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na primeira região. Equipamentos, mochila, forja e contratos reiniciam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
 <p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
 <p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Após dois recuos sem investir na forja, o herói acampa. Melhore a arma e reative o avanço.</p>
 <p>Vença 16 guardiões e pague 2.500 adena mais 1.250 por renascimento anterior. Cada renascimento soma 5% de ataque base. Os inimigos ganham 23% de PV e 8% de dano. Cada região exige mais dois abates por ciclo.</p>
-<p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
-<script>const [areas,chars,atlas,giants,front,gearArt,skillArt]=ASSETS;
+<p>Em Acervo, confira as cartas dos monstros e ative até duas relíquias. Cada abate fora das Fendas dá progresso para a próxima chave, até o limite de três.</p><p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
+<script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt]=ASSETS;
 /*musica*/
 /*motor*/
 /*interface*/

@@ -5,7 +5,7 @@ function sheet(name,data){
  return image(url)
 }
 const grounds=[sheet('atlas',atlas),sheet('front',front)]
-sheet('gear',gearArt);sheet('skills',skillArt)
+sheet('gear',gearArt);sheet('skills',skillArt);sheet('relics',relicArt)
 const heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
 const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','👕','💍','📿','🛡','🏹','📖','🪖','👢','🧤','🧥','🎗'];
@@ -56,7 +56,7 @@ function partyView(){
 }
 function route(){
  const page=chapter??Math.floor(s.a/8)
- const list=areas.map(([n],i)=>Math.floor(i/8)!==page?'':`<button ${s.boss||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;chapter=null;commit()"><i style="background-image:var(--${page?'front':'atlas'});background-position:${i%2?83:17}% ${iPos(i%8)}%"></i><span>${n.replace('Talking Island, Eastern Territory','Talking Island East')}</span>${i<s.wins?'✓':i===s.a?'◆':i+1}</button>`).join('')
+ const list=areas.map(([n],i)=>Math.floor(i/8)!==page?'':`<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;chapter=null;commit()"><i style="background-image:var(--${page?'front':'atlas'});background-position:${i%2?83:17}% ${iPos(i%8)}%"></i><span>${n.replace('Talking Island, Eastern Territory','Talking Island East')}</span>${i<s.wins?'✓':i===s.a?'◆':i+1}</button>`).join('')
  $('chapters').innerHTML=['I · Costa','II · Império'].map((n,i)=>`<button class="${i===page?'on':''}" onclick="chapter=${i};route()">${n}</button>`).join('')
  $('map').innerHTML=list
 }
@@ -78,7 +78,7 @@ function render(){
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
- $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+critical()+'%</b></div><div class=row>Adena extra<b>+'+(bonus(1)+value(1))+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+critical()+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
@@ -101,12 +101,13 @@ function render(){
  $('energy').innerHTML=bar(s.meter||0,100,['#fbcc62','#59eac2','#b293ff'][s.hero])
  $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[s.a%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':s.wins===N?'Império conquistado • confira o Legado.':bosses[s.a]+' • '+traits[s.a%4]
  $('summary').innerHTML='<b>'+s.wins+'/16 guardiões</b> · '+h.deaths+' derrotas<br>Inimigos • +'+23*s.cycle+'% PV · +'+8*s.cycle+'% dano'
+ updateRift()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
- const hash=[tab,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?s.g:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?s.g:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
- $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos','Acervo ✦'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML=arsenal()
  if(tab===1)panel.innerHTML=bagView()
@@ -119,6 +120,7 @@ function render(){
   <div class=row><b>◈ ${num(s.g)} / ${num(fee())} adena</b><span>Próximo custo • ${num(fee()+1250)}</span></div>${bar(s.g,fee())}
   <div class=row><b>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
+ if(tab===6)panel.innerHTML=collection()
  if(tab===5)panel.innerHTML=mapBoard()+tree()
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
@@ -140,7 +142,7 @@ $('cancelRebirth').onclick=()=>$('rebirth').close()
 $('acceptRebirth').onclick=()=>{
  if(!$('rebirth').open||!eligible())return
  $('rebirth').close()
- ascend();chapter=null;tab=3;commit()
+ ascend();folio=null;chapter=null;tab=3;commit()
  notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+5*s.cycle+'% de ataque base')
  $('zone').scrollIntoView({block:'nearest'})
 }
@@ -230,6 +232,10 @@ function draw(){
   c.save();c.shadowBlur=14;c.shadowColor=c.strokeStyle=['#ffe58d','#65ffdb','#ce8fff'][s.hero]
   c.lineWidth=6;c.beginPath();c.moveTo(x-40*Math.cos(a),y-40*Math.sin(a));c.lineTo(x,y);c.stroke();c.restore()
  }
+ if(s.rift){
+  c.save();c.lineWidth=9;c.shadowBlur=24;c.shadowColor=c.strokeStyle=s.rift.mode?'#ff8955':'#bb77ff'
+  c.strokeRect(0,0,768,400);c.restore()
+ }
  if(!s.rest&&s.events?.length){
   c.save()
   const fade=s.paused?0:t
@@ -303,6 +309,68 @@ function draw(){
  const d=el.getContext('2d');d.clearRect(0,0,70,65);const m=el.dataset.m,im=m?monsters[m]:heroes[s.hero];if(im.naturalWidth){const z=m?64:80;d.drawImage(im,frame*z,0,z,z,m?0:-5,0,z,z)}}
  requestAnimationFrame(draw)
 }
+let shelf=0,folio=null
+const ink=['#79edce','#84baff','#e1a5ff']
+const pct=n=>num(Math.round(n*10000)/100)+'%'
+const token=i=>`<i class=token style="background-position:${i%4*100/3}% ${(i>>2)*100/3}%"></i>`
+function collection(){
+ const a=archive(),r=folio??s.a
+ const tabs=['Cartas '+a.cards.filter(Boolean).length+'/48','Relíquias '+a.owned.length+'/16']
+ const title=`<div class="row vaultHead"><div>${tabs.map((n,i)=>`<button class="${shelf===i?'on':''}" onclick="shelf=${i};signature='';render()">${n}</button>`).join('')}</div><b>✦ ${a.dust} de pó</b></div>`
+ const list=a.history.slice(0,3).map(t=>`<div>◇ ${t}</div>`).join('')
+ const footer=`<p>Compartilhado por todas as classes deste save. Sobrevive ao renascimento e fica fora da venda automática.</p><div class=mini>${list}</div>`
+ if(shelf)return title+`<p>Ative duas relíquias. A troca fica bloqueada em Fendas e chefes. Repetidas rendem 8 de pó.</p>
+ <div class=bonds>${[0,1].map(k=>{const j=a.sockets[k];return j==null?'<div>◇ Espaço livre</div>':`<button ${s.rift||s.boss?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}${relics[j][0]} ×</button>`}).join('')}</div>
+ <p>Chance da relíquia local por monstro ${pct(relicRate)} · guardião ${pct(guardianRate)} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
+ <div class=hoard>${relics.map(([name,bonus],j)=>`<button data-relic="${j}" class="${worn(j)?'on':''} ${a.owned.includes(j)?'':'unknown'}" ${s.rift||s.boss||!a.owned.includes(j)||(!worn(j)&&a.sockets.length===2)?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}<b>${name}</b><span>${bonus}</span><small>${worn(j)?'Ativa':a.owned.includes(j)?'Guardada':areas[j][0]}</small></button>`).join('')}</div>`+footer
+ return title+`<div class=perks>${a.stats.map((v,j)=>`<span><b>+${num(v)}${j===1?'':'%'}</b> ${cardStats[j]}</span>`).join('')}</div>
+ <div class="row folio"><button aria-label="Região anterior" onclick="folio=${(r+N-1)%N};signature='';render()">‹</button>
+ ${chooser('folio',areas.map(([n],i)=>(i+1)+' · '+n+' ('+a.cards.slice(3*i,3*i+3).filter(Boolean).length+'/3)'),r,'folio=+this.value')}
+ <button aria-label="Próxima região" onclick="folio=${(r+1)%N};signature='';render()">›</button></div>
+ <div class=deck>${[0,1,2].map(j=>{
+  const i=r*3+j,k=i%6,rank=a.cards[i],cost=cardCost(i)
+  return `<article style="--tone:${ink[j]}" class="${rank?'acquired':'hiddenCard'}">
+  <div class=scenery style="background-image:linear-gradient(#06112722,#0a1428bb),var(--${r<8?'atlas':'front'});background-position:center,${r%2?91:9}% ${iPos(r%8)}%">
+   <small>${['INCOMUM','RARA','ÉPICA'][j]}</small><canvas data-m="${i}" width=64 height=64></canvas></div>
+  <div class=rank>${rank?'★'.repeat(rank)+'☆'.repeat(3-rank):'A descobrir'}</div>
+  <strong>${nameOf(i)}</strong>
+  <span>+${num(cardPower[k]*(rank||1))}${k===1?'':'%'} ${cardStats[k]}</span>
+  <div class=mini>${pct(cardRate(i))} por abate</div>
+  ${cost?`<button data-up="${i}" ${a.dust<cost?'disabled':''} onclick="improve(${i});commit()">Evoluir · ${cost} ✦</button>`:`<div class=mini>${rank?'Grau máximo':'Bônus inativo'}</div>`}
+  </article>`}).join('')}</div>
+ <p>O bônus entra em vigor ao coletar. Graus II e III dobram e triplicam o valor inicial. Cada repetida rende 1 de pó.</p>
+ <div class="row localRelic">${token(r)}<div><b>${relics[r][0]}</b><div class=mini>${relics[r][1]}</div></div><button onclick="shelf=1;signature='';render()">${a.owned.includes(r)?'Ver relíquia':'Onde obter'}</button></div>`+footer
+}
+const seals=['☀ Sol','☾ Lua','✦ Estrela']
+function updateRift(){
+ const a=archive(),r=s.rift
+ $('portal').hidden=!!r;$('ritual').hidden=!r
+ $('enterRift').disabled=!canRift()
+ $('enterRift').textContent='Abrir Fenda · '+a.keys+'/3'
+ $('infoRift').textContent=a.result||a.history[0]||(a.keys===3?'Chaves completas':'Próxima chave • '+a.progress+'/40 abates')
+ $('infoRift').onclick=()=>{a.result='';folio=null;tab=6;signature='';commit();$('tabs').scrollIntoView({block:'nearest'})}
+ if(!r)return
+ $('boss').disabled=true;$('classPick').disabled=true
+ $('countRift').textContent=(r.mode?'Cofre':'Cartas')+' · '+Math.min(8,r.kills)+'/8 abates · '+r.seals+'/2 selos · '+(28-r.age)+' turnos'
+ $('callRift').textContent=sealWindow()?'Toque em '+seals[r.symbol]+' • '+(r.seals*11+8-r.age)+' turnos':r.seals===2?'Selos completos. Termine a caça.':'Próximo selo em '+(11-r.age)+' turnos'
+ for(const b of $('choices').children)b.disabled=!sealWindow()||s.paused
+}
+$('enterRift').onclick=()=>{
+ if(!canRift())return
+ $('riftDialog').dataset.zone=s.a
+ $('riftZone').textContent=areas[s.a][0]
+ $('prize').innerHTML=token(s.a)+relics[s.a][0]+(archive().owned.includes(s.a)?' • repetida, +8 de pó':'')
+ $('rate').textContent=pct(nextVaultRate())+' de chance'
+ $('badluck').textContent='Cofres vencidos sem relíquia • '+(archive().dry||0)+'/4. A próxima vitória após quatro tentativas sem relíquia garante a peça local.'
+ $('riftDialog').showModal()
+}
+function startTrial(mode){
+ $('riftDialog').close()
+ if(+$('riftDialog').dataset.zone!==s.a||!openRift(mode)){notice('A caça avançou. Confira a região antes de abrir.');return}
+ archive().result='';commit();$('ritual').scrollIntoView({block:'nearest'})
+}
+$('choices').innerHTML=seals.map((label,i)=>`<button onclick="seal(${i});commit()">${label}</button>`).join('')
+
 let picked=0
 function selectNode(n){picked=n;signature='';render()}
 function replan(){

@@ -3,7 +3,7 @@ const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
 const fee=()=>2500+1250*s.cycle
-const eligible=()=>s.wins===N&&s.g>=fee()
+const eligible=()=>!s.rift&&s.wins===N&&s.g>=fee()
 const fresh=()=>({version:3,smart:true,sale:1,assist:3,t:Date.now(),hero:0,a:0,k:Array(N).fill(0),lv:1,x:0,g:0,w:0,book:Array(N*3).fill(0),party:[],left:0,turn:0,paused:false,auto:true,log:[],wins:0,cycle:0,gear:Array(slots.length).fill(0),bag:[],uid:0,quest:0,boss:0,retreat:0,seed:Date.now()>>>0,boost:0,charge:0,damage:0,crit:false});
 let s=fresh();
 function random(){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296}
@@ -13,15 +13,16 @@ const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*s.cycle, need=()=>50*s.lv,cost=()=>
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
-const atk=()=>Math.round((9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)*[1.2,1,.95][s.hero]);
-const critical=()=>Math.min(75,6+value(2)+bonus(2));
+const atk=()=>Math.round((9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+ *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
+const critical=()=>Math.min(75,6+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
  s.failures??={}
  s.failures[s.a]=Math.min(10,insight()+1)
 }
-const tier=()=>1+.23*s.cycle
-const pressure=()=>1+.08*s.cycle
+const tier=()=>(1+.23*s.cycle)*(s.rift?1.5:1)
+const pressure=()=>(1+.08*s.cycle)*(s.rift?(s.rift.mode?1.7:1.35):1)
 const mobHP=n=>Math.ceil((77+19*(n%3))*1.585**s.a*tier())
 const hp=()=>Math.ceil((s.boss?420:77+19*(id()%3))*1.585**s.a*tier())
 const mainHand=['Espada','Arco','Cajado'], armor=['Peitoral','Gibão','Túnica']
@@ -47,7 +48,7 @@ function migrateGear(){
  }
 }
 function switchHero(h){
- if(s.boss||h===s.hero||!classes[h])return
+ if(s.rift||s.boss||h===s.hero||!classes[h])return
  const fraction=(s.life??maxLife())/maxLife()
  s.lockers??=[[],[],[]];s.lockers[s.hero]=s.gear
  s.builds??=[];s.builds[s.hero]=training()
@@ -124,17 +125,18 @@ function selectParty(){
   s.party.push(pool.shift())
  }
 }
-function challenge(){if(s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
-function travel(n){if(n<0||n>=N||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
+function challenge(){if(s.rift||s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
+function travel(n){if(s.rift||n<0||n>=N||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee();const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}log('Renascimento • +5% ao ataque base')}
-function tick(){
+function ascend(){if(!eligible())return;const balance=s.g-fee();const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}log('Renascimento • +5% ao ataque base')}
+function tick(){combatTurn();riftTick()}
+function combatTurn(){
  s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=fee()+cost())forge()
  if(!hunt()){
-  if(s.rest===12){
+  if(s.rest===12&&!s.rift){
    s.streak=(s.streak||0)+1
    if(s.streak>=3&&s.auto&&s.a>0){
     s.backoffs=(s.backoffs||0)+1
@@ -152,11 +154,11 @@ function tick(){
   return
  }cast();s.charge=Math.min(60,s.charge+1+(s.turn*value(10)%100<value(10)?1:0)+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();const surge=ultimate();
- s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100:1))*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
+ s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100+(worn(9) ? .35:0):1))*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
  if(s.boss){
   const shield=s.a%4===1&&s.boss>10 ? .6 : 1
-  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+value(6)/100))
+  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
  s.left=(s.left||hp())-s.damage;
@@ -171,13 +173,17 @@ function tick(){
  }
  s.left=s.boss?0:s.field?.m[0]?.life||0
  if(s.recover&&!--s.recover){s.life=maxLife();s.shelter=150}
- if(s.auto&&!s.recover&&s.a<s.wins&&s.a<N-1)travel(s.a+1);
+ if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a<N-1)travel(s.a+1);
  if(s.auto&&!s.retreat)challenge();
  }else if(s.boss&&!--s.boss){learn();s.trial=Math.ceil(100*s.left/(420*1.585**s.a*tier()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
 }
+const bonusGold=()=>bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15)?15:0)
+const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss){
- const g=Math.ceil((5+3*s.a)*(1+guild().rank[1]*.1)*(1+(bonus(1)+value(1))/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+value(3)/100))*(s.boss?10:1);
- training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+value(11)+(s.boss?100:21));s.g+=active(7)?g*2:g;s.x+=xp;
+ if(s.rift)s.rift.kills++
+ rollArchive(i,boss)
+ const g=Math.ceil((5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:21));s.g+=active(7)?g*2:g;s.x+=xp;
  log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;log('Nível '+s.lv+' alcançado')}
  if(!boss){
@@ -212,7 +218,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>130+value(7)+s.lv*7+training().r[1]*30
+const maxLife=()=>Math.round((130+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -270,7 +276,7 @@ function hunt(){
  }
  f.age++
  if(guarded()&&has(3))s.life=Math.min(maxLife(),s.life+Math.ceil(.02*maxLife()))
- s.hit=Math.round(s.hit*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
+ s.hit=Math.round(s.hit*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
  if(s.life)return true
  s.flash=null
  if(s.boss)learn();s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
@@ -448,4 +454,108 @@ function volley(){
   u.life=(u.life??mobHP(u.n))-u.extra;u.extra=0
   if(u.life<=0){reward(3*s.a+u.n%3,false);m.splice(j,1)}
  }
+}
+
+// O acervo pertence ao save, fora dos arsenais e do estado do ciclo.
+const relics=[
+ ['Presa da Maré','+9% de ataque'],['Broche da Teia','+6 pontos de crítico'],
+ ['Pérola Abissal','+18% de PV máximos'],['Ferrão Escarlate','+20% de dano contra guardiões'],
+ ['Elmo do Centurião','−12% de dano recebido'],['Asas de Pedra','+25% de adena'],
+ ['Coração de Varkor','+12 PV por abate'],['Pluma de Orryx','+25% de XP'],
+ ['Âmbar Vivo','+16% de ataque nas fendas'],['Coroa do Usurpador','+35% de dano crítico'],
+ ['Presa Glacial','−22% de dano nas emboscadas'],['Bigorna de Mithril','+6% de ataque e +9% de PV'],
+ ['Machado Carmesim','+18% de ataque abaixo de 50% dos PV'],['Olho do Oráculo','+50% na chance base de carta'],
+ ['Malho Solar','+30% de dano contra guardiões'],['Disco Imperial','+15% de XP e adena']
+]
+const cardStats=['ataque','PV máximos','adena','XP','crítico','dano em chefes']
+const cardPower=[.5,5,1,1,.25,.75]
+const cardRates=[.02,.01,.005]
+const relicRate=.0004,guardianRate=.08,riftRate=.20
+const nextVaultRate=()=>archive().dry>=4?1:riftRate
+function archive(){
+ return s.archive??={cards:Array(N*3).fill(0),stats:cardStats.map(()=>0),owned:[],sockets:[],dust:0,keys:1,progress:0,history:[],clears:0,losses:0,rev:0}
+}
+function worn(i){return archive().sockets.includes(i)}
+function recordDrop(message){
+ const a=archive()
+ a.history.unshift(message);a.history.length=Math.min(6,a.history.length);a.rev++
+ log(message)
+}
+function cardRate(i){return cardRates[i%3]*(worn(13)?1.5:1)}
+function awardCard(i){
+ const a=archive(),j=i%6
+ if(a.cards[i]){a.dust++;recordDrop('Carta repetida • '+nameOf(i)+' • +1 pó');return}
+ a.cards[i]=1;a.stats[j]+=cardPower[j]
+ recordDrop('Nova carta • '+nameOf(i))
+}
+function awardRelic(i){
+ const a=archive()
+ if(a.owned.includes(i)){a.dust+=8;recordDrop('Relíquia repetida • +8 pós');return}
+ a.owned.push(i)
+ recordDrop('Relíquia • '+relics[i][0])
+}
+function equipRelic(i){
+ const a=archive()
+ if(s.boss||s.rift||!a.owned.includes(i))return
+ if(worn(i))a.sockets=a.sockets.filter(j=>j!==i)
+ else if(a.sockets.length<2)a.sockets.push(i)
+ s.life=Math.min(s.life??maxLife(),maxLife());a.rev++
+}
+const cardCost=i=>[0,3,7][archive().cards[i]]
+function improve(i){
+ const a=archive(),cost=cardCost(i)
+ if(!cost||a.dust<cost)return
+ a.dust-=cost;a.cards[i]++;a.stats[i%6]+=cardPower[i%6]
+ recordDrop(nameOf(i)+' • grau '+a.cards[i])
+}
+function rollArchive(i,boss){
+ const a=archive()
+ if(boss){if(random()<guardianRate)awardRelic(s.a);return}
+ if(random()<cardRate(i))awardCard(i)
+ if(random()<relicRate)awardRelic(s.a)
+ if(!s.rift&&a.keys<3&&++a.progress>=40){a.progress=0;a.keys++;a.rev++}
+}
+function canRift(){return archive().keys>0&&!s.boss&&!s.rest&&!s.rift&&!s.camp&&!s.recover}
+function openRift(mode){
+ if(!canRift()||![0,1].includes(mode))return false
+ archive().keys--
+ s.rift={mode,age:0,seals:0,kills:0,symbol:Math.floor(random()*3)}
+ s.left=0;delete s.field;s.paused=false;s.t=Date.now()
+ return true
+}
+function sealWindow(){
+ const r=s.rift
+ return r&&r.seals<2&&r.age>=r.seals*11&&r.age<r.seals*11+8
+}
+function seal(j){
+ const r=s.rift
+ if(s.paused||!sealWindow())return
+ if(j!==r.symbol){endRift('Selo incorreto');return}
+ r.seals++;r.symbol=(r.symbol+1+Math.floor(random()*2))%3
+}
+function endRift(reason){
+ const r=s.rift,a=archive()
+ if(!r)return
+ s.rift=null;s.left=0;delete s.field
+ if(reason){a.losses++;a.result=reason+' • fenda perdida';recordDrop(a.result);return}
+ a.clears++
+ if(r.mode===0){
+  const pool=[0,1,2].map(n=>s.a*3+n).filter(i=>!a.cards[i])
+  if(pool.length)awardCard(pool[Math.floor(random()*pool.length)])
+  else {a.dust+=3;recordDrop('Região completa • +3 pós')}
+ }else{
+  a.dust+=2
+  if(random()<nextVaultRate()){awardRelic(s.a);a.dry=0}
+  else {a.dry=(a.dry||0)+1;recordDrop('Cofre sem relíquia • '+a.dry+'/4')}
+ }
+ a.result='Fenda vencida • '+a.history[0]+(r.mode?' • +2 pós':'')
+}
+function riftTick(){
+ const r=s.rift
+ if(!r)return
+ r.age++
+ if(s.rest)endRift('Derrota')
+ else if(r.seals<2&&r.age>=r.seals*11+8)endRift('Selo expirado')
+ else if(r.seals===2&&r.kills>=8)endRift()
+ else if(r.age>=28)endRift('Tempo esgotado')
 }
