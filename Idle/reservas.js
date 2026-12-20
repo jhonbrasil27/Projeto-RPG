@@ -84,7 +84,7 @@ function moveGood(key,price,qty=1){
  selectParty();return true
 }
 function goodsList(v){
- const shared=[{key:'shards',label:'Cristais do arsenal',max:v.shards},{key:'prism',label:'Aura prismática da Liga',max:+!!v.prism}]
+ const shared=[{key:'dawn',label:'Estrela da Alvorada · +3% ATQ na campanha',max:v.dawn||0},{key:'shards',label:'Cristais do arsenal',max:v.shards},{key:'prism',label:'Aura prismática da Liga',max:+!!v.prism}]
  return [...shared.filter(o=>o.max||v.holds?.[o.key]).map(o=>({...o,account:true,hold:v.holds?.[o.key]})),...localGoods().map(o=>({...o,hold:s.holds?.[o.key]}))]
 }
 let chosenGood=''

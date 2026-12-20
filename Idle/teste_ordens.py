@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 out=Path('../../../output')
@@ -7,12 +8,12 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:(print('ERROR',str(e)[:135],flush=True),errors.append(str(e)[:120])))
  p.set_default_timeout(65000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  js=p.evaluate
  p.wait_for_function('atlasOrders.naturalWidth>0&&heroes.every(i=>i.naturalWidth>0)&&!!vaultState?.v')
  js('s.paused=true;commit()')
  assert js('classes.length===9')
+ p.click('#heroOpen')
  for i in range(9):
   p.select_option('#classPick',index=i)
   assert js('s.hero')==i
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
   if i==4:p.locator('#gallery').screenshot(path=out/'NoveClasses.png')
   p.keyboard.press('Escape')
   js("tab=0;s.flash=null;commit()")
- p.select_option('#huntPlan','focus')
+ p.click('#huntOpen');p.select_option('#huntPlan','focus')
  p.select_option('#huntSlot','3')
  assert js('s.targetSlot===3')
  p.select_option('#huntPlan','prep')

@@ -2,6 +2,16 @@
 
 Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha intercala 16 cenários sem limite de fases. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
 
+## Exploração e barra superior
+
+A tela inicial tem apenas o campo, a barra de atalhos e os controles de combate. Abra uma opção pelo topo e feche com o mesmo botão, ×, Esc ou um clique fora da janela. O retrato contém a troca de classe e a forja. O Menu reúne todos os atalhos, inclusive no celular. A caça continua sob os painéis simples. Os diálogos de configuração pausam o combate.
+
+As 16 regiões têm terreno próprio com uma área navegável de 3.600 × 2.300 unidades. O herói patrulha automaticamente. Clique no campo ou no minimapa ou use WASD e setas para dar um destino temporário. A viagem para durante chefes, Fendas, postura defensiva, derrotas, acampamento e pausa. O movimento estratégico pela região é separado da esquiva tática. A arte do terreno é decorativa, sem colisões por obstáculo.
+
+A cada 10 abates comuns em movimento, uma caçada de exploração entra na fila. A chance por caçada é independente, de 1 em 100.000, sem VIP nem garantia. O cofre sorteia no servidor, limita os lotes pelo relógio e pela sequência da conta e retém os vestígios pendentes até a coleta automática. A campanha e sua contagem de abates ainda são locais. Antes de abrir vendas públicas, valide os combates no servidor. A reserva RMT é privada e não efetua transferências nem cobranças. Reservar todas as cópias suspende o efeito da conta na campanha. Não há efeito no PvP nem na Liga.
+
+Use `python montar.py` para reconstruir, `node teste_trilha.cjs` para validar a regra e `python -B teste_mundo.py` para percorrer o fluxo local de descoberta e reserva. O teste de navegador utiliza Playwright e Chromium, abre um servidor HTTP de loopback temporário e não grava no site.
+
 ## Novidades da temporada
 
 Escolha **Normal**, **Buscar peça**, **Emboscada** ou **Preparar chefe** acima da arena. Buscar peça direciona o equipamento comum para o espaço escolhido em 60% das tentativas elegíveis. O sorteio restante segue a tabela do monstro. Emboscada aumenta o risco e a chance de troféu. Preparar chefe custa cinco abates após os requisitos e recupera toda a vida, com proteção para o primeiro impacto.

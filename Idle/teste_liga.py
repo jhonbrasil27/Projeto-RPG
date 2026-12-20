@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 # Teste de interface do HTML autônomo sem gravar dados de competição.
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -9,10 +10,9 @@ with sync_playwright() as w:
  errors=[]
  p.on('pageerror',lambda exc:errors.append(str(exc)[:180]))
  p.set_default_timeout(20000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  js=p.evaluate
- p.click('#risk')
+ p.click('#huntOpen');p.click('#risk')
  assert js('s.risky')
  js('s.paused=true;s.k[0]=req();commit()')
  assert p.is_disabled('#boss')
@@ -41,7 +41,7 @@ with sync_playwright() as w:
  assert js('!s.camp&&s.forgeAuto&&s.shelter===75&&s.a===3')
  js('s.life=1;s.paused=false;s.field=null;field().age=15;tick();s.paused=true;commit()')
  assert js('s.rest>0&&s.losses.length===1')
- p.click('#fallLog')
+ p.click('#routeOpen');p.click('#fallLog')
  assert 'Emboscada' in p.inner_text('#lossRows')
  assert not errors,errors[:3]
  print('OK · campanha e treino, 12 encontros, 5 tamanhos, acampamento e morte')

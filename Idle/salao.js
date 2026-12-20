@@ -52,7 +52,7 @@ function updateActions(){
  const [a,b]=riteCost(),r=rite()
  $('stock').innerHTML=`<span>✦ Fragmentos <b>${Math.min(a,r.shards)}/${a}</b></span><span>◆ Núcleos <b>${Math.min(b,r.cores)}/${b}</b></span>`
 }
-function goSkill(n){picked=n;tab=5;signature='';render();$('masteries').scrollIntoView({block:'start'})}
+function goSkill(n){picked=n;bookPane(5,true);$('masteries').scrollIntoView({block:'start'})}
 const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 let counter=0,confirmTrade=null
 function openStore(page=0){
@@ -123,7 +123,7 @@ function cutIn(d,h,title,t){
  if(!(h<3?atlasPeople:atlasOrders).naturalWidth)return
  d.save();d.setTransform(1,0,0,1,0,0)
  d.globalAlpha=unitTime(t*9)*unitTime((.92-t)*5)
- d.translate(0,452)
+ d.translate(0,d.canvas.height-156);d.scale(.76,.76)
  d.beginPath();d.moveTo(0,0);d.lineTo(356,0);d.lineTo(297,120);d.lineTo(0,120);d.closePath();d.clip()
  d.fillStyle='#081329ed';d.fillRect(0,0,360,122)
  d.drawImage(h<3?atlasPeople:atlasOrders,h%3*512+18,(h>=6?512:0)+16,476,320,0,0,180,121)

@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 out=Path('../../../output')
@@ -8,8 +9,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)[:120]))
  p.set_default_timeout(60000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  js=p.evaluate
  p.wait_for_function('!!vaultState?.v')
  js('s.paused=true;commit()')

@@ -11,7 +11,8 @@ const heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
 const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','👕','💍','📿','🛡','🏹','📖','🪖','👢','🧤','🧥','🎗'];
 let tab=0,signature='',audio=false;
-function notice(str){$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
+let noticeTimer
+function notice(str){clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,6500);$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
 try{
  const data=JSON.parse(localStorage.getItem(keys));if(data){s=data;if(!data.version){try{localStorage.setItem(keys+'-backup',JSON.stringify(data))}catch{notice('Sem espaço para a cópia do save antigo.')}}}
  else{
@@ -98,7 +99,7 @@ function render(){
  showHuntGoal();planView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
  $('gold').textContent='◈ '+num(s.g)+' adena';
- $('pause').textContent=s.paused?'▶ Retomar':'Ⅱ  Caçando';
+ $('pause').textContent=s.paused?'▶ Retomar':'❚❚ Pausar';
  $('region').title=condition()[1]
  $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+(stage()>N?condition()[0]:'Caminho infinito');
  $('parry').hidden=!rupture()
@@ -119,7 +120,7 @@ function render(){
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
- $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
@@ -147,12 +148,13 @@ function render(){
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
+ worldHud()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
- $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos','Acervo ✦'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos','Acervo ✦'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="bookPane('+i+',true)">'+n+'</button>').join('');
  $('tabs').insertAdjacentHTML('beforeend','<button class=permaTab onclick="openVault()">✦ Permanentes</button>')
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML=arsenal()
@@ -195,8 +197,7 @@ $('acceptRebirth').onclick=()=>{
  $('rebirth').close()
  ascend();folio=null;tab=3;commit()
  notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+5*s.cycle+'% de ataque base')
- $('zone').scrollIntoView({block:'nearest'})
- $('statOpen').click()
+ closePane()
 }
 $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
@@ -208,7 +209,7 @@ function advance(){
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
  if(n&&audio){Sound.scene(region()%3);Sound.boss(!!s.boss);Sound.play(level<s.lv?'level':kills()>old?'kill':['slash','arrow','bolt'][affinity[s.hero]])}
- if(n)commit()
+ if(n){commit();checkTrail()}
 }
 const c=$('fight').getContext('2d');
 function squad(){
@@ -234,16 +235,16 @@ function draw(){
  const f=field(),mix=(a,b)=>a+(b-a)*(s.paused?1:t)
  const X=mix(f.ox,f.x),Y=mix(f.oy,f.y)
  pack=f.m.map(m=>({...m,x:mix(m.ox,m.x),y:mix(m.oy,m.y)}))
- const zone=region(),bg=grounds[zone>>3]
+ const zone=region()
  c.setTransform(1,0,0,1,0,0)
- if(bg.naturalWidth)c.drawImage(bg,zone%2*768+3,((zone%8)>>1)*256+4,762,248,0,0,1152,600)
+ const motion=paintWorld(c,mix,X,Y,now)
  if(stage()>N){
   const tint=c.createLinearGradient(0,0,0,600)
   tint.addColorStop(0,['','#f02a3b6e','#759fff80','#57108792'][conditions.indexOf(condition())])
   tint.addColorStop(.65,'#09122400');tint.addColorStop(1,'#14133661')
-  c.fillStyle=tint;c.fillRect(0,0,1152,600)
+  c.fillStyle=tint;c.fillRect(0,0,c.canvas.width,c.canvas.height)
  }
- c.translate(192,100)
+ c.translate(motion.cx-X,motion.cy-Y)
  c.imageSmoothingEnabled=false
  function ring(x,y,r,color,w=3){
   c.beginPath();c.ellipse(x,y,r,r*.48,0,0,7);c.lineWidth=w;c.strokeStyle=color;c.stroke()
@@ -271,7 +272,7 @@ function draw(){
    const f=Math.floor(now/90)%24
    if(idx<0)unit(big[-idx-1],m.x,m.y,w,192,f%6,Math.floor(f/6))
    else unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
-   if(!j||f.ambush&&f.age%24<3){
+   if(!j||field().ambush&&field().age%24<3){
     c.font='bold 24px dm';c.lineWidth=5;c.strokeStyle='#45112b';c.fillStyle='#ffdd76';c.textAlign='center'
     c.strokeText('!',m.x,m.y-w*.68);c.fillText('!',m.x,m.y-w*.68)
    }
@@ -283,7 +284,7 @@ function draw(){
   ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
   if(guarded())ring(X,Y,40,'#ffcc69',5)
   if(active(2)||s.ward)ring(X,Y,46,'#69bfff')
-  const dx=f.x-f.ox,dy=f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
+  const dx=motion.dx||f.x-f.ox,dy=motion.dy||f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
   unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
@@ -301,7 +302,7 @@ function draw(){
  }
  if(s.rift){
   c.save();c.lineWidth=9;c.shadowBlur=24;c.shadowColor=c.strokeStyle=s.rift.mode?'#ff8955':'#bb77ff'
-  c.strokeRect(-192,-100,1152,600);c.restore()
+  c.strokeRect(X-motion.cx,Y-motion.cy,c.canvas.width,c.canvas.height);c.restore()
  }
  if(!s.rest&&s.events?.length){
   c.save()
@@ -419,7 +420,7 @@ function updateRift(){
  $('enterRift').disabled=!canRift()
  $('enterRift').textContent='Abrir Fenda · '+a.keys+'/3'
  $('infoRift').textContent=a.result||a.history[0]||(a.keys===3?'Chaves completas':'Próxima chave • '+a.progress+'/40 abates')
- $('infoRift').onclick=()=>{a.result='';folio=null;tab=6;signature='';commit();$('tabs').scrollIntoView({block:'nearest'})}
+ $('infoRift').onclick=()=>{a.result='';folio=null;bookPane(6,true);save()}
  if(!r)return
  $('boss').disabled=true;$('classPick').disabled=true
  $('countRift').textContent=(r.mode?'Cofre':'Cartas')+' · '+Math.min(8,r.kills)+'/8 abates · '+r.seals+'/2 selos · '+(28-r.age)+' turnos'
@@ -438,7 +439,7 @@ $('enterRift').onclick=()=>{
 function startTrial(mode){
  $('riftDialog').close()
  if(+$('riftDialog').dataset.zone!==s.a||!openRift(mode)){notice('A caça avançou. Confira a região antes de abrir.');return}
- archive().result='';commit();$('ritual').scrollIntoView({block:'nearest'})
+ archive().result='';closePane();commit()
 }
 $('choices').innerHTML=seals.map((label,i)=>`<button onclick="seal(${i});commit()">${label}</button>`).join('')
 

@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 out=Path('../../../output')
@@ -7,8 +8,7 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':1440,'height':1020})
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)[:150]))
  p.set_default_timeout(45000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  p.evaluate('''()=>{s=fresh();s.hero=0;s.lv=16;s.w=9;s.a=5;s.wins=5;s.paused=true;s.g=740;s.life=maxLife();s.k[5]=5;commit()}''')
  p.click('#statOpen')
  p.select_option('#amount','5')
@@ -36,7 +36,7 @@ with sync_playwright() as w:
   r=p.evaluate('''()=>{s.paused=true;const coords=[]
    for(let i=0;i<24;i++){
     s.boss=i%4?0:12;s.rest=i%4===1?12:0;field().ambush=i%4===2;s.meter=(i*31)%100;s.flash=i%2?'Teste':null;s.events=i%2?[{tag:'Reflexo'}]:[];training().slots=i%2?[1,3]:[];render()
-    coords.push(['fight','boost','tabs'].map(n=>Math.round($(n).getBoundingClientRect().top)))
+    coords.push(['fight','boost','topTabs'].map(n=>Math.round($(n).getBoundingClientRect().top)))
    }
    s.boss=0;s.rest=0;commit()
    return [document.body.scrollWidth,new Set(coords.map(v=>v.join())).size,coords[0],coords[1]]

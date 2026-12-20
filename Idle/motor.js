@@ -49,7 +49,7 @@ function setPermanent(values){
  s.permaBonus=[...values]
  if(life!=null&&life>0)s.life=Math.min(maxLife(),Math.max(1,Math.round(life*maxLife()/before)))
 }
-const atk=()=>Math.round((1+powerBonus()+(caster()?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+const atk=()=>Math.round((s.blessing?1.03:1)*(1+powerBonus()+(caster()?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95,1.02,1.055,.99,1.01,1.01,1.03][s.hero]);
 const critical=()=>Math.min(75,6+permanent(2)/2+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
@@ -194,8 +194,49 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
-function tick(){combatTurn();riftTick()
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+// Deslocamento no continente, independente da simulação tática e do sorteio de loot.
+const landW=3600,landH=2300,patrolSize=10
+function explorer(){
+ if(s.walk?.stage!==stage())s.walk={stage:stage(),x:1615,y:1370,ox:1615,oy:1370,step:0}
+ return s.walk
+}
+const bound=(n,limit)=>Math.max(0,Math.min(n,limit))
+function destination(x,y){
+ const a=explorer()
+ if(!Number.isFinite(x)||!Number.isFinite(y))return
+ a.pin=[bound(x,landW),bound(y,landH)]
+}
+function moveExplorer(canWalk){
+ const a=explorer()
+ a.ox=a.x;a.oy=a.y
+ if(!canWalk||guarded()||s.camp)return false
+ // A trilha automática visita setores distantes. Os cliques substituem o próximo destino.
+ if(!a.goal||Math.hypot(a.goal[0]-a.x,a.goal[1]-a.y)<65){
+  let k=a.step++,n=k*2.39996+(stage()-1)*.784+.54
+  a.goal=[1800+1680*Math.cos(n),1150+1040*Math.sin(n)]
+ }
+ const [x,y]=a.star?[a.star.x,a.star.y]:a.pin||a.goal
+ const d=Math.hypot(x-a.x,y-a.y)
+ const p=Math.min(1,(a.star||a.pin?99:47)/Math.max(d,1))
+ a.x+=(x-a.x)*p;a.y+=(y-a.y)*p
+ if(p===1&&!a.star)delete a.pin
+ return d>0
+}
+function exploreTurn(){
+ const a=explorer(),before=s.k[s.a],walkable=!s.boss&&!s.rest&&!s.rift&&!s.camp
+ combatTurn()
+ if(a.stage!==stage())return
+ const moved=moveExplorer(walkable&&!s.rest)
+ if(moved){
+  s.pathKills=(s.pathKills||0)+Math.max(0,s.k[s.a]-before)
+  if(s.pathKills>=patrolSize){
+   s.waitingHunts=(s.waitingHunts||0)+Math.floor(s.pathKills/patrolSize)
+   s.pathKills%=patrolSize
+  }
+ }
+}
+function tick(){exploreTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
 function combatTurn(){

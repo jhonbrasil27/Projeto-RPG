@@ -505,3 +505,134 @@ main{padding-top:12px}
  .supplyGrid{gap:3px;font-size:11px}
  .supplyGrid>*{padding:4px}
 }
+
+/* Navegação da campanha */
+html,body{height:100%;overflow:hidden}
+body{min-height:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#101424}
+#world [hidden]{display:none!important}
+#ribbon{display:flex;align-items:stretch;position:relative;z-index:3;height:76px;padding:3px clamp(5px,1vw,20px) 5px;background:linear-gradient(#232b42,#111523 70%);box-shadow:0 2px 0 #241e1c,0 5px 15px #0009,inset 0 -2px #564936;border-bottom:1px solid #b39460;gap:6px}
+#ribbon button{border-radius:3px}
+#heroOpen{display:flex;align-items:center;gap:11px;background:transparent;border:0;padding:0 12px 0 2px;color:white}
+#heroOpen .face{width:52px;border-radius:7px;box-shadow:inset 0 0 0 1px #ecbc6e,0 0 0 2px #0d121b,0 0 0 3px #756046}
+.badgeName{display:grid;grid-template-columns:auto auto;align-items:baseline;text-align:left;min-width:110px;column-gap:6px;white-space:nowrap}
+#hName{font-size:14px}
+#hLevel{color:#9dc6f8;font-size:11px;text-align:right}
+#hXP,#phaseBar{display:block;grid-column:1/-1;background:linear-gradient(to right,#6ed7fd var(--value),#354055 var(--value));height:4px;margin:5px 0;border-radius:2px}
+#heroOpen #gold{grid-column:1/-1;margin:0;color:#ffcf72;font-size:12px}
+#ribbon #topTabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:stretch;border:0;margin:0;padding:0;gap:1px}
+#topTabs::-webkit-scrollbar{display:none}
+#ribbon #topTabs button,#ribbon #moreOpen{flex:1 0 64px;position:relative;height:auto;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:2px 5px;font:600 11.5px dm;white-space:nowrap;background:none;border:1px solid transparent;color:#dde2f2;box-shadow:none}
+#ribbon #topTabs button{min-width:max-content}
+#ribbon #topTabs :is(i,.face),#fullMenu :is(i,.face){width:34px;height:34px;flex:none;border-radius:4px;box-shadow:0 0 0 1px #987950,0 0 0 2px #090e19,inset 0 0 4px #0008}
+#ribbon #topTabs button:is(.on,:enabled:hover),#ribbon #moreOpen:is(.on,:hover),#heroOpen:is(.on,:hover){color:#ffe4a6;background:linear-gradient(#2e3650,#514636);border-color:#947751}
+#ribbon #topTabs button[data-badge]:not([data-badge=""]):after{content:attr(data-badge);position:absolute;color:#fff5d6;background:#8e3443;border:1px solid #e6af6a;top:0;left:calc(50% + 9px);font-size:10px;padding:0 4px;border-radius:5px}
+#ribbon #topTabs #rebOpen:is(.ready,.sealed){color:#ffd178;background:#49351f}
+#ribbon #moreOpen{flex:0 0 52px;color:#efce8d}
+#moreOpen span{font-size:25px;line-height:34px}
+#world{position:relative;width:100%;height:100%;padding:0;margin:0;isolation:isolate;overflow:hidden}
+#world .scene,#fight{width:100%;height:100%;max-height:none;max-width:none}
+#fight{cursor:crosshair;touch-action:manipulation}
+#world :is(#location,#victim,#expand,#compass,#quickPlay,#ritual,#campPanel,#notice){position:absolute;background:linear-gradient(135deg,#101929f5,#0f1426db);border:1px solid #99835a;border-radius:5px;box-shadow:0 2px 11px #0006,0 0 0 2px #0c101aab;color:#ecf0fc}
+#world #location{top:18px;left:17px;display:grid;gap:3px;text-align:left;padding:9px 15px 11px;max-width:min(45vw,362px)}
+#location #region{color:#f8cf84;font:600 10px dm;letter-spacing:1.3px;text-transform:uppercase}
+#location #zone{font:600 16px dm;margin:0;color:#fff;line-height:1.3}
+#advanceLabel{font:500 12px dm;color:#c3d0e6}
+#phaseBar{margin:4px 0 0;height:3px;background:linear-gradient(to right,#ffcd74 var(--value),#354055 var(--value))}
+#world #victim{top:18px;right:17px;padding:9px 16px 11px;font:600 13px dm;min-width:200px;max-width:40vw}
+#victim .bar{height:5px}
+#world #expand{left:17px;top:auto;bottom:19px;font:22px dm;padding:2px 10px}
+#world #compass{bottom:19px;right:17px;padding:4px;width:155px}
+#radar{cursor:crosshair;image-rendering:auto}
+#follow{display:block;padding:4px 0 0;width:100%;font-size:11px;color:#baf2df;background:none;border:0}
+#world #quickPlay{display:flex;align-items:center;gap:4px;left:50%;bottom:19px;transform:translateX(-50%);padding:4px;white-space:nowrap}
+#quickPlay button{border-radius:3px;font-size:13px;height:38px;min-height:0}
+#quickPlay #boost{min-width:117px;opacity:1;color:#ffce80;background:linear-gradient(#633c33,#351c23);border-color:#bd7d48}
+#quickPlay #boost:disabled{background:#292436;color:#dabe9e;border-color:#594c52}
+#challenge{background:#3a3956;border-color:#e5c683}
+#world #parry{bottom:80px;z-index:3}
+#world #ritual,#world #campPanel,#world #notice,#discovered{left:50%;transform:translateX(-50%);width:min(490px,90%);bottom:85px;text-align:center;padding:10px;height:auto}
+#world #notice{top:17px;bottom:auto;font-size:13px;width:fit-content;max-width:80%;z-index:1;cursor:pointer}
+#world #campPanel button{margin-top:10px}
+#discovered{position:absolute;top:15%;bottom:auto;max-width:360px;padding:24px;background:radial-gradient(ellipse at top,#514026,#141b32 66%);border:2px solid #d1a256;box-shadow:0 0 75px #fff19d7a;z-index:4}
+#discovered span{display:block;color:#fff4b6;font-size:55px;text-shadow:0 0 16px #ffba35}
+#discovered button:first-child{position:absolute;right:6px;top:6px}
+#discovered h2,.dawnInfo b{color:#ffdc87}
+#shade{position:absolute;inset:0;display:grid;align-items:start;justify-items:center;background:#05081c78;z-index:2;padding:clamp(6px,2.5vh,28px) 8px}
+#drawer{display:flex;flex-direction:column;background:#12192a;border:1px solid #8b795b;box-shadow:0 0 0 3px #0b101b,0 13px 65px #03071bbc;max-height:100%;min-height:0;width:min(940px,100%);border-radius:7px;overflow:hidden}
+#drawer[data-open=hero]{width:min(395px,100%)}
+#drawer[data-open=route],#drawer[data-open=more]{width:min(670px,100%)}
+.windowTitle{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#28344e,#1b2237);border-bottom:1px solid #485371;padding:6px 9px 6px 17px;font-size:15px;color:#f6dca7;letter-spacing:.5px}
+.windowTitle b:before{content:"✦";margin-right:10px;color:#c89a58}
+#closePane{padding:1px 9px;font-size:19px;border-radius:4px}
+#paneScroll{overflow:auto;scrollbar-color:#837656 #131825;overscroll-behavior:contain;min-height:0}
+#paneScroll section{border:0;border-radius:0;margin:0;box-shadow:none}
+#paneScroll #panel{max-height:none}
+#paneScroll #tabs{padding:6px;gap:3px;background:#101625;border:1px solid #3b445c;border-radius:5px}
+#tabs button{flex:auto;padding:7px 6px}
+#huntPane{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#343e55}
+#huntPane .arena{grid-column:1/-1;min-width:0}
+#huntPane #monitor{margin:0}
+#huntPane .combatInfo>.row:has(#boss){grid-column:1/3}
+#huntPane #boss{width:100%}
+#routePane .journey{grid-template-columns:minmax(0,1fr) auto;margin:-16px -16px 15px}
+#routePane #map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#fullMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(123px,1fr));padding:12px;gap:6px}
+#fullMenu button{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;font-size:12px;padding:6px}
+#fullMenu :is(i,.face){width:28px;height:28px}
+#morePane>.row{padding:0 12px 15px;flex-wrap:wrap}
+#morePane>.row button{flex:auto}
+#guide{max-height:92dvh;overflow:auto}
+@media(max-width:820px){
+ #ribbon{height:65px;padding:3px 4px;gap:3px}
+ #heroOpen{padding:0 4px;gap:7px}
+ #heroOpen .face{width:40px}
+ #ribbon #topTabs button,#ribbon #moreOpen{font-size:11px;gap:4px;flex-basis:56px;padding-inline:4px}
+ #ribbon #moreOpen{flex-basis:42px}
+ #ribbon #topTabs :is(i,.face){width:28px;height:28px}
+ #huntPane{display:block}
+ #huntPane section+section{border-top:1px solid #35415b}
+ #world #compass{width:116px;right:10px;bottom:12px}
+ #world #victim,#world #location{top:10px;padding:7px 9px;min-width:0;font-size:11px}
+ #world #location{left:10px;max-width:48vw}
+ #world #victim{right:10px}
+ #location #region{font-size:8px;letter-spacing:.5px}
+ #location #zone{font-size:13px}
+ #advanceLabel{font-size:10px}
+ #world #quickPlay{bottom:12px}
+ #quickPlay button{font-size:11px;padding:5px 8px;height:34px}
+ #quickPlay #boost{min-width:95px}
+ #routePane #map{grid-template-columns:1fr}
+ #routePane .journey{grid-template-columns:1fr}
+ #huntPane .combatInfo{display:block}
+ #huntPane .combatInfo>*{margin-bottom:6px}
+}
+@media(max-width:600px){
+ #heroOpen .badgeName{display:none}
+ #ribbon #topTabs button{flex-basis:55px}
+ #world #expand{display:none}
+ #world #compass{bottom:74px;width:98px}
+ #follow{font-size:10px}
+ #world #parry{bottom:79px;max-width:90%}
+ .scene:has(#parry:not([hidden])) #compass,.scene:has(#ritual:not([hidden])) #compass,.scene:has(#campPanel:not([hidden])) #compass{display:none}
+ #shade{padding:5px}
+ #paneScroll section:not(.arena){padding:10px}
+ #routePane .journey{margin:-10px -10px 10px}
+ #paneScroll #tabs button{font-size:11px}
+ #huntPane .hunt{flex-wrap:wrap}
+ #health .bar{display:none}
+ #huntPane #actionBar{flex-wrap:wrap}
+ #huntPane #actionLine{width:100%}
+ #huntPane #demo{width:100%}
+}
+@media(max-height:480px){
+ #ribbon{height:56px}
+ #ribbon #topTabs :is(i,.face){width:24px;height:24px}
+ #heroOpen .face{width:37px}
+ #world #compass{width:96px}
+ #world #location,#world #victim{top:7px}
+ #heroOpen #hXP{margin:2px 0}
+}
+
+body{grid-template-columns:minmax(0,1fr)}
+#world,#ribbon,#topTabs,#shade,#drawer,#paneScroll{min-width:0}
+#shade{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}

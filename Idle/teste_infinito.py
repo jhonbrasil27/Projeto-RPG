@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 out=Path('../../../output')
@@ -8,19 +9,18 @@ with sync_playwright() as w:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)[:140]))
  p.set_default_timeout(45000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  js=p.evaluate
  js('s=fresh();s.paused=true;commit()')
  p.click('#rebOpen')
  assert p.is_disabled('#acceptRebirth')
  p.click('#cancelRebirth')
- p.click('#distribute')
+ p.click('#heroOpen');p.click('#distribute')
  p.click('#plus4');p.click('#plus5');p.keyboard.press('Escape')
  assert js('spent(attributes())===0')
  js('s.g=fee();s.wins=s.a=4;[rite().shards,rite().cores]=riteCost();commit()')
  p.click('#rebOpen');p.click('#acceptRebirth')
- p.wait_for_selector('#statsDialog')
+ p.click('#statOpen');p.wait_for_selector('#statsDialog')
  assert js('stage()===5&&legacyBudget()===6&&pool===1')
  p.click('#suggest');p.click('#normalPool');p.click('#suggest');p.click('#setStats')
  p.wait_for_function('spent(attributes())===5&&spent(attributes(true))===6')
@@ -36,7 +36,7 @@ with sync_playwright() as w:
  p.locator('#rebirth').screenshot(path=out/'Portal.png')
  assert js('region(s.wins)===0')
  p.click('#acceptRebirth')
- p.wait_for_selector('#statsDialog')
+ p.click('#statOpen');p.wait_for_selector('#statsDialog')
  assert js('stage()===17&&legacyBudget()===20')
  p.click('#suggest')
  p.locator('#statsDialog').screenshot(path=out/'Atributos.png')

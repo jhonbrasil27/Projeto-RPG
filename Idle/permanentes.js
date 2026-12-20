@@ -14,7 +14,7 @@ function initVault(){
   const v=vaultState?.v
   if(v&&!vaultBusy){
    const n=Cofre.count(v,nowVault())
-   $('vaultOpen').textContent='✦ Permanentes'+(n?' · '+n:'')
+   $('vaultOpen').dataset.badge=n||''
    if($('nextChest')){
     $('nextChest').textContent=chestClock(v)
     $('rollChest').disabled=n===0||v.items.length>=Cofre.capacity
@@ -52,6 +52,8 @@ async function refreshVault(cmd){
    data={v,message,board:[],bounty:0}
   }
   vaultState=data
+  s.blessing=Cofre.blessed(data.v)
+  syncTrail(data.v)
   vaultMessage=data.message||''
   if(cmd?.op==='open'||cmd?.op==='multi'){
    const last=data.v.items.at(-1);focused=last.slot;selectedId=last.id;sectionVault=0
@@ -62,6 +64,7 @@ async function refreshVault(cmd){
   if(values.some((k,i)=>permanent(i)!==k))setPermanent(values)
   if(cmd?.op==='fight')trainingDuel=null
   commit()
+  return data
  }catch(e){vaultMessage=e.message||'Falha ao conectar. Atualize o cofre.'}
  finally{vaultBusy=false;$('vaultContent').inert=false;if($('eternal').open)showVault()}
 }
@@ -106,12 +109,13 @@ function showVault(){
  $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply][sectionVault](v)
 }
 function vaultGear(v){
+ const star=v.dawn?`<div class="vaultBox dawnInfo"><b>✦ Estrela da Alvorada ×${v.dawn}</b> · ${Cofre.blessed(v)?'+3% de ataque na campanha':'Em reserva'}<p>Bônus único para todas as classes desta conta. Sem efeito em duelos e na Liga.</p><button onclick="chosenGood='dawn';changeVaultTab(2)">Reservas RMT</button></div>`:''
  const j=focused,kit=Cofre.values(v),rank=permaRanks(),vip=Cofre.active(v,nowVault())
  const items=v.items.filter(t=>t.slot===j).sort((a,b)=>Cofre.power(b)-Cofre.power(a))
  const it=Cofre.find(v,selectedId)||Cofre.find(v,v.worn[j])||items[0]
  selectedId=it.id
  const worn=v.worn.includes(it.id),pay=Cofre.cost(it),p=Cofre.power(it),delta=p-kit[j]
- return `<div class="gearBanner">${face(s.hero)}<div><small>${classes[s.hero]} · Mantido ao renascer</small><strong>${v.worn.filter(Boolean).length}/5 peças equipadas</strong>
+ return star+`<div class="gearBanner">${face(s.hero)}<div><small>${classes[s.hero]} · Mantido ao renascer</small><strong>${v.worn.filter(Boolean).length}/5 peças equipadas</strong>
  <span>${kit.map((n,i)=>permaStat(i,n)).join(' · ')}</span></div><div><b>◆ ${v.shards} cristais</b><span>${rank.reduce((a,b)=>a+b,0)}/20 · PvP e Liga</span>${vaultState.bounty?`<button onclick="refreshVault({op:'claim'})">Receber +${vaultState.bounty*8} da Liga</button>`:''}</div></div>
  <div class=kitRow>${v.worn.map((id,k)=>{
   const t=Cofre.find(v,id)

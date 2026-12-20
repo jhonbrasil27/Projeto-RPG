@@ -13,7 +13,7 @@ const Cofre=(()=>{
  const starter=(now,uid)=>{
   const items=slotNames.map((_,slot)=>make(slot,0,uid()))
   return {items,worn:items.map(t=>t.id),shards:8,last:now-interval,opened:0,dry:0,rareDry:0,
-   account:'Guardião '+uid().slice(0,8).toUpperCase(),vip:0,presets:[],log:[]}
+   trail:{at:now,total:0},account:'Guardião '+uid().slice(0,8).toUpperCase(),vip:0,presets:[],log:[]}
  }
  const find=(v,id)=>v.items.find(i=>i.id===id)
  const power=t=>t?2+2*t.q+t.plus:0
@@ -43,11 +43,37 @@ const Cofre=(()=>{
   v.supply[boost?'vip':'base'][q]++
   return t
  }
+ // Sorteio independente, inclusive de VIP e garantias. Rejeitar a sobra evita viés de módulo.
+ const trailOdds=100000,word=2**32
+ function hiddenDraw(random){
+  let k
+  do{k=Math.floor(random()*word)}while(k>=word-word%trailOdds)
+  return k%trailOdds===0
+ }
+ const blessed=v=>(v.dawn||0)>(v.holds?.dawn?.qty||0)
  function change(v,cmd,now,random,uid){
   const {op,id,slot,price}=cmd,t=find(v,id),worn=v.worn.includes(id)
+  if(op==='explore'){
+   const r=v.trail??={at:now-28800000,total:0}
+   // Limite físico de nove inimigos por turno de 900 ms. Janela máxima de 8 horas.
+   const start=Math.max(r.at,now-28800000)
+   need(id===r.total&&Number.isSafeInteger(cmd.qty)&&cmd.qty>0&&cmd.qty<=5000&&start+cmd.qty*1000<=now,'Aguardando a sincronização da trilha.')
+   r.total+=cmd.qty;r.at=start+cmd.qty*1000
+   for(let j=0;j<cmd.qty;j++)if(hiddenDraw(random)){
+    const angle=random()*Math.PI*2
+    ;(v.traces??=[]).push({id:uid(),x:Math.round(Math.cos(angle)*216),y:Math.round(Math.sin(angle)*216),at:now})
+   }
+   return ''
+  }
+  if(op==='discover'){
+   const first=v.traces?.[0]
+   need(first&&first.id===id&&now>=first.at+1800,'Vestígio indisponível.')
+   v.traces.shift();v.dawn=(v.dawn||0)+1
+   return result(v,'Estrela da Alvorada · +3% de ataque na campanha. Não acumula.')
+  }
   if(op==='holdAsset'||op==='releaseAsset'){
    const {asset,qty}=cmd
-   need(['shards','prism'].includes(asset),'Somente itens permanentes podem ser reservados.')
+   need(['shards','prism','dawn'].includes(asset),'Somente itens permanentes podem ser reservados.')
    v.holds??={}
    const saved=v.holds[asset]
    if(op==='releaseAsset'){
@@ -59,7 +85,7 @@ const Cofre=(()=>{
    need(onlinePrice(price),'Preço inválido.')
    if(saved)saved.price=price
    else{
-    need(asset==='prism'?v.prism&&qty===1:Number.isSafeInteger(qty)&&qty>0&&qty<=v.shards,'Quantidade indisponível.')
+    need(asset==='prism'?v.prism&&qty===1:Number.isSafeInteger(qty)&&qty>0&&qty<=(asset==='dawn'?(v.dawn||0):v.shards),'Quantidade indisponível.')
     if(asset==='shards')v.shards-=qty
     v.holds[asset]={qty,price}
    }
@@ -149,5 +175,5 @@ const Cofre=(()=>{
   }
   return {turns,score:margin===0?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
  }
- return {tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
+ return {hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
 })()

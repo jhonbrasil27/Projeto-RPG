@@ -6,7 +6,7 @@ const statIcon=i=>`<i class="glyph g${i}" aria-hidden=true>${signs[i]}</i>`
 const remaining=p=>(p?legacyBudget():statusBudget())-spent(attributes(p))
 function statSummary(){
  const available=remaining(0)+remaining(1)
- $('statOpen').textContent='Atributos'+(available?' +'+available:'')
+ $('statOpen').dataset.badge=available||''
  $('statOpen').classList.toggle('hasPoints',available>0)
  $('quickStats').innerHTML=labelsStatus.map((name,i)=>`<span>${statIcon(i)}${name}<b>${stat(i)}</b></span>`).join('')
  $('distribute').textContent=available?'Distribuir pontos · '+available:s.beginner?.[s.hero]?'Iniciante · automático':'Redistribuir pontos'

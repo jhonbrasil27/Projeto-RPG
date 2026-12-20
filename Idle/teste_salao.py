@@ -1,3 +1,4 @@
+from servidor_teste import origin, url
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 out=Path('../../../output')
@@ -8,8 +9,7 @@ with sync_playwright() as w:
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)[:140]),print('ERROR',str(e)[:140],flush=True)))
  p.set_default_timeout(50000)
- p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'))
- p.goto('http://localhost:3000/idle/')
+ p.goto(url)
  js=p.evaluate
  print(js('typeof s'),flush=True)
  assert js('s.beginner[0]&&spent(attributes())===statusBudget()')
@@ -28,7 +28,7 @@ with sync_playwright() as w:
  p.fill('#askBRL','12,34');p.click('#confirmDeal')
  assert js('market().stored.some(o=>o.price===1234)')
  p.keyboard.press('Escape')
- p.click('#demo')
+ p.click('#huntOpen');p.click('#demo')
  p.wait_for_timeout(480)
  p.locator('#gallery').screenshot(path=out/'Galeria.png')
  for i in range(6):
@@ -43,7 +43,7 @@ with sync_playwright() as w:
  p.click('#cancelRebirth')
  js('[rite().shards,rite().cores]=riteCost();commit()')
  p.click('#rebOpen');p.click('#acceptRebirth')
- p.wait_for_selector('#statsDialog')
+ p.click('#statOpen');p.wait_for_selector('#statsDialog')
  assert js('s.cycle===1&&spent(attributes(true))===6&&market().stored.some(o=>o.price===1234)')
  p.keyboard.press('Escape')
  js('s.paused=true;commit()')
@@ -60,6 +60,7 @@ with sync_playwright() as w:
   p.set_viewport_size({'width':width,'height':840})
   assert js('document.body.scrollWidth===innerWidth'),width
   for button,dialog in [('#marketOpen','#trade'),('#demo','#gallery'),('#statOpen','#statsDialog'),('#rebOpen','#rebirth')]:
+   if button=='#demo':p.click('#huntOpen')
    p.click(button)
    assert p.locator(dialog).evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'),(width,dialog)
    if width==390:p.locator(dialog).screenshot(path='../../'+dialog[1:]+'-small.png')
