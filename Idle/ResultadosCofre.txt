@@ -1,0 +1,6 @@
+Baús [ 0, 79620, 17686, 2497, 197 ] Alvo 60145 Maior seca 11 79
+1×1 Vitórias 4921 Empates 136 Derrotas 4943 Liga 9865 Pontos médios 2434
+1×4 Vitórias 2072 Empates 118 Derrotas 7810 Liga 9865 Pontos médios 2434
+2×4 Vitórias 2939 Empates 141 Derrotas 6920 Liga 9910 Pontos médios 2463
+3×4 Vitórias 4279 Empates 128 Derrotas 5593 Liga 9940 Pontos médios 2493
+4×4 Vitórias 4902 Empates 138 Derrotas 4960 Liga 9985 Pontos médios 2521

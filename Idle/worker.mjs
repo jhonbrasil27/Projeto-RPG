@@ -19,7 +19,8 @@ async function online(req,db,ms){
   let run=row?JSON.parse(row.run):null,attempts=used
   if(b.op==='start'){
    if(b.choice>2||used>=3||run&&!run.done)return reply({error:'Partida indisponível'},409)
-   run=League.start(b.choice);attempts++
+   const v=JSON.parse((await loadVault(db,id,ms)).data)
+   run=League.start(b.choice,Cofre.ranked(v));attempts++
   }else if(!League.act(run,week,b.choice))return reply({error:'Ação indisponível'},409)
   const improved=run.done&&run.score>(row?.best||0)
   const nick=row?.nick||'Caçador '+crypto.randomUUID().slice(0,8).toUpperCase()
@@ -41,6 +42,9 @@ async function online(req,db,ms){
 export default {
  async fetch(req,env){
   const path=new URL(req.url).pathname
+  if(path==='/cofre'){
+   try{return await vaultRequest(req,env.DB,Date.now())}catch{return reply({error:'Cofre indisponível. Atualize antes de repetir a ação.'},503)}
+  }
   if(path==='/liga'){
    try{return await online(req,env.DB,Date.now())}catch{return reply({error:'Falha ao consultar a liga. Tente atualizar.'},503)}
   }

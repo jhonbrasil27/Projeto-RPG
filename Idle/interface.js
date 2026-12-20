@@ -103,7 +103,7 @@ function render(){
  $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+(stage()>N?condition()[0]:'Caminho infinito');
  $('parry').hidden=!rupture()
  $('parry').disabled=s.paused||!!s.parry
- $('parry').textContent=s.parry?'✓ Defesa preparada':(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
+ $('parry').textContent=s.parry?(s.partial?'◐ Defesa parcial':'✓ Defesa preparada'):(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
@@ -143,7 +143,7 @@ function render(){
  $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
  if(stage()>N&&!s.camp&&!s.recover&&!s.shelter&&!s.boss&&!s.trial&&!gateClosed())$('advice').textContent=condition()[0]+' • '+condition()[1]
  if(rupture())$('advice').textContent=s.parry?'Defesa pronta. O escudo cai no primeiro impacto.':'Escudo até o 1º impacto. Bloqueie e vença por +3 de pó.'
- if(incoming())$('advice').textContent=s.parry?'Defesa pronta para a emboscada.':'Perigo! Bloqueie antes do impacto.'
+ if(incoming())$('advice').textContent=s.parry?(s.partial?'Bloqueio parcial · a guarda está cansada.':'Defesa pronta para a emboscada.'):strained()&&incoming()>1?'Guarda cansada · espere a contagem chegar a 1 para bloquear tudo.':'Perigo! Bloqueie antes do impacto.'
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
@@ -153,6 +153,7 @@ function render(){
  signature=hash;
  route()
  $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos','Acervo ✦'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').insertAdjacentHTML('beforeend','<button class=permaTab onclick="openVault()">✦ Permanentes</button>')
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML=arsenal()
  if(tab===1)panel.innerHTML=bagView()
@@ -202,7 +203,7 @@ $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=f
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
- if($('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
+ if($('eternal').open||$('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');

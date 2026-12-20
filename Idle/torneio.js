@@ -10,7 +10,9 @@ const League=(()=>{
  const arts=['Investida','Guarda','Dispersão']
  const counters=[1,2,0]
  const titles=['Coroa do Eclipse','Chama de prata','Chama de bronze']
- const start=(hero)=>({hero,hp:maxHP[hero],stage:1,score:0,flasks:2,chain:0,done:false,record:[],last:-1})
+ const cap=r=>maxHP[r.hero]+(r.gear?.[1]||0)
+ const heal=r=>32+Math.floor((r.gear?.[3]||0)/2)
+ const start=(hero,gear=[0,0,0,0,0])=>({hero,gear:gear.slice(),hp:maxHP[hero]+gear[1],stage:1,score:0,flasks:2,chain:0,done:false,record:[],last:-1})
  function foe(r,week){
   const k=(Math.imul(week+r.stage*1337,1103515245)>>>0)
   const type=(k>>>13)%3,boss=r.stage%4===0
@@ -19,17 +21,17 @@ const League=(()=>{
  function odds(r,week,move){
   const f=foe(r,week),correct=move===counters[f.type],fav=move===[1,2,0][r.hero]
   // Forçar o mesmo golpe custa mais vida. A postura segura mais, mas pontua menos.
-  const loss=Math.max(2,Math.round(f.damage*(correct ? .50:1)*(move===1 ? .66:move===0?1.16:1))-(fav?3:0)+(r.last===move?10:0))
+  const loss=Math.max(2,Math.round(f.damage*(correct ? .50:1)*(move===1 ? .66:move===0?1.16:1))-(fav?3:0)+(r.last===move?10:0)-(f.boss?Math.ceil((r.gear?.[4]||0)/2):0))
   const streak=correct?Math.min(4,r.chain+1):0
   const marked=move===(week+r.stage*7)%3
-  const points=(marked?48:0)+80+(f.boss?100:0)+[72,4,32][move]+(fav?14:0)+streak*6
+  const points=(marked?48:0)+80+(f.boss?100:0)+[72,4,32][move]+(fav?14:0)+streak*6+(r.gear?.[0]||0)+(correct?(r.gear?.[2]||0):0)
   return {loss,points,streak,correct,marked}
  }
  function act(r,week,move){
   if(!r||r.done||!Number.isInteger(move)||move<0||move>3)return false
   if(move===3){
-   if(!r.flasks||r.hp>=maxHP[r.hero])return false
-   r.hp=Math.min(maxHP[r.hero],r.hp+32);r.flasks--;return true
+   if(!r.flasks||r.hp>=cap(r))return false
+   r.hp=Math.min(cap(r),r.hp+heal(r));r.flasks--;return true
   }
   const o=odds(r,week,move),enemy=foe(r,week)
   r.hp=Math.max(0,r.hp-o.loss)
@@ -41,5 +43,5 @@ const League=(()=>{
   else r.stage++
   return true
  }
- return {clock,foe,odds,act,start,maxHP,threats,arts,counters,titles}
+ return {clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
 })()

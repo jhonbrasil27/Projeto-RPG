@@ -4,7 +4,7 @@ Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e
 
 ## Liga do Eclipse e caça de risco
 
-[Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Feedback dos testes](Feedback.html)
+[Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Relatório do arsenal](FeedbackArsenal.html) · [Rodada anterior](Feedback.html)
 
 **Campanha.** A partir da segunda região, ou já na primeira com risco ativo, bloqueie a emboscada durante o aviso. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
 
@@ -12,14 +12,27 @@ Complete os abates e junte os troféus daquele mapa para liberar o guardião. S�
 
 **Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. Cada pessoa ganha um apelido semanal. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
 
-Faça até três entradas por dia UTC, com 12 encontros, três chefes, duas poções e classes sem equipamentos. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
+Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas poções. Somente os equipamentos permanentes contam. O servidor guarda o poder de cada peça na entrada e o mantém até o fim da tentativa. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
 
 **Como reproduzir.** Gere o arquivo local com `python montar.py`. Para empacotar o servidor, use `python build_liga.py <pasta-do-site>` com Pillow e o manifesto de hospedagem configurado para o banco DB. O Worker depende da autenticação confiável do Sites. Não exponha a implementação diretamente aceitando cabeçalhos de identidade do cliente.
 
 - `node teste_trofeus.cjs` e `python teste_liga.py` verificam bloqueios e controles do HTML.
 - `node teste_liga.cjs` verifica partidas, quatro identidades simuladas, pontuação, limites e prêmios em SQLite local com Node 24.
 - `node teste_rotas.cjs` verifica 1.000 semanas por classe.
-- `node perfis_liga.cjs 10000 1800 > CampanhaBots.csv` e `node simular_liga.cjs 10000 > LigaBots.csv` reproduzem a rodada final. Use `python relatorio_liga.py` para gerar Feedback.html. BaseCampanha.csv registra a referência de 720 sessões antes dos troféus e RecuperacaoAntes.csv registra 10 mil sessões com o primeiro resgate manual. Nenhum dos testes envia placares para a liga ao vivo.
+- `node perfis_liga.cjs 10000 1800 > CampanhaPermanentes.csv` e `node simular_liga.cjs 10000 > LigaBots.csv` reproduzem a rodada final. Use `python relatorio_liga.py` para reproduzir o relatório da rodada anterior. BaseCampanha.csv registra a referência de 720 sessões antes dos troféus e RecuperacaoAntes.csv registra 10 mil sessões com o primeiro resgate manual. Nenhum dos testes envia placares para a liga ao vivo.
+
+## Arsenal permanente, VIP e PvP
+
+Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajante. A arma e a roupa mudam de aparência e nome conforme a classe. Cada peça inicial tem 2 de poder e permanece vinculada à conta. A campanha usa os bônus de ataque, vida, crítico, defesa e dano contra chefes junto com os equipamentos de caça. O conjunto fica salvo fora da mochila e sobrevive ao renascimento.
+
+- Abra o baú inicial e receba outro a cada 15 minutos, até seis acumulados. O espaço selecionado tem 60% de chance. As chances básicas são 81,5% incomum, 16% raro, 2,3% épico e 0,2% lendário. Há garantia de raro ou superior na 12ª abertura sem raro e de épico ou superior na 80ª sem épico. Sem garantia de lendário.
+- Cada baú dá uma peça e dois cristais. A conta começa com oito cristais. As melhorias de +1 até +5 custam 3, 6, 12, 24 e 48 cristais, sem falha. Reciclar uma peça de expedição destrói a peça e devolve cristais. Também há oito cristais por marco semanal de 400, 1.100 e 1.800 pontos na liga. Resgate antes da virada semanal.
+- A Liga e o PvP usam o poder dividido por três e arredondado para cima, limitado a quatro por peça. Em **PvP**, registre classe e postura de defesa para entrar no placar semanal. A defesa usa a configuração atual das peças ao receber um desafio. São até três ataques por dia UTC, no máximo um por rival. O resultado por ataque vale três pontos por vitória, um por empate e zero por derrota. Se houver queda simultânea o excesso de dano desempata. Treinar não gera pontuação.
+- **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça de expedição e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
+- O teste de **VIP** dura sete dias, uma vez por conta. Libera duas configurações de equipamento e abertura em lote, sem vantagens de combate ou chances adicionais. Não há cobrança.
+- No site as peças são da conta autenticada e as regras são executadas no servidor. No HTML avulso o cofre é de demonstração, separado em armazenamento local. Itens locais não podem ser importados na competição. Não há sincronização do progresso local da campanha entre navegadores.
+
+Para verificar, rode `node teste_permanentes.cjs`, `node teste_liga.cjs`, `python teste_cofre.py`, `node simular_cofre.cjs > ResultadosCofre.txt` e `node perfis_liga.cjs 10000 1800 > CampanhaPermanentes.csv`. O histórico da versão anterior está em CampanhaBots.csv, LigaBots.csv e Feedback.html.
 
 ## Classes e escolhas
 

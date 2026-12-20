@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Caminho Infinito</title>
 <style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*/</style>
-<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=leagueOpen onclick="openLeague()">♛ Liga</button><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
+<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=vaultOpen onclick="openVault()">✦ Permanentes</button><button id=leagueOpen onclick="openLeague()">♛ Liga</button><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
 <main><div id="notice" hidden></div>
 <div class="grid">
 <aside><section id="char"></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section></aside>
@@ -24,6 +24,13 @@
 <dialog id=lossDialog aria-label="Histórico de mortes">
 <div class=row><h2>Últimas quedas</h2><button onclick="$('lossDialog').close()">Fechar</button></div>
 <p>A morte interrompe a caça por 11 segundos. Você mantém seus troféus. Bloqueie a emboscada durante a contagem ou use Cura e Barreira nos talentos.</p><div id=lossRows></div></dialog>
+<dialog id=eternal aria-labelledby=eternalTitle>
+<div class=row><div><small id=vaultAccount>Cofre da conta</small><h2 id=eternalTitle>Arsenal permanente</h2></div><button aria-label="Fechar permanentes" onclick="$('eternal').close()">×</button></div>
+<nav id=vaultNav></nav>
+<div id=vaultMessage role=status></div>
+<div id=vaultContent></div>
+<div id=vaultFooter></div>
+</dialog>
 <dialog id=league aria-labelledby=leagueTitle>
 <div class=row><div><small id=leagueDates></small><h2 id=leagueTitle>Liga do Eclipse</h2></div>
 <button onclick="$('league').close()" aria-label="Fechar liga">×</button></div>
@@ -33,11 +40,11 @@
 <div><div id=leagueHud></div><div id=duelScene><canvas width=600 height=224 id=duel></canvas><div id=foeTitle></div></div>
 <div id=duelActions></div><div id=leagueHistory></div></div>
 <div class=podium><div id=leagueMe></div><h3>Classificação semanal</h3><div id=standing></div>
-<div id=prizes><small>Recompensas da liga</small><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
+<div id=prizes><small>Recompensas da liga</small><p><b>400 · 1.100 · 1.800</b> · Resgate 8 cristais por marco semanal em Permanentes.</p><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
 <p><b>1º · 2º · 3º</b> · Coroa do Eclipse, Chama de prata e Chama de bronze. O título aparece na liga na semana seguinte.</p>
 Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 </div>
-<details><summary>Regras e pontuação</summary><p>Todos começam sem equipamentos ou bônus da campanha. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
+<details><summary>Regras e pontuação</summary><p>A liga usa somente as cinco peças permanentes, com até 4 pontos de poder por espaço. O conjunto fica fixo do início ao fim da tentativa. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
 <p>São 12 encontros e três chefes. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
 </dialog>
 <dialog id=gallery aria-label="Galeria de combate">
@@ -45,8 +52,8 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=artTabs></div>
 <div id=artLayout><div id=artFace></div><div><small id=artRole></small><h2 id=artName></h2><p id=artDesc></p><div class=row><b id=artMove></b><small>Prévia</small></div><canvas id=artCanvas width=540 height=234></canvas></div></div></dialog>
 <dialog id=trade aria-label="Mercado da guilda">
-<div class=row><h2>Mercado da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
-<div id=tradeTabs></div><div id=trader></div>
+<div class=row><h2>Auras da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
+<button onclick="$('trade').close();openVault(2)">Reservas de equipamentos permanentes ↗</button><div id=tradeTabs></div><div id=trader></div>
 <div id=tradeNote role=status></div><div id=shelves></div>
 <div id=deal hidden><h3 id=dealLabel></h3><div id=priceWrap><label>Preço pretendido em R$ <input id=askBRL inputmode=decimal placeholder="0,00" maxlength=9></label>
 <p>A peça fica bloqueada até você cancelar a reserva. Este rascunho é local e não gera cobrança nem anúncio público.</p></div>
@@ -77,12 +84,12 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=rebScene><div><small id=rebTag></small>
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
 <div id="rebBonus"></div><div id=rebReq></div>
-<p><b>Você mantém</b> a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
+<p><b>Você mantém</b> o arsenal permanente, a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na próxima fase ainda não vencida. Troféus de mapa, equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
-<p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
-<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Após dois recuos sem investir na forja, o herói acampa. Melhore a arma e reative o avanço.</p>
+<p>Em Permanentes, receba as cinco peças da conta e abra baús de expedição. Elas também valem na campanha e continuam após o renascimento. No modo iniciante com avanço automático, três mortes a partir da segunda fase já permitem o resgate no acampamento se a arma ainda estiver sem forja. A partir da quarta fase, bloqueios seguidos em menos de 20 turnos cansam a guarda. Espere a contagem de emboscada chegar a 1 para defender tudo.</p><p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
+<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Sem forja, o herói acampa no primeiro recuo no modo iniciante e no segundo nos demais modos. Melhore a arma e reative o avanço.</p>
 <p>Em Atributos, ative Modo iniciante e confirme em Aplicar pontos para automatizar a distribuição por classe, inclusive durante ausências. Se preferir, distribua pontos de nível e permanentes por classe. Sugerir reparte os pontos livres conforme a classe. Confirme em Aplicar pontos.</p>
 <p>O quarto e o oitavo guardiões resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
 <p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 8 vitórias, o portal exige renascimento. Você pode continuar caçando para juntar adena. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os 16 cenários se repetem em fases sem fim, com condições especiais a partir da fase 17.</p>
@@ -94,7 +101,10 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 /*grupo*/
 /*fx*/
 /*salao*/
+/*cofre*/
 /*torneio*/
 /*liga*/
+/*permanentes*/
+initVault()
 advance();commit();draw();window.onpagehide=save;
 </script></html>

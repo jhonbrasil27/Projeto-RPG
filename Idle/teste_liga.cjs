@@ -1,12 +1,12 @@
 const {DatabaseSync}=require('node:sqlite'),fs=require('node:fs'),assert=require('node:assert/strict')
 const read=p=>fs.readFileSync(__dirname+'/'+p,'utf8')
 const sql=new DatabaseSync(':memory:')
-sql.exec(read('liga.sql'))
+sql.exec(read('liga.sql')+read('cofre.sql'))
 const db={prepare:s=>({bind:(...v)=>{
  const x=sql.prepare(s)
  return {first:()=>x.get(...v),run:()=>({meta:x.run(...v)}),all:()=>({results:x.all(...v)})}
 }})}
-const {online,League}=new Function(read('torneio.js')+'\n'+read('worker.mjs').split('export default')[0]+';return {online,League}')()
+const {online,League,Cofre,vaultRequest}=new Function(read('cofre.js')+'\n'+read('contas.js')+'\n'+read('torneio.js')+'\n'+read('worker.mjs').split('export default')[0]+';return {online,League,Cofre,vaultRequest}')()
 let now=Date.UTC(2026,11,14,5),base='https://game.example'
 async function request(id,b,code=200,origin=base){
  const headers={origin,'Content-Type':'application/json'}
@@ -33,11 +33,88 @@ async function run(id,h){
  assert.deepEqual((await request(id)).run,a.run)
  return a
 }
+async function account(id,body,status=200){
+ const headers={origin:base,'content-type':'application/json'}
+ if(id)headers['oai-authenticated-user-id']=id
+ const res=await vaultRequest(new Request(base+'/cofre',{method:body?'POST':'GET',headers,body:JSON.stringify(body)}),db,now++)
+ const data=await res.json()
+ assert.equal(res.status,status,JSON.stringify(data).slice(0,160))
+ return data
+}
+async function proveAccounts(){
+ await account(null,undefined,401)
+ let a=await account('new')
+ const act=async(op,args={},status=200)=>{
+  const result=await account('new',{op,rev:a.rev,...args},status)
+  if(status===200)a=result
+  return result
+ }
+ assert.deepEqual(Cofre.values(a.v),[2,2,2,2,2])
+ await act('list',{id:a.v.worn[0],price:100},400)
+ await act('upgrade',{id:a.v.worn[0],plus:5},400)
+ const initialRev=a.rev
+ await act('open',{slot:1})
+ await account('new',{rev:initialRev,op:'open',slot:0},409)
+ await act('open',{slot:2},400)
+ const t=a.v.items.at(-1),id=t.id
+ await act('upgrade',{id})
+ assert.equal(a.v.items.at(-1).plus,1)
+ await act('equip',{id})
+ const power=Cofre.ranked(a.v)
+ assert.ok(power[t.slot]>1)
+ const r=await request('new')
+ const start=await request('new',packet(r,'start',1))
+ assert.deepEqual(start.run.gear,power)
+ await act('list',{id,price:1899},400)
+ await act('off',{id})
+ await act('list',{id,price:-1},400)
+ await act('list',{id,price:1899})
+ await act('list',{id,price:4295})
+ assert.equal((await account('new')).v.items.at(-1).price,4295)
+ for(const op of ['salvage','equip','upgrade','buy'])await act(op,{id},400)
+ await act('guard',{hero:1,style:2})
+ const b=await account('rival')
+ const other=await account('rival',{op:'guard',rev:b.rev,hero:0,style:0})
+ assert.ok(!JSON.stringify(other).includes(id)&&!JSON.stringify(other.board).includes('price'))
+ await account('rival',{op:'cancel',rev:other.rev,id},400)
+ assert.deepEqual((await request('new')).run.gear,power)
+ const challenge={target:b.v.account,hero:2,style:1}
+ await act('fight',challenge)
+ assert.ok(a.v.lastDuel.turns.length)
+ await act('fight',challenge,400)
+ await act('cancel',{id})
+ await act('equip',{id})
+ await act('vip')
+ await act('vip',{},400)
+ await act('saveSet',{slot:1})
+ await act('off',{id})
+ await act('loadSet',{slot:1})
+ assert.equal(a.v.worn[t.slot],id)
+ await act('off',{id})
+ await act('salvage',{id})
+ assert.equal(a.v.items.length,5)
+ await act('loadSet',{slot:1},400)
+ now+=6*Cofre.interval
+ await act('multi',{slot:4})
+ assert.equal(a.v.items.length,11)
+ now+=8*86400000
+ await act('saveSet',{slot:0},400)
+ await act('multi',{slot:1},400)
+ now=Date.UTC(2026,11,14,5)
+ console.log('Cofre OK · posse, preço privado, revogação, bloqueios, VIP, duelo, conjunto congelado.')
+}
+
 ;(async()=>{
+ await proveAccounts()
  assert.equal((await request(null,undefined,401)).login,true)
  for(const [i,user] of ['p1','p2','p3','p4'].entries())await run(user,i%3)
  let a=await run('p1',1)
  a=await run('p1',2)
+ const u=await account('p1')
+ assert.equal(u.bounty,3)
+ const bonus=await account('p1',{op:'claim',rev:u.rev})
+ assert.equal(bonus.v.shards,u.v.shards+24)
+ await account('p1',{op:'claim',rev:bonus.rev},400)
  assert.equal(a.left,0)
  assert.equal(a.top.length,4)
  assert.equal(a.top[0].player,undefined)

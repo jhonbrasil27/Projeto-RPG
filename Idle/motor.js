@@ -35,9 +35,16 @@ const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*Math.min(s.cycle,10), need=()=>50*s
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
-const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+// O poder da campanha é uma cópia do conjunto ativo. A liga e o PvP leem o cofre no servidor.
+const permanent=i=>s.permaBonus?.[i]??2
+function setPermanent(values){
+ const before=maxLife(),life=s.life
+ s.permaBonus=[...values]
+ if(life!=null&&life>0)s.life=Math.min(maxLife(),Math.max(1,Math.round(life*maxLife()/before)))
+}
+const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
-const critical=()=>Math.min(75,6+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
+const critical=()=>Math.min(75,6+permanent(2)/2+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
  s.failures??={}
@@ -156,8 +163,11 @@ function rupture(){
  const turns=(s.boss-2)%5
  return turns>=1&&turns<=3?turns:0
 }
+// Um bloqueio rápido consecutivo só absorve o golpe inteiro no último instante.
+const strained=()=>!s.boss&&s.a>=3&&s.turn-(s.lastBlock??-100)<20
 function parry(){
  if(!rupture()||s.parry||s.paused)return false
+ s.partial=strained()&&rupture()>1
  s.parry=true
  return true
 }
@@ -166,7 +176,7 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 function tick(){combatTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
@@ -181,7 +191,7 @@ function combatTurn(){
     travel(s.a-1)
     s.recover=Math.min(500,20*2**Math.min(5,s.backoffs-1))
     s.shelter=0
-    if(s.backoffs>=2&&s.w===0&&!s.forgeAuto){
+    if((s.backoffs>=2||s.beginner?.[s.hero])&&s.w===0&&!s.forgeAuto){
      s.camp=true
      s.auto=false
      s.recover=0
@@ -196,7 +206,7 @@ function combatTurn(){
  if(s.boost)s.boost--;
  if(s.boss){
   const shield=region()%4===1&&s.boss>10 ? .6 : 1
-  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
+  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
  s.left=(s.left||hp())-s.damage;
@@ -261,7 +271,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>Math.round((130+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
+const maxLife=()=>Math.round((130+permanent(1)*6+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -329,7 +339,11 @@ function hunt(){
  const ambush=incoming()===1
  if(ambush){
   if(!s.parry)s.hit+=Math.ceil((38+8*s.a)*(danger?1.5:1))
-  else log('Emboscada evitada')
+  else{
+   if(s.partial){s.hit+=Math.ceil(maxLife()*.29);log('Guarda cansada • bloqueio parcial')}
+   else log('Emboscada evitada')
+   s.lastBlock=s.turn;s.partial=false
+  }
   s.parry=false
  }
  f.age++
@@ -634,7 +648,7 @@ function attributes(permanent=false){
 }
 const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
-const reduction=()=>1-1/(1+.009*stat(3))
+const reduction=()=>1-1/(1+.009*stat(3)+.01*permanent(3))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
 const focusBonus=()=>.6*stat(4)/(stat(4)+35)
 const agility=()=>.32*stat(5)/(stat(5)+50)
@@ -667,7 +681,7 @@ function raidStart(i){
 function raidStep(r){
  if(r.done)return
  r.round++;r.loss=0
- const attack=atk()*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
+ const attack=atk()*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
  const factor=r.members.reduce((a,n,i)=>a+(n>0?[1,.55,.68,.48,.76][i]:0),0)
  const burst=r.round%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1
  r.hit=Math.round(attack*(factor+burst-1)*(1+critical()/100*(1+value(5)/100))*(1+focusBonus()*.5))

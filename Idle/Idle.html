@@ -420,8 +420,74 @@ main{padding-top:12px}
  #sealTrack{height:78px}
  #sealTrack button{max-width:115px}
 }
+
+#vaultOpen,.permaTab{border-color:#8071a6;color:#e0bcff;background:linear-gradient(#403059,#282438)}
+#eternal{max-width:96vw;width:870px;max-height:94dvh;overflow-y:auto;color:#edf2ff;background:radial-gradient(ellipse at 10% 0%,#2e3052,#171f34 58%,#10192c);border-color:#80739d;padding:20px}
+#eternalTitle{font-size:23px;color:#ffda93}
+#eternal h3{margin:10px 0}
+#eternal summary{color:#e9bc82;cursor:pointer}
+#vaultNav{margin:14px 0 8px;padding-bottom:8px}
+#vaultNav .syncV{margin-left:auto;font-size:12px;color:#a7ccf1}
+#vaultMessage,#vaultFooter{color:#a7e5d7;font-size:13px;margin:9px 0}
+#vaultFooter{color:#a5b8d6}
+#vaultFooter a{color:#fbc578}
+.gearBanner,.marketLine,.pvpActions,.focusName,.offerControls,.gearButtons,.statPair,.vaultTile{display:flex;gap:10px;align-items:center}
+.gearBanner{border:1px solid #514767;border-radius:9px;background:linear-gradient(110deg,#2b2d4e,#171e35);padding:10px;line-height:1.45}
+.gearBanner>div:first-of-type,.marketLine strong,.gearButtons button{flex:1}
+#eternal .face{width:66px;border-radius:6px;flex:none}
+.gearBanner strong,.gearBanner span,.focusName strong,.vaultTile small,.marketLine small{display:block}
+.gearBanner span{font-size:12px;color:#b9c9eb}
+.gearBanner strong,.focusName strong{font-size:17px}
+.kitRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.kitRow button,.vaultTile{position:relative;padding:9px 4px;box-shadow:inset 0 -2px 0 var(--quality);background:linear-gradient(180deg,#26324c,#161e32);color:#e8ecff}
+.kitRow button span,.kitRow button small{display:block;line-height:1.5}
+#eternal small{font-size:11px;letter-spacing:.55px}
+.kitRow button small,.vaultTile small,.focusName small,.focusName span{color:var(--quality)}
+.kitRow button.selected,.vaultTile.selected{border-color:var(--quality);background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--quality) 19%,#172138),#1b223a)}
+.kitRow i{margin:0 auto 6px}
+#eternal .loot{box-shadow:0 0 13px #0b0c1b80}
+#eternal .focusName .loot{width:62px;height:62px}
+.gearColumns{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.vaultBox,.askVault{background:#11192bea;padding:14px;border:1px solid #3e4965;border-radius:9px;margin-bottom:10px}
+.vaultBox .row{flex-wrap:wrap}
+.vaultBox p,.pvpActions+p{font-size:13px;color:#c7d4ed}
+.vaultBox details,#vaultContent>details{margin-top:8px;font-size:13px}
+.pieceList{max-height:188px;overflow:auto;display:grid;gap:6px;margin:6px 0}
+.vaultTile{padding:7px;width:100%;text-align:left;line-height:1.55}
+.focusItem{border-top:2px solid var(--quality)}
+.focusName{margin-bottom:10px}
+.statPair{justify-content:space-between;padding:6px 0;border-bottom:1px solid #303b51;font-size:13px}
+.statPair b{color:#a9edce;text-align:right}
+.gearButtons,.offerControls,.pvpActions{margin:12px 0;flex-wrap:wrap;gap:6px}
+.offerControls input{flex:1;min-width:76px;width:90px;border-radius:6px;padding:10px;background:#202943;color:#ffdc9e;border:1px solid #495579}
+.marketLine{border-bottom:1px solid #3b435e;flex-wrap:wrap;padding:10px 0}
+#eternal .marketLine .face{width:36px}
+.vipBox{padding:22px;background:radial-gradient(ellipse at right top,#463148,#171e33 75%);border-color:#9e7556}
+.vipBox h2{color:#f6c675}
+.askVault{min-height:165px}
+@media(max-width:850px){header>div,header>div .row{flex-wrap:wrap}}
+@media(max-width:680px){
+ #eternal{padding:10px}
+ #eternalTitle{font-size:17px}
+ .gearColumns{grid-template-columns:1fr}
+ .gearBanner{flex-wrap:wrap;gap:7px}
+ .gearBanner>div:last-child{width:100%;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px}
+ #eternal .face{width:44px}
+ #eternal small{font-size:9px;letter-spacing:0}
+ .gearBanner strong,.focusName strong{font-size:14px}
+ .kitRow{gap:4px}
+ #eternal .kitRow button{font-size:10px;padding:6px 0}
+ #eternal .kitRow .loot{width:32px;height:32px}
+ #eternal button,#eternal #vaultNav .syncV{font-size:11px;padding:8px 6px}
+ #vaultNav{gap:2px}
+ .pieceList{max-height:126px}
+ .vaultBox{padding:10px}
+ .statPair{font-size:12px}
+ .marketLine{font-size:12px;gap:5px}
+ #nextChest{font-size:12px}
+}
 </style>
-<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=leagueOpen onclick="openLeague()">♛ Liga</button><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
+<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=vaultOpen onclick="openVault()">✦ Permanentes</button><button id=leagueOpen onclick="openLeague()">♛ Liga</button><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
 <main><div id="notice" hidden></div>
 <div class="grid">
 <aside><section id="char"></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section></aside>
@@ -445,6 +511,13 @@ main{padding-top:12px}
 <dialog id=lossDialog aria-label="Histórico de mortes">
 <div class=row><h2>Últimas quedas</h2><button onclick="$('lossDialog').close()">Fechar</button></div>
 <p>A morte interrompe a caça por 11 segundos. Você mantém seus troféus. Bloqueie a emboscada durante a contagem ou use Cura e Barreira nos talentos.</p><div id=lossRows></div></dialog>
+<dialog id=eternal aria-labelledby=eternalTitle>
+<div class=row><div><small id=vaultAccount>Cofre da conta</small><h2 id=eternalTitle>Arsenal permanente</h2></div><button aria-label="Fechar permanentes" onclick="$('eternal').close()">×</button></div>
+<nav id=vaultNav></nav>
+<div id=vaultMessage role=status></div>
+<div id=vaultContent></div>
+<div id=vaultFooter></div>
+</dialog>
 <dialog id=league aria-labelledby=leagueTitle>
 <div class=row><div><small id=leagueDates></small><h2 id=leagueTitle>Liga do Eclipse</h2></div>
 <button onclick="$('league').close()" aria-label="Fechar liga">×</button></div>
@@ -454,11 +527,11 @@ main{padding-top:12px}
 <div><div id=leagueHud></div><div id=duelScene><canvas width=600 height=224 id=duel></canvas><div id=foeTitle></div></div>
 <div id=duelActions></div><div id=leagueHistory></div></div>
 <div class=podium><div id=leagueMe></div><h3>Classificação semanal</h3><div id=standing></div>
-<div id=prizes><small>Recompensas da liga</small><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
+<div id=prizes><small>Recompensas da liga</small><p><b>400 · 1.100 · 1.800</b> · Resgate 8 cristais por marco semanal em Permanentes.</p><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
 <p><b>1º · 2º · 3º</b> · Coroa do Eclipse, Chama de prata e Chama de bronze. O título aparece na liga na semana seguinte.</p>
 Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 </div>
-<details><summary>Regras e pontuação</summary><p>Todos começam sem equipamentos ou bônus da campanha. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
+<details><summary>Regras e pontuação</summary><p>A liga usa somente as cinco peças permanentes, com até 4 pontos de poder por espaço. O conjunto fica fixo do início ao fim da tentativa. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
 <p>São 12 encontros e três chefes. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
 </dialog>
 <dialog id=gallery aria-label="Galeria de combate">
@@ -466,8 +539,8 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=artTabs></div>
 <div id=artLayout><div id=artFace></div><div><small id=artRole></small><h2 id=artName></h2><p id=artDesc></p><div class=row><b id=artMove></b><small>Prévia</small></div><canvas id=artCanvas width=540 height=234></canvas></div></div></dialog>
 <dialog id=trade aria-label="Mercado da guilda">
-<div class=row><h2>Mercado da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
-<div id=tradeTabs></div><div id=trader></div>
+<div class=row><h2>Auras da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
+<button onclick="$('trade').close();openVault(2)">Reservas de equipamentos permanentes ↗</button><div id=tradeTabs></div><div id=trader></div>
 <div id=tradeNote role=status></div><div id=shelves></div>
 <div id=deal hidden><h3 id=dealLabel></h3><div id=priceWrap><label>Preço pretendido em R$ <input id=askBRL inputmode=decimal placeholder="0,00" maxlength=9></label>
 <p>A peça fica bloqueada até você cancelar a reserva. Este rascunho é local e não gera cobrança nem anúncio público.</p></div>
@@ -498,12 +571,12 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=rebScene><div><small id=rebTag></small>
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
 <div id="rebBonus"></div><div id=rebReq></div>
-<p><b>Você mantém</b> a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
+<p><b>Você mantém</b> o arsenal permanente, a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
 <p><b>Você volta</b> ao nível 1 na próxima fase ainda não vencida. Troféus de mapa, equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
-<p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
-<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Após dois recuos sem investir na forja, o herói acampa. Melhore a arma e reative o avanço.</p>
+<p>Em Permanentes, receba as cinco peças da conta e abra baús de expedição. Elas também valem na campanha e continuam após o renascimento. No modo iniciante com avanço automático, três mortes a partir da segunda fase já permitem o resgate no acampamento se a arma ainda estiver sem forja. A partir da quarta fase, bloqueios seguidos em menos de 20 turnos cansam a guarda. Espere a contagem de emboscada chegar a 1 para defender tudo.</p><p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
+<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Sem forja, o herói acampa no primeiro recuo no modo iniciante e no segundo nos demais modos. Melhore a arma e reative o avanço.</p>
 <p>Em Atributos, ative Modo iniciante e confirme em Aplicar pontos para automatizar a distribuição por classe, inclusive durante ausências. Se preferir, distribua pontos de nível e permanentes por classe. Sugerir reparte os pontos livres conforme a classe. Confirme em Aplicar pontos.</p>
 <p>O quarto e o oitavo guardiões resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
 <p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 8 vitórias, o portal exige renascimento. Você pode continuar caçando para juntar adena. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os 16 cenários se repetem em fases sem fim, com condições especiais a partir da fase 17.</p>
@@ -796,9 +869,16 @@ const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*Math.min(s.cycle,10), need=()=>50*s
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
-const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+// O poder da campanha é uma cópia do conjunto ativo. A liga e o PvP leem o cofre no servidor.
+const permanent=i=>s.permaBonus?.[i]??2
+function setPermanent(values){
+ const before=maxLife(),life=s.life
+ s.permaBonus=[...values]
+ if(life!=null&&life>0)s.life=Math.min(maxLife(),Math.max(1,Math.round(life*maxLife()/before)))
+}
+const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
-const critical=()=>Math.min(75,6+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
+const critical=()=>Math.min(75,6+permanent(2)/2+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
  s.failures??={}
@@ -917,8 +997,11 @@ function rupture(){
  const turns=(s.boss-2)%5
  return turns>=1&&turns<=3?turns:0
 }
+// Um bloqueio rápido consecutivo só absorve o golpe inteiro no último instante.
+const strained=()=>!s.boss&&s.a>=3&&s.turn-(s.lastBlock??-100)<20
 function parry(){
  if(!rupture()||s.parry||s.paused)return false
+ s.partial=strained()&&rupture()>1
  s.parry=true
  return true
 }
@@ -927,7 +1010,7 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 function tick(){combatTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
@@ -942,7 +1025,7 @@ function combatTurn(){
     travel(s.a-1)
     s.recover=Math.min(500,20*2**Math.min(5,s.backoffs-1))
     s.shelter=0
-    if(s.backoffs>=2&&s.w===0&&!s.forgeAuto){
+    if((s.backoffs>=2||s.beginner?.[s.hero])&&s.w===0&&!s.forgeAuto){
      s.camp=true
      s.auto=false
      s.recover=0
@@ -957,7 +1040,7 @@ function combatTurn(){
  if(s.boost)s.boost--;
  if(s.boss){
   const shield=region()%4===1&&s.boss>10 ? .6 : 1
-  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
+  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
  s.left=(s.left||hp())-s.damage;
@@ -1022,7 +1105,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>Math.round((130+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
+const maxLife=()=>Math.round((130+permanent(1)*6+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -1090,7 +1173,11 @@ function hunt(){
  const ambush=incoming()===1
  if(ambush){
   if(!s.parry)s.hit+=Math.ceil((38+8*s.a)*(danger?1.5:1))
-  else log('Emboscada evitada')
+  else{
+   if(s.partial){s.hit+=Math.ceil(maxLife()*.29);log('Guarda cansada • bloqueio parcial')}
+   else log('Emboscada evitada')
+   s.lastBlock=s.turn;s.partial=false
+  }
   s.parry=false
  }
  f.age++
@@ -1395,7 +1482,7 @@ function attributes(permanent=false){
 }
 const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
-const reduction=()=>1-1/(1+.009*stat(3))
+const reduction=()=>1-1/(1+.009*stat(3)+.01*permanent(3))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
 const focusBonus=()=>.6*stat(4)/(stat(4)+35)
 const agility=()=>.32*stat(5)/(stat(5)+50)
@@ -1428,7 +1515,7 @@ function raidStart(i){
 function raidStep(r){
  if(r.done)return
  r.round++;r.loss=0
- const attack=atk()*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
+ const attack=atk()*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
  const factor=r.members.reduce((a,n,i)=>a+(n>0?[1,.55,.68,.48,.76][i]:0),0)
  const burst=r.round%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1
  r.hit=Math.round(attack*(factor+burst-1)*(1+critical()/100*(1+value(5)/100))*(1+focusBonus()*.5))
@@ -1700,7 +1787,7 @@ function render(){
  $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+(stage()>N?condition()[0]:'Caminho infinito');
  $('parry').hidden=!rupture()
  $('parry').disabled=s.paused||!!s.parry
- $('parry').textContent=s.parry?'✓ Defesa preparada':(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
+ $('parry').textContent=s.parry?(s.partial?'◐ Defesa parcial':'✓ Defesa preparada'):(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
@@ -1740,7 +1827,7 @@ function render(){
  $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
  if(stage()>N&&!s.camp&&!s.recover&&!s.shelter&&!s.boss&&!s.trial&&!gateClosed())$('advice').textContent=condition()[0]+' • '+condition()[1]
  if(rupture())$('advice').textContent=s.parry?'Defesa pronta. O escudo cai no primeiro impacto.':'Escudo até o 1º impacto. Bloqueie e vença por +3 de pó.'
- if(incoming())$('advice').textContent=s.parry?'Defesa pronta para a emboscada.':'Perigo! Bloqueie antes do impacto.'
+ if(incoming())$('advice').textContent=s.parry?(s.partial?'Bloqueio parcial · a guarda está cansada.':'Defesa pronta para a emboscada.'):strained()&&incoming()>1?'Guarda cansada · espere a contagem chegar a 1 para bloquear tudo.':'Perigo! Bloqueie antes do impacto.'
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
@@ -1750,6 +1837,7 @@ function render(){
  signature=hash;
  route()
  $('tabs').innerHTML=['Equipar','Mochila ('+s.bag.length+')','Aliados '+s.party.length+'/2','Legado','Expedições','Talentos','Acervo ✦'].map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+n+'</button>').join('');
+ $('tabs').insertAdjacentHTML('beforeend','<button class=permaTab onclick="openVault()">✦ Permanentes</button>')
  const panel=$('panel'),scroll=panel.dataset.tab==tab?panel.scrollTop:0;panel.dataset.tab=tab;
  if(!tab)panel.innerHTML=arsenal()
  if(tab===1)panel.innerHTML=bagView()
@@ -1799,7 +1887,7 @@ $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=f
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
- if($('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
+ if($('eternal').open||$('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
@@ -2607,6 +2695,123 @@ function cutIn(d,h,title,t){
  d.restore()
 }
 
+// Regras comuns ao cofre da conta e à demonstração local. O servidor injeta o relógio e os sorteios.
+const Cofre=(()=>{
+ const interval=15*60*1000,limit=6,capacity=60,day=86400000
+ const names=['Iniciante','Incomum','Raro','Épico','Lendário']
+ const sets=['do Viajante','da Vigília','da Maré','do Oráculo','do Eclipse']
+ const slotNames=['Arma','Roupa','Anel','Colar','Capa']
+ const rates=['Kit gratuito','81,5%','16%','2,3%','0,2%']
+ const make=(slot,q,id)=>({slot,q,id,plus:0})
+ const starter=(now,uid)=>{
+  const items=slotNames.map((_,slot)=>make(slot,0,uid()))
+  return {items,worn:items.map(t=>t.id),shards:8,last:now-interval,opened:0,dry:0,rareDry:0,
+   account:'Guardião '+uid().slice(0,8).toUpperCase(),vip:0,presets:[],log:[]}
+ }
+ const find=(v,id)=>v.items.find(i=>i.id===id)
+ const power=t=>t?2+2*t.q+t.plus:0
+ const values=v=>v.worn.map((id,j)=>{const t=find(v,id);return t&&t.slot===j&&!t.price?power(t):0})
+ const ranked=v=>values(v).map(n=>Math.min(4,Math.ceil(n/3)))
+ const count=(v,now)=>Math.min(limit,Math.max(0,Math.floor((now-v.last)/interval)))
+ const cost=t=>t.plus<5?3*2**t.plus:0
+ const salvaged=t=>2*t.q+t.plus*2
+ const onlinePrice=n=>Number.isInteger(n)&&n>=1&&n<=99999999
+ const active=(v,now)=>v.vip>now
+ function result(v,entry){
+  v.log.unshift(entry);v.log.length=Math.min(8,v.log.length)
+  return entry
+ }
+ function need(cond,error){
+  if(!cond)throw new Error(error)
+ }
+ function take(v,slot,random,uid){
+  const roll=random()
+  let q=roll<.002?4:roll<.025?3:roll<.185?2:1
+  if(v.dry>=79)q=Math.max(q,3)
+  if(v.rareDry>=11)q=Math.max(q,2)
+  v.dry=q>=3?0:v.dry+1;v.rareDry=q>=2?0:v.rareDry+1
+  const t=make(random()<.5?slot:Math.floor(random()*5),q,uid())
+  v.items.push(t);v.shards+=2;v.opened++
+  return t
+ }
+ function change(v,cmd,now,random,uid){
+  const {op,id,slot,price}=cmd,t=find(v,id),worn=v.worn.includes(id)
+  if(op==='vip'){
+   need(!v.vip,'Teste VIP já utilizado.')
+   v.vip=now+day*7
+   return result(v,'VIP de teste ativado por 7 dias.')
+  }
+  if(op==='saveSet'||op==='loadSet'){
+   need(active(v,now)&&[0,1].includes(slot),'Conjunto VIP indisponível.')
+   if(op==='saveSet')v.presets[slot]=v.worn.slice()
+   else{
+    const list=v.presets[slot]
+    need(list&&list.every((id,j)=>!id||find(v,id)?.slot===j&&!find(v,id).price),'Há peças ausentes ou reservadas neste conjunto.')
+    v.worn=list.slice()
+   }
+   return result(v,'Conjunto '+(slot+1)+(op==='saveSet'?' salvo.':' equipado.'))
+  }
+  if(op==='open'||op==='multi'){
+   need(Number.isInteger(slot)&&slot>=0&&slot<5,'Escolha um espaço.')
+   const total=count(v,now),multi=op==='multi'
+   need(!multi||active(v,now),'A abertura conjunta exige VIP.')
+   need(total>0,'A próxima expedição ainda está em curso.')
+   const n=Math.min(multi?total:1,capacity-v.items.length)
+   need(n>0,'Cofre cheio. Recicle uma peça antes de abrir.')
+   v.last=(total===limit?now-limit*interval:v.last)+n*interval
+   const drops=Array.from({length:n},()=>take(v,slot,random,uid))
+   return result(v,drops.map(x=>slotNames[x.slot]+' '+sets[x.q]).join(' · ')+' e '+n*2+' cristais.')
+  }
+  need(t,'Peça ausente.')
+  need(!t.price||op==='cancel'||op==='list','Cancele a reserva antes de usar esta peça.')
+  const name=slotNames[t.slot]+' '+sets[t.q]
+  switch(op){
+   case 'equip':v.worn[t.slot]=id;return result(v,name+' em uso.')
+   case 'off':need(worn,'Esta peça não está equipada.');v.worn[t.slot]=null;return result(v,name+' guardado no cofre.')
+   case 'upgrade':{
+    const pay=cost(t)
+    need(pay>0&&v.shards>=pay,'Faltam cristais ou a peça já está no máximo.')
+    v.shards-=pay;t.plus++
+    return result(v,name+' +'+t.plus+' · melhoria concluída.')
+   }
+   case 'salvage':
+    need(t.q>0&&!worn,'Peças iniciais e equipadas estão protegidas.')
+    v.items=v.items.filter(i=>i.id!==id);v.shards+=salvaged(t)
+    return result(v,name+' reciclado · +'+salvaged(t)+' cristais.')
+   case 'list':
+    need(t.q>0&&!worn&&onlinePrice(price),'Use uma peça de expedição guardada e um valor de R$ 0,01 a R$ 999.999,99.')
+    t.price=price
+    return result(v,name+' reservado para venda futura.')
+   case 'cancel':
+    need(t.price,'Reserva ausente.')
+    delete t.price
+    return result(v,'Reserva cancelada.')
+   default:throw new Error('Ação inválida.')
+  }
+ }
+ const stance=['Assalto','Muralha','Finta']
+ function duel(a,b,random){
+  const hp=x=>110+x.stats[1]
+  const hit=(x,y,n)=>{
+   const edge=(x.style-y.style+3)%3===1
+   const prime=n%3===(x.hero+1)%3
+   const crit=random()<.12+x.stats[2]*.01
+   return Math.max(1,Math.round((12+Math.floor(random()*7)+x.stats[0]*.25+(edge?3:0)+(prime?4+x.stats[4]*.4:0)-y.stats[3]*.25)*(crit?1.5:1)))
+  }
+  const turns=[]
+  let margin=0
+  let left=hp(a),right=hp(b)
+  for(let n=1;n<=12&&left&&right;n++){
+   const toB=hit(a,b,n),toA=hit(b,a,n)
+   margin=(left-toA)-(right-toB)
+   left=Math.max(0,left-toA);right=Math.max(0,right-toB)
+   turns.push([toB,toA,left,right])
+  }
+  return {turns,score:margin===0?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
+ }
+ return {interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
+})()
+
 // Motor sem dependências executado no servidor. Somente o treino usa o motor local.
 const League=(()=>{
  const day=86400000
@@ -2619,7 +2824,9 @@ const League=(()=>{
  const arts=['Investida','Guarda','Dispersão']
  const counters=[1,2,0]
  const titles=['Coroa do Eclipse','Chama de prata','Chama de bronze']
- const start=(hero)=>({hero,hp:maxHP[hero],stage:1,score:0,flasks:2,chain:0,done:false,record:[],last:-1})
+ const cap=r=>maxHP[r.hero]+(r.gear?.[1]||0)
+ const heal=r=>32+Math.floor((r.gear?.[3]||0)/2)
+ const start=(hero,gear=[0,0,0,0,0])=>({hero,gear:gear.slice(),hp:maxHP[hero]+gear[1],stage:1,score:0,flasks:2,chain:0,done:false,record:[],last:-1})
  function foe(r,week){
   const k=(Math.imul(week+r.stage*1337,1103515245)>>>0)
   const type=(k>>>13)%3,boss=r.stage%4===0
@@ -2628,17 +2835,17 @@ const League=(()=>{
  function odds(r,week,move){
   const f=foe(r,week),correct=move===counters[f.type],fav=move===[1,2,0][r.hero]
   // Forçar o mesmo golpe custa mais vida. A postura segura mais, mas pontua menos.
-  const loss=Math.max(2,Math.round(f.damage*(correct ? .50:1)*(move===1 ? .66:move===0?1.16:1))-(fav?3:0)+(r.last===move?10:0))
+  const loss=Math.max(2,Math.round(f.damage*(correct ? .50:1)*(move===1 ? .66:move===0?1.16:1))-(fav?3:0)+(r.last===move?10:0)-(f.boss?Math.ceil((r.gear?.[4]||0)/2):0))
   const streak=correct?Math.min(4,r.chain+1):0
   const marked=move===(week+r.stage*7)%3
-  const points=(marked?48:0)+80+(f.boss?100:0)+[72,4,32][move]+(fav?14:0)+streak*6
+  const points=(marked?48:0)+80+(f.boss?100:0)+[72,4,32][move]+(fav?14:0)+streak*6+(r.gear?.[0]||0)+(correct?(r.gear?.[2]||0):0)
   return {loss,points,streak,correct,marked}
  }
  function act(r,week,move){
   if(!r||r.done||!Number.isInteger(move)||move<0||move>3)return false
   if(move===3){
-   if(!r.flasks||r.hp>=maxHP[r.hero])return false
-   r.hp=Math.min(maxHP[r.hero],r.hp+32);r.flasks--;return true
+   if(!r.flasks||r.hp>=cap(r))return false
+   r.hp=Math.min(cap(r),r.hp+heal(r));r.flasks--;return true
   }
   const o=odds(r,week,move),enemy=foe(r,week)
   r.hp=Math.max(0,r.hp-o.loss)
@@ -2650,7 +2857,7 @@ const League=(()=>{
   else r.stage++
   return true
  }
- return {clock,foe,odds,act,start,maxHP,threats,arts,counters,titles}
+ return {clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
 })()
 
 function showHuntGoal(){
@@ -2708,7 +2915,7 @@ async function syncLeague(op,choice){
  if(leagueBusy)return
  leagueError=''
  if(op&&!ranked){
-  if(op==='start')trainingRun=League.start(choice)
+  if(op==='start')trainingRun=League.start(choice,permaRanks())
   else if(League.act(trainingRun,drillClock.week,choice)&&choice<3)leagueHit=performance.now()
   leaguePanel()
   return
@@ -2746,8 +2953,8 @@ function leaguePanel(){
   $('standing').append(row)
  }
  if(!ladder?.top?.length)$('standing').textContent=online?'Nenhum resultado nesta semana. Vença um encontro e finalize a partida para abrir o placar.':'Entre na versão online para ver as 20 melhores pontuações.'
- const h=r?.hero??s.hero
- $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??League.maxHP[h]}/${League.maxHP[h]}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??League.maxHP[h],League.maxHP[h],'#64dbaf')}`
+ const h=r?.hero??s.hero,preview=r||League.start(h,permaRanks()),cap=League.cap(preview)
+ $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??cap}/${cap}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??cap,cap,'#64dbaf')}<div class=mini>✦ Permanentes · ${(preview.gear||[]).reduce((a,b)=>a+b,0)}/20 de poder · ${r&&!r.done?'conjunto fixo da partida':'ajuste antes de entrar'}</div>`
  $('leagueHistory').textContent=''
  if(r?.record.length){
   const last=r.record.at(-1)
@@ -2759,13 +2966,13 @@ function leaguePanel(){
   const lock=ranked&&(!online||!ladder.left)
   const title=r?(r.hp?'Conquistou a arena!':'Caiu no encontro '+r.stage)+' · '+num(r.score)+' pontos':'Escolha sua classe'
   area.innerHTML=`<h3>${title}</h3><p>${lock?(online?'Suas entradas voltam às 00h UTC. Treine enquanto espera.':'Entre para competir ou escolha o treino livre.'):(ranked?'Uma entrada será usada ao escolher a classe.':'Escolha uma classe para treinar.')} Cada herói tem uma técnica favorita.</p>
-   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.maxHP[i]} · ${League.arts[[1,2,0][i]]}</span></button>`).join('')}</div>`
+   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[[1,2,0][i]]}</span></button>`).join('')}</div>`
  }else{
   const e=League.foe(r,day.week)
   const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:areas[Math.floor(e.idx/3)][1][e.idx%3][0]
   $('foeTitle').textContent=r.stage+'/12 · '+who+' · '+League.threats[e.type]
   area.innerHTML=`<div class=row><div><b>${League.threats[e.type]}</b> · ${['Bloqueie a carga.','Rompa o cerco.','Interrompa o feitiço.'][e.type]}</div>
-   <button id=potion ${!r.flasks||r.hp>=League.maxHP[h]?'disabled':''} onclick="syncLeague('act',3)">Poção ×${r.flasks} · +32 PV</button></div>
+   <button id=potion ${!r.flasks||r.hp>=cap?'disabled':''} onclick="syncLeague('act',3)">Poção ×${r.flasks} · +${League.heal(r)} PV</button></div>
    <div class=moves>${League.arts.map((n,i)=>{
     const o=League.odds(r,day.week,i),dead=o.loss>=r.hp
     return `<button data-move="${i}" class="${dead?'fatal':o.correct?'counter':''}" onclick="syncLeague('act',${i})">${skillIcon([2,0,5][i])}<strong>${o.marked?'★ ':''}${n}</strong><span>−${o.loss} PV</span><b>${dead?'Mortal':'+'+o.points+' pts'}</b></button>`
@@ -2792,5 +2999,181 @@ function drawLeague(){
  if(hit)attackFX(d,h,130,123,446,119,t,true)
 }
 
+const hostedVault=location.origin===leagueURL,vaultKey='eclipse-arsenal-1'
+let vaultState,sectionVault=0,focused=0,selectedId='',vaultBusy=false,vaultMessage='',serverDelta=0,vaultConfirm=null
+let rivalStyle=0,trainingDuel=null
+const nowVault=()=>Date.now()+serverDelta
+const permaRanks=()=>vaultState?.v?Cofre.ranked(vaultState.v):[1,1,1,1,1]
+const vaultColors=['#b1c6de','#73e2b7','#79bbff','#d195ff','#ffc36c']
+const serial=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),a=>a.toString(16).padStart(2,'0')).join('')
+const permaName=t=>itemName([0,1,2,3,10][t.slot])+ ' '+Cofre.sets[t.q]
+const permaIcon=(j,h=s.hero)=>icon([0,1,2,3,10][j],h)
+function initVault(){
+ $('eternal').onclose=()=>{s.t=Date.now();commit()}
+ refreshVault()
+ setInterval(()=>{
+  const v=vaultState?.v
+  if(v&&!vaultBusy){
+   const n=Cofre.count(v,nowVault())
+   $('vaultOpen').textContent='✦ Permanentes'+(n?' · '+n:'')
+   if($('nextChest')){
+    $('nextChest').textContent=chestClock(v)
+    $('rollChest').disabled=n===0||v.items.length>=Cofre.capacity
+    if($('multiChest'))$('multiChest').disabled=$('rollChest').disabled
+   }
+  }
+ },1000)
+}
+function openVault(page=0){
+ if(!$('eternal').open)$('eternal').showModal()
+ changeVaultTab(page)
+ refreshVault()
+}
+function changeVaultTab(page){
+ sectionVault=page;vaultMessage='';vaultConfirm=null;showVault()
+}
+async function refreshVault(cmd){
+ if(vaultBusy)return
+ vaultBusy=true
+ vaultConfirm=null
+ if($('eternal').open){$('vaultMessage').textContent='Atualizando cofre…';$('vaultContent').inert=true}
+ try{
+  let data
+  if(hostedVault){
+   const opts=cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cmd,rev:vaultState.rev})}:{}
+   const res=await fetch('/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
+   data=await res.json()
+   if(!res.ok)throw Error(data.login?'Entre na conta para abrir o arsenal.':data.error||'Atualize o cofre.')
+   serverDelta=data.now-Date.now()
+  }else{
+   const saved=localStorage.getItem(vaultKey)
+   const v=saved?JSON.parse(saved):Cofre.starter(Date.now(),serial)
+   const message=cmd?Cofre.change(v,cmd,Date.now(),Math.random,serial):''
+   localStorage.setItem(vaultKey,JSON.stringify(v))
+   data={v,message,board:[],bounty:0}
+  }
+  vaultState=data
+  vaultMessage=data.message||''
+  if(cmd?.op==='open'||cmd?.op==='multi'){
+   const last=data.v.items.at(-1);focused=last.slot;selectedId=last.id;sectionVault=0
+  }
+  if(!Cofre.find(data.v,selectedId))selectedId=''
+  const values=Cofre.values(data.v)
+  if(values.some((k,i)=>permanent(i)!==k))setPermanent(values)
+  if(cmd?.op==='fight')trainingDuel=null
+  commit()
+ }catch(e){vaultMessage=e.message||'Falha ao conectar. Atualize o cofre.'}
+ finally{vaultBusy=false;$('vaultContent').inert=false;if($('eternal').open)showVault()}
+}
+function chestClock(v){
+ const n=Cofre.count(v,nowVault())
+ const wait=Math.ceil((Cofre.interval-(nowVault()-v.last)%Cofre.interval)/1000)
+ return n+'/6 baús · '+(n===6?'reserva cheia':'próximo em '+Math.floor(wait/60)+'m '+String(wait%60).padStart(2,'0')+'s')
+}
+const permaStat=(j,p)=>['+'+p+'% ataque','+'+6*p+' PV','+'+brNumber(p/2)+'% crítico','+'+p+' defesa','+'+p+'% vs. chefes'][j]
+const brNumber=n=>n.toLocaleString('pt-BR')
+const compStat=(j,p)=>['+'+p+' pts por encontro vencido','+'+p+' PV','+'+p+' pts por resposta certa','+'+Math.floor(p/2)+' PV por poção','−'+Math.ceil(p/2)+' dano dos chefes'][j]
+function pickSlot(j,id=''){
+ focused=j;selectedId=id;vaultConfirm=null;showVault()
+}
+function vaultTile(t,on=false){
+ return `<button style="--quality:${vaultColors[t.q]}" class="vaultTile ${on?'selected':''}" onclick="pickSlot(${t.slot},'${t.id}')">${permaIcon(t.slot)}<span>${permaName(t)} <b>+${t.plus}</b><small>${Cofre.names[t.q]} · ${t.price?'Reservado':vaultState.v.worn.includes(t.id)?'Equipado':permaStat(t.slot,Cofre.power(t))}</small></span></button>`
+}
+function askVault(op){
+ const v=vaultState.v,t=Cofre.find(v,selectedId)
+ let cmd={op,id:t?.id},msg=''
+ if(op==='list'){
+  const raw=$('offerPrice').value.trim()
+  if(!/^\d{1,6}([.,]\d{1,2})?$/.test(raw)){ $('vaultMessage').textContent='Informe o preço, por exemplo 12,50.';return }
+  cmd.price=Math.round(Number(raw.replace(',','.'))*100)
+  if(cmd.price<1||cmd.price>99999999){$('vaultMessage').textContent='Use um preço entre R$ 0,01 e R$ 999.999,99.';return}
+  msg='Salvar '+money(cmd.price)+' como preço pretendido de '+permaName(t)+' +'+t.plus+'? A reserva fica privada e bloqueia a peça até você cancelar.'
+ }else if(op==='salvage')msg='Reciclar '+permaName(t)+' +'+t.plus+' por '+Cofre.salvaged(t)+' cristais? A peça será destruída.'
+ vaultConfirm={cmd,msg};showVault()
+}
+function showVault(){
+ const v=vaultState?.v
+ $('vaultAccount').textContent=(hostedVault?'Conta online':'Treino local')+(v?' · '+v.account:'')
+ $('vaultNav').innerHTML=['Equipamentos','PvP','Reservas RMT','VIP'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
+ $('vaultMessage').textContent=vaultMessage||(v?v.log[0]:'')||'Conjunto do Viajante equipado. Escolha uma peça e abra seu primeiro baú.'
+ $('vaultFooter').innerHTML=hostedVault?'':'Treino neste navegador · Não transfere itens para a conta. <a target="_blank" rel="noopener" href="'+leagueURL+'">Ir para o jogo online ↗</a>'
+ if(!v){$('vaultContent').textContent=vaultMessage?'Use Atualizar para tentar novamente.':'Conectando ao cofre…';return}
+ if(vaultConfirm){
+  $('vaultContent').innerHTML='<div class="askVault"><h3>Confirmar operação</h3><p></p><button onclick="vaultConfirm=null;showVault()">Voltar</button> <button class=cta onclick="refreshVault(vaultConfirm.cmd)">Confirmar</button></div>'
+  $('vaultContent').querySelector('p').textContent=vaultConfirm.msg
+  return
+ }
+ $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip][sectionVault](v)
+}
+function vaultGear(v){
+ const j=focused,kit=Cofre.values(v),rank=permaRanks(),vip=Cofre.active(v,nowVault())
+ const items=v.items.filter(t=>t.slot===j).sort((a,b)=>Cofre.power(b)-Cofre.power(a))
+ const it=Cofre.find(v,selectedId)||Cofre.find(v,v.worn[j])||items[0]
+ selectedId=it.id
+ const worn=v.worn.includes(it.id),pay=Cofre.cost(it),p=Cofre.power(it),delta=p-kit[j]
+ return `<div class="gearBanner">${face(s.hero)}<div><small>${classes[s.hero]} · Mantido ao renascer</small><strong>${v.worn.filter(Boolean).length}/5 peças equipadas</strong>
+ <span>${kit.map((n,i)=>permaStat(i,n)).join(' · ')}</span></div><div><b>◆ ${v.shards} cristais</b><span>${rank.reduce((a,b)=>a+b,0)}/20 · PvP e Liga</span>${vaultState.bounty?`<button onclick="refreshVault({op:'claim'})">Receber +${vaultState.bounty*8} da Liga</button>`:''}</div></div>
+ <div class=kitRow>${v.worn.map((id,k)=>{
+  const t=Cofre.find(v,id)
+  return `<button class="${k===j?'selected':''}" style="--quality:${vaultColors[t?.q||0]}" onclick="pickSlot(${k})">${permaIcon(k)}<span>${Cofre.slotNames[k]} ${t?'+'+t.plus:''}</span><small>${t?Cofre.names[t.q]:'Vazio'}</small></button>`
+ }).join('')}</div>
+ <div class=gearColumns>
+ <div><div class=vaultBox><small>Expedição · ${Cofre.slotNames[j]}</small>
+ <div class=row><strong id=nextChest>${chestClock(v)}</strong><button class=cta id=rollChest onclick="refreshVault({op:'open',slot:focused})" ${!Cofre.count(v,nowVault())||v.items.length>=60?'disabled':''}>Abrir baú</button></div>
+ ${vip?`<button id=multiChest onclick="refreshVault({op:'multi',slot:focused})">Abrir todos · VIP</button>`:''}
+ <div class=mini>60% de vir ${Cofre.slotNames[j].toLowerCase()} · +2 cristais por baú</div>
+ <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.rates[k+1]}</b></div>`).join('')}
+ <p>Um baú a cada 15 min, até 6. Raro ou melhor em até ${12-v.rareDry} aberturas. Épico ou melhor em até ${80-v.dry}. A garantia eleva a raridade mínima sem aumentar a chance de lendário.</p></details></div>
+ <div class=row><strong>${Cofre.slotNames[j]} · ${items.length}</strong><span>Cofre ${v.items.length}/60</span></div>
+ <div class=pieceList>${items.map(t=>vaultTile(t,t.id===it.id)).join('')}</div></div>
+ <div class="vaultBox focusItem" style="--quality:${vaultColors[it.q]}"><div class=focusName>${permaIcon(j)}<div><small>${Cofre.names[it.q]} · ${worn?'Em uso':it.price?'Reserva':'Guardado'}</small>
+ <strong>${permaName(it)} +${it.plus}</strong><span>${'✦'.repeat(it.plus)+'✧'.repeat(5-it.plus)}</span></div></div>
+ <div class=statPair><span>Campanha</span><b>${permaStat(j,p)} ${worn?'':delta?'('+(delta>0?'+':'')+delta+' poder)':'(igual)'}</b></div>
+ <div class=statPair><span>Liga</span><b>${compStat(j,Math.min(4,Math.ceil(p/3)))}</b></div>
+ <div class=statPair><span>PvP · ${['dano','vida','crítico','bloqueio','especial'][j]}</span><b>${Math.min(4,Math.ceil(p/3))}/4</b></div>
+ ${it.price?`<div class=offerControls><input id=offerPrice aria-label="Novo preço" value="${(it.price/100).toFixed(2).replace('.',',')}" inputmode=decimal maxlength=9><button onclick="askVault('list')">Alterar preço</button></div><button onclick="refreshVault({op:'cancel',id:selectedId})">Cancelar reserva · ${money(it.price)}</button>`:`
+ <div class=gearButtons><button onclick="refreshVault({op:'${worn?'off':'equip'}',id:selectedId})">${worn?'Guardar':'Equipar'}</button>
+ <button class=cta id=upgradeEternal ${!pay||v.shards<pay?'disabled':''} onclick="refreshVault({op:'upgrade',id:selectedId})">${pay?'Melhorar · ◆ '+pay:'Nível máximo'}</button></div>
+ <div class=mini>${pay?'Próximo nível · '+permaStat(j,p+1)+' · 100% de sucesso':'Melhoria máxima alcançada.'}</div>
+ ${!it.q?'<p>Kit inicial vinculado à conta. A arma e a roupa se adaptam à sua classe.</p>':worn?'<p>Guarde esta peça para reciclar ou reservar para venda futura.</p>':`<div class=offerControls><button onclick="askVault('salvage')">Reciclar · +${Cofre.salvaged(it)} ◆</button><input id=offerPrice aria-label="Preço pretendido em reais" placeholder="R$ 0,00" inputmode=decimal maxlength=9><button onclick="askVault('list')">Reservar</button></div><div class=mini>Preço privado para venda futura. Nenhuma transação será feita.</div>`}`}
+ <div class=mini>Registro · ${it.id.slice(0,8).toUpperCase()}</div></div>
+ </div><div class=mini>O arsenal é separado dos drops comuns. Na competição, cada 3 pontos de poder, arredondados para cima, valem 1 ponto por peça até 4. Cada ponto de defesa do colar soma 1% ao divisor do dano recebido na campanha.</div>`
+}
+function vaultVip(v){
+ const live=Cofre.active(v,nowVault())
+ return `<div class="vipBox vaultBox"><small>Clube da Vigília</small><h2>VIP · ${live?'Ativo':v.vip?'Encerrado':'Teste de 7 dias'}</h2>
+ <p>Abra todos os baús disponíveis de uma vez e guarde dois conjuntos para trocar de estratégia. Todos os jogadores recebem a mesma quantidade de baús e têm as mesmas chances de drop, poder máximo e entradas na liga.</p>
+ ${live?`<b>Ativo até ${new Date(v.vip).toLocaleString('pt-BR')}</b>${[0,1].map(i=>`<div class="row marketLine"><strong>Conjunto ${i+1}</strong>
+ <button onclick="refreshVault({op:'saveSet',slot:${i}})">Salvar atual</button>
+ <button ${!v.presets[i]?'disabled':''} onclick="refreshVault({op:'loadSet',slot:${i}})">Equipar</button></div>`).join('')}`:v.vip?'O teste gratuito terminou. As peças e melhorias continuam na conta.':`<button class=cta onclick="refreshVault({op:'vip'})">Ativar VIP grátis</button>`}
+ <p class=mini>Uma ativação de teste por conta, sem cobrança nem renovação.</p></div>`
+}
+function vaultOffers(v){
+ const mine=v.items.filter(t=>t.price)
+ return `<div class="vaultBox"><h3>Reservas privadas · ${mine.length}</h3><p>Salve o preço pretendido de cada peça em reais. As reservas são privadas, sem anúncio, compra ou transferência. O item continua na sua conta com todas as melhorias, bloqueado para uso, forja e reciclagem.</p>
+ <button onclick="changeVaultTab(0)">Escolher equipamento</button></div>
+ ${mine.map(t=>`<div class="marketLine">${permaIcon(t.slot)}<strong>${permaName(t)} +${t.plus}<small>${Cofre.names[t.q]} · ${t.id.slice(0,8)}</small></strong><b>${money(t.price)}</b><button onclick="changeVaultTab(0);pickSlot(${t.slot},'${t.id}')">Alterar preço</button><button onclick="refreshVault({op:'cancel',id:'${t.id}'})">Cancelar</button></div>`).join('')||'<p>Para reservar, selecione uma peça de expedição em Equipamentos, guarde se estiver em uso e informe o preço. As cinco peças do kit inicial são vinculadas à conta.</p>'}`
+}
+function trainDuel(){
+ const x={hero:s.hero,style:rivalStyle,stats:permaRanks()}
+ trainingDuel=Cofre.duel(x,{hero:(s.hero+1)%3,style:Math.floor(Math.random()*3),stats:[2,2,2,2,2],name:'Sentinela de treino'},Math.random)
+ vaultMessage='Treino local sem pontos de classificação.'
+ showVault()
+}
+function vaultPvp(v){
+ const d=v.duels||{score:0,targets:[]},fight=trainingDuel||v.lastDuel
+ return `<div class="gearBanner">${face(s.hero)}<div><small>PvP assíncrono · ${d.score} pontos na semana</small><strong>${classes[s.hero]} · ${permaRanks().reduce((a,b)=>a+b,0)}/20 de poder</strong>
+ Defesa · ${v.guard?classes[v.guard.hero]+' / '+Cofre.stance[v.guard.style]:'Ainda não registrada'}</div><button onclick="trainDuel()">Treinar agora</button></div>
+ <div class="row pvpActions">${Cofre.stance.map((n,i)=>`<button class="${rivalStyle===i?'on':''}" onclick="rivalStyle=${i};showVault()">${n}</button>`).join('')}<button class=cta ${hostedVault?'':'disabled'} onclick="refreshVault({op:'guard',hero:s.hero,style:rivalStyle})">Registrar defesa</button></div>
+ <p>Assalto vence Finta. Muralha vence Assalto. Finta vence Muralha. O estilo favorável dá +3 de dano por rodada. Use a classe atual e as peças equipadas. Registre a defesa para disputar a semana. Se ambos caírem no mesmo turno, vence quem sofrer menos dano excedente.</p>
+ ${fight?`<div class="vaultBox duelResult"><div class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
+ <details><summary>Ver golpes do duelo</summary>${fight.turns.map(([a,b,hp,enemy],i)=>`<div class=statPair>${i+1} · Você −${b} PV (${hp})<span>Rival −${a} PV (${enemy})</span></div>`).join('')}</details></div>`:''}
+ <h3>Placar PvP · ${3-d.targets.length}/3 desafios hoje</h3>
+ <p class=mini>Um ataque por rival ao dia. Vitória vale 3 pontos e empate vale 1. Só ataques pontuam. Semana de segunda a domingo em UTC. O placar da Liga tem premiação separada.</p>
+ ${vaultState.board.map((x,i)=>`<div class="marketLine"><b>${i+1}º</b>${face(x.hero)}<strong>${x.alias===v.account?'Você':x.alias}</strong>${x.score} pts ${x.alias===v.account?'':`<button ${!v.guard||d.targets.length>=3||d.targets.includes(x.alias)?'disabled':''} onclick="refreshVault({op:'fight',target:'${x.alias}',hero:s.hero,style:rivalStyle})">Desafiar</button>`}</div>`).join('')}
+ ${!vaultState.board.some(x=>x.alias!==v.account)?'<p>Nenhum rival inscrito nesta semana. Enquanto isso, use Treinar agora.</p>':''}`
+}
+
+initVault()
 advance();commit();draw();window.onpagehide=save;
 </script></html>

@@ -419,3 +419,69 @@ main{padding-top:12px}
  #sealTrack{height:78px}
  #sealTrack button{max-width:115px}
 }
+
+#vaultOpen,.permaTab{border-color:#8071a6;color:#e0bcff;background:linear-gradient(#403059,#282438)}
+#eternal{max-width:96vw;width:870px;max-height:94dvh;overflow-y:auto;color:#edf2ff;background:radial-gradient(ellipse at 10% 0%,#2e3052,#171f34 58%,#10192c);border-color:#80739d;padding:20px}
+#eternalTitle{font-size:23px;color:#ffda93}
+#eternal h3{margin:10px 0}
+#eternal summary{color:#e9bc82;cursor:pointer}
+#vaultNav{margin:14px 0 8px;padding-bottom:8px}
+#vaultNav .syncV{margin-left:auto;font-size:12px;color:#a7ccf1}
+#vaultMessage,#vaultFooter{color:#a7e5d7;font-size:13px;margin:9px 0}
+#vaultFooter{color:#a5b8d6}
+#vaultFooter a{color:#fbc578}
+.gearBanner,.marketLine,.pvpActions,.focusName,.offerControls,.gearButtons,.statPair,.vaultTile{display:flex;gap:10px;align-items:center}
+.gearBanner{border:1px solid #514767;border-radius:9px;background:linear-gradient(110deg,#2b2d4e,#171e35);padding:10px;line-height:1.45}
+.gearBanner>div:first-of-type,.marketLine strong,.gearButtons button{flex:1}
+#eternal .face{width:66px;border-radius:6px;flex:none}
+.gearBanner strong,.gearBanner span,.focusName strong,.vaultTile small,.marketLine small{display:block}
+.gearBanner span{font-size:12px;color:#b9c9eb}
+.gearBanner strong,.focusName strong{font-size:17px}
+.kitRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.kitRow button,.vaultTile{position:relative;padding:9px 4px;box-shadow:inset 0 -2px 0 var(--quality);background:linear-gradient(180deg,#26324c,#161e32);color:#e8ecff}
+.kitRow button span,.kitRow button small{display:block;line-height:1.5}
+#eternal small{font-size:11px;letter-spacing:.55px}
+.kitRow button small,.vaultTile small,.focusName small,.focusName span{color:var(--quality)}
+.kitRow button.selected,.vaultTile.selected{border-color:var(--quality);background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--quality) 19%,#172138),#1b223a)}
+.kitRow i{margin:0 auto 6px}
+#eternal .loot{box-shadow:0 0 13px #0b0c1b80}
+#eternal .focusName .loot{width:62px;height:62px}
+.gearColumns{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.vaultBox,.askVault{background:#11192bea;padding:14px;border:1px solid #3e4965;border-radius:9px;margin-bottom:10px}
+.vaultBox .row{flex-wrap:wrap}
+.vaultBox p,.pvpActions+p{font-size:13px;color:#c7d4ed}
+.vaultBox details,#vaultContent>details{margin-top:8px;font-size:13px}
+.pieceList{max-height:188px;overflow:auto;display:grid;gap:6px;margin:6px 0}
+.vaultTile{padding:7px;width:100%;text-align:left;line-height:1.55}
+.focusItem{border-top:2px solid var(--quality)}
+.focusName{margin-bottom:10px}
+.statPair{justify-content:space-between;padding:6px 0;border-bottom:1px solid #303b51;font-size:13px}
+.statPair b{color:#a9edce;text-align:right}
+.gearButtons,.offerControls,.pvpActions{margin:12px 0;flex-wrap:wrap;gap:6px}
+.offerControls input{flex:1;min-width:76px;width:90px;border-radius:6px;padding:10px;background:#202943;color:#ffdc9e;border:1px solid #495579}
+.marketLine{border-bottom:1px solid #3b435e;flex-wrap:wrap;padding:10px 0}
+#eternal .marketLine .face{width:36px}
+.vipBox{padding:22px;background:radial-gradient(ellipse at right top,#463148,#171e33 75%);border-color:#9e7556}
+.vipBox h2{color:#f6c675}
+.askVault{min-height:165px}
+@media(max-width:850px){header>div,header>div .row{flex-wrap:wrap}}
+@media(max-width:680px){
+ #eternal{padding:10px}
+ #eternalTitle{font-size:17px}
+ .gearColumns{grid-template-columns:1fr}
+ .gearBanner{flex-wrap:wrap;gap:7px}
+ .gearBanner>div:last-child{width:100%;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px}
+ #eternal .face{width:44px}
+ #eternal small{font-size:9px;letter-spacing:0}
+ .gearBanner strong,.focusName strong{font-size:14px}
+ .kitRow{gap:4px}
+ #eternal .kitRow button{font-size:10px;padding:6px 0}
+ #eternal .kitRow .loot{width:32px;height:32px}
+ #eternal button,#eternal #vaultNav .syncV{font-size:11px;padding:8px 6px}
+ #vaultNav{gap:2px}
+ .pieceList{max-height:126px}
+ .vaultBox{padding:10px}
+ .statPair{font-size:12px}
+ .marketLine{font-size:12px;gap:5px}
+ #nextChest{font-size:12px}
+}
