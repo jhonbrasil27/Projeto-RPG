@@ -11,7 +11,7 @@ assert.equal(archive().cards[0],3);assert.equal(archive().dust,0)
 for(let i=0;i<N;i++)awardRelic(i)
 equipRelic(0);equipRelic(1);equipRelic(2)
 assert.deepEqual(archive().sockets,[0,1])
-switchHero(2);s.wins=N;s.g=fee();ascend();s=JSON.parse(JSON.stringify(s))
+switchHero(2);s.wins=N;[rite().shards,rite().cores]=riteCost();s.g=fee();ascend();s=JSON.parse(JSON.stringify(s))
 assert.equal(archive().owned.length,16);assert.equal(archive().cards.filter(Boolean).length,48)
 assert.equal(archive().stats[0],5);assert(worn(1));assert.equal(s.cycle,1)
 s=fresh();s.seed=142;s.w=35
@@ -34,7 +34,7 @@ for(let i=0;i<4;i++){
  s.seed=1000;endRift()
  assert.equal(archive().dry,i+1)
 }
-s.wins=N;s.g=fee();ascend()
+s.wins=N;[rite().shards,rite().cores]=riteCost();s.g=fee();ascend()
 assert.equal(nextVaultRate(),1)
 archive().keys=1;openRift(1);s.seed=1000;endRift()
 assert(archive().owned.includes(0))

@@ -2,7 +2,6 @@
 let drafts=[],pool=0
 const labelsStatus=['Força','Vitalidade','Destreza','Defesa','Inteligência','Agilidade']
 const signs=['⚔','♥','◎','⛨','✦','➤']
-const buildsStatus=[[0,1,3,0,3,4,1,2,5,3],[2,0,5,4,2,0,1,5,2,3],[4,0,4,5,2,1,4,3,0,4]]
 const statIcon=i=>`<i class="glyph g${i}" aria-hidden=true>${signs[i]}</i>`
 const remaining=p=>(p?legacyBudget():statusBudget())-spent(attributes(p))
 function statSummary(){
@@ -10,12 +9,13 @@ function statSummary(){
  $('statOpen').textContent='Atributos'+(available?' +'+available:'')
  $('statOpen').classList.toggle('hasPoints',available>0)
  $('quickStats').innerHTML=labelsStatus.map((name,i)=>`<span>${statIcon(i)}${name}<b>${stat(i)}</b></span>`).join('')
- $('distribute').textContent=available?'Distribuir pontos · '+available:'Redistribuir pontos'
+ $('distribute').textContent=available?'Distribuir pontos · '+available:s.beginner?.[s.hero]?'Iniciante · automático':'Redistribuir pontos'
  $('distribute').disabled=$('statOpen').disabled
  $('distribute').onclick=()=>$('statOpen').click()
 }
 function statusView(){
  const draft=drafts[pool],budget=pool?legacyBudget():statusBudget(),left=budget-spent(draft)
+ $('beginDesc').textContent=['Paladino • prioriza defesa, força e vida','Arqueira • prioriza crítico e agilidade','Feiticeira • prioriza inteligência'][s.hero]
  $('statTitle').textContent=classes[s.hero]+' · Nv. '+s.lv
  $('budget').textContent=left+' / '+budget+' livres'
  for(const [i,id] of ['normalPool','permaPool'].entries()){
@@ -45,23 +45,28 @@ function statusView(){
 }
 $('statOpen').onclick=()=>{
  if(s.boss||s.rest||s.rift)return
+ $('beginner').checked=!!s.beginner?.[s.hero]
  drafts=[attributes().slice(),attributes(true).slice()];pool=remaining(1)>0?1:0
  $('rows').innerHTML=labelsStatus.map((name,i)=>`<div class=row><div><b>${statIcon(i)}${name}</b><div class=mini id=desc${i}></div></div><div class=row><button id=minus${i} aria-label="Diminuir ${name}">−</button><strong id=number${i}></strong><button id=plus${i} aria-label="Aumentar ${name}">+</button></div></div>`).join('')
  labelsStatus.forEach((name,i)=>{
-  $('minus'+i).onclick=()=>{const d=drafts[pool];d[i]=Math.max(0,d[i]-Number($('amount').value));statusView()}
-  $('plus'+i).onclick=()=>{const d=drafts[pool];d[i]+=Math.min((pool?legacyBudget():statusBudget())-spent(d),Number($('amount').value));statusView()}
+  $('minus'+i).onclick=()=>{$('beginner').checked=false;const d=drafts[pool];d[i]=Math.max(0,d[i]-Number($('amount').value));statusView()}
+  $('plus'+i).onclick=()=>{$('beginner').checked=false;const d=drafts[pool];d[i]+=Math.min((pool?legacyBudget():statusBudget())-spent(d),Number($('amount').value));statusView()}
  })
  statusView();$('statsDialog').showModal();$('statsDialog').scrollTop=0
 }
 $('normalPool').onclick=()=>{pool=0;statusView()}
 $('permaPool').onclick=()=>{pool=1;statusView()}
-$('clearStats').onclick=()=>{drafts[pool].fill(0);statusView()}
-$('suggest').onclick=()=>{
- const d=drafts[pool],n=(pool?legacyBudget():statusBudget())-spent(d)
- buildsStatus[s.hero].forEach((v,i)=>d[v]+=Math.floor(n/10)+(i<n%10?1:0))
+$('clearStats').onclick=()=>{$('beginner').checked=false;drafts[pool].fill(0);statusView()}
+$('suggest').onclick=()=>{drafts[pool]=suggested(drafts[pool],pool?legacyBudget():statusBudget());statusView()}
+$('beginner').onchange=()=>{
+ if($('beginner').checked)drafts=[suggested(drafts[0],statusBudget()),suggested(drafts[1],legacyBudget())]
  statusView()
 }
-$('setStats').onclick=()=>{if(applyStatus(...drafts))$('statsDialog').close()}
+$('setStats').onclick=()=>{
+ if(!applyStatus(...drafts))return
+ s.beginner??=[];s.beginner[s.hero]=$('beginner').checked
+ $('statsDialog').close()
+}
 $('statsDialog').onclose=()=>{s.t=Date.now();commit()}
 
 // Encontro na arena. O relógio e a vida são independentes da caça.
@@ -156,10 +161,16 @@ function paintRaid(now){
   sprite(heroes[[s.hero,3,4,5,(s.hero+1)%3][i]],a,b,80,115,living?frame:7,living?(playing?i===3?10:9:4):12)
   meter(a,b+3,83,r.members[i]/r.cap,i?'#6fffc7':'#ffca60')
   label(partyNames[i],a,b+38,i?'#f1ffff':'#ffd071',21)
-  if(playing&&living&&t<.72){
-   const u=t/.72
-   d.fillStyle=['#ffdd7b','#fdf9d8','#4de1f8','#bc91ff','#8bffad'][i]
-   d.beginPath();d.arc(a+(640-a)*u,b-45+(255-b)*u-45*Math.sin(Math.PI*u),7,0,7);d.fill()
+  if(playing&&living){
+   if(!i)attackFX(d,s.hero,a,b-36,640,208,t,r.round%4===0)
+   else{
+    const u=unitTime((t-i*.045)/.51),tx=a+(640-a)*u,ty=b-44+(249-b)*u-52*Math.sin(Math.PI*u)
+    const hue=['','#ffbc56','#78ffee','#b4ff66','#e6acff'][i]
+    if(u>0&&u<1){
+     lineFX(d,[tx-(640-a)*.07,ty-(249-b)*.07,tx,ty],hue,4)
+     glow(d,tx,ty,21,hue);starFX(d,tx,ty,14,hue,t*7)
+    }else if(u===1)starFX(d,640+dx*.45,206+dy*.6,12,hue,t*6)
+   }
   }
  }
  if(playing&&r.hit)label('−'+num(r.hit),640,204-50*t,'#ffdb91',32)

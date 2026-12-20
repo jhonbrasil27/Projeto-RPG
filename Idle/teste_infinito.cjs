@@ -17,23 +17,23 @@ for(const defend of [true,false]){
 }
 s=fresh();s.g=fee();s.lv=11;s.wins=3
 assert(!eligible())
-s.lv=12;assert(eligible());s.boss=12;assert(!eligible());s.boss=0
+s.lv=12;assert(!eligible());[rite().shards,rite().cores]=riteCost();assert(eligible());s.boss=12;assert(!eligible());s.boss=0
 s.g--;assert(!eligible());s.g++
 s.rift={};assert(!eligible());s.rift=null
 ascend();assert.equal(stage(),4);assert.equal(legacyBudget(),6)
-s.lv=1;s.g=fee();s.wins=4
+s.lv=1;s.g=fee();s.wins=4;[rite().shards,rite().cores]=riteCost()
 assert(eligible());assert(!applyStatus([0,0,0,0,0,0],[7,0,0,0,0,0]))
 assert(applyStatus([1,1,0,0,0,3],[1,1,1,1,1,1]))
 assert(agility()>0)
 ascend();assert.equal(stage(),8);assert.equal(legacyBudget(),12)
 assert.deepEqual(attributes(true),[1,1,1,1,1,1]);assert.equal(spent(attributes()),0)
 switchHero(1);assert.equal(spent(attributes(true)),0);switchHero(0);assert.equal(stat(5),1)
-s=fresh();s.cycle=2;s.attributes=[[0,0,1,0,4]];s.wins=13;s.a=13;s.g=fee()
+s=fresh();s.cycle=2;s.attributes=[[0,0,1,0,4]];s.wins=13;[rite().shards,rite().cores]=riteCost();s.a=13;s.g=fee()
 assert.equal(stat(4),4);assert.equal(stat(5),0)
 assert.equal(legacyBudget(),20);assert.equal(stage(),46)
 ascend();assert.equal(stage(),46);assert.equal(legacyBudget(),30)
 for(let n=0;n<1500;n++){
- s.wins=8;s.a=7;s.g=fee();s.k[7]=req()
+ s.wins=8;[rite().shards,rite().cores]=riteCost();s.a=7;s.g=fee();s.k[7]=req()
  const next=stage()+1
  challenge();assert(!s.boss)
  travel(8);assert.equal(s.a,7)

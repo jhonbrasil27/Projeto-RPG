@@ -2,7 +2,7 @@ const keys='eclipse-hunt-2',classes=['Paladino','Arqueira','Feiticeira'], bosses
 const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
-const fee=()=>2500+1250*s.cycle
+const fee=(n=s.cycle)=>4200+2250*n+150*n*Math.min(10,n)
 // A fase global sobrevive ao ciclo. Os índices de combate contam a partir do último renascimento.
 const GATE=8
 const baseStage=()=>s.completed??s.cycle*N
@@ -11,7 +11,7 @@ const stage=(i=s.a)=>baseStage()+i+1
 const region=(i=s.a)=>(stage(i)-1)%N
 const gateClosed=()=>s.wins>=GATE
 const unlocked=()=>s.wins>=4||s.lv>=12
-const eligible=()=>!s.rift&&!s.boss&&!s.rest&&unlocked()&&s.g>=fee()
+const eligible=()=>!s.rift&&!s.boss&&!s.rest&&unlocked()&&s.g>=fee()&&gathered()
 const inheritance=()=>6+Math.min(4,Math.max(0,s.wins-4))
 const legacyBudget=()=>s.legacyPoints??10*s.cycle
 const conditions=[
@@ -45,9 +45,9 @@ function learn(){
 }
 const tier=()=>(1+.05*s.cycle+.18*Math.min(10,s.cycle))*(s.rift?1.5:1)
 const pressure=()=>(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
-const phaseHealth=()=>1.585**s.a*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
+const phaseHealth=()=>1.61**s.a*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
 const mobHP=n=>Math.ceil((77+19*(n%3))*phaseHealth())
-const bossLife=()=>420*(s.a===GATE-1?4:1)
+const bossLife=()=>420*(s.a===GATE-1?4.25:s.a===3?2.2:1)
 const hp=()=>Math.ceil((s.boss?bossLife():77+19*(id()%3))*phaseHealth())
 const mainHand=['Espada','Arco','Cajado'], armor=['Peitoral','Gibão','Túnica']
 const sigil=['Bastião','Vendaval','Eclipse']
@@ -79,7 +79,7 @@ function switchHero(h){
  s.ward=false;s.storm=0;s.frost=0;s.hero=h;s.training=s.builds[h];s.builds[h]=null
  s.gear=slots.map((_,j)=>s.lockers[h]?.[j]||0);s.lockers[h]=[]
  if(s.smart)fitBest()
- s.life=Math.ceil(maxLife()*fraction);s.meter=0;s.flash=null
+ assignFree();s.life=Math.ceil(maxLife()*fraction);s.meter=0;s.flash=null
  selectParty()
  log(classes[h]+' • equipamento e talentos restaurados')
 }
@@ -165,8 +165,10 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}log('Renascimento • +5% ao ataque base')}
-function tick(){combatTurn();riftTick()}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function tick(){combatTurn();riftTick()
+ if(s.run){s.run.time++;s.run.taken+=s.hit||0}
+}
 function combatTurn(){
  s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=fee()+cost())forge()
@@ -220,11 +222,12 @@ const bonusGold=()=>bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15
 const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss){
  if(s.rift)s.rift.kills++
- rollArchive(i,boss)
+ ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
  const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
  training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:21));s.g+=active(7)?g*2:g;s.x+=xp;
  log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
- while(s.x>=need()){s.x-=need();s.lv++;log('Nível '+s.lv+' alcançado')}
+ while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
   s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));
@@ -305,7 +308,7 @@ function hunt(){
   const speed=(active(5)||s.frost>s.turn||m.bind>=s.turn)?0:((s.boss?78:j===0?61:24+j%3*4)+s.a*2)*1.24*(guarded()&&has(2)?1.25:1)
   const step=Math.min(speed,Math.max(0,d-(s.boss?73:46)))
   m.x+=dx*step/d;m.y+=dy*step/d
-  if((j===0||f.age%3===j%3)&&d-step<=(s.boss?91:57))s.hit+=m.contact=Math.ceil((3+s.a*.87)*pressure()*(s.boss?1.7:1)/(1+value(4)/100+h.r[3]*.14))
+  if((j===0||f.age%3===j%3)&&d-step<=(s.boss?91:57))s.hit+=m.contact=Math.ceil((3+s.a*1.04)*pressure()*(s.boss?1.7:1)/(1+value(4)/100+h.r[3]*.14))
  }
  if(region()>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
  if(s.boss){
@@ -678,5 +681,106 @@ function raidStep(r){
   r.missed=missed
   const path=safePatterns[r.i]
   r.safe=path[r.round/5%path.length]
+ }
+}
+
+// Iniciante. A ordem continua de onde parou ao subir de nível, inclusive offline.
+const buildsStatus=[[0,1,3,0,3,4,1,2,5,3],[2,0,5,4,2,0,1,5,2,3],[4,0,4,5,2,1,4,3,0,4]]
+function suggested(d,budget){
+ const plan=buildsStatus[s.hero],start=spent(d),count=budget-start
+ const next=d.slice()
+ plan.forEach((_,i)=>next[plan[(start+i)%10]]+=Math.floor(count/10)+(i<count%10?1:0))
+ return next
+}
+function assignFree(){
+ if(!s.beginner?.[s.hero])return
+ const old=maxLife()
+ s.attributes[s.hero]=suggested(attributes(),statusBudget())
+ s.heritage[s.hero]=suggested(attributes(true),legacyBudget())
+ if(s.life!=null&&s.life>0)s.life=Math.max(1,Math.floor(s.life*maxLife()/old))
+}
+
+// Somente as auras colecionáveis podem sair do cofre para uma negociação.
+const sealsTrade=[
+ ['Brasa solar','#ffb94c',140,0],['Vento de jade','#4bf4b1',160,1],
+ ['Lua púrpura','#ce91ff',180,2],['Coração glacial','#70dfff',360,3],
+ ['Rosa de sangue','#ff698a',480,4],['Estrela do vazio','#f6e192',850,5]
+]
+function market(){
+ return s.market??={seq:0,stored:[],ledger:[],aura:0,rng:s.seed}
+}
+function tradeLog(message){
+ const m=market()
+ m.ledger.unshift(message);m.ledger.length=Math.min(12,m.ledger.length)
+ log(message)
+}
+function grantSeal(kind,origin){
+ const m=market()
+ if(!sealsTrade[kind]||m.stored.length>=60)return false
+ const it={kind,serial:++m.seq,origin,price:0}
+ m.stored.push(it)
+ tradeLog(origin+' · '+sealsTrade[kind][0]+' #'+it.serial)
+ return it
+}
+function sealDrop(boss){
+ const m=market()
+ if(!m.gift){m.gift=!!grantSeal(s.hero,'Primeira caça');return}
+ m.rng=(Math.imul(m.rng,22695477)+1)>>>0
+ if(m.rng/4294967296<(boss ? .12 : .0015)){
+  const roll=(m.rng%100)
+  grantSeal(roll<3?5:roll<12?4:roll<25?3:roll%3,'Fase '+stage())
+ }
+}
+function negotiate(action,key,cents){
+ const m=market()
+ if(action==='buy'){
+  if(!Number.isInteger(key)||!sealsTrade[key]||m.stored.length>=60)return false
+  const fee=sealsTrade[key][2]*3
+  if(s.g<fee)return false
+  s.g-=fee
+  return !!grantSeal(key,'Compra −'+fee+' adena')
+ }
+ const i=m.stored.findIndex(it=>it.serial===key)
+ if(i<0)return false
+ const it=m.stored[i],info=sealsTrade[it.kind],label=info[0]+' #'+key
+ if(action==='cancel'&&it.price){it.price=0;tradeLog('Reserva cancelada · '+label);return true}
+ if(it.price)return false
+ if(action==='wear'){m.aura=m.aura===key?0:key;return true}
+ if(m.aura===key)return false
+ if(action==='reserve'&&Number.isSafeInteger(cents)&&cents>=1&&cents<=99999999){
+  it.price=cents;tradeLog('Reserva local · '+label);return true
+ }
+ if(action!=='sell')return false
+ m.stored.splice(i,1);s.g+=info[2]
+ tradeLog('Venda +'+info[2]+' adena · '+label)
+ return true
+}
+
+// Reagentes pessoais do ciclo. Saves anteriores recebem crédito pelo progresso já feito.
+function riteCost(){
+ return [16+2*Math.min(s.cycle,12),1+Math.min(3,Math.floor((s.cycle+1)/2))]
+}
+function rite(){
+ return s.rite??={shards:Math.floor(kills()/8),cores:Math.floor(s.wins/3)+Math.floor(kills()/120),dry:0,step:kills()%120,rng:s.seed}
+}
+function gathered(){
+ const a=rite(),[shards,cores]=riteCost()
+ return a.shards>=shards&&a.cores>=cores
+}
+function ritualDrop(boss){
+ const r=rite(),[shards,cores]=riteCost()
+ if(boss){
+  if((s.wins+1)%3===0&&r.cores<cores){r.cores++;log('Guardião • +1 núcleo ancestral')}
+  return
+ }
+ if(++r.step===120){
+  r.step=0
+  if(r.cores<cores){r.cores++;log('Caça • +1 núcleo ancestral')}
+ }
+ if(r.shards>=shards)return
+ r.rng=(Math.imul(1103515245,r.rng)+12345)>>>0
+ if(++r.dry>=10||r.rng/4294967296<.10){
+  r.dry=0;r.shards++
+  log('Fragmento astral • '+r.shards+'/'+shards)
  }
 }

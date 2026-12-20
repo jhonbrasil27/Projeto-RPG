@@ -259,3 +259,107 @@ main{padding-top:12px}
 #parry{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#722a35;color:#fff5d6;border:2px solid #ffad79;box-shadow:0 0 0 4px #180d2099,0 0 30px #ff5a3e96;padding:12px 22px;font-size:15px}
 #parry:disabled{opacity:1;background:#194144;border-color:#64e8d1;box-shadow:0 0 18px #1fc7bc75}
 @media(max-width:620px){#parry{padding:7px 10px;bottom:5%;font-size:12px}}
+/* Galeria, barra de combate e mercado */
+.face,#portraitCard{display:block;aspect-ratio:1;background-image:var(--portraits);background-size:300% 200%}
+#portraitCard{width:100%;position:relative;padding:0;margin:9px 0;border-color:#ae8954;overflow:hidden}
+#artLabel{display:block;position:absolute;inset:auto 0 0;padding:26px 4px 7px;color:#fff5d6;background:linear-gradient(transparent,#080f23eb);letter-spacing:.5px}
+#marketOpen{border-color:#c4924c;color:#ffdc89;background:linear-gradient(#4a392d,#332321)}
+#stock{display:grid;text-align:left;gap:2px;color:#d4daf2;font-size:12px;padding:6px 10px}
+#stock b{color:#7ce7cf;float:right;margin-left:10px}
+.journey{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
+.riteList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.riteList>div,.assistBox{background:#10182b;padding:9px;border:1px solid #394768;border-radius:7px;font-size:13px}
+.riteList b{color:#8de5d6}
+.assistBox{margin-top:9px;background:#132d35;border-color:#36716d}
+.assistBox label{cursor:pointer;font-size:14px}
+.assistBox input{accent-color:#68efd0}
+#beginDesc{margin:3px 0;color:#90eddf}
+#actionBar,#actionLine{display:flex;align-items:stretch;gap:6px}
+#actionBar{background:#0d1424;padding:9px 12px;border-block:1px solid #304058}
+#actionLine{flex:1}
+#actionLine button{flex:1;display:flex;align-items:center;gap:8px;padding:4px;text-align:left;background:#1a253a;min-width:0}
+.actionArt{display:block;background:var(--skills);background-size:400% 400%;border-radius:6px;flex:none;width:40px;aspect-ratio:1;box-shadow:inset 0 0 0 1px #ffdf9277}
+#actionLine button.lit{border-color:#ffca72;background:#41322b}
+#actionLine button.dim .actionArt{filter:grayscale(.85);opacity:.62}
+#actionLine button:hover{border-color:#d9b56e}
+#actionLine small{display:block;font-size:10px;letter-spacing:.45px;margin-top:3px}
+#demo{background:linear-gradient(#393153,#272340);color:#e7dbff;border-color:#7763a1}
+#monitor button{font-size:11px;width:100%;padding:6px;margin-top:6px}
+#huntData .row{margin:5px 0}
+#huntData b{color:#92deb6}
+#huntData .row:last-child b{color:#ff9b9b}
+#gallery,#trade{width:min(94vw,960px);max-width:none;max-height:94dvh;overflow:auto;background:linear-gradient(135deg,#1b253a,#111927);color:#e2e9f8;border-color:#495b78;padding:20px}
+#artTabs,#tradeTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}
+#artTabs button{display:flex;align-items:center;gap:7px;padding:5px}
+#artTabs .face{width:38px;border-radius:5px}
+#artLayout{display:grid;grid-template-columns:45% minmax(0,1fr);align-items:center;gap:24px}
+#artFace .face{border-radius:8px;box-shadow:inset 0 0 0 1px #c9b995}
+#artName{font-size:26px;color:#ffdc91}
+#artCanvas{border-radius:9px;margin-top:5px}
+.npcCard{width:100%;padding:0;overflow:hidden}
+.npcCard .face{width:100%}
+#trade{width:min(94vw,795px)}
+#tradeTabs{grid-template-columns:repeat(4,1fr)}
+#trader{display:flex;align-items:center;gap:14px;color:#c4cde5;background:#0f1727;padding:9px;border:1px solid #393f54;border-radius:8px}
+#trader .face{width:76px;flex:none;border-radius:5px}
+#trader b{font-size:18px}
+#tradeNote{color:#ffcd75;margin:10px 0}
+#shelves{max-height:44vh;overflow:auto}
+.tradeRow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #364059;border-left:3px solid var(--rare,#556b8c);border-radius:6px;background:#1e2940;margin-bottom:6px}
+.itemMeta{flex:1}
+.tradeRow strong{color:var(--rare)}
+.tradeBtns{display:flex;gap:5px;align-items:center}
+.tradeBtns button{padding:8px;color:#ffdd9d}
+#askBRL{padding:10px;background:#0a1122;border-radius:6px;border:1px solid #657291;font-size:15px;width:120px}
+#deal{padding:18px;background:#101728;border-radius:8px}
+@media(max-width:1120px){
+ #actionLine button{gap:4px;font-size:11px}
+ #actionLine small{font-size:9px}
+ #actionLine .actionArt{width:30px}
+ #demo{padding:7px;font-size:12px}
+}
+@media(max-width:900px){
+ #portraitCard{width:155px;margin:10px auto}
+ #artLayout{gap:12px}
+ #artTabs{grid-template-columns:repeat(3,1fr)}
+ #artTabs button{justify-content:center}
+}
+@media(max-width:680px){
+ #actionBar{padding:5px;gap:4px}
+ #actionLine span{font-size:10px}
+ #actionLine small{display:none}
+ #actionLine button{flex-direction:column;text-align:center}
+ #actionLine{gap:3px}
+ #actionLine .actionArt{width:26px}
+ #demo{max-width:60px;font-size:11px}
+ #stock{display:none}
+ .journey{grid-template-columns:minmax(0,1fr) auto}
+ #artLayout{grid-template-columns:1fr}
+ #artLayout p{margin:5px 0}
+ #artFace{width:min(55vw,200px);margin:auto}
+ #gallery,#trade{padding:10px}
+ #gallery h2,#trade h2{font-size:16px}
+ #tradeTabs,#artTabs{margin:8px 0;gap:4px}
+ #tradeTabs{grid-template-columns:repeat(2,1fr)}
+ #artTabs button,#tradeTabs button{padding:5px 3px;font-size:11px;gap:3px}
+ #artTabs .face{width:23px}
+ #trader{font-size:12px;gap:7px}
+ #trader .face{width:60px}
+ .tradeRow{padding:8px;gap:6px;flex-wrap:wrap}
+ .tradeBtns{width:100%;justify-content:flex-end}
+ .tradeBtns button{font-size:11px}
+ .riteList{grid-template-columns:1fr}
+ #wallet{font-size:11px}
+ header>div{flex-wrap:wrap;gap:7px}
+ header>div .row{gap:5px}
+ header button{font-size:11px}
+ #gold{font-size:11px}
+}
+@media(max-width:410px){
+ #actionLine span{display:none}
+ #actionLine .actionArt{width:34px}
+ #actionLine button{align-items:center;justify-content:center}
+ header>div .row{flex:1}
+ header h1{font-size:16px}
+ header em{display:none}
+}

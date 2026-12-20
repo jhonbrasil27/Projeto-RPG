@@ -5,6 +5,7 @@ function sheet(name,data){
  return image(url)
 }
 const grounds=[sheet('atlas',atlas),sheet('front',front)]
+const atlasPeople=sheet('portraits',portraits)
 sheet('gear',gearArt);sheet('skills',skillArt);sheet('relics',relicArt)
 const heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
@@ -15,6 +16,7 @@ try{
  const data=JSON.parse(localStorage.getItem(keys));if(data){s=data;if(!data.version){try{localStorage.setItem(keys+'-backup',JSON.stringify(data))}catch{notice('Sem espaço para a cópia do save antigo.')}}}
  else{
  const old=JSON.parse(localStorage.getItem('idle1'));
+ if(!old){s.beginner=[true,true,true];assignFree()}
  if(old){for(const k of ['hero','lv','x','g','w','book','k','a','paused','auto'])s[k]=old[k];s.wins=s.a;if(old.pet>=0)s.party=[old.pet];notice('Progresso do protótipo recuperado.')}
  }
 }catch{notice('Não foi possível recuperar o progresso.')}
@@ -64,7 +66,7 @@ function route(){
 function roadView(){
  const sealed=gateClosed()
  $('roadTitle').textContent=sealed?'Portal selado':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+GATE
- $('roadHint').textContent=sealed?'Renasça para abrir a fase '+(cleared()+1):!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':'+'+inheritance()+' pontos permanentes'
+ $('roadHint').textContent=sealed?'Renasça para abrir a fase '+(cleared()+1):!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':!gathered()?'Reúna os materiais':'+'+inheritance()+' pontos permanentes'
  const key=[s.cycle,s.wins,s.a,baseStage()].join('-')
  if($('road').dataset.key!==key){
   $('road').dataset.key=key
@@ -74,16 +76,21 @@ function roadView(){
    return `<span class="${j<s.wins?'won':j===s.a?'here':''}" title="Fase ${stage(j)} · ${bosses[region(j)]}">${stage(j)}</span>`
   }).join('')
  }
+ $('stock').disabled=!!(s.boss||s.rest||s.rift)
  $('rebOpen').classList.toggle('ready',eligible())
  $('rebOpen').classList.toggle('sealed',sealed)
  $('rebOpen').disabled=!!(s.rift||s.boss||s.rest)
 }
 function rebRequirements(){
- const diff=Math.max(0,fee()-s.g)
+ const diff=Math.max(0,fee()-s.g),r=rite(),[sh,co]=riteCost()
  return `<div class="row"><span>${unlocked()?'✓ ':''}4 guardiões ou nível 12</span><b>${unlocked()?'Pronto':s.wins+'/4 · Nv. '+s.lv+'/12'}</b></div>
  ${bar(Math.min(1,Math.max(s.wins/4,s.lv/12)),1,'#65dfbd')}
  <div class=row><span>◈ Custo de ${num(fee())} adena</span><b>${diff?'Faltam '+num(diff):'Saldo após pagar · '+num(s.g-fee())}</b></div>
  ${bar(s.g,fee())}
+ <div class=riteList><div><b>✦ Fragmentos astrais · ${Math.min(r.shards,sh)}/${sh}</b>
+ <div class=mini>10% por monstro · ${r.shards>=sh?'Completo':'garantido em até '+(10-r.dry)+' abates'}</div></div>
+ <div><b>◆ Núcleo ancestral · ${Math.min(r.cores,co)}/${co}</b><div class=mini>A cada 3 guardiões ou 120 monstros · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
+ <div class=mini>Os materiais são consumidos ao renascer. Próximo custo · ${num(fee(s.cycle+1))} adena.</div>
  <p>${gateClosed()?'Você conquistou este trecho. Renasça para abrir a próxima fase ou continue caçando aqui.':'Você pode renascer antes do portal. Cada guardião do quinto ao oitavo concede mais um ponto permanente.'}</p>`
 }
 function render(){
@@ -103,14 +110,14 @@ function render(){
  $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
- $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><canvas class=hero width=70 height=65 id=portrait></canvas><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
+ $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
  $('forge').onclick=()=>{forge();commit()};
  $('quest').innerHTML='<h3>Contrato da guilda</h3><div id=goal></div><button id=claim class=cta>Resgatar</button>';
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
- statSummary()
+ statSummary();updateActions();huntMeter()
  $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
@@ -138,7 +145,7 @@ function render(){
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
- const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
@@ -192,7 +199,7 @@ $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=f
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
- if($('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
+ if($('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
@@ -204,7 +211,7 @@ function squad(){
  const g=guild(),jobs=['Mina','Bosque','Templo']
  return '<div class=squad>'+jobs.map((job,i)=>{
  const j=g.jobs[i],n=g.rank[i],rate=g.jobs.reduce((a,x,k)=>a+(x===i?(i===k?3:2):0),0)
- return `<div class="agent"><div class="land" style="background-position:center,${j===0?100:0}% ${[33.33,0,66.67][j]}%"><canvas width="80" height="80" data-worker="${3+i}"></canvas></div>
+ return `<div class="agent"><button class="npcCard" onclick="showArt(${i+3})" aria-label="Ver retrato de ${partyNames[i+1]}">${face(i+3)}</button><div class="land" style="background-position:center,${j===0?100:0}% ${[33.33,0,66.67][j]}%"><canvas width="80" height="80" data-worker="${3+i}"></canvas></div>
  <b>${['Borin','Lyra','Gorun'][i]}</b><select aria-label="Destino de ${['Borin','Lyra','Gorun'][i]}" onchange="guild().jobs[${i}]=+this.value;this.blur();commit()">${jobs.map((x,k)=>'<option value="'+k+'" '+(k===j?'selected':'')+'>'+x+(k===i?' ★':'')+'</option>').join('')}</select>
  <small>${['Minério','Seiva','Cristal'][i]} ×${g.stock[i]} · ${rate?Math.ceil((90-g.time[i])*.9/rate)+'s':'—'}</small>${bar(g.time[i],90,'#72e5bc')}
  <b>${['Dano em chefes','Adena','Recarga da fúria'][i]}</b>+${[8,10,10][i]*n}%
@@ -214,9 +221,9 @@ function squad(){
 
 let pack=[],fieldKey='',frozen=performance.now(),lastPaint=frozen,impact=null
 function draw(){
- const turn=s.turn,prev=pack[0]
+ const turn=s.turn,prev=pack[0],beforeZone=region(),wasBoss=s.boss
  advance()
- if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now()}
+ if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now(),zone:beforeZone,idx:wasBoss?bossArt[beforeZone]:3*beforeZone+prev.n%3,enemy:prev.n,boss:!!wasBoss}
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()
  frozen=now
@@ -244,6 +251,7 @@ function draw(){
   c.drawImage(im,f*size,row*size,size,size,-w/2,-w*.79,w,w);c.restore()
  }
  const sprites=[]
+ auraFX(c,X,Y,now)
  const walk=Math.floor(now/100)%8
  pack.forEach((m,j)=>{
   const dx=m.x-X,dy=m.y-Y
@@ -277,10 +285,15 @@ function draw(){
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
- if(!s.rest&&!s.paused&&t>.45){
-  const p=Math.min(1,(t-.45)*2),x=X+(target.x-X)*p,y=Y+(target.y-Y)*p-34
-  c.save();c.shadowBlur=14;c.shadowColor=c.strokeStyle=['#ffe58d','#65ffdb','#ce8fff'][s.hero]
-  c.lineWidth=6;c.beginPath();c.moveTo(x-40*Math.cos(a),y-40*Math.sin(a));c.lineTo(x,y);c.stroke();c.restore()
+ if(!s.rest&&!s.paused&&s.turn&&impact&&impact.zone===zone&&now-impact.time<920){
+  const gone=target.n!==impact.enemy||!!s.boss!==impact.boss
+  const ux=gone?impact.x:target.x,uy=gone?impact.y:target.y
+  if(gone&&t<.65){
+   c.save();c.globalAlpha=unitTime((.65-t)*5)
+   const n=impact.idx
+   unit(n<0?big[-1-n]:monsters[n],ux,uy,impact.boss?155:102,n<0?192:64,0,0);c.restore()
+  }
+  attackFX(c,s.hero,X,Y-32,ux,uy-30,t,!!s.flash||s.crit)
  }
  if(s.rift){
   c.save();c.lineWidth=9;c.shadowBlur=24;c.shadowColor=c.strokeStyle=s.rift.mode?'#ff8955':'#bb77ff'
@@ -291,28 +304,20 @@ function draw(){
   const fade=s.paused?0:t
   c.globalAlpha=Math.max(0,1-fade*.96)
   const hue=['#ffe18f','#8bffd9','#e0a5ff'][s.hero]
-  for(const z of s.rings){
-   const ice=z.tag==='Nova glacial',fire=z.tag==='Meteoro'
-   c.strokeStyle=ice?'#6deaff':fire?'#ff9350':hue
-   c.fillStyle=c.strokeStyle+'28';c.lineWidth=3;c.beginPath()
-   c.arc(z.x,z.y,z.r*(.45+.55*Math.min(1,fade*3)),0,7);c.fill();c.stroke()
-   for(let j=0;j<11;j++){
-    const a=j*2.4,r=Math.sqrt(j/11)*z.r,x=z.x+Math.cos(a)*r,y=z.y+Math.sin(a)*r
-    c.beginPath();c.moveTo(x,y)
-    if(ice)c.lineTo(x+Math.cos(a)*23,y+Math.sin(a)*23)
-    else c.lineTo(x+14,y-32)
-    c.stroke()
-   }
-  }
-  c.strokeStyle=hue;c.shadowColor=hue;c.shadowBlur=10;c.lineWidth=4
+  for(const z of s.rings)areaFX(c,z,t)
   for(const [x,y,u,v] of s.links){
-   c.beginPath();c.moveTo(x,y-24);c.lineTo(u,v-24);c.stroke()
+   if(s.hero===2)boltFX(c,x,y-24,u,v-24,t,'#cb86ff')
+   else{
+    const k=unitTime(t*2)
+    lineFX(c,[x,y-24,u,v-24],'#46ffe7',3)
+    arrowFX(c,x+(u-x)*k,y-24+(v-y)*k,Math.atan2(v-y,u-x),.7)
+   }
   }
   for(const e of s.events){
    if(e.tag==='Reflexo'){
     c.strokeStyle=hue;c.beginPath();c.moveTo(X,Y-20);c.lineTo(e.x,e.y-23);c.stroke()
    }
-   c.fillStyle=hue;c.fillRect(e.x-5,e.y-28,10,10)
+   burstFX(c,s.hero,e.x,e.y-22,t,.52)
    if(e.d){
     c.textAlign='center';c.font='bold 18px dm';c.lineWidth=4;c.strokeStyle='#081122';c.shadowBlur=0
     c.strokeText('−'+e.d,e.x,e.y-36-25*fade);c.fillText('−'+e.d,e.x,e.y-36-25*fade)
@@ -321,6 +326,7 @@ function draw(){
   c.restore()
  }
  if(s.flash&&!s.rest&&t<.92){
+  if(!s.paused)cutIn(c,s.hero,s.flash,t)
   c.save();c.globalAlpha=1-t;c.shadowBlur=9
   const col=['#ffdc76','#65ffce','#dca9ff'][s.hero]
   c.shadowColor=col
@@ -341,12 +347,13 @@ function draw(){
  c.strokeText(label,X,Y-72);c.fillText(label,X,Y-72)
  }
  c.restore()
- if(!s.rest&&impact&&now-impact.time<550){
-  const p=(now-impact.time)/550
+ if(!s.rest&&impact&&now-impact.time>=350&&now-impact.time<885){
+  const p=(now-impact.time-350)/535
   c.save();c.globalAlpha=1-p*p;c.textAlign='center';c.font='bold 27px dm';c.lineWidth=5;c.strokeStyle='#161627';c.fillStyle=s.crit?'#ffce59':'white'
   const txt='−'+s.damage,y=impact.y-54-p*42
   c.strokeText(txt,impact.x,y);c.fillText(txt,impact.x,y);c.restore()
  }
+ if($('gallery').open)previewAttack(artHero,(performance.now()%1350)/1350)
  if($('rebirth').open){
   const target=bossArt[region(s.wins)],im=target<0?big[-1-target]:monsters[target]
   if(im.naturalWidth){

@@ -14,7 +14,7 @@ assert(s.life/maxLife()<=50/life)
 switchHero(1);assert.equal(spent(attributes()),0)
 switchHero(0);assert.equal(spent(attributes()),20)
 s=JSON.parse(JSON.stringify(s));assert.equal(spent(attributes()),20)
-s.wins=N;s.g=fee();ascend();assert.equal(spent(attributes()),0)
+s.wins=N;[rite().shards,rite().cores]=riteCost();s.g=fee();ascend();assert.equal(spent(attributes()),0)
 for(let i=0;i<3;i++){
  s=fresh()
  s.lv=[2,16,37][i];s.w=[0,9,20][i]
