@@ -2,6 +2,25 @@
 
 Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha intercala 16 cenários sem limite de fases. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
 
+## Liga do Eclipse e caça de risco
+
+[Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Feedback dos testes](Feedback.html)
+
+**Campanha.** A partir da segunda região, ou já na primeira com risco ativo, bloqueie a emboscada durante o aviso. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
+
+Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 5 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
+
+**Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. Cada pessoa ganha um apelido semanal. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
+
+Faça até três entradas por dia UTC, com 12 encontros, três chefes, duas poções e classes sem equipamentos. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
+
+**Como reproduzir.** Gere o arquivo local com `python montar.py`. Para empacotar o servidor, use `python build_liga.py <pasta-do-site>` com Pillow e o manifesto de hospedagem configurado para o banco DB. O Worker depende da autenticação confiável do Sites. Não exponha a implementação diretamente aceitando cabeçalhos de identidade do cliente.
+
+- `node teste_trofeus.cjs` e `python teste_liga.py` verificam bloqueios e controles do HTML.
+- `node teste_liga.cjs` verifica partidas, quatro identidades simuladas, pontuação, limites e prêmios em SQLite local com Node 24.
+- `node teste_rotas.cjs` verifica 1.000 semanas por classe.
+- `node perfis_liga.cjs 10000 1800 > CampanhaBots.csv` e `node simular_liga.cjs 10000 > LigaBots.csv` reproduzem a rodada final. Use `python relatorio_liga.py` para gerar Feedback.html. BaseCampanha.csv registra a referência de 720 sessões antes dos troféus e RecuperacaoAntes.csv registra 10 mil sessões com o primeiro resgate manual. Nenhum dos testes envia placares para a liga ao vivo.
+
 ## Classes e escolhas
 
 Paladino usa espada, peitoral e escudo. Arqueira usa arco, gibão e aljava. Feiticeira usa cajado, túnica e grimório. Cada classe guarda dez peças, talentos, essência e runas próprios. Nível, forja, mochila e coleção são compartilhados. Itens antigos sem classe passam à classe ativa, exceto os três acessórios exclusivos, que vão para a respectiva classe.
@@ -33,7 +52,7 @@ Oito regiões da Costa e oito do Império, com três espécies por região. Kiti
 
 O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. Vença quatro guardiões no ciclo ou alcance o nível 12. O custo inicial é de 4.200 adena, 16 fragmentos astrais e 1 núcleo ancestral. O preço em adena após n renascimentos é 4.200 + 2.250 × n + 150 × n × min(n,10). Os fragmentos aumentam em dois por ciclo até 40. Os núcleos aumentam em um no segundo, quarto e sexto ciclos até 4. Você recebe +5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Após a oitava vitória, o portal fecha para avanço, inclusive offline. A caça continua para obter recursos.
 
-O quarto guardião tem 2,2 vezes a vida padrão. O oitavo guardião tem 4,25 vezes a vida de um guardião comum da mesma fase e resiste até o primeiro impacto. Ele prepara a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
+O quarto guardião tem 2,2 vezes a vida padrão. O oitavo guardião tem 4,25 vezes a vida de um guardião comum da mesma fase e, assim como o quarto, resiste até o primeiro impacto. Ambos preparam a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
 
 Um monstro comum tem 10% de chance de deixar um fragmento. O décimo abate seguido sem fragmento garante um. Você ganha 1 núcleo a cada 120 monstros e a cada 3 guardiões. O botão Renascer exibe o progresso. Os materiais são pessoais e consumidos ao confirmar, inclusive se o personagem volta ao nível 1 na mesma região. A coleta para quando o requisito de cada material é atingido. Saves antigos recebem crédito proporcional aos abates e guardiões do ciclo.
 

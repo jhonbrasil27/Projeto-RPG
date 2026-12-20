@@ -151,7 +151,8 @@ function selectParty(){
 }
 // A Ruptura é anunciada nos três turnos anteriores ao impacto.
 function rupture(){
- if(s.a!==GATE-1||!s.boss)return 0
+ if(!s.boss)return incoming()
+ if(s.a!==GATE-1&&s.a!==3)return 0
  const turns=(s.boss-2)%5
  return turns>=1&&turns<=3?turns:0
 }
@@ -160,12 +161,12 @@ function parry(){
  s.parry=true
  return true
 }
-function challenge(){if(gateClosed()||s.rift||s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
-function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
+function challenge(){if(gateClosed()||s.rift||s.rest||s.boss||!hasKey()||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
+function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.parry=false;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 function tick(){combatTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
@@ -199,11 +200,11 @@ function combatTurn(){
  }
  volley()
  s.left=(s.left||hp())-s.damage;
- if(s.a===GATE-1&&s.boss>=13)s.left=Math.max(1,s.left)
+ if((s.a===GATE-1||s.a===3)&&s.boss>=13)s.left=Math.max(1,s.left)
  if(s.left<=0){
  reward(id(),!!s.boss)
  if(s.boss){
-  if(s.a===GATE-1&&s.parried){
+  if((s.a===GATE-1||s.a===3)&&s.parried){
    archive().dust+=3;recordDrop('Ruptura bloqueada • +3 de pó')
   }
   s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
@@ -225,11 +226,11 @@ function reward(i,boss){
  ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
  const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
- training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:21));s.g+=active(7)?g*2:g;s.x+=xp;
+ training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));s.g+=active(7)?g*2:g;s.x+=xp;
  log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
-  s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
+  mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));
   if(random()<.23||kills()<3)loot(false,i);
   s.k[s.a]++;if(s.retreat)s.retreat--;
@@ -312,10 +313,10 @@ function hunt(){
  }
  if(region()>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
  if(s.boss){
-  if(s.a===GATE-1&&s.boss%5===2){
+  if((s.a===GATE-1||s.a===3)&&s.boss%5===2){
    if(s.parry){s.parried=true;log('Ruptura bloqueada • vença para ganhar +3 de pó')}
    else{
-    s.hit+=Math.ceil(maxLife()*(.78-.055*insight()))
+    s.hit+=Math.ceil(maxLife()*(s.a===3 ? .57-.04*insight():.78-.055*insight()))
     log('Ruptura • bloqueie o próximo impacto')
    }
    s.parry=false
@@ -324,13 +325,23 @@ function hunt(){
   if(region()%4===2&&s.boss===7)s.left=Math.min(hp(),s.left+Math.ceil(hp()*.16))
   if(region()%4===3&&s.boss<=6)s.hit*=2
  }
+ const danger=huntingHard()
+ const ambush=incoming()===1
+ if(ambush){
+  if(!s.parry)s.hit+=Math.ceil((38+8*s.a)*(danger?1.5:1))
+  else log('Emboscada evitada')
+  s.parry=false
+ }
  f.age++
  if(guarded()&&has(3))s.life=Math.min(maxLife(),s.life+Math.ceil(.02*maxLife()))
  s.dodged=!!(s.hit&&agility()&&random()<agility())
  if(s.dodged)s.hit=0
- s.hit=Math.round(s.hit*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
+ s.hit=Math.round(s.hit*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
  if(s.life)return true
- s.flash=null
+ s.flash=null;s.parry=false
+ s.losses??=[]
+ s.losses.unshift({zone:region(),stage:stage(),mob:nameNow(),d:s.hit,turn:s.turn,hero:s.hero,cause:ambush?'Emboscada':s.boss&&s.boss%5===2&&(s.a===3||s.a===7)?'Ruptura':s.boss?'Guardião':'Cerco'})
+ s.losses.length=Math.min(12,s.losses.length)
  if(s.boss)learn();s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
  log('Você caiu • retorno em 11 s')
  return false
@@ -783,4 +794,42 @@ function ritualDrop(boss){
   r.dry=0;r.shards++
   log('Fragmento astral • '+r.shards+'/'+shards)
  }
+}
+
+// O troféu é local à etapa do ciclo. Recuar e morrer preservam as peças.
+const trophies=['Presa de coral','Seda lunar','Pérola abissal','Ferrão de cobre','Selo da legião','Garra de cristal','Carvão vivo','Olho do eclipse','Folha de âmbar','Coroa partida','Presa glacial','Placa de mithril','Elo do carrasco','Runas do vazio','Cinza real','Disco solar']
+function huntToken(){
+ s.tokens??={}
+ return s.tokens[s.a]??={qty:0,dry:0,rng:(s.seed^Math.imul(stage(),1274126177))>>>0}
+}
+const tokenNeed=()=>2+Math.floor(s.a/2)+Math.min(3,Math.floor(s.cycle/2))
+const hasKey=()=>huntToken().qty>=tokenNeed()
+const onFront=()=>s.a===s.wins&&!gateClosed()&&!s.rift
+const huntingHard=()=>!!s.risky&&!s.boss&&onFront()&&!s.recover
+function mapDrop(){
+ if(!onFront()||hasKey())return
+ const h=huntToken()
+ h.rng=(Math.imul(h.rng,1664525)+1013904223)>>>0
+ if(++h.dry>=18||h.rng/4294967296<(huntingHard() ? .14 : .07)){
+  h.qty++;h.dry=0;h.last=s.turn
+  log(trophies[region()]+' • '+h.qty+'/'+tokenNeed())
+ }
+}
+function incoming(){
+ if(s.rest||s.boss||!onFront()||!s.field||s.field.key!==s.a+'-false'||s.a===0&&!huntingHard())return 0
+ const n=16-s.field.age%16
+ return n<=3?n:0
+}
+function changeHunt(){
+ if(s.boss||s.rest||s.rift||!onFront()||incoming())return
+ s.risky=!s.risky
+}
+function returnCamp(){
+ if(!s.camp||s.rest||s.boss||s.rift||s.g<cost())return false
+ forge()
+ s.auto=true;s.forgeAuto=true;s.camp=false;s.risky=false;s.streak=s.recover=s.backoffs=0
+ s.shelter=75;s.life=maxLife()
+ if(s.a<s.wins)travel(s.wins)
+ log('Retorno da forja • 75 turnos de proteção')
+ return true
 }

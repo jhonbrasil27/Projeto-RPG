@@ -363,3 +363,59 @@ main{padding-top:12px}
  header h1{font-size:16px}
  header em{display:none}
 }
+
+#leagueOpen{background:linear-gradient(#74502a,#4c311e);color:#ffdf93;border-color:#b38943;font-weight:bold}
+#sealTrack,#campPanel{background:#192b38;border-block:1px solid #334963;padding:8px 15px;font-size:13px}
+#sealTrack.hard,#campPanel{background:#3b2430;border-color:#8c4f54}
+#sealDesc{font-size:12px;color:#ced7ee}
+#risk{font-size:12px;border-color:#927649;color:#ffda93}
+#risk[aria-pressed=true]{color:#ffadaa;border-color:#bb6677}
+#campPanel button,#fallLog{margin-top:7px;width:100%}
+#lossRows div{border-top:1px solid #344159;padding:10px 0}
+#league{width:975px;max-width:96vw;max-height:94dvh;overflow-y:auto;padding:20px;background:radial-gradient(ellipse at 40% 0%,#273352,#131c31 70%);border-color:#7d785d}
+#leagueTitle{font-size:25px;color:#ffda88;margin:5px 0}
+#leagueNav{border-block:1px solid #394665;padding:8px 0;margin:10px 0}
+#leagueNav button{margin-right:4px}
+#leagueStatus,#leagueHistory{color:#b1c9ef;font-size:13px;margin:10px 0}
+#league a{color:#ffda88}
+.leagueLayout{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(275px,1fr);gap:18px;align-items:start}
+#leagueHud strong,.mine{color:#83edcf}
+#duelScene{position:relative;margin:10px 0;border:1px solid #676682;background:#101323;border-radius:9px;overflow:hidden}
+#duel{display:block;width:100%;image-rendering:pixelated}
+#foeTitle{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#070916ea 44%);padding:14px 5px 6px;text-align:center;color:#ffeaaf;font-weight:bold}
+#duelActions p{font-size:13px;color:#c0cfec}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.moves button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 3px;background:linear-gradient(#2d3855,#1b253f)}
+.moves button.counter{border-color:#7adcbe;background:linear-gradient(#204342,#192733)}
+.moves button.fatal{border-color:#d16972;color:#ff9f96;background:#422537}
+.moves button .face{width:min(85%,110px);border-radius:5px}
+.moves span{font-size:12px}
+#league .podium{padding:13px;background:#0c142498;border:1px solid #364261;border-radius:9px}
+#leagueMe,#prizes{color:#c4d0eb;font-size:13px;padding:9px 0}
+#standing{max-height:262px;overflow-y:auto;margin:10px 0;font-size:13px}
+#prizes{border-top:1px solid #48526a}
+#prizes p{margin:8px 0}
+.standingRow{display:grid;align-items:center;grid-template-columns:18px 28px 1fr auto;gap:6px;border-bottom:1px solid #303b54;padding:6px 0}
+.standingRow .face{width:28px;border-radius:4px}
+#league details{margin-top:12px;border-top:1px solid #364461;padding:10px 0}
+#league summary{cursor:pointer;color:#ffda88}
+@media(max-width:780px){
+ .leagueLayout{grid-template-columns:minmax(0,1fr)}
+ #league{padding:11px}
+ #leagueNav button,#potion,#risk{font-size:11px;padding:7px}
+ #sealTrack{padding:7px 9px}
+ #sealTrack b,#sealDesc,#foeTitle{font-size:11px}
+ #gold{margin-right:0}
+ header>div .row{flex-wrap:wrap}
+ .moves button{font-size:12px}
+ #leagueStatus,#leagueHistory,#duelActions{font-size:12px}
+}
+#sealTrack[hidden],#campPanel[hidden]{display:none}
+
+#sealTrack{height:58px}
+#sealTrack>div{min-width:0}
+#sealTrack button{flex:none}
+@media(max-width:780px){
+ #sealTrack{height:78px}
+ #sealTrack button{max-width:115px}
+}

@@ -7,7 +7,7 @@ with sync_playwright() as w:
  p.route('**/idle/',lambda r:r.fulfill(path='Idle.html',content_type='text/html'));p.route('**/test.html',lambda r:r.fulfill(content_type='text/html',body='<body></body>'));p.goto('http://localhost:3000/test.html')
  p.evaluate('''document.body.innerHTML='<iframe width="374" height="790" sandbox="allow-scripts allow-same-origin" src="/idle/"></iframe>' ''')
  f=p.frames[-1];f.wait_for_selector('#classPick')
- f.evaluate('''()=>{s=fresh();s.wins=s.a=7;[rite().shards,rite().cores]=riteCost();s.k[7]=req();s.hero=2;s.book[0]=5;s.party=[0];s.smart=true;guild().rank[1]=3;challenge();parry();tick();tick();tick();s.left=1;tick();s.paused=true;s.g=fee()-1;commit()}''')
+ f.evaluate('''()=>{s=fresh();s.wins=s.a=7;[rite().shards,rite().cores]=riteCost();s.k[7]=req();huntToken().qty=tokenNeed();s.hero=2;s.book[0]=5;s.party=[0];s.smart=true;guild().rank[1]=3;challenge();parry();tick();tick();tick();s.left=1;tick();s.paused=true;s.g=fee()-1;commit()}''')
  f.get_by_text('Legado',exact=True).click()
  assert f.get_by_text('Renascer',exact=True).is_disabled()
  f.evaluate('s.g+=101;commit()')

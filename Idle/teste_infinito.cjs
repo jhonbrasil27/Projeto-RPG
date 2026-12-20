@@ -2,7 +2,7 @@ const assert=require('node:assert/strict')
 const areas=Array.from({length:16},(_,i)=>['Zona '+i,[['A'],['B'],['C']]])
 new Function('areas','assert',require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
 for(const defend of [true,false]){
- s=fresh();s.seed=42;s.lv=20;s.a=s.wins=GATE-1;s.k[s.a]=req()
+ s=fresh();s.seed=42;s.lv=20;s.a=s.wins=GATE-1;s.k[s.a]=req();huntToken().qty=tokenNeed()
  assert(!parry())
  challenge();assert.equal(rupture(),3)
  if(defend){assert(parry());assert(!parry())}
@@ -33,7 +33,7 @@ assert.equal(stat(4),4);assert.equal(stat(5),0)
 assert.equal(legacyBudget(),20);assert.equal(stage(),46)
 ascend();assert.equal(stage(),46);assert.equal(legacyBudget(),30)
 for(let n=0;n<1500;n++){
- s.wins=8;[rite().shards,rite().cores]=riteCost();s.a=7;s.g=fee();s.k[7]=req()
+ s.wins=8;[rite().shards,rite().cores]=riteCost();s.a=7;s.g=fee();s.k[7]=req();huntToken().qty=tokenNeed()
  const next=stage()+1
  challenge();assert(!s.boss)
  travel(8);assert.equal(s.a,7)

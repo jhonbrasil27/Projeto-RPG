@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Caminho Infinito</title>
 <style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*/</style>
-<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
+<header><div><h1>✦ ECLIPSE <em>IDLE</em></h1><div class="row"><b id="gold"></b><button id=leagueOpen onclick="openLeague()">♛ Liga</button><button id=marketOpen onclick="openStore()">Trade</button><button id="sound">Som desligado</button><button id="help">?</button></div></div></header>
 <main><div id="notice" hidden></div>
 <div class="grid">
 <aside><section id="char"></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section></aside>
@@ -9,7 +9,9 @@
 <div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
 <button id=stock onclick="openRebirth()"></button><button id=rebOpen onclick="openRebirth()">✦ Renascer</button></div>
 <div class="row pad"><div><small id="region"></small><h2 id="zone"></h2></div><div class="row tools"><button id="statOpen">Status</button><button id="groupOpen">⚔ Grupo</button><button id="pause"></button></div></div>
-<div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="1152" height="600"></canvas><div id="victim"></div><button id=parry hidden></button></div>
+<div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="row" id=sealTrack><div><b id=sealTarget></b><div id=sealDesc></div></div><button id=risk onclick="changeHunt();commit()"></button></div>
+<div class="scene"><button id="expand" aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():this.parentNode.requestFullscreen()">⛶</button><canvas id="fight" width="1152" height="600"></canvas><div id="victim"></div><button id=parry hidden></button></div>
+<div id=campPanel hidden><b>Acampamento seguro</b> · Seus troféus estão guardados. Volte com a forja automática ligada e 75 turnos de proteção.<button id=returnCamp onclick="returnCamp();commit()"></button></div>
 <div id=actionBar><div id=actionLine></div><button id=demo onclick="showArt(s.hero)">▷ Ver ataques</button></div>
 <div class="pad combatInfo"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div class="row" id="meter"></div><div id="energy"></div><div class="readSkills"><b id="burst"></b><div id="actions"></div></div><div id="track"></div>
 <div class="row"><button id="boost"></button><button id="boss"></button></div><div id="advice"></div>
@@ -17,8 +19,27 @@
 <div id=ritual hidden><small id=countRift></small><b id=callRift></b><div id=choices></div></div></div></section>
 <section><nav id="tabs"></nav><div id="panel"></div></section>
 </div>
-<aside class="right"><section><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><div id="chapters"></div><div id="map"></div></section><section><h3>Diário de caça</h3><div id="log"></div></section></aside>
+<aside class="right"><section><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div></section><section><h3>Diário de caça</h3><div id="log"></div></section></aside>
 </div></main>
+<dialog id=lossDialog aria-label="Histórico de mortes">
+<div class=row><h2>Últimas quedas</h2><button onclick="$('lossDialog').close()">Fechar</button></div>
+<p>A morte interrompe a caça por 11 segundos. Você mantém seus troféus. Bloqueie a emboscada durante a contagem ou use Cura e Barreira nos talentos.</p><div id=lossRows></div></dialog>
+<dialog id=league aria-labelledby=leagueTitle>
+<div class=row><div><small id=leagueDates></small><h2 id=leagueTitle>Liga do Eclipse</h2></div>
+<button onclick="$('league').close()" aria-label="Fechar liga">×</button></div>
+<div class=row id=leagueNav><div><button id=rankMode onclick="setLeagueMode(true)">Ranqueada</button><button id=drillMode onclick="setLeagueMode(false)">Treino livre</button></div><button id=syncLeague onclick="syncLeague()">Atualizar</button></div>
+<div id=leagueStatus role=status></div>
+<div class=leagueLayout>
+<div><div id=leagueHud></div><div id=duelScene><canvas width=600 height=224 id=duel></canvas><div id=foeTitle></div></div>
+<div id=duelActions></div><div id=leagueHistory></div></div>
+<div class=podium><div id=leagueMe></div><h3>Classificação semanal</h3><div id=standing></div>
+<div id=prizes><small>Recompensas da liga</small><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
+<p><b>1º · 2º · 3º</b> · Coroa do Eclipse, Chama de prata e Chama de bronze. O título aparece na liga na semana seguinte.</p>
+Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
+</div>
+<details><summary>Regras e pontuação</summary><p>Todos começam sem equipamentos ou bônus da campanha. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
+<p>São 12 encontros e três chefes. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
+</dialog>
 <dialog id=gallery aria-label="Galeria de combate">
 <div class=row><h2>Galeria de combate</h2><button onclick="$('gallery').close()" aria-label="Fechar galeria">×</button></div>
 <div id=artTabs></div>
@@ -57,13 +78,13 @@
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
 <div id="rebBonus"></div><div id=rebReq></div>
 <p><b>Você mantém</b> a classe, as cartas, o pó, as chaves, as relíquias, a coleção, os talentos, os aliados e todo o progresso das expedições.</p>
-<p><b>Você volta</b> ao nível 1 na próxima fase ainda não vencida. Equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
+<p><b>Você volta</b> ao nível 1 na próxima fase ainda não vencida. Troféus de mapa, equipamentos, mochila, forja, pontos de nível e contratos reiniciam. Os pontos permanentes ficam. A adena que sobrar após o pagamento passa para o novo ciclo.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
-</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
+</dialog><dialog id="guide"><h2>Guia de caça</h2><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
 <p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
 <p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Após dois recuos sem investir na forja, o herói acampa. Melhore a arma e reative o avanço.</p>
 <p>Em Atributos, ative Modo iniciante e confirme em Aplicar pontos para automatizar a distribuição por classe, inclusive durante ausências. Se preferir, distribua pontos de nível e permanentes por classe. Sugerir reparte os pontos livres conforme a classe. Confirme em Aplicar pontos.</p>
-<p>O oitavo guardião resiste até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
+<p>O quarto e o oitavo guardiões resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
 <p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 8 vitórias, o portal exige renascimento. Você pode continuar caçando para juntar adena. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os 16 cenários se repetem em fases sem fim, com condições especiais a partir da fase 17.</p>
 <p>Em Acervo, confira as cartas dos monstros e ative até duas relíquias. Cada abate fora das Fendas dá progresso para a próxima chave, até o limite de três.</p><p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
 <script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,arenaImages,attacks]=ASSETS;
@@ -73,5 +94,7 @@
 /*grupo*/
 /*fx*/
 /*salao*/
+/*torneio*/
+/*liga*/
 advance();commit();draw();window.onpagehide=save;
 </script></html>

@@ -1,0 +1,7 @@
+perfil,n,chefes,mortes,mortes_antes_4,primeiro_chefe_s,tempo_medio_min,espera_drop_s,p90_estagnação_s,portal_pct,renascer_pct,travou_por_item_pct,acampou_pct
+Desatento,120,5.74,3.42,0.55,72.54,27,0,965.7,0,100,0,11.7
+Iniciante,120,6.34,3.25,0.03,70.78,27,0,742.5,0,100,0,15.8
+Ferreiro,120,8,3.04,0,66.92,17.04,0,393.3,100,100,0,0
+Agressivo,120,8,0.83,0,64.27,11.54,0,182.7,100,100,0,0
+Defensivo,120,8,0,0,64.99,12.3,0,173.7,100,100,0,0
+Estrategista,120,8,0,0,64.08,10.34,0,133.2,100,100,0,0
