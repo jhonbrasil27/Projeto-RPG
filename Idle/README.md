@@ -1,6 +1,6 @@
-# Eclipse Idle • Império
+# Eclipse Idle • Caminho infinito
 
-Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha agora exige 16 guardiões.
+Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha intercala 16 cenários sem limite de fases. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
 
 ## Classes e escolhas
 
@@ -12,7 +12,16 @@ Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distri
 
 ## Status e arena de grupo
 
-Abra **Status** acima do mapa. Cada classe tem seu próprio saldo de 5 pontos no nível 1 e recebe 3 por nível adicional, inclusive em personagens antigos. Força aumenta o ataque, Vitalidade acrescenta PV, Destreza aumenta a chance de crítico, Defesa reduz o dano recebido e Foco melhora o dano de domínio. Você pode testar ajustes de 1, 5 ou 10 pontos e conferir a prévia. Use **Redistribuir** para desfazer a alocação sem custo, depois **Aplicar pontos** para confirmar. A vida é ajustada proporcionalmente. Renascer reinicia o nível e os pontos. Cartas e relíquias permanecem.
+Abra **Atributos** acima do mapa ou **Distribuir pontos** no painel do herói. Cada classe tem duas reservas independentes. A reserva de nível começa com 5 pontos e recebe 3 por nível adicional. A reserva permanente aumenta ao renascer. Use **Sugerir** para dividir o saldo livre conforme a classe. Você pode ajustar os valores com os botões de 1, 5 ou 10 pontos. **Redistribuir** limpa a reserva em edição, **Aplicar pontos** confirma as duas e fechar cancela. Trocas preservam a proporção de PV, com arredondamento para baixo e mínimo de 1 PV.
+
+| Atributo | Efeito |
+|---|---|
+| Força | Aumenta o ataque de todas as classes. |
+| Vitalidade | Soma 4 PV por ponto antes dos multiplicadores. |
+| Destreza | Soma 0,3 ponto percentual de crítico, até 75% de chance total. |
+| Defesa | Reduz o dano recebido. |
+| Inteligência | Amplifica as técnicas de domínio e o ataque da Feiticeira. Recebe os pontos de Foco dos saves antigos. |
+| Agilidade | Melhora a velocidade de movimento e a chance de esquiva. Na arena de grupo, reduz o dano recebido. |
 
 O campo de caça mede 1.152 × 600. **Grupo** abre uma arena de 1.280 × 720 com o herói e quatro aliados controlados pelo jogo. É uma simulação local, sem servidor multijogador. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
 
@@ -22,18 +31,26 @@ Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa seg
 
 Oito regiões da Costa e oito do Império, com três espécies por região. Kiting prioriza distância e evita bordas. As emboscadas duram nove turnos a cada 24. O retorno após a morte leva 12 turnos de 900 ms. Com avanço automático, três mortes na mesma área causam recuo por 20 abates, dobrando em repetições até 500. Dois recuos sem forja e sem automação da forja ativam acampamento. O herói caça em área anterior até a reativação do avanço.
 
-O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O renascimento custa 2.500 adena mais 1.250 por ciclo completo. O saldo excedente passa ao ciclo seguinte. Cada renascimento soma 5% de ataque base, 23% de PV inimigo, 8% de dano inimigo e dois abates por região. As porcentagens são aditivas sobre a base. Todos os equipamentos e estoques de itens reiniciam. Talentos, coleção e expedições ficam.
+O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. Vença quatro guardiões no ciclo ou alcance o nível 12. O custo começa em 2.500 adena e sobe 1.250 por renascimento. Você recebe +5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Após a oitava vitória, o portal fecha para avanço, inclusive offline. A caça continua para obter recursos.
+
+O oitavo guardião tem quatro vezes a vida de um guardião comum da mesma fase e resiste até o primeiro impacto. Ele prepara a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
+
+Ao confirmar, a próxima fase é a primeira ainda não vencida, mesmo se você estiver caçando em uma fase anterior. O nível volta para 1. Os equipamentos, contratos, mochila, pontos de nível e forja reiniciam. Permanecem o saldo excedente, os pontos permanentes, as cartas, as relíquias, os talentos, os aliados e as expedições. A rota de viagem mostra o ciclo atual.
+
+Após a fase 16, os cenários voltam com modificadores que alternam entre Maré rubra, Fortaleza e Eclipse. A resistência cresce dentro do ciclo. A cada renascimento, a vida base inimiga cresce 23% nos dez primeiros ciclos e 5% nos seguintes. O acréscimo de dano dos inimigos para em 80%. Os ganhos de adena de combate sobem 25% por renascimento, antes dos bônus de cada fase.
 
 ## Desenvolvimento e testes
 
 Edite motor.js, interface.js, grupo.js, tema.css ou modelo.html e execute `python montar.py` nesta pasta. O gerador usa recursos das pastas vizinhas. Os comandos de navegador usam Playwright e Chromium em /usr/bin/chromium.
 
+- `node teste_infinito.cjs` valida os requisitos, a migração de saves, 1.500 renascimentos sintéticos e seis ciclos de combate com cada classe. `python teste_infinito.py` verifica a interface, o armazenamento local e telas de 320 a 1.440 pixels.
+- `node simular_ciclos.cjs` compara 5.000 pares de campanhas com os mesmos personagens e sementes, com até 27 minutos simulados por campanha. Cada perfil usa forja automática, ativa fúria nos chefes e verifica atributos, contratos e treino a cada 20 turnos. Um perfil renasce assim que possível, o outro espera o portal. Use `node simular_ciclos.cjs 300 --defesa` para simular 300 pares com bloqueio de Ruptura.
 - `node simular_grupo.cjs` simula 10.000 lutas locais nos níveis 2, 16 e 37, com forja 0, 9 e 20 respectivamente. Cada perfil tem 1.250 lutas com os mesmos chefes, classes e sementes, combinando quatro taxas de esquiva com pontos livres ou distribuídos. O perfil que erra escolhe uma faixa perigosa deliberadamente.
 - `node teste_grupo.cjs` verifica distribuição, troca de classe, renascimento, esquivas e recompensas. `python teste_arena.py` testa os controles e mede a estabilidade do campo e dos botões em cinco larguras de tela.
 - `node teste_hunt.cjs` enumera 2.044 combinações de pontos e pares de ativas sem contar técnicas ou runas, além de testar morte e retorno.
 - `node teste_itens.cjs` testa migração, compatibilidade de equipamento, vendas, aliados e custos por 20 ciclos.
 - `python teste_renascer.py` testa o diálogo incorporado e a persistência. `python teste_web.py` testa a interface e gera imagens com estado de demonstração.
-- `node teste.cjs 10000` simula a abertura por 27 minutos. abertura.txt registra a rodada intermediária anterior ao acampamento. Os índices de 0 a 16 contam guardiões vencidos. Três quartos usam forja e contratos a cada 30 turnos. Nenhum perfil desse teste distribui talentos.
+- `node teste.cjs 10000` simula a abertura por 27 minutos. abertura.txt registra a rodada intermediária anterior ao acampamento. Os índices de 0 a 8 contam guardiões vencidos. Três quartos usam forja e contratos a cada 30 turnos. Nenhum perfil desse teste distribui talentos.
 - `node bots.cjs 10 4800 > final.csv` e `node bots.cjs 10 10000 > longo.csv` medem os perfis em até 72 e 150 minutos. antes.csv é a primeira rodada com 16 mapas. `python relatorio.py` compila as tabelas para Relatorio.html. Os comentários editoriais no relatório são da rodada entregue e devem ser revisados se mudar os dados.
 
 São testes locais determinísticos. Não medem satisfação humana ou conexões simultâneas.
@@ -50,7 +67,7 @@ Cada árvore tem 20 nós em quatro ramos. A técnica inicial abre dois caminhos.
 
 Os inimigos secundários conservam os PV enquanto estiverem no campo e rendem recompensas individuais. Contra guardiões, o dano das técnicas de domínio é reduzido em 45%. No segundo capítulo o requisito de abates aumenta também em quatro por região a partir da nona.
 
-### Verificação desta atualização
+### Histórico de testes da versão com 16 guardiões
 
 Execute `node teste_dominio.cjs` para conferir os ramos, a postura e o combate em grupo. `node perfis.cjs > dominio.csv` repete a avaliação da nova árvore. Os dados de Relatorio.html e as outras séries de CSV são históricos, anteriores ao sistema de domínio.
 

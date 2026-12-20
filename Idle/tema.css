@@ -179,3 +179,83 @@ main{padding-top:12px}
  #raids{padding:8px}
  #raidInfo{min-height:62px}
 }
+/* Caminho infinito e distribuição */
+.journey{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:12px 16px;background:linear-gradient(110deg,#1d2843,#21233f 60%,#302539);border-bottom:1px solid #3f4159}
+.journey strong{color:#ffdb91;font-size:14px}
+#roadHint{color:#d4d8f6;font-size:13px}
+#road{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:6px}
+#road span{border:1px solid #394764;color:#9baac6;border-radius:4px;text-align:center;background:#131b2e;font:600 12px dm;line-height:20px}
+#road .here{background:#563d2a;color:#ffdb86;border-color:#ffbe5b}
+#road .won{background:#173c43;color:#91f9da;border-color:#378278}
+#rebOpen{background:#2c2745;color:#dcc5ff;border-color:#9273ca;min-width:125px;height:46px;font-size:14px}
+#rebOpen.ready{background:linear-gradient(#ffe3a7,#ecac57);color:#382414;border-color:#ffe19c}
+#rebOpen.sealed{box-shadow:0 0 16px #f4af543a}
+#rebBonus{background:#342c44;border:1px solid #6e548d;color:#ded0fa;padding:12px;border-radius:8px;margin:12px 0}
+#rebBonus strong{font-size:16px;color:#ffdd9a}
+#rebReq .row{font-size:13px}
+#char{padding:13px}
+#char .hero{width:94px}
+#quickStats{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;padding:10px 0 12px}
+#quickStats span{display:flex;align-items:center;font-size:12px}
+#quickStats b{margin-left:auto;color:white}
+.glyph{display:inline-block;font:normal bold 16px/1.1 dm;width:20px;text-align:center;margin-right:3px}
+#quickStats i{font-size:13px;width:14px}
+.g0{color:#ff977e}.g1{color:#ff81ac}.g2{color:#f1d984}.g3{color:#8ebcff}.g4{color:#c7a0ff}.g5{color:#6ff2ce}
+#distribute,#statOpen.hasPoints{background:#84ebcf;color:#112735;border-color:#a1f9df}
+#distribute{width:100%}
+#pools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+#pools button.on{color:#9cf7df;border-color:#70c9b8;background:#193b41}
+#permaPool.on{color:#e2cbff!important;background:#392c50!important;border-color:#bf99ea!important}
+#statNote{font-size:13px;color:#bdcde9}
+#statsDialog{width:min(96vw,576px);padding:16px;line-height:1.4}
+#rows>.row{padding:7px 0}
+#rows .mini{margin:2px 0;color:#bbcce5}
+#previewStats{grid-template-columns:repeat(3,1fr);font-variant-numeric:tabular-nums;gap:8px 5px;color:#c6d6ea}
+#statsDialog .statFoot{margin-bottom:0;position:sticky;bottom:-16px;background:#151d2e;padding:8px 0}
+#setStats{margin-left:auto}
+#chapters:empty{display:none}
+@media(min-width:901px) and (max-width:1290px){.grid{grid-template-columns:237px minmax(0,1fr)}}
+@media(max-width:620px){
+ .journey{padding:9px;gap:7px}
+ .journey strong,#roadHint{font-size:11px}
+ #roadHint{text-align:right}
+ #road{gap:2px}
+ #road span{font-size:10px}
+ #rebOpen{font-size:12px;min-width:0;padding:6px}
+ #rows button{padding:6px 9px}
+ #rows strong{min-width:20px}
+ #rows .mini{font-size:11px}
+ #rows .row{gap:5px}
+ #statsDialog{padding:10px}
+ #statsDialog .statFoot{bottom:-10px;gap:4px}
+ #statsDialog button:not(#rows button){font-size:12px;padding:9px 7px}
+ #statNote,#previewStats{font-size:11px}
+ #pools{margin-top:8px}
+ #rows>.row{padding:6px 0}
+ #map button{font-size:11px;gap:4px}
+ #map span{overflow-wrap:anywhere}
+}
+#rebirth{width:min(94vw,510px);max-width:none;padding:18px}
+#rebScene{background-size:cover,400% 400%;display:flex;align-items:center;border-radius:9px;padding-left:16px;justify-content:space-between;border:1px solid #595573}
+#rebTag{color:#fbd993}
+#rebScene h2{font-size:22px;margin:3px 0 0}
+#nextRegion{color:#dae6ff;font-size:12px}
+#guardian{width:112px;filter:drop-shadow(0 6px 4px #000a)}
+#rebirth p{font-size:13px}
+#rebirth #rebBonus{line-height:1.55}
+@media(max-width:620px){
+ #roadHint{width:115px}
+ .journey .row{height:30px}
+ #rebirth{padding:12px}
+ #rebScene{padding-left:9px;min-height:94px}
+ #rebScene h2{font-size:16px}
+ #guardian{width:78px}
+ #rebTag{font-size:9px}
+ #rebBonus strong{font-size:14px}
+}
+
+#road.longRoute span{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){#road.longRoute span{font-size:8px}}
+#parry{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#722a35;color:#fff5d6;border:2px solid #ffad79;box-shadow:0 0 0 4px #180d2099,0 0 30px #ff5a3e96;padding:12px 22px;font-size:15px}
+#parry:disabled{opacity:1;background:#194144;border-color:#64e8d1;box-shadow:0 0 18px #1fc7bc75}
+@media(max-width:620px){#parry{padding:7px 10px;bottom:5%;font-size:12px}}

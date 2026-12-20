@@ -1,39 +1,67 @@
-// Distribuição de status. Só o botão Aplicar altera o personagem.
-let draft=[]
-const labelsStatus=['Força','Vitalidade','Destreza','Defesa','Foco']
+// As duas reservas são confirmadas juntas. Fechar cancela a prévia.
+let drafts=[],pool=0
+const labelsStatus=['Força','Vitalidade','Destreza','Defesa','Inteligência','Agilidade']
+const signs=['⚔','♥','◎','⛨','✦','➤']
+const buildsStatus=[[0,1,3,0,3,4,1,2,5,3],[2,0,5,4,2,0,1,5,2,3],[4,0,4,5,2,1,4,3,0,4]]
+const statIcon=i=>`<i class="glyph g${i}" aria-hidden=true>${signs[i]}</i>`
+const remaining=p=>(p?legacyBudget():statusBudget())-spent(attributes(p))
+function statSummary(){
+ const available=remaining(0)+remaining(1)
+ $('statOpen').textContent='Atributos'+(available?' +'+available:'')
+ $('statOpen').classList.toggle('hasPoints',available>0)
+ $('quickStats').innerHTML=labelsStatus.map((name,i)=>`<span>${statIcon(i)}${name}<b>${stat(i)}</b></span>`).join('')
+ $('distribute').textContent=available?'Distribuir pontos · '+available:'Redistribuir pontos'
+ $('distribute').disabled=$('statOpen').disabled
+ $('distribute').onclick=()=>$('statOpen').click()
+}
 function statusView(){
- const left=statusBudget()-spent(draft)
+ const draft=drafts[pool],budget=pool?legacyBudget():statusBudget(),left=budget-spent(draft)
  $('statTitle').textContent=classes[s.hero]+' · Nv. '+s.lv
- $('budget').textContent=left+' / '+statusBudget()+' pontos livres'
- const orig=s.attributes[s.hero]
- const values=()=>{
-  return [atk(),maxLife(),critical(),100*reduction(),100*focusBonus()]
+ $('budget').textContent=left+' / '+budget+' livres'
+ for(const [i,id] of ['normalPool','permaPool'].entries()){
+  $(id).classList.toggle('on',i===pool)
+  $(id).textContent=(i?'Permanentes':'De nível')+' · '+((i?legacyBudget():statusBudget())-spent(drafts[i]))
  }
+ $('statNote').textContent=pool?'Estes pontos passam para os próximos ciclos. Renasça para ganhar mais 6 a 10 por classe.':'Comece com 5 pontos e ganhe 3 por nível. Estes pontos reiniciam ao renascer.'
+ const orig=attributes(),perm=attributes(true)
+ const values=()=>[atk(),maxLife(),critical(),100*reduction(),100*focusBonus(),100*agility()]
  const before=values()
- s.attributes[s.hero]=draft
- const after=values(),desc=['+'+num(Math.round(1000*powerBonus())/10)+'% de ataque','+'+4*draft[1]+' PV máximos','+'+num(draft[2]*.3)+' p.p. de crítico • limite 75%','−'+num(Math.round(after[3]*10)/10)+'% de dano recebido','+'+num(Math.round(after[4]*10)/10)+'% de dano de domínio']
- s.attributes[s.hero]=orig
+ const round=x=>num(Math.round(x*100)/100)
+ let after,desc
+ try{
+  s.attributes[s.hero]=drafts[0];s.heritage[s.hero]=drafts[1]
+  after=values()
+  desc=['+'+round(100*powerBonus())+'% de ataque','+'+4*stat(1)+' PV base','+'+round(.3*stat(2))+' p.p. de crítico · teto 75%','−'+round(after[3])+'% de dano recebido','+'+round(after[4])+'% de domínio'+(s.hero===2?' · +'+round(after[4]/2)+'% de ataque':''),'+'+round(after[5])+'% de esquiva e movimento']
+ }finally{s.attributes[s.hero]=orig;s.heritage[s.hero]=perm}
  labelsStatus.forEach((name,i)=>{
   $('number'+i).textContent=draft[i];$('desc'+i).textContent=desc[i]
   $('minus'+i).disabled=!draft[i];$('plus'+i).disabled=!left
  })
- $('previewStats').innerHTML=['ATQ','PV','Crítico','Redução','Domínio'].map((label,i)=>{
-  const val=x=>num(Math.round(x*100)/100)+(i>1?'%':'')
+ $('suggest').disabled=!left
+ $('previewStats').innerHTML=['Ataque','PV','Crítico','Redução','Domínio','Esquiva'].map((label,i)=>{
+  const val=x=>round(x)+(i>1?'%':'')
   return `<div>${label}<br>${val(before[i])} → <b>${val(after[i])}</b></div>`
  }).join('')
 }
 $('statOpen').onclick=()=>{
  if(s.boss||s.rest||s.rift)return
- draft=attributes().slice()
- $('rows').innerHTML=labelsStatus.map((name,i)=>`<div class=row><div><b>${name}</b><div class=mini id=desc${i}></div></div><div class=row><button id=minus${i} aria-label="Diminuir ${name}">−</button><strong id=number${i}></strong><button id=plus${i} aria-label="Aumentar ${name}">+</button></div></div>`).join('')
+ drafts=[attributes().slice(),attributes(true).slice()];pool=remaining(1)>0?1:0
+ $('rows').innerHTML=labelsStatus.map((name,i)=>`<div class=row><div><b>${statIcon(i)}${name}</b><div class=mini id=desc${i}></div></div><div class=row><button id=minus${i} aria-label="Diminuir ${name}">−</button><strong id=number${i}></strong><button id=plus${i} aria-label="Aumentar ${name}">+</button></div></div>`).join('')
  labelsStatus.forEach((name,i)=>{
-  $('minus'+i).onclick=()=>{draft[i]=Math.max(0,draft[i]-Number($('amount').value));statusView()}
-  $('plus'+i).onclick=()=>{draft[i]+=Math.min(statusBudget()-spent(draft),Number($('amount').value));statusView()}
+  $('minus'+i).onclick=()=>{const d=drafts[pool];d[i]=Math.max(0,d[i]-Number($('amount').value));statusView()}
+  $('plus'+i).onclick=()=>{const d=drafts[pool];d[i]+=Math.min((pool?legacyBudget():statusBudget())-spent(d),Number($('amount').value));statusView()}
  })
- statusView();$('statsDialog').showModal()
+ statusView();$('statsDialog').showModal();$('statsDialog').scrollTop=0
 }
-$('clearStats').onclick=()=>{draft.fill(0);statusView()}
-$('setStats').onclick=()=>{if(applyStatus(draft))$('statsDialog').close()}
+$('normalPool').onclick=()=>{pool=0;statusView()}
+$('permaPool').onclick=()=>{pool=1;statusView()}
+$('clearStats').onclick=()=>{drafts[pool].fill(0);statusView()}
+$('suggest').onclick=()=>{
+ const d=drafts[pool],n=(pool?legacyBudget():statusBudget())-spent(d)
+ buildsStatus[s.hero].forEach((v,i)=>d[v]+=Math.floor(n/10)+(i<n%10?1:0))
+ statusView()
+}
+$('setStats').onclick=()=>{if(applyStatus(...drafts))$('statsDialog').close()}
 $('statsDialog').onclose=()=>{s.t=Date.now();commit()}
 
 // Encontro na arena. O relógio e a vida são independentes da caça.

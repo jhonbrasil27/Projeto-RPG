@@ -23,7 +23,6 @@ function save(){try{localStorage.setItem(keys,JSON.stringify(s))}catch{notice('O
 function commit(){save();render()}
 function party(i){if(s.book[i]<3)return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
 const traits=['Onda • perde 12% dos PV máximos a cada 5 golpes, antes do modificador de ciclo.','Couraça • recebe 40% menos dano nos 5 primeiros golpes.','Regeneração • recupera 16% dos PV no nono golpe.','Frenesi • dano dobrado nos 6 últimos golpes.']
-let chapter=null
 function icon(j,h=s.hero){
  const i=[h,h+3,6,7,8,9,10,11,12,13,14,15][j]
  return `<i class=loot style="background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></i>`
@@ -40,7 +39,7 @@ function arsenal(){
  const names=slots.map((_,j)=>j).filter(j=>allowed(j))
  return `<div class="row sectionTop"><div><small>Arsenal · ${classes[s.hero]}</small><h2>${sigil[s.hero]} · ${s.gear.filter(compatible).length}/10</h2></div>
  <label><input id=smart type=checkbox ${s.smart?'checked':''} onchange="s.smart=this.checked;if(s.smart)fitBest();commit()"> Equipar melhorias</label></div>
- <div class="slots kit">${names.map(j=>s.gear[j]?card(s.gear[j]):`<div class="item empty">${icon(j)}<span>${itemName(j)}<div class=mini>${nameOf(s.a*3+j%3)}</div></span></div>`).join('')}</div>
+ <div class="slots kit">${names.map(j=>s.gear[j]?card(s.gear[j]):`<div class="item empty">${icon(j)}<span>${itemName(j)}<div class=mini>${nameOf(region()*3+j%3)}</div></span></div>`).join('')}</div>
  <p>Espaços vazios mostram quem deixa a peça. Cada classe guarda o próprio conjunto e os talentos. A forja é compartilhada.</p>`
 }
 function bagView(){
@@ -55,32 +54,63 @@ function partyView(){
  <div class=slots>${people.map(i=>`<button class="item ${s.party.includes(i)?'on':''}" onclick="s.assist=0;signature='';party(${i})" ${s.book[i]<3?'disabled':''}><canvas width=64 height=64 data-m="${i}"></canvas><span>${nameOf(i)}<div class=mini>${s.book[i]<3?s.book[i]+'/3 • '+areas[Math.floor(i/3)][0]:(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+effects[i%3]}</div></span></button>`).join('')}</div>`
 }
 function route(){
- const page=chapter??Math.floor(s.a/8)
- const list=areas.map(([n],i)=>Math.floor(i/8)!==page?'':`<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;chapter=null;commit()"><i style="background-image:var(--${page?'front':'atlas'});background-position:${i%2?83:17}% ${iPos(i%8)}%"></i><span>${n.replace('Talking Island, Eastern Territory','Talking Island East')}</span>${i<s.wins?'✓':i===s.a?'◆':i+1}</button>`).join('')
- $('chapters').innerHTML=['I · Costa','II · Império'].map((n,i)=>`<button class="${i===page?'on':''}" onclick="chapter=${i};route()">${n}</button>`).join('')
- $('map').innerHTML=list
+ const count=Math.max(GATE,s.wins,s.a+1)
+ $('chapters').innerHTML=''
+ $('map').innerHTML=Array.from({length:count},(_,i)=>{
+  const r=region(i),name=areas[r][0].replace('Talking Island, Eastern Territory','Talking Island East')
+  return `<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;commit()"><i style="background-image:var(--${r>=8?'front':'atlas'});background-position:${r%2?83:17}% ${iPos(r%8)}%"></i><span>${stage(i)} · ${name}</span>${i<s.wins?'✓':i===s.a?'◆':''}</button>`
+ }).join('')
+}
+function roadView(){
+ const sealed=gateClosed()
+ $('roadTitle').textContent=sealed?'Portal selado':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+GATE
+ $('roadHint').textContent=sealed?'Renasça para abrir a fase '+(cleared()+1):!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':'+'+inheritance()+' pontos permanentes'
+ const key=[s.cycle,s.wins,s.a,baseStage()].join('-')
+ if($('road').dataset.key!==key){
+  $('road').dataset.key=key
+  $('road').classList.toggle('longRoute',stage(GATE-1)>=1000)
+  $('road').innerHTML=Array.from({length:GATE},(_,i)=>{
+   const j=Math.max(0,s.wins-GATE)+i
+   return `<span class="${j<s.wins?'won':j===s.a?'here':''}" title="Fase ${stage(j)} · ${bosses[region(j)]}">${stage(j)}</span>`
+  }).join('')
+ }
+ $('rebOpen').classList.toggle('ready',eligible())
+ $('rebOpen').classList.toggle('sealed',sealed)
+ $('rebOpen').disabled=!!(s.rift||s.boss||s.rest)
+}
+function rebRequirements(){
+ const diff=Math.max(0,fee()-s.g)
+ return `<div class="row"><span>${unlocked()?'✓ ':''}4 guardiões ou nível 12</span><b>${unlocked()?'Pronto':s.wins+'/4 · Nv. '+s.lv+'/12'}</b></div>
+ ${bar(Math.min(1,Math.max(s.wins/4,s.lv/12)),1,'#65dfbd')}
+ <div class=row><span>◈ Custo de ${num(fee())} adena</span><b>${diff?'Faltam '+num(diff):'Saldo após pagar · '+num(s.g-fee())}</b></div>
+ ${bar(s.g,fee())}
+ <p>${gateClosed()?'Você conquistou este trecho. Renasça para abrir a próxima fase ou continue caçando aqui.':'Você pode renascer antes do portal. Cada guardião do quinto ao oitavo concede mais um ponto permanente.'}</p>`
 }
 function render(){
- const pointsLeft=statusBudget()-spent(attributes())
- $('statOpen').textContent='Status'+(pointsLeft?' +'+pointsLeft:'')
+ roadView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'Ⅱ  Caçando';
- $('zone').textContent=areas[s.a][0];$('region').textContent='Ciclo '+(s.cycle+1)+' · Região '+(s.a+1)+' / '+N;
+ $('region').title=condition()[1]
+ $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+(stage()>N?condition()[0]:'Caminho infinito');
+ $('parry').hidden=!rupture()
+ $('parry').disabled=s.paused||!!s.parry
+ $('parry').textContent=s.parry?'✓ Defesa preparada':'⛨ Bloquear ruptura · '+rupture()
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
- $('boss').disabled=s.wins!==N&&(!!s.boss||s.a<s.wins||s.k[s.a]<req());$('boss').className='cta';
- $('boss').textContent=s.wins===N?(eligible()?'✦ Renascer · '+num(fee()):'Faltam '+num(fee()-s.g)+' adena'):s.boss?'♛ '+bosses[s.a]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
+ $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req());$('boss').className='cta';
+ $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
- $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><canvas class=hero width=70 height=65 id=portrait></canvas><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
+ $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><canvas class=hero width=70 height=65 id=portrait></canvas><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
  $('forge').onclick=()=>{forge();commit()};
  $('quest').innerHTML='<h3>Contrato da guilda</h3><div id=goal></div><button id=claim class=cta>Resgatar</button>';
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
+ statSummary()
  $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
@@ -97,16 +127,18 @@ function render(){
  $('guard').setAttribute('aria-pressed',guarded())
  $('burst').textContent=loadout().length?'Ativas':'Técnica · '+pathsByClass[s.hero][h.path||0][0]
  $('health').innerHTML='♥ '+(s.life??maxLife())+' / '+maxLife()+bar(s.life??maxLife(),maxLife(),'#59e8aa')
- $('danger').textContent=s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
+ $('danger').textContent=s.dodged?'Esquiva!':s.rest?'Retorno em '+Math.ceil(s.rest*.9)+'s':s.boss?'Guardião':field().ambush?'⚠ Emboscada':'Patrulha'
  $('actions').textContent=loadout().map(i=>spells[i]+(active(i)?' ✦':' '+Math.max(0,(h.next?.[i]||0)-s.turn)).toString()).join(' · ')
  if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
  $('meter').textContent=resource[s.hero]+' '+(s.meter||0)+'/100'
 
- $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[s.a%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':s.wins===N?'Império conquistado • confira o Legado.':bosses[s.a]+' • '+traits[s.a%4]
- $('summary').innerHTML='<b>'+s.wins+'/16 guardiões</b> · '+h.deaths+' derrotas<br>Inimigos • +'+23*s.cycle+'% PV · +'+8*s.cycle+'% dano'
+ $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
+ if(stage()>N&&!s.camp&&!s.recover&&!s.shelter&&!s.boss&&!s.trial&&!gateClosed())$('advice').textContent=condition()[0]+' • '+condition()[1]
+ if(rupture())$('advice').textContent=s.parry?'Defesa pronta. O escudo cai no primeiro impacto.':'Escudo até o 1º impacto. Bloqueie e vença por +3 de pó.'
+ $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
- const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?s.g:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
@@ -117,11 +149,9 @@ function render(){
  if(tab===2)panel.innerHTML=partyView()
  if(tab===3){
   const ready=eligible()
-  panel.innerHTML=`<div class=row><h3>Ciclo ${s.cycle+1}</h3><b>${s.wins}/16 guardiões</b></div>
-  ${bar(s.wins,N)}
-  <p>${s.wins===N?(ready?'Você pode renascer agora.':'Arconte derrotado. Faltam '+num(fee()-s.g)+' adena.'):'Próximo guardião • '+bosses[s.wins]+' em '+areas[s.wins][0]+'. Derrote os dezesseis para renascer.'}</p>
-  <div class=row><b>◈ ${num(s.g)} / ${num(fee())} adena</b><span>Próximo custo • ${num(fee()+1250)}</span></div>${bar(s.g,fee())}
-  <div class=row><b>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
+  panel.innerHTML=`<div class=row><h3>Legado · Ciclo ${s.cycle+1}</h3><b>${legacyBudget()} pontos permanentes</b></div>
+  ${rebRequirements()}
+  <div class=row><b>+${inheritance()} pontos permanentes · Ataque +${5*s.cycle}% → +${5*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
  if(tab===6)panel.innerHTML=collection()
  if(tab===5)panel.innerHTML=mapBoard()+tree()
@@ -132,33 +162,41 @@ function render(){
  panel.scrollTop=scroll;
 }
 function iPos(i){return Math.floor(i/2)*100/3}
+$('parry').onclick=()=>{if(parry())commit()}
 $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
 function openRebirth(){
- if(!eligible()){tab=3;render();return}if($('rebirth').open)return
- $('rebTitle').textContent='Renascer no ciclo '+(s.cycle+2)+'?'
- $('rebBonus').textContent='Ataque base permanente  +'+5*s.cycle+'% → +'+5*(s.cycle+1)+'%'
- $('rebBonus').textContent+=' • Custo de '+num(fee())+' adena'
+ if(s.boss||s.rift||s.rest||$('rebirth').open)return
+ $('rebTag').textContent=gateClosed()?'✦ PORTAL SELADO':'✦ RENASCIMENTO · CICLO '+(s.cycle+1)
+ $('rebTitle').textContent='Ciclo '+(s.cycle+2)+' · Fase '+num(cleared()+1)
+ const next=region(s.wins)
+ $('rebScene').style.backgroundImage='linear-gradient(90deg,#12162efa 5%,#1a2548c2 48%,#090b2540),var(--'+(next>=8?'front':'atlas')+')'
+ $('rebScene').style.backgroundPosition='center,'+(next%2?90:10)+'% '+iPos(next%8)+'%'
+ $('nextRegion').textContent=areas[next][0]+' · '+bosses[next]
+ $('rebBonus').innerHTML=`<strong>+${inheritance()} pontos permanentes por classe</strong><br>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}%`
+ $('rebReq').innerHTML=rebRequirements()
+ $('acceptRebirth').disabled=!eligible()
  $('rebirth').showModal()
 }
-$('boss').onclick=()=>{if(s.wins===N)return openRebirth();challenge();commit()}
+$('boss').onclick=()=>{if(gateClosed())return openRebirth();challenge();commit()}
 $('cancelRebirth').onclick=()=>$('rebirth').close()
 $('acceptRebirth').onclick=()=>{
  if(!$('rebirth').open||!eligible())return
  $('rebirth').close()
- ascend();folio=null;chapter=null;tab=3;commit()
+ ascend();folio=null;tab=3;commit()
  notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+5*s.cycle+'% de ataque base')
  $('zone').scrollIntoView({block:'nearest'})
+ $('statOpen').click()
 }
 $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
-$('auto').onchange=e=>{s.auto=e.target.checked;chapter=null;s.recover=0;s.backoffs=0;s.camp=false;commit()};
+$('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
 function advance(){
- if($('raids').open||$('statsDialog').open){s.t=Date.now();return}
+ if($('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
- const area=s.a,n=catchup(Date.now());if(s.a!==area)chapter=null;
+ const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
- if(n&&audio){Sound.scene(s.a%3);Sound.boss(!!s.boss);Sound.play(level<s.lv?'level':kills()>old?'kill':['slash','arrow','bolt'][s.hero])}
+ if(n&&audio){Sound.scene(region()%3);Sound.boss(!!s.boss);Sound.play(level<s.lv?'level':kills()>old?'kill':['slash','arrow','bolt'][s.hero])}
  if(n)commit()
 }
 const c=$('fight').getContext('2d');
@@ -185,9 +223,15 @@ function draw(){
  const f=field(),mix=(a,b)=>a+(b-a)*(s.paused?1:t)
  const X=mix(f.ox,f.x),Y=mix(f.oy,f.y)
  pack=f.m.map(m=>({...m,x:mix(m.ox,m.x),y:mix(m.oy,m.y)}))
- const bg=grounds[s.a>>3]
+ const zone=region(),bg=grounds[zone>>3]
  c.setTransform(1,0,0,1,0,0)
- if(bg.naturalWidth)c.drawImage(bg,s.a%2*768+3,((s.a%8)>>1)*256+4,762,248,0,0,1152,600)
+ if(bg.naturalWidth)c.drawImage(bg,zone%2*768+3,((zone%8)>>1)*256+4,762,248,0,0,1152,600)
+ if(stage()>N){
+  const tint=c.createLinearGradient(0,0,0,600)
+  tint.addColorStop(0,['','#f02a3b6e','#759fff80','#57108792'][conditions.indexOf(condition())])
+  tint.addColorStop(.65,'#09122400');tint.addColorStop(1,'#14133661')
+  c.fillStyle=tint;c.fillRect(0,0,1152,600)
+ }
  c.translate(192,100)
  c.imageSmoothingEnabled=false
  function ring(x,y,r,color,w=3){
@@ -205,7 +249,7 @@ function draw(){
   const dx=m.x-X,dy=m.y-Y
   m.a=Math.atan2(dy,dx)
   const to=1;m.p=active(5)||s.rest?1:0.5
-  const idx=s.boss?bossArt[s.a]:3*s.a+m.n%3
+  const idx=s.boss?bossArt[zone]:3*zone+m.n%3
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
   const w=s.boss?155:j?86:102
   sprites.push([m.y,()=>{
@@ -303,6 +347,15 @@ function draw(){
   const txt='−'+s.damage,y=impact.y-54-p*42
   c.strokeText(txt,impact.x,y);c.fillText(txt,impact.x,y);c.restore()
  }
+ if($('rebirth').open){
+  const target=bossArt[region(s.wins)],im=target<0?big[-1-target]:monsters[target]
+  if(im.naturalWidth){
+   const d=$('guardian').getContext('2d'),size=target<0?192:64
+   const k=Math.floor(performance.now()/135)%(target<0?24:8)
+   d.imageSmoothingEnabled=false;d.clearRect(0,0,112,112)
+   d.drawImage(im,(target<0?k%6:k)*size,target<0?Math.floor(k/6)*size:0,size,size,0,0,112,112)
+  }
+ }
  if($('medal')&&heroes[s.hero].naturalWidth){
   const d=$('medal').getContext('2d');d.clearRect(0,0,80,80)
   d.drawImage(heroes[s.hero],frame*80,0,80,80,-16,-10,112,112)
@@ -320,7 +373,7 @@ const ink=['#79edce','#84baff','#e1a5ff']
 const pct=n=>num(Math.round(n*10000)/100)+'%'
 const token=i=>`<i class=token style="background-position:${i%4*100/3}% ${(i>>2)*100/3}%"></i>`
 function collection(){
- const a=archive(),r=folio??s.a
+ const a=archive(),r=folio??region()
  const tabs=['Cartas '+a.cards.filter(Boolean).length+'/48','Relíquias '+a.owned.length+'/16']
  const title=`<div class="row vaultHead"><div>${tabs.map((n,i)=>`<button class="${shelf===i?'on':''}" onclick="shelf=${i};signature='';render()">${n}</button>`).join('')}</div><b>✦ ${a.dust} de pó</b></div>`
  const list=a.history.slice(0,3).map(t=>`<div>◇ ${t}</div>`).join('')
@@ -364,8 +417,8 @@ function updateRift(){
 $('enterRift').onclick=()=>{
  if(!canRift())return
  $('riftDialog').dataset.zone=s.a
- $('riftZone').textContent=areas[s.a][0]
- $('prize').innerHTML=token(s.a)+relics[s.a][0]+(archive().owned.includes(s.a)?' • repetida, +8 de pó':'')
+ $('riftZone').textContent=areas[region()][0]
+ $('prize').innerHTML=token(region())+relics[region()][0]+(archive().owned.includes(region())?' • repetida, +8 de pó':'')
  $('rate').textContent=pct(nextVaultRate())+' de chance'
  $('badluck').textContent='Cofres vencidos sem relíquia • '+(archive().dry||0)+'/4. A próxima vitória após quatro tentativas sem relíquia garante a peça local.'
  $('riftDialog').showModal()
@@ -418,10 +471,10 @@ function mapBoard(){
 
 $('guard').onclick=()=>{stance(!guarded());commit()}
 $('kite').onchange=e=>{training().kite=e.target.checked;commit()}
-advance();commit();draw();window.onpagehide=save;
+
 function tree(){
  const h=training()
- return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de atributo</h2></div><button onclick="respec();commit()">Redistribuir</button></div>
+ return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="respec();commit()">Redistribuir</button></div>
  <div class=schools>${pathsByClass[s.hero].map(([name,d],i)=>`<button ${s.boss?'disabled':''} class="${i===(h.path||0)?'on':''}" onclick="training().path=${i};signature='';commit()"><b>${(h.path||0)===i?'◆ ':'◇ '}${name}</b><span>${d}</span></button>`).join('')}</div>
  <p>${resource[s.hero]} • ${['+14 por golpe e +14 ao sofrer dano','+12 por golpe e +18 em críticos','+14 por golpe e +22 ao conjurar'][s.hero]}. Aos 100, dispara sua técnica. Escolha duas ativas nos graus 1 e 3.</p>
  <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>

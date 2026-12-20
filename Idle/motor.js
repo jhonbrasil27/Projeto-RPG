@@ -3,28 +3,52 @@ const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
 const fee=()=>2500+1250*s.cycle
-const eligible=()=>!s.rift&&s.wins===N&&s.g>=fee()
+// A fase global sobrevive ao ciclo. Os índices de combate contam a partir do último renascimento.
+const GATE=8
+const baseStage=()=>s.completed??s.cycle*N
+const cleared=()=>baseStage()+s.wins
+const stage=(i=s.a)=>baseStage()+i+1
+const region=(i=s.a)=>(stage(i)-1)%N
+const gateClosed=()=>s.wins>=GATE
+const unlocked=()=>s.wins>=4||s.lv>=12
+const eligible=()=>!s.rift&&!s.boss&&!s.rest&&unlocked()&&s.g>=fee()
+const inheritance=()=>6+Math.min(4,Math.max(0,s.wins-4))
+const legacyBudget=()=>s.legacyPoints??10*s.cycle
+const conditions=[
+ ['Calmaria','',1,1,1],
+ ['Maré rubra','+20% de dano inimigo · +35% de adena',1,1.2,1.35],
+ ['Fortaleza','+30% de vida inimiga · +40% de adena',1.3,1,1.4],
+ ['Eclipse','+15% de vida e dano inimigos · +50% de adena',1.15,1.15,1.5]
+]
+function condition(i=s.a){
+ const n=stage(i)-1
+ return conditions[n<N?0:1+(n*7+Math.floor(n/N))%3]
+}
+const adenaScale=()=>condition()[4]*(1+s.cycle*.25)
+
 const fresh=()=>({version:3,smart:true,sale:1,assist:3,t:Date.now(),hero:0,a:0,k:Array(N).fill(0),lv:1,x:0,g:0,w:0,book:Array(N*3).fill(0),party:[],left:0,turn:0,paused:false,auto:true,log:[],wins:0,cycle:0,gear:Array(slots.length).fill(0),bag:[],uid:0,quest:0,boss:0,retreat:0,seed:Date.now()>>>0,boost:0,charge:0,damage:0,crit:false});
 let s=fresh();
 function random(){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296}
 function log(msg){s.log.unshift(msg);s.log.length=Math.min(5,s.log.length)}
-const id=()=>3*s.a+(s.field?.key===s.a+"-false"?s.field.m[0]?.n??s.k[s.a]:s.k[s.a])%3, nameOf=i=>areas[Math.floor(i/3)][1][i%3][0],nameNow=()=>s.boss?bosses[s.a]:nameOf(id());
-const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*s.cycle, need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills=()=>s.k.reduce((a,b)=>a+b,0);
+const id=()=>3*region()+(s.field?.key===s.a+"-false"?s.field.m[0]?.n??s.k[s.a]:s.k[s.a])%3, nameOf=i=>areas[Math.floor(i/3)][1][i%3][0],nameNow=()=>s.boss?bosses[region()]:nameOf(id());
+const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*Math.min(s.cycle,10), need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills=()=>s.k.reduce((a,b)=>a+b,0);
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
-const atk=()=>Math.round((1+powerBonus())*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
-const critical=()=>Math.min(75,6+.3*attributes()[2]+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
+const critical=()=>Math.min(75,6+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
  s.failures??={}
  s.failures[s.a]=Math.min(10,insight()+1)
 }
-const tier=()=>(1+.23*s.cycle)*(s.rift?1.5:1)
-const pressure=()=>(1+.08*s.cycle)*(s.rift?(s.rift.mode?1.7:1.35):1)
-const mobHP=n=>Math.ceil((77+19*(n%3))*1.585**s.a*tier())
-const hp=()=>Math.ceil((s.boss?420:77+19*(id()%3))*1.585**s.a*tier())
+const tier=()=>(1+.05*s.cycle+.18*Math.min(10,s.cycle))*(s.rift?1.5:1)
+const pressure=()=>(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
+const phaseHealth=()=>1.585**s.a*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
+const mobHP=n=>Math.ceil((77+19*(n%3))*phaseHealth())
+const bossLife=()=>420*(s.a===GATE-1?4:1)
+const hp=()=>Math.ceil((s.boss?bossLife():77+19*(id()%3))*phaseHealth())
 const mainHand=['Espada','Arco','Cajado'], armor=['Peitoral','Gibão','Túnica']
 const sigil=['Bastião','Vendaval','Eclipse']
 function itemName(j,h=s.hero){return j===0?mainHand[h]:j===1?armor[h]:slots[j]}
@@ -125,12 +149,23 @@ function selectParty(){
   s.party.push(pool.shift())
  }
 }
-function challenge(){if(s.rift||s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
-function travel(n){if(s.rift||n<0||n>=N||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
+// A Ruptura é anunciada nos três turnos anteriores ao impacto.
+function rupture(){
+ if(s.a!==GATE-1||!s.boss)return 0
+ const turns=(s.boss-2)%5
+ return turns>=1&&turns<=3?turns:0
+}
+function parry(){
+ if(!rupture()||s.parry||s.paused)return false
+ s.parry=true
+ return true
+}
+function challenge(){if(gateClosed()||s.rift||s.rest||s.boss||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
+function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee();const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}log('Renascimento • +5% ao ataque base')}
 function tick(){combatTurn();riftTick()}
 function combatTurn(){
  s.events=[];s.rings=[];s.links=[];produce();s.turn++
@@ -157,32 +192,36 @@ function combatTurn(){
  s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100+(worn(9) ? .35:0):1))*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
  if(s.boss){
-  const shield=s.a%4===1&&s.boss>10 ? .6 : 1
+  const shield=region()%4===1&&s.boss>10 ? .6 : 1
   s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+value(6)/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
  s.left=(s.left||hp())-s.damage;
+ if(s.a===GATE-1&&s.boss>=13)s.left=Math.max(1,s.left)
  if(s.left<=0){
  reward(id(),!!s.boss)
  if(s.boss){
+  if(s.a===GATE-1&&s.parried){
+   archive().dust+=3;recordDrop('Ruptura bloqueada • +3 de pó')
+  }
   s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
-  if(s.auto&&s.wins<N)travel(s.wins);
-  log(s.wins===N?'Arconte vencido • consulte o Legado.':'Vitória! '+areas[s.wins][0]+' liberada')
+  if(s.auto&&!gateClosed())travel(s.wins);
+  log(gateClosed()?'Portal selado • renasça para seguir à fase '+(cleared()+1):'Vitória! Fase '+(cleared()+1)+' • '+areas[region(s.wins)][0])
  }else{
   s.field.m.shift()
  }
  s.left=s.boss?0:s.field?.m[0]?.life||0
  if(s.recover&&!--s.recover){s.life=maxLife();s.shelter=150}
- if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a<N-1)travel(s.a+1);
+ if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a+1<Math.max(GATE,s.wins))travel(s.a+1);
  if(s.auto&&!s.retreat)challenge();
- }else if(s.boss&&!--s.boss){learn();s.trial=Math.ceil(100*s.left/(420*1.585**s.a*tier()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
+ }else if(s.boss&&!--s.boss){learn();s.trial=Math.ceil(100*s.left/(bossLife()*phaseHealth()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
 }
 const bonusGold=()=>bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15)?15:0)
 const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss){
  if(s.rift)s.rift.kills++
  rollArchive(i,boss)
- const g=Math.ceil((5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
  training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:21));s.g+=active(7)?g*2:g;s.x+=xp;
  log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;log('Nível '+s.lv+' alcançado')}
@@ -218,7 +257,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>Math.round((130+4*attributes()[1]+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
+const maxLife=()=>Math.round((130+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -253,7 +292,7 @@ function hunt(){
  if(h.kite&&!guarded()){
   let best=-Infinity
   for(const [dx,dy] of paths){
-   const speed=(active(4)?90:56)+value(8)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
+   const speed=(active(4)?90:56)*(1+agility())+value(8)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
    if(x< -98||x>866||y<18||y>407)continue
    let score=-((x-384)**2+(y-220)**2)*.00018
    for(const m of f.m)score-=1e6/(1800+(x-m.x)**2+(y-m.y)**2)
@@ -268,15 +307,25 @@ function hunt(){
   m.x+=dx*step/d;m.y+=dy*step/d
   if((j===0||f.age%3===j%3)&&d-step<=(s.boss?91:57))s.hit+=m.contact=Math.ceil((3+s.a*.87)*pressure()*(s.boss?1.7:1)/(1+value(4)/100+h.r[3]*.14))
  }
- if(s.a>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
+ if(region()>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
  if(s.boss){
-  if(s.a%4===0&&f.age%5===4)s.hit+=Math.ceil(maxLife()*.12*pressure())
-  if(s.a%4===2&&s.boss===7)s.left=Math.min(hp(),s.left+Math.ceil(hp()*.16))
-  if(s.a%4===3&&s.boss<=6)s.hit*=2
+  if(s.a===GATE-1&&s.boss%5===2){
+   if(s.parry){s.parried=true;log('Ruptura bloqueada • vença para ganhar +3 de pó')}
+   else{
+    s.hit+=Math.ceil(maxLife()*(.78-.055*insight()))
+    log('Ruptura • bloqueie o próximo impacto')
+   }
+   s.parry=false
+  }
+  if(region()%4===0&&f.age%5===4)s.hit+=Math.ceil(maxLife()*.12*pressure())
+  if(region()%4===2&&s.boss===7)s.left=Math.min(hp(),s.left+Math.ceil(hp()*.16))
+  if(region()%4===3&&s.boss<=6)s.hit*=2
  }
  f.age++
  if(guarded()&&has(3))s.life=Math.min(maxLife(),s.life+Math.ceil(.02*maxLife()))
- s.hit=Math.round(s.hit*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
+ s.dodged=!!(s.hit&&agility()&&random()<agility())
+ if(s.dodged)s.hit=0
+ s.hit=Math.round(s.hit*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:6))-s.hit)
  if(s.life)return true
  s.flash=null
  if(s.boss)learn();s.rest=12;s.boss=0;s.left=0;s.retreat=4;s.damage=0;h.deaths++
@@ -452,7 +501,7 @@ function volley(){
   const u=m[j]
   if(!u.extra)continue
   u.life=(u.life??mobHP(u.n))-u.extra;u.extra=0
-  if(u.life<=0){reward(3*s.a+u.n%3,false);m.splice(j,1)}
+  if(u.life<=0){reward(3*region()+u.n%3,false);m.splice(j,1)}
  }
 }
 
@@ -510,9 +559,9 @@ function improve(i){
 }
 function rollArchive(i,boss){
  const a=archive()
- if(boss){if(random()<guardianRate)awardRelic(s.a);return}
+ if(boss){if(random()<guardianRate)awardRelic(region());return}
  if(random()<cardRate(i))awardCard(i)
- if(random()<relicRate)awardRelic(s.a)
+ if(random()<relicRate)awardRelic(region())
  if(!s.rift&&a.keys<3&&++a.progress>=40){a.progress=0;a.keys++;a.rev++}
 }
 function canRift(){return archive().keys>0&&!s.boss&&!s.rest&&!s.rift&&!s.camp&&!s.recover}
@@ -540,12 +589,12 @@ function endRift(reason){
  if(reason){a.losses++;a.result=reason+' • fenda perdida';recordDrop(a.result);return}
  a.clears++
  if(r.mode===0){
-  const pool=[0,1,2].map(n=>s.a*3+n).filter(i=>!a.cards[i])
+  const pool=[0,1,2].map(n=>region()*3+n).filter(i=>!a.cards[i])
   if(pool.length)awardCard(pool[Math.floor(random()*pool.length)])
   else {a.dust+=3;recordDrop('Região completa • +3 pós')}
  }else{
   a.dust+=2
-  if(random()<nextVaultRate()){awardRelic(s.a);a.dry=0}
+  if(random()<nextVaultRate()){awardRelic(region());a.dry=0}
   else {a.dry=(a.dry||0)+1;recordDrop('Cofre sem relíquia • '+a.dry+'/4')}
  }
  a.result='Fenda vencida • '+a.history[0]+(r.mode?' • +2 pós':'')
@@ -562,21 +611,29 @@ function riftTick(){
 
 // Distribuição por classe. O orçamento acompanha o nível do ciclo atual.
 const statusBudget=()=>5+3*(s.lv-1)
-function attributes(){
- s.attributes??=[]
- return s.attributes[s.hero]??=[0,0,0,0,0]
+function attributes(permanent=false){
+ const store=permanent?'heritage':'attributes'
+ s[store]??=[]
+ const build=s[store][s.hero]??=[0,0,0,0,0,0]
+ if(build.length===5)build.push(0)
+ return build
 }
 const spent=build=>build.reduce((sum,n)=>sum+n,0)
-const reduction=()=>1-1/(1+.009*attributes()[3])
-const powerBonus=()=>.40*attributes()[0]/(attributes()[0]+40)
-const focusBonus=()=>.6*attributes()[4]/(attributes()[4]+35)
-function applyStatus(build){
- if(s.boss||s.rift||s.rest||!Array.isArray(build)||build.length!==5||
-   !build.every(n=>Number.isInteger(n)&&n>=0)||spent(build)>statusBudget())return false
+const stat=i=>attributes()[i]+attributes(true)[i]
+const reduction=()=>1-1/(1+.009*stat(3))
+const powerBonus=()=>.40*stat(0)/(stat(0)+40)
+const focusBonus=()=>.6*stat(4)/(stat(4)+35)
+const agility=()=>.32*stat(5)/(stat(5)+50)
+function validBuild(build,budget){
+ return Array.isArray(build)&&build.length===6&&Array.from(build).every(n=>Number.isSafeInteger(n)&&n>=0)&&spent(build)<=budget
+}
+function applyStatus(build,permanent=attributes(true)){
+ if(build?.length===5&&Array.isArray(build))build=[...build,0]
+ if(s.boss||s.rift||s.rest||!validBuild(build,statusBudget())||!validBuild(permanent,legacyBudget()))return false
  const oldHP=maxLife(),hpNow=s.life??oldHP
- attributes()
  s.attributes[s.hero]=build.slice()
- s.life=Math.max(1,Math.floor(hpNow*maxLife()/oldHP))
+ s.heritage[s.hero]=permanent.slice()
+ s.life=Math.max(1,Math.min(maxLife(),Math.floor(hpNow*maxLife()/oldHP)))
  return true
 }
 
@@ -613,7 +670,7 @@ function raidStep(r){
  const impact=r.round%5===0
  const missed=impact&&r.lane!==r.safe
  if(impact&&!missed)r.dodged++
- r.loss=Math.ceil(([2,5,10][r.i]+(missed?r.cap*.44:0))*pressure()*(1-reduction())*(worn(4) ? .88 : 1))
+ r.loss=Math.ceil(([2,5,10][r.i]+(missed?r.cap*.44:0))*pressure()*(1-agility())*(1-reduction())*(worn(4) ? .88 : 1))
  r.members=r.members.map((v,i)=>Math.max(0,v-Math.ceil(r.loss*[1,.70,1.15,1.05,1.1][i])))
  if(r.round%4===0&&r.members[3]>0)r.members=r.members.map(v=>v?Math.min(r.cap,v+Math.ceil(r.cap*.06)):0)
  if(!r.members[0]||r.round===40)r.done=true
