@@ -14,10 +14,10 @@ function showHuntGoal(){
  }
  const h=huntToken(),hard=huntingHard()
  $('sealTarget').textContent=(hasKey()?'✓ ':'◇ ')+trophies[region()]+' · '+h.qty+'/'+tokenNeed()
- $('sealDesc').textContent=hasKey()?'Troféus reunidos · falta vencer o guardião':(hard?'14%':'7%')+' por abate · garantido em até '+(18-h.dry)+' abates'
+ $('sealDesc').textContent=hasKey()?'Troféus reunidos · falta vencer o guardião':pct(dropChance(hard ? .14:.07))+' por abate · garantido em até '+(18-h.dry)+' abates'
  $('risk').disabled=!!(s.rest||incoming()||s.recover)
- $('risk').textContent=hard?'Voltar à caça normal':'Caça de risco · 2× chance'
- $('risk').title='Receba 40% mais dano e emboscadas mais fortes para dobrar a chance de troféus.'
+ $('risk').textContent=hard?'Voltar à caça normal':'Caça de risco · +7 p.p.'
+ $('risk').title='Receba 40% mais dano e emboscadas mais fortes para aumentar a chance de troféus.'
  $('risk').setAttribute('aria-pressed',String(hard))
  $('sealTrack').classList.toggle('hard',hard)
  if(hard)$('sealDesc').textContent+=' · +40% de dano recebido'
@@ -104,7 +104,7 @@ function leaguePanel(){
   const lock=ranked&&(!online||!ladder.left)
   const title=r?(r.hp?'Conquistou a arena!':'Caiu no encontro '+r.stage)+' · '+num(r.score)+' pontos':'Escolha sua classe'
   area.innerHTML=`<h3>${title}</h3><p>${lock?(online?'Suas entradas voltam às 00h UTC. Treine enquanto espera.':'Entre para competir ou escolha o treino livre.'):(ranked?'Uma entrada será usada ao escolher a classe.':'Escolha uma classe para treinar.')} Cada herói tem uma técnica favorita.</p>
-   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[[1,2,0][i]]}</span></button>`).join('')}</div>`
+   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
  }else{
   const e=League.foe(r,day.week)
   const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:areas[Math.floor(e.idx/3)][1][e.idx%3][0]
@@ -132,7 +132,7 @@ function drawLeague(){
  if(ladder?.prism){
   d.beginPath();d.ellipse(130,178,71,18,0,0,2*Math.PI);d.strokeStyle='hsl('+now/17%360+' 100% 75%)';d.lineWidth=4;d.stroke()
  }
- if(heroes[h].naturalWidth)d.drawImage(heroes[h],fr*80,(r&&!r.hp?12:hit?(h===2?10:9):0)*80,80,80,52,44,156,156)
+ if(heroes[h].naturalWidth)d.drawImage(heroes[h],fr*80,(r&&!r.hp?12:hit?(caster(h)?10:9):0)*80,80,80,52,44,156,156)
  if(im.naturalWidth)d.drawImage(im,fr%(e.boss?6:8)*z,0,z,z,e.boss?353:371,e.boss?8:42,e.boss?198:154,e.boss?198:154)
  if(hit)attackFX(d,h,130,123,446,119,t,true)
 }

@@ -5,7 +5,7 @@ function sheet(name,data){
  return image(url)
 }
 const grounds=[sheet('atlas',atlas),sheet('front',front)]
-const atlasPeople=sheet('portraits',portraits)
+const atlasPeople=sheet('portraits',portraits),atlasOrders=sheet('orders',orders)
 sheet('gear',gearArt);sheet('skills',skillArt);sheet('relics',relicArt)
 const heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
@@ -16,17 +16,17 @@ try{
  const data=JSON.parse(localStorage.getItem(keys));if(data){s=data;if(!data.version){try{localStorage.setItem(keys+'-backup',JSON.stringify(data))}catch{notice('Sem espaço para a cópia do save antigo.')}}}
  else{
  const old=JSON.parse(localStorage.getItem('idle1'));
- if(!old){s.beginner=[true,true,true];assignFree()}
+ if(!old){s.beginner=classes.map(()=>true);assignFree()}
  if(old){for(const k of ['hero','lv','x','g','w','book','k','a','paused','auto'])s[k]=old[k];s.wins=s.a;if(old.pet>=0)s.party=[old.pet];notice('Progresso do protótipo recuperado.')}
  }
 }catch{notice('Não foi possível recuperar o progresso.')}
 migrateGear();selectParty()
 function save(){try{localStorage.setItem(keys,JSON.stringify(s))}catch{notice('O navegador não permitiu salvar.')}}
 function commit(){save();render()}
-function party(i){if(s.book[i]<3)return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
+function party(i){if(s.book[i]<3||s.holds?.['ally'+i])return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
 const traits=['Onda • perde 12% dos PV máximos a cada 5 golpes, antes do modificador de ciclo.','Couraça • recebe 40% menos dano nos 5 primeiros golpes.','Regeneração • recupera 16% dos PV no nono golpe.','Frenesi • dano dobrado nos 6 últimos golpes.']
 function icon(j,h=s.hero){
- const i=[h,h+3,6,7,8,9,10,11,12,13,14,15][j]
+ const i=[affinity[h],affinity[h]+3,6,7,8,9,10,11,12,13,14,15][j]
  return `<i class=loot style="background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></i>`
 }
 function card(it,bag=false){
@@ -50,7 +50,7 @@ function bagView(){
  ${s.bag.length?s.bag.slice().reverse().map(o=>card(o,true)).join(''):'<p>Sem reservas. Os primeiros itens vão direto para o arsenal.</p>'}`
 }
 function partyView(){
- const people=s.book.map((_,i)=>i).sort((a,b)=>Number(s.party.includes(b))-Number(s.party.includes(a))||s.book[b]-s.book[a])
+ const people=s.book.map((_,i)=>i).filter(i=>!s.holds?.['ally'+i]).sort((a,b)=>Number(s.party.includes(b))-Number(s.party.includes(a))||s.book[b]-s.book[a])
  return `<div class="row sectionTop"><label>Escolha de aliados ${chooser('assist',['Manual','Dano e crítico','Adena','Equilibrada'],s.assist||0,'s.assist=+this.value;selectParty()')}</label><b>${s.party.length}/2 ativos</b></div>
  <p>Após 3 abates, cada espécie pode entrar no grupo. O modo automático compara os bônus e respeita o limite de crítico. Clique em um aliado para assumir o controle manual.</p>
  <div class=slots>${people.map(i=>`<button class="item ${s.party.includes(i)?'on':''}" onclick="s.assist=0;signature='';party(${i})" ${s.book[i]<3?'disabled':''}><canvas width=64 height=64 data-m="${i}"></canvas><span>${nameOf(i)}<div class=mini>${s.book[i]<3?s.book[i]+'/3 • '+areas[Math.floor(i/3)][0]:(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+effects[i%3]}</div></span></button>`).join('')}</div>`
@@ -95,7 +95,7 @@ function rebRequirements(){
 }
 function render(){
  roadView()
- showHuntGoal()
+ showHuntGoal();planView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'Ⅱ  Caçando';
@@ -107,8 +107,8 @@ function render(){
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
- $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req()||!hasKey());$('boss').className='cta';
- $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':!hasKey()?'Faltam '+(tokenNeed()-huntToken().qty)+' troféu(s)':'Desafiar guardião';
+ $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req()||!hasKey()||!!preparation());$('boss').className='cta';
+ $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':!hasKey()?'Faltam '+(tokenNeed()-huntToken().qty)+' troféu(s)':preparation()?'Preparação · '+preparation()+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
@@ -119,7 +119,7 @@ function render(){
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
- $('stats').innerHTML='<div class=row><small>XP</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+['Ataque duplo a cada 5 golpes.','Ataque duplo a cada 3 golpes.','Ataque triplo a cada 4 golpes.'][s.hero]+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
@@ -207,7 +207,7 @@ function advance(){
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
- if(n&&audio){Sound.scene(region()%3);Sound.boss(!!s.boss);Sound.play(level<s.lv?'level':kills()>old?'kill':['slash','arrow','bolt'][s.hero])}
+ if(n&&audio){Sound.scene(region()%3);Sound.boss(!!s.boss);Sound.play(level<s.lv?'level':kills()>old?'kill':['slash','arrow','bolt'][affinity[s.hero]])}
  if(n)commit()
 }
 const c=$('fight').getContext('2d');
@@ -215,7 +215,7 @@ function squad(){
  const g=guild(),jobs=['Mina','Bosque','Templo']
  return '<div class=squad>'+jobs.map((job,i)=>{
  const j=g.jobs[i],n=g.rank[i],rate=g.jobs.reduce((a,x,k)=>a+(x===i?(i===k?3:2):0),0)
- return `<div class="agent"><button class="npcCard" onclick="showArt(${i+3})" aria-label="Ver retrato de ${partyNames[i+1]}">${face(i+3)}</button><div class="land" style="background-position:center,${j===0?100:0}% ${[33.33,0,66.67][j]}%"><canvas width="80" height="80" data-worker="${3+i}"></canvas></div>
+ return `<div class="agent"><button class="npcCard" onclick="showArt(${i+9})" aria-label="Ver retrato de ${partyNames[i+1]}">${face(i+9)}</button><div class="land" style="background-position:center,${j===0?100:0}% ${[33.33,0,66.67][j]}%"><canvas width="80" height="80" data-worker="${9+i}"></canvas></div>
  <b>${['Borin','Lyra','Gorun'][i]}</b><select aria-label="Destino de ${['Borin','Lyra','Gorun'][i]}" onchange="guild().jobs[${i}]=+this.value;this.blur();commit()">${jobs.map((x,k)=>'<option value="'+k+'" '+(k===j?'selected':'')+'>'+x+(k===i?' ★':'')+'</option>').join('')}</select>
  <small>${['Minério','Seiva','Cristal'][i]} ×${g.stock[i]} · ${rate?Math.ceil((90-g.time[i])*.9/rate)+'s':'—'}</small>${bar(g.time[i],90,'#72e5bc')}
  <b>${['Dano em chefes','Adena','Recarga da fúria'][i]}</b>+${[8,10,10][i]*n}%
@@ -278,14 +278,14 @@ function draw(){
   }])
  })
  const target=pack[0],a=target.a
- const lunge=!s.rest&&s.hero===0?Math.sin(t*Math.PI)**4*15:0
+ const lunge=!s.rest&&[0,3,5,7].includes(s.hero)?Math.sin(t*Math.PI)**4*15:0
  sprites.push([Y,()=>{
   ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
   if(guarded())ring(X,Y,40,'#ffcc69',5)
   if(active(2)||s.ward)ring(X,Y,46,'#69bfff')
   const dx=f.x-f.ox,dy=f.y-f.oy,moving=!s.rest&&!s.paused&&t<.64&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
-  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:s.hero===2?10:9,!moving&&target.x>X)
+  unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');unit(monsters[i],X-46+92*j,Y+52,72,64,walk,3)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
@@ -307,7 +307,7 @@ function draw(){
   c.save()
   const fade=s.paused?0:t
   c.globalAlpha=Math.max(0,1-fade*.96)
-  const hue=['#ffe18f','#8bffd9','#e0a5ff'][s.hero]
+  const hue=magic[s.hero]
   for(const z of s.rings)areaFX(c,z,t)
   for(const [x,y,u,v] of s.links){
    if(s.hero===2)boltFX(c,x,y-24,u,v-24,t,'#cb86ff')
@@ -332,7 +332,7 @@ function draw(){
  if(s.flash&&!s.rest&&t<.92){
   if(!s.paused)cutIn(c,s.hero,s.flash,t)
   c.save();c.globalAlpha=1-t;c.shadowBlur=9
-  const col=['#ffdc76','#65ffce','#dca9ff'][s.hero]
+  const col=magic[s.hero]
   c.shadowColor=col
   for(let i=0;i<9;i++){
    const u=i*2*Math.PI/9+t,r=32+t*62
@@ -392,7 +392,7 @@ function collection(){
  const footer=`<p>Compartilhado por todas as classes deste save. Sobrevive ao renascimento e fica fora da venda automática.</p><div class=mini>${list}</div>`
  if(shelf)return title+`<p>Ative duas relíquias. A troca fica bloqueada em Fendas e chefes. Repetidas rendem 8 de pó.</p>
  <div class=bonds>${[0,1].map(k=>{const j=a.sockets[k];return j==null?'<div>◇ Espaço livre</div>':`<button ${s.rift||s.boss?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}${relics[j][0]} ×</button>`}).join('')}</div>
- <p>Chance da relíquia local por monstro ${pct(relicRate)} · guardião ${pct(guardianRate)} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
+ <p>Chance da relíquia local por monstro ${pct(dropChance(relicRate))} · guardião ${pct(dropChance(guardianRate))} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
  <div class=hoard>${relics.map(([name,bonus],j)=>`<button data-relic="${j}" class="${worn(j)?'on':''} ${a.owned.includes(j)?'':'unknown'}" ${s.rift||s.boss||!a.owned.includes(j)||(!worn(j)&&a.sockets.length===2)?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}<b>${name}</b><span>${bonus}</span><small>${worn(j)?'Ativa':a.owned.includes(j)?'Guardada':areas[j][0]}</small></button>`).join('')}</div>`+footer
  return title+`<div class=perks>${a.stats.map((v,j)=>`<span><b>+${num(v)}${j===1?'':'%'}</b> ${cardStats[j]}</span>`).join('')}</div>
  <div class="row folio"><button aria-label="Região anterior" onclick="folio=${(r+N-1)%N};signature='';render()">‹</button>
@@ -462,7 +462,7 @@ function mapBoard(){
   return `<path d="M${a} ${b} L${x} ${y}" stroke="${has(n)?'#ffc467':blocked(n)?'#485773':'#66bfc6'}" stroke-width="${has(n) ? .6 : .36}" />`
  }).join('')
  const buttons=nodes.map(n=>{
-  const [x,y]=xy(n),k=n%5===0?s.hero*4+n/5:11+n%5
+  const [x,y]=xy(n),k=n%5===0?affinity[s.hero]*4+n/5:11+n%5
   const name=talent(n)[0]
   return `<button class="node ${has(n)?'known':blocked(n)?'locked':'openNode'} ${picked===n?'picked':''}" style="left:${x}%;top:${y}%;--pos:${k%4*100/3}% ${Math.floor(k/4)*100/3}%" aria-label="${name}" title="${name} • ${talent(n)[1]}" data-node="${n}" onclick="selectNode(${n})"><span>${name}</span></button>`
  }).join('')
@@ -488,7 +488,7 @@ function tree(){
  const h=training()
  return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="respec();commit()">Redistribuir</button></div>
  <div class=schools>${pathsByClass[s.hero].map(([name,d],i)=>`<button ${s.boss?'disabled':''} class="${i===(h.path||0)?'on':''}" onclick="training().path=${i};signature='';commit()"><b>${(h.path||0)===i?'◆ ':'◇ '}${name}</b><span>${d}</span></button>`).join('')}</div>
- <p>${resource[s.hero]} • ${['+14 por golpe e +14 ao sofrer dano','+12 por golpe e +18 em críticos','+14 por golpe e +22 ao conjurar'][s.hero]}. Aos 100, dispara sua técnica. Escolha duas ativas nos graus 1 e 3.</p>
+ <p>${resource[s.hero]} • ${['+14 por golpe e +14 ao sofrer dano','+12 por golpe e +18 em críticos','+14 por golpe e +22 ao conjurar','+16 por golpe e +9 em críticos','+13 por golpe e +7 sob ataque','+14 por golpe e +14 em críticos','+17 por golpe','+14 por golpe e +12 sob ataque','+18 por golpe'][s.hero]}. Aos 100, dispara sua técnica. Escolha duas ativas nos graus 1 e 3.</p>
  <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>
  <small>${['+8% ataque','+30 PV','+3 movimento','+14% resistência'][i]}</small>
  <button class=cta ${!points()||h.r[i]>=5||h.xp<price(i)?'disabled':''} onclick="train(${i});commit()">${h.r[i]>=5?'Máximo':'+ Grau · '+price(i)+' ✦'}</button>

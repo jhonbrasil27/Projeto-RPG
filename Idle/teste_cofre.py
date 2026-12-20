@@ -38,10 +38,11 @@ with sync_playwright() as pw:
  assert js('Cofre.find(vaultState.v,selectedId).price===3950')
  for width in (360,390,768,1366):
   p.set_viewport_size({'width':width,'height':820})
-  for i in (0,1,2,3):
+  for i in (0,1,2,3,4):
    p.locator('#vaultNav button').nth(i).click()
    assert js("$('eternal').scrollWidth <= $('eternal').clientWidth + 1"),(width,i)
- p.locator('.vipBox button').click()
+ p.locator('#vaultNav button').nth(3).click()
+ p.locator('.vipBox button').last.click()
  assert js("vaultState.v.vip>Date.now()")
  p.locator('#vaultNav button').nth(1).click()
  p.locator('.gearBanner button').click()
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
  p.click('#vaultOpen')
  assert js('id=>Cofre.find(vaultState.v,id).price',key)==3950
  p.locator('#vaultNav button').nth(2).click()
- p.locator('.marketLine button').last.click()
+ p.locator('.marketLine button').nth(1).click()
  assert js('id=>!Cofre.find(vaultState.v,id).price',key)
  assert not errors,errors
  print('OK · reserva privada, alteração, recarga, cancelamento, forja, equipamento, treino, VIP e 4 larguras')

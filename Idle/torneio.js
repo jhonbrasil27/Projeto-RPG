@@ -5,7 +5,8 @@ const League=(()=>{
   const d=Math.floor(ms/day),week=d-(d+3)%7
   return {day:d,week,end:(week+7)*day}
  }
- const maxHP=[119,118,117]
+ const maxHP=[119,118,117,118,119,117,117,119,118]
+ const favorite=[1,2,0,2,1,0,0,1,2]
  const threats=['Carga','Cerco','Canalização']
  const arts=['Investida','Guarda','Dispersão']
  const counters=[1,2,0]
@@ -19,7 +20,7 @@ const League=(()=>{
   return {type,boss,idx:boss?r.stage/4-1:k%48,damage:17+r.stage+(boss?19:0)}
  }
  function odds(r,week,move){
-  const f=foe(r,week),correct=move===counters[f.type],fav=move===[1,2,0][r.hero]
+  const f=foe(r,week),correct=move===counters[f.type],fav=move===favorite[r.hero]
   // Forçar o mesmo golpe custa mais vida. A postura segura mais, mas pontua menos.
   const loss=Math.max(2,Math.round(f.damage*(correct ? .50:1)*(move===1 ? .66:move===0?1.16:1))-(fav?3:0)+(r.last===move?10:0)-(f.boss?Math.ceil((r.gear?.[4]||0)/2):0))
   const streak=correct?Math.min(4,r.chain+1):0
@@ -43,5 +44,5 @@ const League=(()=>{
   else r.stage++
   return true
  }
- return {clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
+ return {favorite,clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
 })()

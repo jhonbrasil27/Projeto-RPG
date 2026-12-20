@@ -1,15 +1,22 @@
-const partyTitles=['Paladino','Arqueira','Feiticeira','Borin','Lyra','Gorun']
-const arts=['Corte do sol','Flecha de jade','Raio astral','Impacto da forja','Luz do bosque','Punho de pedra']
+const partyTitles=[...classes,'Borin','Lyra','Gorun']
+const arts=['Corte do sol','Flecha de jade','Raio astral','Dança de aço','Santuário','Lâmina oculta','Pacto espectral','Carnificina','Hino da guerra','Impacto da forja','Luz do bosque','Punho de pedra']
 const aboutArts=[
- 'Lâmina solar e escudo. A postura segura a posição e o reflexo pune inimigos próximos.',
+ 'Lâmina solar e escudo. +25% contra guardiões. A postura segura a posição e o reflexo pune inimigos próximos.',
  'Flechas de energia deixam uma trilha de jade. A saraivada cobre a área e o ricochete salta entre alvos.',
  'Projéteis arcanos e raios. A feiticeira combina meteoros e controle de área com gelo.',
+ 'Duas lâminas, golpes em sequência e uma postura para derrubar guardiões.',
+ 'Causa +28% de dano direto aos guardiões. Em grupo, cura os aliados vivos em 5,5% a cada três rodadas.',
+ 'Ganha furtividade com críticos. Finaliza alvos feridos ou desaparece em uma cortina de fumaça.',
+ 'Drena vida dos inimigos, espalha a peste e aprisiona grupos com grilhões espectrais.',
+ 'Troca defesa por ataques de machado. Quando ferido, pode optar por Carnificina ou Pele de ferro.',
+ 'A harpa adormece os adversários. Em grupo, concede 8% de dano e cura 4% a cada cinco rodadas.',
  'Especialista da mina. O minério melhora o dano da guilda contra chefes.',
  'Especialista do bosque. A seiva aumenta a renda de adena nas caçadas.',
  'Especialista do templo. Os cristais aceleram a recarga da Fúria.'
 ]
-const portraitPos=i=>(i%3*50)+'% '+(i<3?0:100)+'%'
-const face=(i,cl='')=>`<span class="face ${cl}" style="background-position:${portraitPos(i)}"></span>`
+const portraitPos=i=>(i%3*50)+'% '+(i<3||i>=3&&i<6?0:100)+'%'
+const atlasOf=i=>i>=3&&i<9?'var(--orders)':'var(--portraits)'
+const face=(i,cl='')=>`<span class="face ${cl}" style="background-image:${atlasOf(i)};background-position:${portraitPos(i)}"></span>`
 const skillIcon=k=>`<i class=actionArt style="background-position:${k%4*100/3}% ${Math.floor(k/4)*100/3}%"></i>`
 let artHero=0
 function showArt(i){
@@ -19,7 +26,7 @@ function showArt(i){
  $('artName').textContent=partyTitles[i]
  $('artDesc').textContent=aboutArts[i]
  $('artMove').textContent=arts[i]
- $('artRole').textContent=i<3?'Classe jogável':'Companheiro da guilda'
+ $('artRole').textContent=i<9?'Classe jogável':'Companheiro da guilda'
  if(!$('gallery').open)$('gallery').showModal()
 }
 function previewAttack(i,t){
@@ -28,18 +35,19 @@ function previewAttack(i,t){
  if(land.naturalWidth)d.drawImage(land,0,0,540,234)
  d.fillStyle='#05091660';d.fillRect(0,0,540,234)
  const frame=Math.floor(t*8)%8
- if(im.naturalWidth)d.drawImage(im,frame*80,(i===0||i===1||i===5?9:10)*80,80,80,50,62,142,142)
+ if(im.naturalWidth)d.drawImage(im,frame*80,(i<9?(caster(i)?10:9):i===10?10:9)*80,80,80,50,62,142,142)
  if(enemy.naturalWidth)d.drawImage(enemy,frame%6*192,Math.floor(frame/6)*192,192,192,324,24,188,188)
- if(i<3)attackFX(d,i,125,128,414,121,t,true)
- else companionFX(d,i,125,128,414,121,t)
+ if(i<9)attackFX(d,i,125,128,414,121,t,true)
+ else companionFX(d,i-6,125,128,414,121,t)
 }
 function updateActions(){
+ $('portraitCard').style.backgroundImage=atlasOf(s.hero)
  $('portraitCard').style.backgroundPosition=portraitPos(s.hero)
  $('artLabel').textContent=arts[s.hero]
  const nodes=[0,5,10,15]
  $('actionLine').innerHTML=nodes.map((n,i)=>{
   const learned=has(n),title=talent(n)[0],ready=s.events?.some(e=>e.tag===title)
-  return `<button aria-label="${title}" onclick="goSkill(${n})" class="${learned?'':'dim'} ${ready?'lit':''}" title="${talent(n)[1]}">${skillIcon(s.hero*4+i)}<span>${title}<small>${learned?(ready?'Ativada':'Aprendida'):'Aprender'}</small></span></button>`
+  return `<button aria-label="${title}" onclick="goSkill(${n})" class="${learned?'':'dim'} ${ready?'lit':''}" title="${talent(n)[1]}">${skillIcon(affinity[s.hero]*4+i)}<span>${title}<small>${learned?(ready?'Ativada':'Aprendida'):'Aprender'}</small></span></button>`
  }).join('')
  const [a,b]=riteCost(),r=rite()
  $('stock').innerHTML=`<span>✦ Fragmentos <b>${Math.min(a,r.shards)}/${a}</b></span><span>◆ Núcleos <b>${Math.min(b,r.cores)}/${b}</b></span>`
@@ -57,14 +65,14 @@ function storeView(message=''){
  $('wallet').textContent=num(s.g)+' adena'
  $('tradeNote').textContent=message
  $('tradeTabs').innerHTML=['Meu cofre · '+m.stored.length,'Loja','Reservas RMT','Histórico'].map((n,i)=>`<button class="${i===counter?'on':''}" onclick="openStore(${i})">${n}</button>`).join('')
- const profile=[3,4,5,3][counter]
+ const profile=[9,10,11,9][counter]
  $('trader').innerHTML=face(profile)+`<div><b>${partyTitles[profile]}</b><div>${[
  'Suas auras são permanentes. Ative uma para mudar o efeito ao redor do herói ou negocie comigo por adena.',
  'Cada aura é uma peça cosmética. O preço de revenda é um terço do valor da loja.',
  'Aqui você guarda uma intenção de venda em reais. Rascunhos privados, sem publicação, transferência ou pagamento.',
  'Últimas 12 movimentações deste salvamento.'
  ][counter]}</div></div>`
- const items=counter===1?sealsTrade.map((_,kind)=>({kind})):m.stored.filter(it=>counter===2?it.price:!it.price).reverse()
+ const items=counter===1?sealsTrade.map((_,kind)=>({kind})):m.stored.filter(it=>counter===2?it.price&&!s.holds?.['aura'+it.serial]:!it.price).reverse()
  $('shelves').innerHTML=counter===3?m.ledger.map(msg=>`<div class=tradeRow>${msg}</div>`).join(''):items.map(it=>{
   const id=it.serial,wear=id===m.aura,[name,tint,price]=sealsTrade[it.kind]
   let buttons=counter===1?`<button onclick="tradeAsk('buy',${it.kind})" ${s.g<3*price||m.stored.length>=60?'disabled':''}>Comprar · ${num(3*price)}</button>`:counter===2?
@@ -112,13 +120,13 @@ function huntMeter(){
 }
 function clearMeter(){s.run=null;commit()}
 function cutIn(d,h,title,t){
- if(!atlasPeople.naturalWidth)return
+ if(!(h<3?atlasPeople:atlasOrders).naturalWidth)return
  d.save();d.setTransform(1,0,0,1,0,0)
  d.globalAlpha=unitTime(t*9)*unitTime((.92-t)*5)
  d.translate(0,452)
  d.beginPath();d.moveTo(0,0);d.lineTo(356,0);d.lineTo(297,120);d.lineTo(0,120);d.closePath();d.clip()
  d.fillStyle='#081329ed';d.fillRect(0,0,360,122)
- d.drawImage(atlasPeople,h*512+18,16,476,320,0,0,180,121)
+ d.drawImage(h<3?atlasPeople:atlasOrders,h%3*512+18,(h>=6?512:0)+16,476,320,0,0,180,121)
  lineFX(d,[0,0,356,0,297,120,0,120],magic[h],6)
  d.textAlign='left';d.font='bold 19px dm';d.fillStyle=magic[h];d.fillText(title,184,64,130)
  d.font='bold 12px dm';d.fillStyle='#f3edff';d.fillText('TÉCNICA',184,40)

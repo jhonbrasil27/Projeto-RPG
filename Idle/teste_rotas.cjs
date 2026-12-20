@@ -1,7 +1,7 @@
 const L=new Function(require('node:fs').readFileSync(__dirname+'/torneio.js','utf8')+';return League')()
 const assert=require('node:assert/strict')
 // Rota com o maior saldo de vida por técnica final, incluindo poções e teto de vida.
-for(let hero=0;hero<3;hero++){
+for(let hero=0;hero<L.maxHP.length;hero++){
  for(let w=20458;w<20458+7000;w+=7){
   let states=[L.start(hero)]
   for(let n=1;n<=12;n++){

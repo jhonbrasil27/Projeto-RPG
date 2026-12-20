@@ -1,4 +1,11 @@
-const keys='eclipse-hunt-2',classes=['Paladino','Arqueira','Feiticeira'], bosses=['Presa da Maré','Teia Sombria','Náuria','Ferrão Rubro','Centurião','Gárgula Real','Varkor','Orryx','Raiz de Âmbar','O Usurpador','Mandíbula Glacial','Sentinela de Mithril','O Carrasco','Oráculo Vazio','Malho de Cinzas','Arconte Solar'],bossArt=[0,4,-1,11,12,16,-2,-3,24,28,32,34,38,40,44,46];
+// O relógio da recompensa acompanha cada turno, inclusive nos intervalos offline.
+function paidVIP(){
+ if(!s.pass)return false
+ const at=(s.tickTime??Date.now())+(s.pass.offset||0)
+ return at>=s.pass.start&&at<s.pass.end
+}
+const dropChance=n=>Math.min(1,n+(paidVIP() ? .05:0))
+const keys='eclipse-hunt-2',classes=['Paladino','Arqueira','Feiticeira','Duelista','Mago de Cura','Assassina','Necromante','Berserker','Barda'], bosses=['Presa da Maré','Teia Sombria','Náuria','Ferrão Rubro','Centurião','Gárgula Real','Varkor','Orryx','Raiz de Âmbar','O Usurpador','Mandíbula Glacial','Sentinela de Mithril','O Carrasco','Oráculo Vazio','Malho de Cinzas','Arconte Solar'],bossArt=[0,4,-1,11,12,16,-2,-3,24,28,32,34,38,40,44,46];
 const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
@@ -42,8 +49,8 @@ function setPermanent(values){
  s.permaBonus=[...values]
  if(life!=null&&life>0)s.life=Math.min(maxLife(),Math.max(1,Math.round(life*maxLife()/before)))
 }
-const atk=()=>Math.round((1+powerBonus()+(s.hero===2?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
- *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95][s.hero]);
+const atk=()=>Math.round((1+powerBonus()+(caster()?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+ *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.2,1,.95,1.02,1.055,.99,1.01,1.01,1.03][s.hero]);
 const critical=()=>Math.min(75,6+permanent(2)/2+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
 function learn(){
@@ -56,10 +63,15 @@ const phaseHealth=()=>1.61**s.a*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)
 const mobHP=n=>Math.ceil((77+19*(n%3))*phaseHealth())
 const bossLife=()=>420*(s.a===GATE-1?4.25:s.a===3?2.2:1)
 const hp=()=>Math.ceil((s.boss?bossLife():77+19*(id()%3))*phaseHealth())
-const mainHand=['Espada','Arco','Cajado'], armor=['Peitoral','Gibão','Túnica']
-const sigil=['Bastião','Vendaval','Eclipse']
-function itemName(j,h=s.hero){return j===0?mainHand[h]:j===1?armor[h]:slots[j]}
-const allowed=(j,h=s.hero)=>j<4||j>6||j===4+h
+const mainHand=['Espada','Arco','Cajado','Lâminas gêmeas','Cetro','Adagas','Orbe','Machado','Harpa'], armor=['Peitoral','Gibão','Túnica','Cota de duelo','Veste sagrada','Traje furtivo','Manto ritual','Couraça','Casaca']
+const affinity=[0,1,2,0,2,1,2,0,1]
+const caster=(h=s.hero)=>[2,4,6,8].includes(h)
+const burstPeriod=[5,3,4,3,4,3,4,5,4],burstPower=[2,2,3,2,2,2,2,3,2]
+const offHand=['Escudo','Aljava','Grimório','Guarda de lâmina','Evangelho','Estojo de venenos','Códice','Broquel','Estojo de cordas']
+const startStats=['defesa e vida','crítico e agilidade','inteligência','força e crítico','inteligência e vida','crítico e esquiva','inteligência e força','força e vida','agilidade e inteligência']
+const sigil=['Bastião','Vendaval','Eclipse','Lâmina','Alvorada','Sombra','Sepulcro','Fúria','Sonata']
+function itemName(j,h=s.hero){return j===0?mainHand[h]:j===1?armor[h]:j===4+affinity[h]?offHand[h]:slots[j]}
+const allowed=(j,h=s.hero)=>j<4||j>6||j===4+affinity[h]
 const compatible=it=>it&&allowed(it.j)&&it.owner===s.hero
 function migrateGear(){
  while(s.k.length<N)s.k.push(0)
@@ -83,7 +95,8 @@ function switchHero(h){
  const fraction=(s.life??maxLife())/maxLife()
  s.lockers??=[[],[],[]];s.lockers[s.hero]=s.gear
  s.builds??=[];s.builds[s.hero]=training()
- s.ward=false;s.storm=0;s.frost=0;s.hero=h;s.training=s.builds[h];s.builds[h]=null
+ s.ward=false;s.storm=0;s.frost=0;if(s.beginner&&s.beginner[h]==null)s.beginner[h]=true
+ s.hero=h;s.training=s.builds[h];s.builds[h]=null
  s.gear=slots.map((_,j)=>s.lockers[h]?.[j]||0);s.lockers[h]=[]
  if(s.smart)fitBest()
  assignFree();s.life=Math.ceil(maxLife()*fraction);s.meter=0;s.flash=null
@@ -94,9 +107,9 @@ function fitBest(){
  for(const it of [...s.bag])if(compatible(it)&&it.v>value(it.j))equip(it.uid)
 }
 function loot(force=false,source=id()){
- const roll=random(),q=force?roll<.08?3:2:roll<.018?3:roll<.13?2:roll<.48?1:0
+ const roll=random(),q=force?roll<dropChance(.08)?3:2:roll<.018?3:roll<.13?2:roll<.48?1:0
  const pool=slots.map((_,i)=>i).filter(i=>allowed(i)&&i%3===source%3)
- const j=pool[Math.floor(random()*pool.length)]
+ const j=!force&&s.goal==="focus"&&pool.includes(s.targetSlot)&&random()<.6?s.targetSlot:pool[Math.floor(random()*pool.length)]
  const it={j,q,owner:s.hero,v:Math.ceil(baseGear[j]*(1+s.a*.31)*(1+q*.58)),uid:++s.uid}
  let spare=it
  if(!s.gear[j]||s.smart&&it.v>value(j)){
@@ -144,7 +157,7 @@ function equip(uid){
 function selectParty(){
  if(!s.assist)return
  const order=[[1,1,1],[1,0,1],[0,1,0],[1,.12,.85]][s.assist]
- const pool=s.book.map((n,i)=>i).filter(i=>s.book[i]>=3)
+ const pool=s.book.map((n,i)=>i).filter(i=>s.book[i]>=3&&!s.holds?.["ally"+i])
  s.party=[]
  while(pool.length&&s.party.length<2){
   function score(i){
@@ -171,12 +184,17 @@ function parry(){
  s.parry=true
  return true
 }
-function challenge(){if(gateClosed()||s.rift||s.rest||s.boss||!hasKey()||s.k[s.a]<req()||s.a<s.wins)return;s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
+function preparation(){
+ if(s.goal!=='prep'||!onFront()||s.boss||!hasKey()||s.k[s.a]<req())return 0
+ return Math.max(0,5-(huntToken().prep||0))
+}
+function challenge(){if(preparation()||gateClosed()||s.rift||s.rest||s.boss||!hasKey()||s.k[s.a]<req()||s.a<s.wins)return;if(s.goal==='prep'){s.life=maxLife();s.ward=true;huntToken().prep=0}
+ s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
 function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.parry=false;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=cleared(),legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 function tick(){combatTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
@@ -202,11 +220,11 @@ function combatTurn(){
   return
  }cast();s.charge=Math.min(60,s.charge+1+(s.turn*value(10)%100<value(10)?1:0)+(s.turn%10<guild().rank[2]?1:0));
  s.crit=random()*100<critical();const surge=ultimate();
- s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100+(worn(9) ? .35:0):1))*(s.turn%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1)*(s.boost?2:1);
+ s.damage=Math.round(surge*(s.storm>s.turn?1.7:1)*skillPower()*atk()*(s.crit?2+value(5)/100+(worn(9) ? .35:0):1))*(s.turn%burstPeriod[s.hero]===0?burstPower[s.hero]:1)*(s.boost?2:1);
  if(s.boost)s.boost--;
  if(s.boss){
   const shield=region()%4===1&&s.boss>10 ? .6 : 1
-  s.damage=Math.round(s.damage*shield*(1+.06*insight())*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
+  s.damage=Math.round(s.damage*shield*(s.hero===4?1.28:s.hero===0?1.25:1)*(1+.06*insight())*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
  s.left=(s.left||hp())-s.damage;
@@ -234,22 +252,27 @@ const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss){
  if(s.rift)s.rift.kills++
  ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
- const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xp=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round((8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ let xp=xpBase
+ if(paidVIP()){const fifths=xpBase+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
  training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));s.g+=active(7)?g*2:g;s.x+=xp;
  log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
-  mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
+  if(preparation())huntToken().prep=(huntToken().prep||0)+1;mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));
-  if(random()<.23||kills()<3)loot(false,i);
+  if(random()<dropChance(.23)||kills()<3)loot(false,i);
   s.k[s.a]++;if(s.retreat)s.retreat--;
  }
 }
 function catchup(now){
  const elapsed=Math.floor((now-s.t)/900);if(elapsed<=0)return 0;
  s.t+=elapsed*900;if(s.paused)return 0;
- const n=Math.min(elapsed,32000);for(let i=0;i<n;i++)tick();return n;
+ const n=Math.min(elapsed,32000)
+ for(let i=0;i<n;i++){s.tickTime=s.t-(elapsed-1-i)*900;tick()}
+ delete s.tickTime
+ return n;
 }
 
 function guild(){
@@ -265,7 +288,7 @@ function produce(){
 }
 function upgrade(j){
  const g=guild(),n=g.rank[j]+1
- if(n>10||g.stock[j]<n)return
+ if(s.holds?.["rank"+j]||n>10||g.stock[j]<n)return
  g.stock[j]-=n;g.rank[j]=n
  log(['Ruptura','Colheita','Ímpeto'][j]+' • nível '+n)
 }
@@ -375,17 +398,23 @@ function respec(){
  h.r=[0,0,0,0];h.slots=[];h.effects={};s.life=Math.min(s.life??maxLife(),maxLife())
 }
 function active(i){return loadout().includes(i)&&training().effects?.[i]>s.turn}
-// The three classes build energy from different events and spend it automatically.
-const resource=['Fé','Precisão','Mana']
+// A técnica de cada classe consome 100 de energia.
+const resource=['Fé','Precisão','Mana','Ímpeto','Graça','Furtividade','Almas','Ira','Ritmo']
 const pathsByClass=[
  [['Sentinela','Recupera 24% dos PV e reduz o próximo dano em 60%. +45% no golpe por grau de Armadura.'],['Inquisidor','Golpe ×3,5, mais 50% contra guardiões. Com escudo, bloqueia 60% do próximo dano.']],
  [['Franco-atiradora','Flecha crítica garantida com dano ×2,5.'],['Patrulheira','Dano ×2 e repele o grupo. Recupera 14% dos PV.']],
- [['Tempestade','Vulnerabilidade por quatro golpes, +70% de dano.'],['Glacial','Golpe ×2,5, congela por 4 turnos e cura 18% dos PV.']]
+ [['Tempestade','Vulnerabilidade por quatro golpes, +70% de dano.'],['Glacial','Golpe ×2,5, congela por 4 turnos e cura 18% dos PV.']],
+ [['Dança de aço','Golpe duplo de 260% e proteção contra o próximo ataque.'],['Desafio','Golpe de 230%, dobrado contra chefes.']],
+ [['Santuário','Cura 23% dos PV e protege do próximo dano.'],['Exorcismo','220% de dano e cura 10% dos PV.']],
+ [['Execução velada','Crítico garantido com 235% de dano.'],['Cortina de fumaça','Paralisa o grupo por três turnos e cura 13%.']],
+ [['Pacto espectral','190% de dano e drena 16% dos PV máximos.'],['Sino dos mortos','Amplifica o dano em 70% por quatro golpes.']],
+ [['Carnificina','Golpe de 280% ou 400% com menos de metade dos PV.'],['Pele de ferro','Cura 15%, protege e causa 180% de dano.']],
+ [['Canção de ninar','Imobiliza o grupo por dois turnos e recupera 16% dos PV.'],['Hino da guerra','Amplifica o dano em 70% por três golpes e restaura 7% dos PV.']]
 ]
 function ultimate(){
  const h=training(),p=h.path||0
  s.flash=null
- s.meter=(s.meter||0)+[14+(s.hit?14:0),12+(s.crit?18:0),14+(h.casting?22:0)][s.hero]
+ s.meter=(s.meter||0)+[14+(s.hit?14:0),12+(s.crit?18:0),14+(h.casting?22:0),16+(s.crit?9:0),13+(s.hit?7:0),14+(s.crit?14:0),17,14+(s.hit?12:0),18][s.hero]
  if(s.meter<100)return 1
  s.meter-=100
  s.flash=pathsByClass[s.hero][p][0]
@@ -402,6 +431,18 @@ function ultimate(){
    }
    heal(.14);return 2
   case 4:s.storm=s.turn+5;return 1
+  case 6:s.ward=true;return 2.6
+  case 7:return s.boss?4.6:2.3
+  case 8:heal(.23);s.ward=true;return 1
+  case 9:heal(.10);return 2.2
+  case 10:s.crit=true;return 2.35
+  case 11:s.frost=s.turn+4;heal(.13);return 1.7
+  case 12:heal(.16);return 1.9
+  case 13:s.storm=s.turn+5;return 1
+  case 14:return s.life<maxLife()*.5?4:2.8
+  case 15:heal(.15);s.ward=true;return 1.8
+  case 16:s.frost=s.turn+3;heal(.16);return 1.35
+  case 17:s.storm=s.turn+4;heal(.07);return 1
   case 5:s.frost=s.turn+5;heal(.18);return 2.5
  }
 }
@@ -442,6 +483,21 @@ const disciplines=[
  [['Relâmpago','A cada 4 golpes, atinge o alvo e até dois vizinhos por 70% do ataque.'],['Condução','Salta para até quatro vizinhos.'],['Choque','Dano sobe para 105% do ataque.'],['Paralisia','Cada raio prende por um turno.'],['Sobrecarga','Cada salto acrescenta 25% ao dano do raio.']],
  [['Vórtice','A cada 7 golpes, atrai inimigos para perto do alvo principal.'],['Sucção','Atrai os inimigos ainda mais perto do centro.'],['Abismo','Causa 80% do ataque em cada inimigo arrastado.'],['Singularidade','Ativa a cada quatro golpes.'],['Dreno','Cada inimigo arrastado restaura 2% dos PV do herói.']]
 ]]
+// Cada linha descreve quatro ramos da classe. Os efeitos e os textos usam a mesma tabela.
+const combatSchools=[
+ [['Estocada',3,1.05,'single'],['Corte cruzado',6,.81,'area'],['Riposta',5,1.2,'guard'],['Fio rubro',7,1.5,'finish']],
+ [['Raio sagrado',4,1.18,'single'],['Prece',7,.4,'heal'],['Luz protetora',6,.72,'guard'],['Consagração',5,.8,'area']],
+ [['Punhal oculto',4,1.18,'finish'],['Névoa tóxica',6,.75,'area'],['Passo sombrio',5,.9,'freeze'],['Golpe fatal',5,1.5,'single']],
+ [['Dreno',6,.78,'heal'],['Peste',5,.81,'area'],['Grilhões',6,.9,'freeze'],['Colheita',5,1.35,'finish']],
+ [['Fratura',4,1.3,'single'],['Turbilhão',5,.83,'area'],['Último suspiro',7,.9,'heal'],['Quebra-casco',5,1.1,'finish']],
+ [['Eco',5,.8,'area'],['Acorde vital',7,.62,'heal'],['Dissonância',7,.75,'freeze'],['Balada',6,1,'guard']]
+]
+const schoolText={single:'atinge o alvo principal',area:'atinge um raio de 155',heal:'restaura 7% dos PV',guard:'protege contra o próximo golpe',freeze:'imobiliza o grupo próximo por dois turnos',finish:'dobra o dano contra alvos abaixo de 40% de vida'}
+for(const branches of combatSchools)disciplines.push(branches.map(([name,cd,d,kind])=>[
+ [name,'A cada '+cd+' golpes, inflige '+Math.round(d*100)+'% do ataque e '+schoolText[kind]+'.'],
+ ['Cadência','Diminui o intervalo em um golpe.'],['Potência','+45% de dano nesta técnica.'],
+ ['Fôlego','Ao ativar, restaura 4% da vida máxima.'],['Sobrecarga','Dobra o dano da técnica contra guardiões.']
+]))
 function learned(){return training().nodes??=[0,5]}
 const has=n=>learned().includes(n)
 function insightPoints(){
@@ -513,6 +569,17 @@ function volley(){
    strike(t,power*(has(16)?1.75:1.15)*(has(18)&&s.left&&s.left<hp()*.4?2:1),'Falcão')
    if(has(19))heal(.06)
   }
+ }else if(h>=3){
+  combatSchools[h-3].forEach(([tag,cd,coef,kind],index)=>{
+   const n=index*5
+   if(!due(n,cd-(has(n+1)?1:0)))return
+   const d=coef*(has(n+2)?1.45:1)*(has(n+4)&&s.boss?2:1)
+   if(has(n+3))heal(.04)
+   if(kind==='heal')heal(.07)
+   if(kind==='guard')s.ward=true
+   if(kind==='area'||kind==='freeze')circle(t,155,d,tag,kind==='freeze'?2:0)
+   else strike(t,power*d*(kind==='finish'&&s.left>0&&s.left<hp()*.4?2:1),tag)
+  })
  }else{
   if(due(15,has(18)?4:7))for(const u of m)if(u!==t){
    const k=has(16) ? .18:.45
@@ -548,7 +615,7 @@ const cardStats=['ataque','PV máximos','adena','XP','crítico','dano em chefes'
 const cardPower=[.5,5,1,1,.25,.75]
 const cardRates=[.02,.01,.005]
 const relicRate=.0004,guardianRate=.08,riftRate=.20
-const nextVaultRate=()=>archive().dry>=4?1:riftRate
+const nextVaultRate=()=>archive().dry>=4?1:dropChance(riftRate)
 function archive(){
  return s.archive??={cards:Array(N*3).fill(0),stats:cardStats.map(()=>0),owned:[],sockets:[],dust:0,keys:1,progress:0,history:[],clears:0,losses:0,rev:0}
 }
@@ -558,16 +625,16 @@ function recordDrop(message){
  a.history.unshift(message);a.history.length=Math.min(6,a.history.length);a.rev++
  log(message)
 }
-function cardRate(i){return cardRates[i%3]*(worn(13)?1.5:1)}
+function cardRate(i){return dropChance(cardRates[i%3]*(worn(13)?1.5:1))}
 function awardCard(i){
  const a=archive(),j=i%6
- if(a.cards[i]){a.dust++;recordDrop('Carta repetida • '+nameOf(i)+' • +1 pó');return}
+ if(a.cards[i]||s.holds?.["card"+i]){a.dust++;recordDrop('Carta repetida • '+nameOf(i)+' • +1 pó');return}
  a.cards[i]=1;a.stats[j]+=cardPower[j]
  recordDrop('Nova carta • '+nameOf(i))
 }
 function awardRelic(i){
  const a=archive()
- if(a.owned.includes(i)){a.dust+=8;recordDrop('Relíquia repetida • +8 pós');return}
+ if(a.owned.includes(i)||s.holds?.["relic"+i]){a.dust+=8;recordDrop('Relíquia repetida • +8 pós');return}
  a.owned.push(i)
  recordDrop('Relíquia • '+relics[i][0])
 }
@@ -587,10 +654,10 @@ function improve(i){
 }
 function rollArchive(i,boss){
  const a=archive()
- if(boss){if(random()<guardianRate)awardRelic(region());return}
+ if(boss){if(random()<dropChance(guardianRate))awardRelic(region());return}
  if(random()<cardRate(i))awardCard(i)
- if(random()<relicRate)awardRelic(region())
- if(!s.rift&&a.keys<3&&++a.progress>=40){a.progress=0;a.keys++;a.rev++}
+ if(random()<dropChance(relicRate))awardRelic(region())
+ if(!s.rift&&a.keys+(s.holds?.keys?.qty||0)<3&&++a.progress>=40){a.progress=0;a.keys++;a.rev++}
 }
 function canRift(){return archive().keys>0&&!s.boss&&!s.rest&&!s.rift&&!s.camp&&!s.recover}
 function openRift(mode){
@@ -683,8 +750,8 @@ function raidStep(r){
  r.round++;r.loss=0
  const attack=atk()*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2 : 0)+(worn(14) ? .3 : 0))
  const factor=r.members.reduce((a,n,i)=>a+(n>0?[1,.55,.68,.48,.76][i]:0),0)
- const burst=r.round%[5,3,4][s.hero]===0?[2,2,3][s.hero]:1
- r.hit=Math.round(attack*(factor+burst-1)*(1+critical()/100*(1+value(5)/100))*(1+focusBonus()*.5))
+ const burst=r.round%burstPeriod[s.hero]===0?burstPower[s.hero]:1
+ r.hit=Math.round(attack*(s.hero===8?1.08:1)*(factor+burst-1)*(1+critical()/100*(1+value(5)/100))*(1+focusBonus()*.5))
  r.hp=Math.max(0,r.hp-r.hit)
  if(r.hp===0){
   r.done=r.won=true
@@ -700,6 +767,8 @@ function raidStep(r){
  if(impact&&!missed)r.dodged++
  r.loss=Math.ceil(([2,5,10][r.i]+(missed?r.cap*.44:0))*pressure()*(1-agility())*(1-reduction())*(worn(4) ? .88 : 1))
  r.members=r.members.map((v,i)=>Math.max(0,v-Math.ceil(r.loss*[1,.70,1.15,1.05,1.1][i])))
+ if(r.members[0]&&s.hero===4&&r.round%3===0)r.members=r.members.map(v=>v?Math.min(r.cap,v+Math.ceil(r.cap*.055)):0)
+ if(r.members[0]&&s.hero===8&&r.round%5===0)r.members=r.members.map(v=>v?Math.min(r.cap,v+Math.ceil(r.cap*.04)):0)
  if(r.round%4===0&&r.members[3]>0)r.members=r.members.map(v=>v?Math.min(r.cap,v+Math.ceil(r.cap*.06)):0)
  if(!r.members[0]||r.round===40)r.done=true
  if(impact){
@@ -710,7 +779,7 @@ function raidStep(r){
 }
 
 // Iniciante. A ordem continua de onde parou ao subir de nível, inclusive offline.
-const buildsStatus=[[0,1,3,0,3,4,1,2,5,3],[2,0,5,4,2,0,1,5,2,3],[4,0,4,5,2,1,4,3,0,4]]
+const buildsStatus=[[0,1,3,0,3,4,1,2,5,3],[2,0,5,4,2,0,1,5,2,3],[4,0,4,5,2,1,4,3,0,4],[0,2,5,3,1,0,2,4,0,3],[4,1,3,4,0,1,5,4,2,3],[2,5,0,2,1,5,3,0,2,4],[4,0,1,4,2,0,5,3,4,0],[0,1,0,3,2,0,1,3,4,5],[5,4,0,1,4,3,5,2,4,0]]
 function suggested(d,budget){
  const plan=buildsStatus[s.hero],start=spent(d),count=budget-start
  const next=d.slice()
@@ -749,9 +818,9 @@ function grantSeal(kind,origin){
 }
 function sealDrop(boss){
  const m=market()
- if(!m.gift){m.gift=!!grantSeal(s.hero,'Primeira caça');return}
+ if(!m.gift){m.gift=!!grantSeal(s.hero%6,'Primeira caça');return}
  m.rng=(Math.imul(m.rng,22695477)+1)>>>0
- if(m.rng/4294967296<(boss ? .12 : .0015)){
+ if(m.rng/4294967296<dropChance(boss ? .12 : .0015)){
   const roll=(m.rng%100)
   grantSeal(roll<3?5:roll<12?4:roll<25?3:roll%3,'Fase '+stage())
  }
@@ -768,6 +837,7 @@ function negotiate(action,key,cents){
  const i=m.stored.findIndex(it=>it.serial===key)
  if(i<0)return false
  const it=m.stored[i],info=sealsTrade[it.kind],label=info[0]+' #'+key
+ if(s.holds?.['aura'+key])return false
  if(action==='cancel'&&it.price){it.price=0;tradeLog('Reserva cancelada · '+label);return true}
  if(it.price)return false
  if(action==='wear'){m.aura=m.aura===key?0:key;return true}
@@ -804,7 +874,7 @@ function ritualDrop(boss){
  }
  if(r.shards>=shards)return
  r.rng=(Math.imul(1103515245,r.rng)+12345)>>>0
- if(++r.dry>=10||r.rng/4294967296<.10){
+ if(++r.dry>=10||r.rng/4294967296<dropChance(.10)){
   r.dry=0;r.shards++
   log('Fragmento astral • '+r.shards+'/'+shards)
  }
@@ -824,7 +894,7 @@ function mapDrop(){
  if(!onFront()||hasKey())return
  const h=huntToken()
  h.rng=(Math.imul(h.rng,1664525)+1013904223)>>>0
- if(++h.dry>=18||h.rng/4294967296<(huntingHard() ? .14 : .07)){
+ if(++h.dry>=18||h.rng/4294967296<dropChance(huntingHard() ? .14 : .07)){
   h.qty++;h.dry=0;h.last=s.turn
   log(trophies[region()]+' • '+h.qty+'/'+tokenNeed())
  }
@@ -836,12 +906,12 @@ function incoming(){
 }
 function changeHunt(){
  if(s.boss||s.rest||s.rift||!onFront()||incoming())return
- s.risky=!s.risky
+ s.risky=!s.risky;s.goal=s.risky?"risk":"normal"
 }
 function returnCamp(){
  if(!s.camp||s.rest||s.boss||s.rift||s.g<cost())return false
  forge()
- s.auto=true;s.forgeAuto=true;s.camp=false;s.risky=false;s.streak=s.recover=s.backoffs=0
+ s.auto=true;s.forgeAuto=true;s.camp=false;s.risky=false;s.goal='normal';s.streak=s.recover=s.backoffs=0
  s.shelter=75;s.life=maxLife()
  if(s.a<s.wins)travel(s.wins)
  log('Retorno da forja • 75 turnos de proteção')

@@ -14,11 +14,11 @@ async function online(req,db,ms){
    return reply({error:'Origem inválida'},403)
   if(+(req.headers.get('content-length')||0)>1024)return reply({error:'Pedido inválido'},413)
   const b=await req.json().catch(()=>null)
-  if(!b||!['start','act'].includes(b.op)||!Number.isInteger(b.choice)||b.choice<0||b.choice>3||Object.keys(b).some(k=>!['week','rev','choice','op'].includes(k)))return reply({error:'Jogada inválida'},400)
+  if(!b||!['start','act'].includes(b.op)||!Number.isInteger(b.choice)||b.choice<0||b.choice>(b.op==='act'?3:League.maxHP.length-1)||Object.keys(b).some(k=>!['week','rev','choice','op'].includes(k)))return reply({error:'Jogada inválida'},400)
   if(b.week!==week||b.rev!==(row?.rev||0))return reply({error:'Placar atualizado em outra janela. Atualize para continuar.'},409)
   let run=row?JSON.parse(row.run):null,attempts=used
   if(b.op==='start'){
-   if(b.choice>2||used>=3||run&&!run.done)return reply({error:'Partida indisponível'},409)
+   if(used>=3||run&&!run.done)return reply({error:'Partida indisponível'},409)
    const v=JSON.parse((await loadVault(db,id,ms)).data)
    run=League.start(b.choice,Cofre.ranked(v));attempts++
   }else if(!League.act(run,week,b.choice))return reply({error:'Ação indisponível'},409)
@@ -34,10 +34,10 @@ async function online(req,db,ms){
  }else if(req.method!=='GET')return reply({error:'Método inválido'},405)
  const board=await sql('SELECT nick,best,hero FROM standings WHERE week=? AND best>0'+sort+' LIMIT 20',week).all()
  const rank=async(w)=>sql('SELECT pos FROM (SELECT player,ROW_NUMBER() OVER ('+sort+') AS pos FROM standings WHERE week=? AND best>0) WHERE player=?',w,id).first()
- const [pos,prior,prize]=await Promise.all([row?.best?rank(week):null,rank(week-7),sql('SELECT MAX(best) AS peak FROM standings WHERE player=?',id).first()])
+ const [pos,prior,prize,vault]=await Promise.all([row?.best?rank(week):null,rank(week-7),sql('SELECT MAX(best) AS peak FROM standings WHERE player=?',id).first(),vaultRow(db,id)])
  return reply({week,end,rev:row?.rev||0,nick:row?.nick||null,left:3-(row?.played_day===day?row.attempts:0),
   run:row?JSON.parse(row.run):null,best:row?.best||0,rank:pos?.pos||null,top:board.results,
-  crown:League.titles[(prior?.pos||0)-1]||null,prism:(prize?.peak||0)>=1200})
+  crown:League.titles[(prior?.pos||0)-1]||null,prism:(prize?.peak||0)>=1200&&!(vault&&JSON.parse(vault.data).holds?.prism)})
 }
 export default {
  async fetch(req,env){

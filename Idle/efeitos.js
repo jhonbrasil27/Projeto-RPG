@@ -1,5 +1,5 @@
 // Desenho no espaço da arena. Não usa o gerador aleatório da simulação.
-const magic=['#ffc346','#3fffc8','#bd75ff'],shades=['#de4711','#0673a0','#5824ce']
+const magic=['#ffc346','#3fffc8','#bd75ff','#ff5856','#85ffc3','#7eaaff','#b26aff','#ff903c','#ff85d9'],shades=['#de4711','#0673a0','#5824ce','#af192f','#159b65','#0e388c','#542183','#b1300b','#a62b72']
 const turnAngle=2*Math.PI,unitTime=x=>Math.max(0,Math.min(1,x))
 function glow(d,x,y,r,color,power=1){
  if(r<=0)return
@@ -87,7 +87,19 @@ function attackFX(d,h,x,y,u,v,t,superHit=false){
   glyphFX(d,x,y+28,81+18*k,h,t*2)
   glow(d,x,y,86,col,.28)
  }
- if(h===0){
+ if(h===4||h===8){
+  glyphFX(d,x,y+14,39+k*19,h,t*3)
+  for(let i=-1;i<=1;i++){
+   const tx=p+Math.sin(k*9)*i*23,ty=q+i*22*Math.cos(k*8)
+   glow(d,tx,ty,28,col,.5);starFX(d,tx,ty,9,'#ffffee',t*5)
+  }
+  if(h===4)for(let i=0;i<3;i++){
+   const cx=x+Math.sin(t*4+i*2)*43,cy=y+26-i*19-t*70
+   lineFX(d,[cx-7,cy,cx+7,cy],col,4);lineFX(d,[cx,cy-7,cx,cy+7],col,4)
+  }
+ }else if([0,3,5,7].includes(h)){
+  if(h===3||h===5)slashFX(d,u,v,1.3-t*.8,h===3?77:53,t,col,dark)
+  if(h===7)glyphFX(d,u,v+25,90*k,h,-t)
   if(t<.68)slashFX(d,x,y,a-1.25+.95*k,58+26*k,k,col,dark)
   if(k<1){
    slashFX(d,p,q,a-Math.PI/2,32+18*k,t,col,dark)
@@ -117,6 +129,7 @@ function attackFX(d,h,x,y,u,v,t,superHit=false){
    for(let j=0;j<4;j++){d.beginPath();d.arc(u,v,34+12*t,j*1.57+t,j*1.57+t+.94);d.stroke()}
   }
  }else{
+  if(h===6)for(let i=0;i<3;i++)glow(d,x+(u-x)*(1-t),y+(v-y)*(1-t)+Math.cos(i*2+t*9)*28,27,col,.55)
   glyphFX(d,u,v+24,46+k*20,h,-t*2)
   if(k<1){
    for(let i=6;i>=0;i--){

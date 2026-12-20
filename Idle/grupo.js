@@ -15,7 +15,7 @@ function statSummary(){
 }
 function statusView(){
  const draft=drafts[pool],budget=pool?legacyBudget():statusBudget(),left=budget-spent(draft)
- $('beginDesc').textContent=['Paladino • prioriza defesa, força e vida','Arqueira • prioriza crítico e agilidade','Feiticeira • prioriza inteligência'][s.hero]
+ $('beginDesc').textContent=classes[s.hero]+' • prioriza '+startStats[s.hero]
  $('statTitle').textContent=classes[s.hero]+' · Nv. '+s.lv
  $('budget').textContent=left+' / '+budget+' livres'
  for(const [i,id] of ['normalPool','permaPool'].entries()){
@@ -31,7 +31,7 @@ function statusView(){
  try{
   s.attributes[s.hero]=drafts[0];s.heritage[s.hero]=drafts[1]
   after=values()
-  desc=['+'+round(100*powerBonus())+'% de ataque','+'+4*stat(1)+' PV base','+'+round(.3*stat(2))+' p.p. de crítico · teto 75%','−'+round(after[3])+'% de dano recebido','+'+round(after[4])+'% de domínio'+(s.hero===2?' · +'+round(after[4]/2)+'% de ataque':''),'+'+round(after[5])+'% de esquiva e movimento']
+  desc=['+'+round(100*powerBonus())+'% de ataque','+'+4*stat(1)+' PV base','+'+round(.3*stat(2))+' p.p. de crítico · teto 75%','−'+round(after[3])+'% de dano recebido','+'+round(after[4])+'% de domínio'+(caster()?' · +'+round(after[4]/2)+'% de ataque':''),'+'+round(after[5])+'% de esquiva e movimento']
  }finally{s.attributes[s.hero]=orig;s.heritage[s.hero]=perm}
  labelsStatus.forEach((name,i)=>{
   $('number'+i).textContent=draft[i];$('desc'+i).textContent=desc[i]
@@ -158,7 +158,7 @@ function paintRaid(now){
  for(const [i,[dx,dy]] of formation.entries()){
   const a=x+dx,b=484+dy,living=r.members[i]>0
   const frame=Math.floor(now/105)%8
-  sprite(heroes[[s.hero,3,4,5,(s.hero+1)%3][i]],a,b,80,115,living?frame:7,living?(playing?i===3?10:9:4):12)
+  sprite(heroes[[s.hero,9,10,11,(s.hero+1)%classes.length][i]],a,b,80,115,living?frame:7,living?(playing?i===3?10:9:4):12)
   meter(a,b+3,83,r.members[i]/r.cap,i?'#6fffc7':'#ffca60')
   label(partyNames[i],a,b+38,i?'#f1ffff':'#ffd071',21)
   if(playing&&living){

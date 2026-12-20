@@ -57,6 +57,7 @@ async function refreshVault(cmd){
    const last=data.v.items.at(-1);focused=last.slot;selectedId=last.id;sectionVault=0
   }
   if(!Cofre.find(data.v,selectedId))selectedId=''
+  s.pass=data.v.pass?{...data.v.pass,offset:serverDelta}:null
   const values=Cofre.values(data.v)
   if(values.some((k,i)=>permanent(i)!==k))setPermanent(values)
   if(cmd?.op==='fight')trainingDuel=null
@@ -93,16 +94,16 @@ function askVault(op){
 function showVault(){
  const v=vaultState?.v
  $('vaultAccount').textContent=(hostedVault?'Conta online':'Treino local')+(v?' · '+v.account:'')
- $('vaultNav').innerHTML=['Equipamentos','PvP','Reservas RMT','VIP'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
+ $('vaultNav').innerHTML=['Equipamentos','PvP','Reservas RMT','VIP','Estoque'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
  $('vaultMessage').textContent=vaultMessage||(v?v.log[0]:'')||'Conjunto do Viajante equipado. Escolha uma peça e abra seu primeiro baú.'
  $('vaultFooter').innerHTML=hostedVault?'':'Treino neste navegador · Não transfere itens para a conta. <a target="_blank" rel="noopener" href="'+leagueURL+'">Ir para o jogo online ↗</a>'
  if(!v){$('vaultContent').textContent=vaultMessage?'Use Atualizar para tentar novamente.':'Conectando ao cofre…';return}
  if(vaultConfirm){
-  $('vaultContent').innerHTML='<div class="askVault"><h3>Confirmar operação</h3><p></p><button onclick="vaultConfirm=null;showVault()">Voltar</button> <button class=cta onclick="refreshVault(vaultConfirm.cmd)">Confirmar</button></div>'
+  $('vaultContent').innerHTML='<div class="askVault"><h3>Confirmar operação</h3><p></p><button onclick="vaultConfirm=null;showVault()">Voltar</button> <button class=cta onclick="completeVault()">Confirmar</button></div>'
   $('vaultContent').querySelector('p').textContent=vaultConfirm.msg
   return
  }
- $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip][sectionVault](v)
+ $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply][sectionVault](v)
 }
 function vaultGear(v){
  const j=focused,kit=Cofre.values(v),rank=permaRanks(),vip=Cofre.active(v,nowVault())
@@ -121,7 +122,7 @@ function vaultGear(v){
  <div class=row><strong id=nextChest>${chestClock(v)}</strong><button class=cta id=rollChest onclick="refreshVault({op:'open',slot:focused})" ${!Cofre.count(v,nowVault())||v.items.length>=60?'disabled':''}>Abrir baú</button></div>
  ${vip?`<button id=multiChest onclick="refreshVault({op:'multi',slot:focused})">Abrir todos · VIP</button>`:''}
  <div class=mini>60% de vir ${Cofre.slotNames[j].toLowerCase()} · +2 cristais por baú</div>
- <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.rates[k+1]}</b></div>`).join('')}
+ <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.paid(v,nowVault())?['66,5%','21%','7,3%','5,2%'][k]:Cofre.rates[k+1]}</b></div>`).join('')}
  <p>Um baú a cada 15 min, até 6. Raro ou melhor em até ${12-v.rareDry} aberturas. Épico ou melhor em até ${80-v.dry}. A garantia eleva a raridade mínima sem aumentar a chance de lendário.</p></details></div>
  <div class=row><strong>${Cofre.slotNames[j]} · ${items.length}</strong><span>Cofre ${v.items.length}/60</span></div>
  <div class=pieceList>${items.map(t=>vaultTile(t,t.id===it.id)).join('')}</div></div>
@@ -134,41 +135,52 @@ function vaultGear(v){
  <div class=gearButtons><button onclick="refreshVault({op:'${worn?'off':'equip'}',id:selectedId})">${worn?'Guardar':'Equipar'}</button>
  <button class=cta id=upgradeEternal ${!pay||v.shards<pay?'disabled':''} onclick="refreshVault({op:'upgrade',id:selectedId})">${pay?'Melhorar · ◆ '+pay:'Nível máximo'}</button></div>
  <div class=mini>${pay?'Próximo nível · '+permaStat(j,p+1)+' · 100% de sucesso':'Melhoria máxima alcançada.'}</div>
- ${!it.q?'<p>Kit inicial vinculado à conta. A arma e a roupa se adaptam à sua classe.</p>':worn?'<p>Guarde esta peça para reciclar ou reservar para venda futura.</p>':`<div class=offerControls><button onclick="askVault('salvage')">Reciclar · +${Cofre.salvaged(it)} ◆</button><input id=offerPrice aria-label="Preço pretendido em reais" placeholder="R$ 0,00" inputmode=decimal maxlength=9><button onclick="askVault('list')">Reservar</button></div><div class=mini>Preço privado para venda futura. Nenhuma transação será feita.</div>`}`}
+ ${worn?'<p>Guarde esta peça para reciclar ou reservar para venda futura.</p>':`<div class=offerControls><button ${it.q?'':'disabled'} onclick="askVault('salvage')">Reciclar · +${Cofre.salvaged(it)} ◆</button><input id=offerPrice aria-label="Preço pretendido em reais" placeholder="R$ 0,00" inputmode=decimal maxlength=9><button onclick="askVault('list')">Reservar</button></div><div class=mini>Preço privado para venda futura. Nenhuma transação será feita.</div>`}`}
  <div class=mini>Registro · ${it.id.slice(0,8).toUpperCase()}</div></div>
  </div><div class=mini>O arsenal é separado dos drops comuns. Na competição, cada 3 pontos de poder, arredondados para cima, valem 1 ponto por peça até 4. Cada ponto de defesa do colar soma 1% ao divisor do dano recebido na campanha.</div>`
 }
+function previewPass(){
+ vaultConfirm={cmd:{op:'previewVIP'},msg:'Simular o VIP de R$ 9,90 por 30 dias? A prévia ativa os bônus nesta conta uma única vez, sem cobrança ou renovação.'}
+ showVault()
+}
 function vaultVip(v){
- const live=Cofre.active(v,nowVault())
- return `<div class="vipBox vaultBox"><small>Clube da Vigília</small><h2>VIP · ${live?'Ativo':v.vip?'Encerrado':'Teste de 7 dias'}</h2>
- <p>Abra todos os baús disponíveis de uma vez e guarde dois conjuntos para trocar de estratégia. Todos os jogadores recebem a mesma quantidade de baús e têm as mesmas chances de drop, poder máximo e entradas na liga.</p>
- ${live?`<b>Ativo até ${new Date(v.vip).toLocaleString('pt-BR')}</b>${[0,1].map(i=>`<div class="row marketLine"><strong>Conjunto ${i+1}</strong>
- <button onclick="refreshVault({op:'saveSet',slot:${i}})">Salvar atual</button>
- <button ${!v.presets[i]?'disabled':''} onclick="refreshVault({op:'loadSet',slot:${i}})">Equipar</button></div>`).join('')}`:v.vip?'O teste gratuito terminou. As peças e melhorias continuam na conta.':`<button class=cta onclick="refreshVault({op:'vip'})">Ativar VIP grátis</button>`}
- <p class=mini>Uma ativação de teste por conta, sem cobrança nem renovação.</p></div>`
+ const live=Cofre.active(v,nowVault()),paid=Cofre.paid(v,nowVault())
+ return `<div class="vipBox vaultBox"><small>Clube da Vigília · prévia de compra</small><h2>VIP · R$ 9,90 por 30 dias</h2>
+ <div class="passPerks"><b>+20% XP na campanha</b><b>+5 pontos percentuais de drop</b></div>
+ <p>100 XP viram 120 XP. A chance de fragmento vai de 10% para 15%. No baú, raros sobem a 21%, épicos a 7,3% e lendários a 5,2%. O restante é incomum. Os bônus não alteram dano, vida, pontos ou tentativas no PvP.</p>
+ ${paid?`<b>Plano simulado ativo até ${new Date(v.pass.end).toLocaleString('pt-BR')}</b>`:v.pass?'A prévia de compra terminou.':`<button class=cta onclick="previewPass()">Simular compra · R$ 9,90</button>`}
+ <p class=mini>Sem cobrança nem renovação. A prévia não se acumula com o teste de conveniência.</p>
+ <h3>Conjuntos e abertura em lote</h3>
+ ${live?`<p>Disponíveis até ${new Date(Math.max(v.vip||0,v.pass?.end||0)).toLocaleString('pt-BR')}.</p>${[0,1].map(i=>`<div class="row marketLine"><strong>Conjunto ${i+1}</strong><button onclick="refreshVault({op:'saveSet',slot:${i}})">Salvar atual</button><button ${!v.presets[i]?'disabled':''} onclick="refreshVault({op:'loadSet',slot:${i}})">Equipar</button></div>`).join('')}`:v.vip?'Teste de conveniência utilizado.':`<button onclick="refreshVault({op:'vip'})">Testar conveniência por 7 dias</button><p class=mini>Este teste inclui apenas conjuntos e abertura conjunta.</p>`}
+ </div>`
+}
+function vaultSupply(v){
+ const supply=v.supply||{base:[0,0,0,0,0],vip:[0,0,0,0,0]}
+ return `<div class=vaultBox><h3>Oferta de itens nesta conta</h3><p>Baús abertos desde esta atualização, incluindo peças já recicladas. A coluna de estoque conta as peças ainda no cofre, inclusive as antigas.</p><div class=supplyGrid><b>Raridade</b><b>Normal</b><b>VIP</b><b>Estoque</b>
+ ${Cofre.names.slice(1).map((name,k)=>`<span style="color:${vaultColors[k+1]}">${name}</span><span>${supply.base[k+1]}</span><span>${supply.vip[k+1]}</span><span>${v.items.filter(t=>t.q===k+1).length}</span>`).join('')}</div><p>Lendário por baú · 0,2% normal e 5,2% VIP. As garantias de raro e épico não aumentam a chance de lendário.</p></div>`
 }
 function vaultOffers(v){
  const mine=v.items.filter(t=>t.price)
- return `<div class="vaultBox"><h3>Reservas privadas · ${mine.length}</h3><p>Salve o preço pretendido de cada peça em reais. As reservas são privadas, sem anúncio, compra ou transferência. O item continua na sua conta com todas as melhorias, bloqueado para uso, forja e reciclagem.</p>
+ return `<div class="vaultBox"><h3>Reservas privadas</h3><p>Salve o preço pretendido de cada peça em reais. As reservas são privadas, sem anúncio, compra ou transferência. O item continua na sua conta com todas as melhorias, bloqueado para uso, forja e reciclagem.</p>
  <button onclick="changeVaultTab(0)">Escolher equipamento</button></div>
- ${mine.map(t=>`<div class="marketLine">${permaIcon(t.slot)}<strong>${permaName(t)} +${t.plus}<small>${Cofre.names[t.q]} · ${t.id.slice(0,8)}</small></strong><b>${money(t.price)}</b><button onclick="changeVaultTab(0);pickSlot(${t.slot},'${t.id}')">Alterar preço</button><button onclick="refreshVault({op:'cancel',id:'${t.id}'})">Cancelar</button></div>`).join('')||'<p>Para reservar, selecione uma peça de expedição em Equipamentos, guarde se estiver em uso e informe o preço. As cinco peças do kit inicial são vinculadas à conta.</p>'}`
+ ${mine.map(t=>`<div class="marketLine">${permaIcon(t.slot)}<strong>${permaName(t)} +${t.plus}<small>${Cofre.names[t.q]} · ${t.id.slice(0,8)}</small></strong><b>${money(t.price)}</b><button onclick="changeVaultTab(0);pickSlot(${t.slot},'${t.id}')">Alterar preço</button><button onclick="refreshVault({op:'cancel',id:'${t.id}'})">Cancelar</button></div>`).join('')||'<p>Guarde a peça em Equipamentos e informe o preço. O conjunto inicial também pode ser reservado.</p>'}${goodsView(v)}`
 }
 function trainDuel(){
  const x={hero:s.hero,style:rivalStyle,stats:permaRanks()}
- trainingDuel=Cofre.duel(x,{hero:(s.hero+1)%3,style:Math.floor(Math.random()*3),stats:[2,2,2,2,2],name:'Sentinela de treino'},Math.random)
+ trainingDuel=Cofre.duel(x,{hero:(s.hero+1)%classes.length,style:Math.floor(Math.random()*3),stats:permaRanks(),name:'Sentinela de treino'},Math.random)
  vaultMessage='Treino local sem pontos de classificação.'
  showVault()
 }
 function vaultPvp(v){
  const d=v.duels||{score:0,targets:[]},fight=trainingDuel||v.lastDuel
- return `<div class="gearBanner">${face(s.hero)}<div><small>PvP assíncrono · ${d.score} pontos na semana</small><strong>${classes[s.hero]} · ${permaRanks().reduce((a,b)=>a+b,0)}/20 de poder</strong>
+ return `<div class="gearBanner">${face(s.hero)}<div><small>PvP assíncrono · ${Cofre.divisions[d.tier??Cofre.tier(v)]} · ${d.score} pontos</small><strong>${classes[s.hero]} · ${permaRanks().reduce((a,b)=>a+b,0)}/20 de poder</strong>
  Defesa · ${v.guard?classes[v.guard.hero]+' / '+Cofre.stance[v.guard.style]:'Ainda não registrada'}</div><button onclick="trainDuel()">Treinar agora</button></div>
  <div class="row pvpActions">${Cofre.stance.map((n,i)=>`<button class="${rivalStyle===i?'on':''}" onclick="rivalStyle=${i};showVault()">${n}</button>`).join('')}<button class=cta ${hostedVault?'':'disabled'} onclick="refreshVault({op:'guard',hero:s.hero,style:rivalStyle})">Registrar defesa</button></div>
- <p>Assalto vence Finta. Muralha vence Assalto. Finta vence Muralha. O estilo favorável dá +3 de dano por rodada. Use a classe atual e as peças equipadas. Registre a defesa para disputar a semana. Se ambos caírem no mesmo turno, vence quem sofrer menos dano excedente.</p>
+ <p>A cada terceira rodada, você ativa <b>${Cofre.tactics[s.hero]}</b>. Assalto vence Finta. Muralha vence Assalto. Finta vence Muralha. O estilo favorável dá +3 de dano por rodada. Use a classe atual e as peças equipadas. Registre a defesa para disputar a semana. Se ambos caírem no mesmo turno, vence quem sofrer menos dano excedente.</p>
  ${fight?`<div class="vaultBox duelResult"><div class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
- <details><summary>Ver golpes do duelo</summary>${fight.turns.map(([a,b,hp,enemy],i)=>`<div class=statPair>${i+1} · Você −${b} PV (${hp})<span>Rival −${a} PV (${enemy})</span></div>`).join('')}</details></div>`:''}
+ <details><summary>Ver golpes do duelo</summary>${fight.turns.map(([a,b,hp,enemy,healA,healB],i)=>`<div class=statPair>${i+1} · ${healA?'+'+healA+' PV · ':''}Você −${b} PV (${hp})<span>${healB?'+'+healB+' PV · ':''}Rival −${a} PV (${enemy})</span></div>`).join('')}</details></div>`:''}
  <h3>Placar PvP · ${3-d.targets.length}/3 desafios hoje</h3>
- <p class=mini>Um ataque por rival ao dia. Vitória vale 3 pontos e empate vale 1. Só ataques pontuam. Semana de segunda a domingo em UTC. O placar da Liga tem premiação separada.</p>
+ <p class=mini>Recrutas até 10 de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A maior divisão atingida na semana é mantida. Ao subir, a nova disputa começa com zero pontos. Um ataque por rival ao dia. Vitória vale 3 pontos e empate vale 1. Só ataques pontuam. Semana de segunda a domingo em UTC. O placar da Liga tem premiação separada.</p>
  ${vaultState.board.map((x,i)=>`<div class="marketLine"><b>${i+1}º</b>${face(x.hero)}<strong>${x.alias===v.account?'Você':x.alias}</strong>${x.score} pts ${x.alias===v.account?'':`<button ${!v.guard||d.targets.length>=3||d.targets.includes(x.alias)?'disabled':''} onclick="refreshVault({op:'fight',target:'${x.alias}',hero:s.hero,style:rivalStyle})">Desafiar</button>`}</div>`).join('')}
  ${!vaultState.board.some(x=>x.alias!==v.account)?'<p>Nenhum rival inscrito nesta semana. Enquanto isso, use Treinar agora.</p>':''}`
 }

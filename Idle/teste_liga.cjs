@@ -84,6 +84,16 @@ async function proveAccounts(){
  await act('fight',challenge,400)
  await act('cancel',{id})
  await act('equip',{id})
+ const starterId=a.v.items[(t.slot+1)%5].id
+ if(a.v.worn.includes(starterId))await act('off',{id:starterId})
+ await act('list',{id:starterId,price:999})
+ await act('cancel',{id:starterId})
+ await act('holdAsset',{asset:'status',qty:1,price:1000},400)
+ const stock=a.v.shards
+ await act('holdAsset',{asset:'shards',qty:stock,price:495})
+ assert.equal(a.v.shards,0)
+ await act('releaseAsset',{asset:'shards'})
+ assert.equal(a.v.shards,stock)
  await act('vip')
  await act('vip',{},400)
  await act('saveSet',{slot:1})
@@ -100,6 +110,28 @@ async function proveAccounts(){
  now+=8*86400000
  await act('saveSet',{slot:0},400)
  await act('multi',{slot:1},400)
+ await act('previewVIP')
+ assert.equal(a.v.pass.price,990)
+ assert.equal(a.v.pass.end-a.v.pass.start,30*86400000)
+ await act('previewVIP',{},400)
+
+ now+=35*86400000
+ assert.ok(!Cofre.paid(a.v,now))
+ for(let hero=0;hero<9;hero++){
+  const id='class-'+hero,v=await account(id)
+  await account(id,{rev:v.rev,op:'guard',hero,style:0})
+  const r=await request(id)
+  const started=await request(id,packet(r,'start',hero))
+  assert.equal(started.run.hero,hero)
+ }
+ const veteran=await account('veteran')
+ veteran.v.items.forEach(t=>t.plus=5)
+ sql.prepare('UPDATE vaults SET data=? WHERE player=?').run(JSON.stringify(veteran.v),'veteran')
+ const reg=await account('veteran',{op:'guard',hero:3,style:1,rev:veteran.rev})
+ assert.equal(reg.v.duels.tier,1)
+ const rookie=await account('class-0')
+ assert.ok(!rookie.board.some(x=>x.alias===reg.v.account))
+ await account('class-0',{rev:rookie.rev,op:'fight',hero:0,style:1,target:reg.v.account},400)
  now=Date.UTC(2026,11,14,5)
  console.log('Cofre OK · posse, preço privado, revogação, bloqueios, VIP, duelo, conjunto congelado.')
 }
@@ -114,7 +146,11 @@ async function proveAccounts(){
  assert.equal(u.bounty,3)
  const bonus=await account('p1',{op:'claim',rev:u.rev})
  assert.equal(bonus.v.shards,u.v.shards+24)
- await account('p1',{op:'claim',rev:bonus.rev},400)
+ const prism=await account('p1',{op:'holdAsset',asset:'prism',qty:1,price:400,rev:bonus.rev})
+ assert.equal((await request('p1')).prism,false)
+ const released=await account('p1',{op:'releaseAsset',asset:'prism',rev:prism.rev})
+ assert.equal((await request('p1')).prism,true)
+ await account('p1',{op:'claim',rev:released.rev},400)
  assert.equal(a.left,0)
  assert.equal(a.top.length,4)
  assert.equal(a.top[0].player,undefined)

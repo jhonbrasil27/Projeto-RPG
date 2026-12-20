@@ -2,9 +2,27 @@
 
 Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. A campanha intercala 16 cenários sem limite de fases. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
 
+## Novidades da temporada
+
+Escolha **Normal**, **Buscar peça**, **Emboscada** ou **Preparar chefe** acima da arena. Buscar peça direciona o equipamento comum para o espaço escolhido em 60% das tentativas elegíveis. O sorteio restante segue a tabela do monstro. Emboscada aumenta o risco e a chance de troféu. Preparar chefe custa cinco abates após os requisitos e recupera toda a vida, com proteção para o primeiro impacto.
+
+No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A divisão semanal só sobe. Ao subir, a pontuação da nova divisão começa em zero e permanece o limite diário de três ataques. A cada terceira rodada o duelo aplica a técnica da classe. Prece recupera vida e Punhal oculto varia o dano. A postura também influencia a luta. A Liga continua com suas próprias regras.
+
+| Classe | Especializações | Papel |
+| --- | --- | --- |
+| Paladino | Sentinela ou Inquisidor | Escudo e reflexo, +25% de dano direto a guardiões |
+| Arqueira | Franco-atiradora ou Patrulheira | Crítico e ricochete |
+| Feiticeira | Tempestade ou Glacial | Dano em área e controle |
+| Duelista | Dança de aço ou Desafio | Lâminas duplas e golpes contra chefes |
+| Mago de Cura | Santuário ou Exorcismo | Cura o grupo a cada três rodadas e ganha +28% de dano direto contra guardiões |
+| Assassina | Execução velada ou Cortina de fumaça | Finalização ou esquiva |
+| Necromante | Pacto espectral ou Sino dos mortos | Dreno e vulnerabilidade |
+| Berserker | Carnificina ou Pele de ferro | Alto dano com poucos PV ou proteção |
+| Barda | Canção de ninar ou Hino da guerra | Controle, cura em grupo e bônus de dano em grupo |
+
 ## Liga do Eclipse e caça de risco
 
-[Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Relatório do arsenal](FeedbackArsenal.html) · [Rodada anterior](Feedback.html)
+[Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Equilíbrio das nove classes](Equilibrio.html) · [Relatório do arsenal](FeedbackArsenal.html) · [Rodada anterior](Feedback.html)
 
 **Campanha.** A partir da segunda região, ou já na primeira com risco ativo, bloqueie a emboscada durante o aviso. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
 
@@ -23,16 +41,25 @@ Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas po�
 
 ## Arsenal permanente, VIP e PvP
 
-Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajante. A arma e a roupa mudam de aparência e nome conforme a classe. Cada peça inicial tem 2 de poder e permanece vinculada à conta. A campanha usa os bônus de ataque, vida, crítico, defesa e dano contra chefes junto com os equipamentos de caça. O conjunto fica salvo fora da mochila e sobrevive ao renascimento.
+Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajante. A arma e a roupa mudam de aparência e nome conforme a classe. Cada peça inicial tem 2 de poder e pode ser reservada, sem opção de reciclagem. A campanha usa os bônus de ataque, vida, crítico, defesa e dano contra chefes junto com os equipamentos de caça. O conjunto fica salvo fora da mochila e sobrevive ao renascimento.
 
 - Abra o baú inicial e receba outro a cada 15 minutos, até seis acumulados. O espaço selecionado tem 60% de chance. As chances básicas são 81,5% incomum, 16% raro, 2,3% épico e 0,2% lendário. Há garantia de raro ou superior na 12ª abertura sem raro e de épico ou superior na 80ª sem épico. Sem garantia de lendário.
 - Cada baú dá uma peça e dois cristais. A conta começa com oito cristais. As melhorias de +1 até +5 custam 3, 6, 12, 24 e 48 cristais, sem falha. Reciclar uma peça de expedição destrói a peça e devolve cristais. Também há oito cristais por marco semanal de 400, 1.100 e 1.800 pontos na liga. Resgate antes da virada semanal.
 - A Liga e o PvP usam o poder dividido por três e arredondado para cima, limitado a quatro por peça. Em **PvP**, registre classe e postura de defesa para entrar no placar semanal. A defesa usa a configuração atual das peças ao receber um desafio. São até três ataques por dia UTC, no máximo um por rival. O resultado por ataque vale três pontos por vitória, um por empate e zero por derrota. Se houver queda simultânea o excesso de dano desempata. Treinar não gera pontuação.
-- **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça de expedição e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
-- O teste de **VIP** dura sete dias, uma vez por conta. Libera duas configurações de equipamento e abertura em lote, sem vantagens de combate ou chances adicionais. Não há cobrança.
+- **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça, inclusive do conjunto inicial, e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
+- As reservas também incluem cristais e aura prismática no cofre online. Na campanha local, podem incluir cartas, relíquias, aliados, especializações com essência e talentos, melhorias e estoque da guilda, auras, adena, chaves e pó. Os lotes ficam indisponíveis até cancelar. Pontos de status não são reserváveis. Ao cancelar uma especialização, o treinamento feito durante a reserva volta em essência. Os rascunhos não transferem nada.
+- **VIP** oferece a prévia de compra por R$ 9,90 por 30 dias, uma vez por conta. Sem cobrança, renovação ou provedor de pagamentos. Gera 20% de XP extra na campanha com acúmulo de frações e soma 5 pontos percentuais às chances de drop, limitadas a 100%. Aumenta a chance de receber equipamento comum de 23% para 28%, além dos sorteios de coleção, fragmentos, troféus e auras. Nos baús, as chances base VIP são 66,5% incomum, 21% raro, 7,3% épico e 5,2% lendário. O VIP não dá bônus direto em duelos, pontos ou tentativas. O teste gratuito de sete dias permanece separado e oferece apenas dois conjuntos e abertura em lote.
+- **Estoque** mostra as aberturas normais e VIP da conta desde esta versão. Não há dados de outras contas nessa tela.
 - No site as peças são da conta autenticada e as regras são executadas no servidor. No HTML avulso o cofre é de demonstração, separado em armazenamento local. Itens locais não podem ser importados na competição. Não há sincronização do progresso local da campanha entre navegadores.
 
 Para verificar, rode `node teste_permanentes.cjs`, `node teste_liga.cjs`, `python teste_cofre.py`, `node simular_cofre.cjs > ResultadosCofre.txt` e `node perfis_liga.cjs 10000 1800 > CampanhaPermanentes.csv`. O histórico da versão anterior está em CampanhaBots.csv, LigaBots.csv e Feedback.html.
+
+## Como verificar esta rodada
+
+- Rode `node teste_ordens.cjs`, `node teste_liga.cjs` e `node teste_rotas.cjs` para conferir as nove classes, o relógio do VIP, as reservas, as divisões e a Liga.
+- Rode `python teste_ordens.py` com Playwright e Chromium para conferir a versão local no navegador.
+- Rode `node simular_economia.cjs > Economia9.txt` para medir 243 mil duelos e 200 mil aberturas em simulação local.
+- Rode `node simular_ordens.cjs 10800 > OrdensFinal.csv`. Campanha9.csv preserva a medição anterior aos ajustes de Paladino e Mago de Cura. Use `python relatorio_ordens.py` para montar Equilibrio.html.
 
 ## Classes e escolhas
 
@@ -52,7 +79,7 @@ Abra **Atributos** acima do mapa ou **Distribuir pontos** no painel do herói. C
 | Vitalidade | Soma 4 PV por ponto antes dos multiplicadores. |
 | Destreza | Soma 0,3 ponto percentual de crítico, até 75% de chance total. |
 | Defesa | Reduz o dano recebido. |
-| Inteligência | Amplifica as técnicas de domínio e o ataque da Feiticeira. Recebe os pontos de Foco dos saves antigos. |
+| Inteligência | Amplifica as técnicas de domínio e o ataque da Feiticeira, do Mago de Cura, do Necromante e da Barda. Recebe os pontos de Foco dos saves antigos. |
 | Agilidade | Melhora a velocidade de movimento e a chance de esquiva. Na arena de grupo, reduz o dano recebido. |
 
 O campo de caça mede 1.152 × 600. **Grupo** abre uma arena de 1.280 × 720 com o herói e quatro aliados controlados pelo jogo. É uma simulação local, sem servidor multijogador. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
@@ -75,13 +102,13 @@ Após a fase 16, os cenários voltam com modificadores que alternam entre Maré 
 
 ## Galeria, iniciantes e mercado
 
-Clique no retrato do herói ou em **Ver ataques**. A galeria apresenta as três classes e os três integrantes da guilda. A barra abaixo da arena abre o talento correspondente. Efeitos de combate e prévias funcionam sem conexão. A prévia dos NPCs é ilustrativa. A ficha de caça acompanha os abates, a experiência, a estimativa de XP/h, a adena obtida em combate e o dano recebido desde o início do ciclo ou o último uso de Zerar sessão.
+Clique no retrato do herói ou em **Ver ataques**. A galeria apresenta as nove classes e os três integrantes da guilda. A barra abaixo da arena abre o talento correspondente. Efeitos de combate e prévias funcionam sem conexão. A prévia dos NPCs é ilustrativa. A ficha de caça acompanha os abates, a experiência, a estimativa de XP/h, a adena obtida em combate e o dano recebido desde o início do ciclo ou o último uso de Zerar sessão.
 
 O modo iniciante é ativado nos novos jogos. Nos salvamentos antigos, abra **Atributos**, marque **Modo iniciante** e confirme em **Aplicar pontos**. O modo distribui o saldo livre das duas reservas, preserva a alocação anterior e acompanha o personagem durante ausências e renascimentos. Configuração separada por classe. Alterar um ponto manualmente desativa a automação. **Sugerir** atua uma vez apenas na reserva aberta.
 
 O botão **Trade** abre o mercado local. Há seis auras cosméticas, com capacidade de 60 no cofre. A primeira é concedida no primeiro abate com espaço disponível. As seguintes têm chance de 0,15% por monstro e 12% por guardião. É possível comprar e revender com a guilda em adena. O preço de venda é um terço do de compra. Auras no cofre, histórico das últimas 12 movimentações e reservas sobrevivem ao renascimento. Remova a aura ativa para negociar.
 
-**Reservar RMT** guarda o preço pretendido em centavos no navegador. A peça fica bloqueada até o cancelamento da reserva. O recurso só vale para auras de coleção. Não há anúncios públicos, pagamentos ou trocas com outras contas. Os dados locais podem ser alterados pelo próprio jogador. Para uma versão comercial, o inventário e as negociações precisam de contas autenticadas, validação de propriedade e registro transacional em servidor. Os itens locais de teste não constituem comprovante de propriedade.
+**Reservar RMT** guarda o preço pretendido em centavos no navegador. A peça fica bloqueada até o cancelamento da reserva. Essa tela é exclusiva das auras de coleção e as demais reservas ficam em Permanentes. Não há anúncios públicos, pagamentos ou trocas com outras contas. Os dados locais podem ser alterados pelo próprio jogador. Para uma versão comercial, o inventário e as negociações precisam de contas autenticadas, validação de propriedade e registro transacional em servidor. Os itens locais de teste não constituem comprovante de propriedade.
 
 ## Desenvolvimento e testes
 
