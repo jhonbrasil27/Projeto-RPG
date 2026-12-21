@@ -5,7 +5,7 @@ const server=http.createServer(async(req,res)=>{
  const base=root+server.address().port
  if(req.url==='/'){
   res.setHeader('content-type','text/html; charset=utf-8')
-  return res.end(fs.readFileSync(__dirname+'/Idle.html','utf8').replace('https://eclipse-idle-liga.nearbyflour8.chatgpt.site',base))
+  return res.end(fs.readFileSync(__dirname+'/Idle.html','utf8').replace('https://eclipse-idle-liga.nearbyflour8.chatgpt.site',base).replace('bootLogin()\n</script>', "bootLogin()\nenterGame({name:'Teste',hero:0,uid:'teste'})\n</script>"))
  }
  if(req.url==='/grupo'){
   let body=''

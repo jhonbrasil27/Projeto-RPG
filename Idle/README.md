@@ -1,6 +1,16 @@
 # Eclipse Idle • Vigília das Cinzas
 
-Abra Idle.html no navegador. O jogo salva localmente por endereço e navegador e processa até oito horas de ausência. Ao atualizar um save da versão de oito regiões, o jogo tenta manter uma cópia na chave eclipse-hunt-2-backup. O progresso anterior continua na região atingida. Os ciclos já obtidos passam a dar 5% de ataque cada. Cada rota tem 16 mapas e pode ser repetida em novos ciclos. O jogo contabiliza os 16 guardiões de cada ciclo concluído na versão anterior e concede os 10 pontos permanentes correspondentes.
+## Primeiro teste privado
+
+Em [Eclipse Idle](https://eclipse-idle-liga.nearbyflour8.chatgpt.site/), clique em **Entrar com ChatGPT**. No primeiro acesso, escolha um nome e uma das nove classes. A conta do jogo e o cofre são criados juntos. O site não pede senha. A campanha fica no navegador e considera até oito horas de ausência. Use o mesmo navegador e dispositivo para retornar ao mesmo ponto. O arquivo `Idle.html` oferece treino com perfil e cofre locais.
+
+Na transição para o teste 01, o servidor apaga os registros de grupos, ranking e cofres do protótipo uma única vez, na transação que registra a temporada. A tela de entrada descarta as antigas chaves locais do jogo. Os novos dados usam um identificador exclusivo de personagem. O servidor rejeita abas antigas nas rotas de conta.
+
+**Bestiário** mostra 48 criaturas regionais e sete elites. As elites aparecem em patrulhas, têm 36% mais vida e concedem o dobro de adena base. O abate conta para a terceira família de aliados daquela região. O registro de espécies sobrevive ao renascimento.
+
+Clique no terreno ou no minimapa, ou use WASD e as setas. O caminho pontilhado indica os desvios. Se o destino estiver bloqueado, o herói busca um ponto acessível próximo. Um losango dourado indica o baú com duas poções de vida e duas de mana por região e ciclo, até a capacidade do estoque. A cada renascimento você volta ao nível 1, no mapa 1, com mais 5% de ataque base.
+
+**Verificação local** requer Node 24, Python com Pillow, Playwright e Chromium. Rode `python montar.py`, `node teste_perfil.cjs`, `node teste_terreno.cjs` e `python -B teste_inicio.py`. O teste de criação usa SQLite em memória com identidades fictícias. O teste de terreno também confere a coleta única dos baús e os bloqueios da patrulha automática.
 
 ## Vigília das Cinzas
 
@@ -60,7 +70,7 @@ No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de
 
 Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 9 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
 
-**Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. Cada pessoa ganha um apelido semanal. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
+**Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. O ranking usa o nome escolhido para o personagem. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
 
 Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas poções. Somente os equipamentos permanentes contam. O servidor guarda o poder de cada peça na entrada e o mantém até o fim da tentativa. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
 

@@ -1,0 +1,27 @@
+<body class="waiting">
+<div id="gate">
+ <div class="gateway">
+  <div id="welcome">
+   <svg viewBox="0 0 252 76" width="248" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 40h82m86 0h82M44 45h42l12 10m56 0 12-10h42M48 40l7-4 7 4-7 4zm142 0 7-4 7 4-7 4z"/><circle cx="126" cy="39" r="28"/><path fill="currentColor" stroke="none" d="M126 0l3 18-3 5-3-5zm0 76 3-16-3-5-3 5zM100 39l13-2v4zm52 0-13-2v4zm-16-17a20 20 0 1 0 7 25 18 18 0 0 1-7-25z"/></svg>
+   <h1>Eclipse</h1>
+   <div class="eyebrow">Vigília das Cinzas</div>
+   <p class="intro">O sol se apagou. As feras deixaram a floresta.<br>Quem defenderá a última travessia?</p>
+   <button class="gateCta" id="enter" type="button">Entrar com ChatGPT</button>
+   <a id="sso" hidden class="gateCta" target="_top" href="/signin-with-chatgpt?return_to=/">Continuar com ChatGPT</a>
+   <div class="fine" id="identity">Acesso privado · Teste 01</div>
+  </div>
+  <form id="creation" hidden>
+   <div class="eyebrow">Teste 01</div>
+   <h2>Crie seu personagem</h2>
+   <label for="avatarName">Nome do personagem</label>
+   <input id="avatarName" minlength="3" maxlength="16" autocomplete="off" placeholder="De 3 a 16 caracteres" required>
+   <label id="chooseTitle">Classe inicial</label>
+   <div role="group" aria-labelledby="chooseTitle" id="classes"></div>
+   <div id="roleCard"><canvas width="112" height="112" id="avatarPose"></canvas><div><strong id="roleName"></strong><p id="roleText"></p></div></div>
+   <button class="gateCta" id="createAvatar">Criar e iniciar a caça</button>
+   <div class="fine">Você pode mudar de classe em Personagem.<br>A campanha fica salva neste navegador.</div>
+   <button type="button" id="backLogin">Voltar</button>
+  </form>
+  <p id="gateAlert" role="alert"></p>
+ </div>
+</div>

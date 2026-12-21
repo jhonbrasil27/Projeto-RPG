@@ -1,4 +1,5 @@
-const hostedVault=location.origin===leagueURL,vaultKey='eclipse-arsenal-1'
+const hostedVault=location.origin===leagueURL
+let vaultKey
 let vaultState,sectionVault=0,focused=0,selectedId='',vaultBusy=false,vaultMessage='',serverDelta=0,vaultConfirm=null
 let rivalStyle=0,trainingDuel=null
 const nowVault=()=>Date.now()+serverDelta
@@ -40,7 +41,7 @@ async function refreshVault(cmd){
   let data
   if(hostedVault){
    const opts=cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cmd,rev:vaultState.rev})}:{}
-   const res=await fetch('/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
+   const res=await accountFetch('/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
    data=await res.json()
    if(!res.ok)throw Error(data.login?'Entre na conta para abrir o arsenal.':data.error||'Atualize o cofre.')
    serverDelta=data.now-Date.now()

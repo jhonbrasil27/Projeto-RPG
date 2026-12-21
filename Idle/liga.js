@@ -63,7 +63,7 @@ async function syncLeague(op,choice){
  leaguePanel()
  try{
   const options=op?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,choice,rev:ladder.rev,week:ladder.week})}:{}
-  const res=await fetch('/liga',{...options,cache:'no-store',signal:AbortSignal.timeout(12000)})
+  const res=await accountFetch('/liga',{...options,cache:'no-store',signal:AbortSignal.timeout(12000)})
   const data=await res.json()
   if(!res.ok&&!data.login)throw Error(data.error||'Não foi possível entrar na liga.')
   ladder=data
@@ -107,7 +107,7 @@ function leaguePanel(){
    <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
  }else{
   const e=League.foe(r,day.week)
-  const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:areas[Math.floor(e.idx/3)][1][e.idx%3][0]
+  const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:nameOf(e.idx)
   $('foeTitle').textContent=r.stage+'/12 · '+who+' · '+League.threats[e.type]
   area.innerHTML=`<div class=row><div><b>${League.threats[e.type]}</b> · ${['Bloqueie a carga.','Rompa o cerco.','Interrompa o feitiço.'][e.type]}</div>
    <button id=potion ${!r.flasks||r.hp>=cap?'disabled':''} onclick="syncLeague('act',3)">Poção ×${r.flasks} · +${League.heal(r)} PV</button></div>
@@ -123,7 +123,7 @@ function drawLeague(){
  const r=playing(),h=r?.hero??s.hero,now=performance.now()
  const e=r?League.foe(r,ranked?ladder.week:drillClock.week):{boss:true,idx:2}
  const d=$('duel').getContext('2d'),bg=lands[r?Math.floor((r.stage-1)/4):2]
- const fr=Math.floor(now/135)%8,im=e.boss?big[e.idx]:monsters[e.idx],z=e.boss?192:64
+ const fr=Math.floor(now/135)%8,im=big[e.idx],z=e.boss?192:64
  const t=(now-leagueHit)/710,hit=leagueHit&&t>=0&&t<1
  d.imageSmoothingEnabled=false
  d.clearRect(0,0,600,224)
@@ -133,6 +133,7 @@ function drawLeague(){
   d.beginPath();d.ellipse(130,178,71,18,0,0,2*Math.PI);d.strokeStyle='hsl('+now/17%360+' 100% 75%)';d.lineWidth=4;d.stroke()
  }
  if(heroes[h].naturalWidth)d.drawImage(heroes[h],fr*80,(r&&!r.hp?12:hit?(caster(h)?10:9):0)*80,80,80,52,44,156,156)
- if(im.naturalWidth)d.drawImage(im,fr%(e.boss?6:8)*z,0,z,z,e.boss?353:371,e.boss?8:42,e.boss?198:154,e.boss?198:154)
+ if(!e.boss)paintFoe(d,e.idx,451,191,132,true,fr)
+ else if(im.naturalWidth)d.drawImage(im,fr%(e.boss?6:8)*z,0,z,z,e.boss?353:371,e.boss?8:42,e.boss?198:154,e.boss?198:154)
  if(hit)attackFX(d,h,130,123,446,119,t,true)
 }

@@ -1,10 +1,12 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eclipse Idle • Vigília das Cinzas</title>
-<style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*/</style>
+<style>@font-face{font-family:dm;src:url(FONT1)}@font-face{font-family:px;src:url(FONT2)}/*tema*//*entradaCSS*/</style>
+/*entradaHTML*/
 <header id=ribbon>
  <button id=heroOpen onclick="togglePane('hero')" aria-label="Herói e forja"><span id=headshot></span><span class=badgeName><strong id=hName></strong><span id=hLevel></span><span id=hXP></span><b id=gold></b></span></button>
  <nav id=topTabs aria-label="Menu do jogo">
   <button id=huntOpen onclick="togglePane('hunt')">Caça</button>
   <button id=flaskOpen onclick="togglePane('flask')">Poções</button>
+  <button id=faunaOpen onclick="openGuide()">Bestiário</button>
   <button id=routeOpen onclick="togglePane('route')">Rotas</button>
   <button id=statOpen>Atributos</button>
   <button id=kitOpen onclick="bookPane(0)">Equipar</button>
@@ -48,10 +50,11 @@
 </div></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
    <div id=flaskPane hidden><section><div class=row><h3>Boticário</h3><strong id=shopGold></strong></div><div id=flaskCards></div>
  <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
- <div id=routePane hidden><section><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
+ <div id=routePane hidden><section><p>O losango dourado no minimapa marca um baú. Toque nele para buscar duas poções de vida e duas de mana. Há um baú por região a cada renascimento.</p><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
 <button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div></section></div>
    <div id=bookPane hidden><section><nav id="tabs"></nav><div id="panel"></div></section></div>
-   <div id=morePane hidden><div id=fullMenu></div><div class="row"><button id=sound>Som desligado</button><button id=help>Guia de caça</button><button onclick="document.getElementById('expand').click()">Tela cheia</button></div></div>
+   <div id=faunaPane hidden><div id="guideHeader"><select id="guideZone" aria-label="Região do bestiário" onchange="updateGuide()"></select><strong id="guideTotal"></strong></div><div id="guideInfo"></div><div id="guideGrid"></div></div>
+   <div id=morePane hidden><a id=exitGame target="_top"></a><div id=fullMenu></div><div class="row"><button id=sound>Som desligado</button><button id=help>Guia de caça</button><button onclick="document.getElementById('expand').click()">Tela cheia</button></div></div>
   </div>
  </div></div>
  <div id=discovered hidden role=status><button onclick="this.parentNode.hidden=true" aria-label="Dispensar">×</button><span>✧</span><small>ACHADO DE EXPLORAÇÃO</small><h2>Estrela da Alvorada</h2><p>+3% de ataque para todas as classes na campanha. Guardada entre os permanentes da conta.</p><button onclick="$('discovered').hidden=true;openVault()">Ver permanente</button></div>
@@ -154,7 +157,7 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <p>Os guardiões 4, 8, 12 e 16 resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
 <p>Para renascer, vença 4 guardiões no ciclo ou chegue ao nível 12 e reúna adena, fragmentos astrais e núcleos ancestrais. Abra Renascer para conferir os custos do ciclo. A primeira passagem custa 4.200 adena e o preço aumenta a cada renascimento. Após 16 vitórias, continue caçando ou renasça no primeiro mapa. Cada ciclo concede +5% de ataque base e 6 pontos permanentes, mais 1 por vitória da quinta à oitava. Os ciclos se repetem a partir do mapa 1.</p>
 <p>Em Acervo, confira as cartas dos monstros e ative até duas relíquias. Cada abate fora das Fendas dá progresso para a próxima chave, até o limite de três.</p><p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
-<script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,orders,arenaImages,attacks,landArt,actorsArt]=ASSETS;
+<script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,orders,arenaImages,attacks,landArt,actorsArt,speciesArt,gateArt]=ASSETS;
 /*musica*/
 /*motor*/
 /*interface*/
@@ -169,7 +172,7 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 /*mundo*/
 /*hordas*/
 /*vigilia*/
-startWorld()
-initVault()
-advance();commit();draw();window.onpagehide=save;
+/*bestiario*/
+/*entrada*/
+bootLogin()
 </script></html>

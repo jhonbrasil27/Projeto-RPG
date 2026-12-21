@@ -17,11 +17,6 @@ function modelAt(d,slot,x,y,w,flip,frame){
  return true
 }
 function paintHero(d,hero,...args){return modelAt(d,[0,1,2,4,3,5,6,7,8][hero],...args)}
-const fauna={0:12,1:14,2:12,3:9,4:13,5:10,8:10,14:15,15:15,17:13,20:11,23:15,29:11,30:10,31:14,34:10,36:15,40:15,43:11,46:15}
-function paintFoe(d,i,x,y,w,flip,f){
- if(fauna[i]==null)return false
- return modelAt(d,fauna[i],x,y,w*(i===2?.83:.68),flip,f%4)
-}
 const flaskIcon=i=>`<i class="flaskArt bottle${i}" aria-hidden=true><svg width="100%" height="100%" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#a0aac5" d="M11 4h10v4h-1v4l6 6v8l-4 3H10l-4-3v-8l6-6V8h-1z"/><path fill="#263450" d="M14 8h4v6l6 5v6l-3 2H11l-3-2v-6l6-5z"/><path fill="currentColor" d="M10 19h5v-2h7v2h2v6l-3 2H11l-3-2v-4h2z"/><path fill="#d49957" d="M12 2h8v4h-8z"/><path fill="#fff" d="M11 18h3v3h-3zM9 21h2v3H9zM14 10h2v4h-2z"/></svg></i>`
 function initShop(){
  $('flaskCards').innerHTML=vialTypes.map(([label,price,gain,delay],i)=>`<article>
@@ -111,7 +106,7 @@ async function roomSend(op,quiet=false){
  const payload={op,level:s.lv,code,hero:s.hero,kit:partyKit()}
  const now=Date.now()
  try{
-  const response=await fetch('/grupo',{method:'POST',headers:{'Content-Type':'application/json'},
+  const response=await accountFetch('/grupo',{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify(payload),signal:AbortSignal.timeout(9000)})
   const data=await response.json()
   if(!$('hall').open||session!==hallSession)return
@@ -211,7 +206,7 @@ function paintParty(now){
   const r=1-unitTime((g.round+k)/(4+m.id%4))*.58+.032*Math.sin(t*2+a)+.065*(m.id%3)
   const x=640+520*r*Math.cos(a),y=330+244*r*Math.sin(a)
   sprites.push([y,()=>{
-   modelAt(d,12+m.kind,x,y,m.id?65:107,x>640,step+m.id)
+   paintFoe(d,m.id?[48,50,52,53,54][m.kind%5]:43,x,y,m.id?76:125,x>640,step+m.id)
    if(!m.id||m.hp<m.cap){
     d.fillStyle='#141221';d.fillRect(x-26,y+5,52,7);d.fillStyle='#ff7860';d.fillRect(x-25,y+6,50*m.hp/m.cap,5)
    }

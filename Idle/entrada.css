@@ -1,0 +1,63 @@
+body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
+#gate{position:fixed;inset:0;background:linear-gradient(90deg,#03041200 35%,#05081c42 56%,#05061999),var(--eclipse) 38% center/cover;overflow:auto;display:flex;align-items:safe center;justify-content:flex-end;isolation:isolate}
+#gate::before{content:'';position:fixed;inset:0;background:linear-gradient(0deg,#060718a8,transparent 22%);pointer-events:none;z-index:-1}
+.gateway{margin:24px 7vw;width:min(470px,92%);text-align:center;color:#e6e2ed}
+#welcome{filter:drop-shadow(0 3px 16px #050216)}
+#welcome svg{display:block;color:#fdc875;margin:0 auto}
+#gate h1,#gate h2{font-family:Georgia,serif;font-weight:400;color:#ffde95}
+#gate h1{margin:6px auto 10px;font-size:clamp(55px,6.5vw,104px);text-transform:uppercase;letter-spacing:.053em;background:linear-gradient(#fffce1 20%,#f5bc5c 75%,#c7732c);background-clip:text;color:transparent;line-height:1.04}
+.eyebrow{text-transform:uppercase;font-size:13px;color:#ffd69b;letter-spacing:.36em;font-weight:bold}
+.intro{line-height:1.65;font-size:16px;color:#f9f1e9;margin:34px 0 27px}
+#gate .gateCta{display:block;color:#311709;padding:14px;width:min(300px,100%);background:linear-gradient(#ffe4a6,#ecac50);margin:auto;border:1px solid #ffedb3;border-radius:5px;font:700 16px dm;text-decoration:none;box-shadow:0 0 0 3px #201228,0 0 0 4px #b67a3c,0 6px 24px #130a16;cursor:pointer}
+#gate .gateCta:hover{filter:brightness(1.13)}
+.fine{font-size:12px;color:#c6c6df;line-height:1.45;margin-top:19px}
+#gateAlert{margin:12px auto 0;color:#ffca9f;font-weight:bold;background:#290d1ded;padding:9px;border-radius:4px}
+#gateAlert:empty{display:none}
+#creation{padding:24px 26px 14px;border-radius:12px;border:1px solid #976d46;background:linear-gradient(145deg,#1f253fed,#090c1afa);box-shadow:0 0 0 4px #0e0f1bcc,0 14px 54px #070714ab}
+#creation h2{font-size:30px;margin:5px auto 19px;letter-spacing:.01em}
+#creation label{text-align:left;display:block;font-weight:600;color:#efd6ae;margin:12px auto 8px}
+#avatarName{background:#0a0e1c;color:white;border:1px solid #535572;font:16px dm;width:100%;padding:10px 12px;border-radius:5px}
+#classes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#classes button{display:flex;gap:6px;padding:5px;align-items:center;background:#1e263d;font:13px dm;text-align:left;min-height:49px;border:1px solid #3d4966;color:#efeff9;line-height:1.1}
+#classes .face{width:36px;flex:none;border-radius:4px}
+#classes button[aria-pressed=true],#classes button:hover{border-color:#ffca6d;color:#ffdf93;background:#493525}
+#roleCard{display:flex;align-items:center;text-align:left;gap:10px;min-height:120px;margin:7px 0 18px}
+#roleCard strong{font-size:17px;color:#ffdc96}
+#roleCard p{margin:6px 0 0;color:#d4d7e6;font-size:13px;line-height:1.45}
+#avatarPose{width:24%;flex:none;image-rendering:pixelated;background:radial-gradient(ellipse,#63507980,transparent 69%)}
+#backLogin{border:0;color:#e6d4ad;background:transparent;font-size:13px;margin-top:4px;text-decoration:underline}
+#hName{max-width:116px;overflow:hidden;text-overflow:ellipsis}
+#exitGame{display:inline-block;padding:9px;color:#f3c887}
+@media (max-width:960px){
+ .gateway{margin-right:4vw;width:min(450px,90%)}
+ #classes button{font-size:12px}
+}
+@media (max-width:730px){
+ #gate{background:linear-gradient(#0809210a 18%,#090a1deb 74%),var(--eclipse) 24% center/cover;justify-content:center}
+ .gateway{margin:20px auto}
+ #welcome{margin-top:28vh}
+ #welcome svg{width:165px;height:auto}
+ .intro{font-size:14px;margin:18px auto 24px}
+ #creation{padding:16px 12px 8px}
+ #classes button{flex-direction:column;padding:6px 0;justify-content:center;text-align:center}
+ #creation h2{font-size:24px}
+ .eyebrow{font-size:11px}
+}
+@media (max-height:620px){#welcome{margin-top:0}.intro{margin:16px auto}}
+
+#drawer[data-open=fauna]{width:min(944px,100%)}
+#guideHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#guideHeader select{max-width:53%;padding:8px;background:#151d31;border:1px solid #485875;border-radius:5px}
+#guideTotal{color:#a6f4ce;text-align:right}
+#guideInfo{display:flex;align-items:center;gap:13px;padding:10px 16px;background:radial-gradient(ellipse at 0% 30%,#443747,#20263d 60%);border:1px solid #926745;border-radius:6px}
+#guideInfo h3{font:24px Georgia,serif;color:#ffdb8e;margin:4px 0}
+#guideInfo small{font-size:11px;color:#debf94;letter-spacing:2px}
+#guideInfo p{font-size:13px;color:#c6cee3;margin:8px 0 0}
+#guideInfo canvas{width:min(25%,128px)}
+#guideGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px;padding:11px 0}
+#guideGrid button{display:grid;grid-template-rows:auto 34px 17px;place-items:center;font-size:13px;line-height:1.2;color:#f1f2ff;white-space:normal;padding:6px 4px;background:radial-gradient(ellipse at 50% 30%,#303c57,#12182a 75%);border-color:#364663}
+#guideGrid .isElite{background:radial-gradient(ellipse at 50% 30%,#644136,#271a29 75%);border-color:#975b37}
+#guideGrid small{color:#a2b2cd}
+#guideGrid .isElite small{color:#ffc788}
+#guideGrid button:hover,#guideGrid button[aria-pressed=true]{border-color:#ffcf80;box-shadow:inset 0 0 16px #ecac5029}
+@media(max-width:480px){#guideInfo h3{font-size:19px}#guideInfo{padding:8px;gap:6px;font-size:12px}#guideGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

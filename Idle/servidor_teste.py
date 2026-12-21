@@ -12,9 +12,8 @@ class GameHandler(BaseHTTPRequestHandler):
   page=Path(__file__).with_name('Idle.html')
   self.send_response(200)
   self.send_header('Content-type','text/html; charset=utf-8')
-  self.send_header('Content-Length',str(page.stat().st_size))
   self.end_headers()
-  with page.open('rb') as f: shutil.copyfileobj(f,self.wfile)
+  self.wfile.write(page.read_bytes().replace(b"bootLogin()\n</script>",b"bootLogin()\nenterGame({name:'Teste',hero:0,uid:'local'})\n</script>"))
 server=ThreadingHTTPServer(('127.0.0.1',0),GameHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{server.server_port}'

@@ -5,7 +5,7 @@ function paidVIP(){
  return at>=s.pass.start&&at<s.pass.end
 }
 const dropChance=n=>Math.min(1,n+(paidVIP() ? .05:0))
-const keys='eclipse-hunt-2',classes=['Paladino','Arqueira','Feiticeira','Duelista','Mago de Cura','Assassina','Necromante','Berserker','Barda'], bosses=['Presa da Maré','Teia Sombria','Náuria','Ferrão Rubro','Centurião','Gárgula Real','Varkor','Orryx','Raiz de Âmbar','O Usurpador','Mandíbula Glacial','Sentinela de Mithril','O Carrasco','Oráculo Vazio','Malho de Cinzas','Arconte Solar'],bossArt=[0,4,-1,11,12,16,-2,-3,24,28,32,34,38,40,44,46];
+const classes=['Paladino','Arqueira','Feiticeira','Duelista','Mago de Cura','Assassina','Necromante','Berserker','Barda'], bosses=['Presa da Maré','Teia Sombria','Náuria','Ferrão Rubro','Centurião','Gárgula Real','Varkor','Orryx','Raiz de Âmbar','O Usurpador','Mandíbula Glacial','Sentinela de Mithril','O Carrasco','Oráculo Vazio','Malho de Cinzas','Arconte Solar'],bossArt=[0,4,-1,11,12,16,-2,-3,24,28,32,34,38,40,44,46];
 const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
@@ -69,7 +69,33 @@ const fresh=()=>({version:3,smart:true,sale:1,assist:3,t:Date.now(),hero:0,a:0,k
 let s=fresh();
 function random(){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296}
 function log(msg){s.log.unshift(msg);s.log.length=Math.min(5,s.log.length)}
-const id=()=>3*region()+(s.field?.key===s.a+"-false"?s.field.m[0]?.n??s.k[s.a]:s.k[s.a])%3, nameOf=i=>areas[Math.floor(i/3)][1][i%3][0],nameNow=()=>s.boss?bosses[region()]:nameOf(id());
+const speciesNames=[
+ 'Lobo da Maré','Lince Dente-de-Sol','Alfa das Runas',
+ 'Viúva de Ametista','Orc Quebra-ossos','Colosso de Musgo',
+ 'Raiz Faminta','Lamento da Cripta','Ídolo de Rubi',
+ 'Basilisco do Oásis','Larva de Marfim','Matriarca de Cobre',
+ 'Vigia a Vapor','Astrólogo do Abismo','Cavaleiro do Ocaso',
+ 'Troll das Profundezas','Gárgula de Basalto','Xamã dos Chifres',
+ 'Harpia de Amora','Lanceira da Noite','Draco da Caldeira',
+ 'Espectro Glacial','Vidente do Limiar','Alabardeiro Régio',
+ 'Ancião em Flor','Sátiro da Névoa','Unicórnio Errante',
+ 'Troll do Bosque','Javali de Ferro','Serpe das Brasas',
+ 'Titã da Geada','Uivo do Norte','Urso de Cristal',
+ 'Bruxa da Meia-noite','Bastião de Cobalto','Arqueiro Sem-Rosto',
+ 'Cavaleiro dos Espinhos','Marujo Afogado','Corvo da Peste',
+ 'Verdugo Escarlate','Serafim Caído','Sacerdote do Túmulo',
+ 'Gigante de Magma','Fúria da Fornalha','Salamandra de Lava',
+ 'Escaravelho de Jade','Guardião do Faraó','Navalha do Deserto',
+ 'Tecelã Carmesim','Granito Vivo','Draco Coração de Fogo','Fera da Lua','Goblin Saqueador','Hiena de Guerra','Ceifador de Ébano'
+]
+const creatureID=(zone,n)=>n%9===5?48+zone%7:zone*3+n%3
+const speciesZone=(i,z)=>i<48?Math.floor(i/3)===z:z%7===i-48
+const targetSeq=()=>s.field?.key===s.a+"-false"?s.field.m[0]?.n??s.k[s.a]:s.k[s.a]
+// Uma elite ocupa a vaga do terceiro tipo da região e deixa a carta dessa família.
+const id=()=>3*region()+targetSeq()%3,nameOf=i=>speciesNames[i],nameNow=()=>s.boss?bosses[region()]:nameOf(creatureID(region(),targetSeq()))
+const variantHP=n=>(77+19*(n%3))*(n%9===5?1.36:1)
+const census=()=>s.sightings??=Array(speciesNames.length).fill(0)
+
 const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*Math.min(s.cycle,10), need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills=()=>s.k.reduce((a,b)=>a+b,0);
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
@@ -92,10 +118,10 @@ function learn(){
 const tier=()=>(1+.05*s.cycle+.18*Math.min(10,s.cycle))*(s.rift?1.5:1)
 const pressure=()=>degree()[2]*(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
 const phaseHealth=()=>degree()[1]*1.61**Math.min(7,s.a)*1.36**Math.max(0,s.a-7)*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
-const mobHP=n=>Math.ceil((77+19*(n%3))*phaseHealth())
+const mobHP=n=>Math.ceil(variantHP(n)*phaseHealth())
 const milestone=()=>s.a%4===3
 const bossLife=()=>420*(s.a%8===7?4.25:milestone()?2.2:1)
-const hp=()=>Math.ceil((s.boss?bossLife():77+19*(id()%3))*phaseHealth())
+const hp=()=>Math.ceil((s.boss?bossLife():variantHP(targetSeq()))*phaseHealth())
 const mainHand=['Espada','Arco','Cajado','Lâminas gêmeas','Cetro','Adagas','Orbe','Machado','Harpa'], armor=['Peitoral','Gibão','Túnica','Cota de duelo','Veste sagrada','Traje furtivo','Manto ritual','Couraça','Casaca']
 const affinity=[0,1,2,0,2,1,2,0,1]
 const caster=(h=s.hero)=>[2,4,6,8].includes(h)
@@ -227,33 +253,181 @@ function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=0,legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=0,legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
 // Deslocamento no continente, independente da simulação tática e do sorteio de loot.
 const landW=3600,landH=2300,patrolSize=10
+const bound=(n,limit)=>Math.max(0,Math.min(n,limit))
+// Obstáculos anotados sobre cada região na escala 384 × 256, em ordem de campanha.
+// Quatro números = elipse, os demais pares são vértices de um polígono fechado.
+const barriers=[
+ [[0,0,156,0,144,42,95,66,68,51,33,59,0,65],[0,49,55,58,50,70,63,83,90,69,100,77,81,97,38,112,0,111],[54,75,9,14],[66,75,6,12],[112,110,23,17],[155,110,9,13],[205,110,10,13],[212,66,21,13],[166,46,13,8],[122,0,16,8],[244,71,8,5],[240,0,384,0,384,255,345,255,332,224,377,204,318,171,308,103,319,81,296,57,266,65,241,48],[284,96,21,13],[257,120,12,14],[272,182,24,17],[243,212,258,198,298,191,322,172,349,195,357,217,330,209,288,230],[200,167,12,9],[225,193,10,6],[157,178,9,6],[111,182,21,14],[80,148,10,6],[0,123,50,151,43,173,82,186,90,211,62,240,78,255,0,255],[103,226,17,17],[148,219,6,8],[175,227,197,212,221,220,245,251,215,255,172,252]],
+ [[0,0,159,0,124,60,69,70,44,98,0,110],[0,87,53,79,53,118,24,156,63,185,95,195,111,255,0,255],[280,0,384,0,384,256,289,256,354,210,348,169,302,134,270,95],[125,110,16,8],[211,50,9,5],[239,106,15,9],[264,132,8,5],[323,199,31,20],[284,242,23,18]],
+ [[0,0,79,0,85,86,0,107],[0,162,64,190,76,210,0,256],[222,0,384,0,384,69,275,66,240,78,211,65],[384,91,301,89,291,111,326,131,384,129],[384,126,314,124,291,157,257,147,258,181,191,224,178,256,384,256]],
+ [[0,0,177,0,157,48,105,60,91,86,77,111,46,103,0,126],[0,120,59,155,90,208,34,235,0,256],[384,0,273,0,248,58,298,51,299,92,260,113,254,127,314,114,384,146],[324,168,32,14],[384,180,350,175,326,224,287,216,250,256,384,256],[116,163,10,16],[175,66,9,19],[198,215,7,13],[137,49,6,16],[306,184,11,6]],
+ [[0,0,130,0,128,53,104,71,95,98,96,104,61,118,0,118],[272,0,384,0,384,107,311,114,273,71],[0,151,74,178,102,184,146,198,157,256,0,256],[384,157,317,184,266,201,223,222,249,256,384,256],[115,42,9,7]],
+ [[0,0,180,0,106,60,64,98,0,120],[223,0,384,0,384,189,337,139,308,123,324,78,307,41,266,65],[174,95,18,8],[273,107,17,10],[202,132,16,9],[265,185,18,8],[0,104,20,139,94,181,91,205,125,256,0,256],[384,142,335,182,290,212,268,256,384,256]],
+ [[0,0,132,0,82,89,0,119],[77,50,87,47,108,78,100,81],[113,98,9,6],[270,98,18,7],[285,0,384,0,384,76,342,68],[0,158,98,220,0,256],[384,147,254,167,215,148,231,143,270,155,384,131],[384,166,323,189,300,256,384,256]],
+ [[0,0,115,0,78,58,0,89],[246,44,11,7],[384,0,284,0,320,54,384,88]],
+ [[0,0,168,0,148,48,100,66,85,98,0,119],[384,0,321,0,320,54,384,65],[0,149,73,177,105,203,109,256,0,256],[384,147,319,180,283,215,279,256,384,256]],
+ [[0,0,177,0,137,64,98,68,93,57,75,67,0,90],[218,0,384,0,384,93,319,73,273,61,232,57],[55,146,14,7],[312,138,11,18],[0,157,94,191,110,209,122,256,0,256],[384,168,303,201,278,256,384,256]],
+ [[0,0,164,0,219,67,193,81,173,107,146,112,125,133,0,134],[384,0,296,0,277,82,320,96,384,142],[0,162,74,191,116,185,155,229,157,256,0,256],[384,134,302,142,308,166,384,177],[384,163,310,204,286,250,384,256],[186,145,28,13],[221,193,31,12],[85,157,17,10],[214,78,10,8],[157,159,11,6]],
+ [[0,0,384,0,384,111,340,101,268,70,232,66,189,48,115,55,74,75,0,98],[0,75,65,93,44,112,0,114],[0,130,133,180,163,208,149,256,0,256],[278,133,32,22],[384,147,325,195,302,222,254,256,384,256],[182,155,10,7]],
+ [[0,0,163,0,104,48,87,74,53,88,0,97],[384,0,234,0,214,56,252,81,306,87,384,83],[0,96,66,116,129,144,120,153,70,146,0,137],[0,187,107,193,136,256,0,256],[384,131,321,134,299,185,259,200,249,256,384,256],[262,137,8,11]],
+ [[0,0,125,0,53,86,0,88],[384,0,291,0,331,84,384,97],[0,150,78,217,94,256,0,256],[384,143,291,235,288,256,384,256]],
+ [[0,0,384,0,384,66,291,50,154,43,110,51,20,48,0,68],[0,141,64,197,81,255,0,256],[384,147,350,180,299,209,278,256,384,256]],
+ [[0,0,384,0,384,83,310,57,284,40,98,41,66,61,0,74],[0,159,103,239,120,256,0,256],[384,154,295,234,252,256,384,256]]
+]
+// Torres materiais suplementares em salões abertos. A posição da base define a colisão.
+const towers={4:[[131,115],[235,165]],6:[[224,89],[115,108]],7:[[116,96],[266,96],[116,169],[266,169]],9:[[106,112],[254,144]],13:[[123,102],[258,102],[106,174],[275,174]],14:[[190,78],[120,182],[280,96],[119,103]],15:[[121,100],[263,100],[121,181],[263,181]]}
+for(const [z,points] of Object.entries(towers))for(const [x,y] of points)barriers[z].push([x,y,5,4])
+const cols=90,rows=58,cw=landW/cols,ch=landH/rows
+const cell=(x,y)=>bound(Math.floor(x/cw),cols-1)+cols*bound(Math.floor(y/ch),rows-1)
+const center=k=>[(k%cols+.5)*cw,(Math.floor(k/cols)+.5)*ch]
+const worldXY=(z,x,y)=>{const i=z?2:1;return [(x-i)*5100/(384-2*i)-750,(y-i)*3440/(256-2*i)-570]}
+function contains(poly,x,y){
+ if(poly.length===4)return ((x-poly[0])/poly[2])**2+((y-poly[1])/poly[3])**2<=1
+ let inside=false
+ for(let j=poly.length-2,i=0;i<poly.length;j=i,i+=2){
+  const ax=poly[j],ay=poly[j+1],bx=poly[i],by=poly[i+1]
+  if((ay>y)!==(by>y)&&x<ax+(y-ay)*(bx-ax)/(by-ay))inside=!inside
+ }
+ return inside
+}
+const mapsCache=new Map()
+function terrainGrid(z=region()){
+ if(mapsCache.has(z))return mapsCache.get(z)
+ const size=cols*rows,free=new Uint8Array(size),pad=z?2:1,tiles=[],adj=Array.from({length:size},()=>[])
+ const within=(x,y)=>barriers[z].some(p=>contains(p,x,y))
+ for(let k=0;k<size;k++){
+  const [u,v]=center(k),x=pad+(u+750)*(384-2*pad)/5100,y=pad+(v+570)*(256-2*pad)/3440
+  // Margem para os pés, a largura do tronco e o avanço do ataque.
+  if(![-3,0,3].some(dx=>[-2,0,3].some(dy=>within(x+dx,y+dy))))free[k]=1
+ }
+ function closest(x,y){
+  let best=-1,d=Infinity
+  for(let k=0;k<size;k++)if(free[k]){
+   const [u,v]=center(k),r=(u-x)**2+(v-y)**2
+   if(r<d){best=k;d=r}
+  }
+  return best
+ }
+ const start=closest(1615,1370)
+ if(start<0)throw Error('Sem entrada na região '+z)
+ tiles.push(start);free[start]=2
+ for(let j=0;j<tiles.length;j++){
+  const k=tiles[j]
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+   const q=k+dx+dy*cols
+   if(q===k||k%cols+dx<0||k%cols+dx>=cols||!free[q]||!free[k+dx]||!free[k+dy*cols])continue
+   adj[k].push(q)
+   if(free[q]===1){free[q]=2;tiles.push(q)}
+  }
+ }
+ for(let k=0;k<size;k++)free[k]=+(free[k]===2)
+ function snap(u,v){
+  const x=bound(u,landW),y=bound(v,landH)
+  return free[cell(x,y)]?[x,y]:center(closest(x,y))
+ }
+ // Recorrido exato das células do segmento, incluindo as duas vizinhas nas quinas.
+ function clear(x,y,u,v){
+  if(Math.min(x,y,u,v)<0||Math.max(x,u)>landW||Math.max(y,v)>landH)return false
+  let k=cell(x,y),end=cell(u,v)
+  const dx=Math.sign(u-x),dy=Math.sign(v-y),tx=cw/Math.abs(u-x),ty=ch/Math.abs(v-y)
+  let a=dx?Math.abs(((k%cols+(dx>0))*cw-x)/(u-x)):Infinity
+  let b=dy?Math.abs(((Math.floor(k/cols)+(dy>0))*ch-y)/(v-y)):Infinity
+  for(let n=0;n<=cols+rows;n++){
+   if(!free[k])return false
+   if(k===end)return true
+   if(k%cols===end%cols||b<a-1e-8&&Math.floor(k/cols)!==Math.floor(end/cols)){k+=dy*cols;b+=ty}
+   else if(a<b-1e-8||Math.floor(k/cols)===Math.floor(end/cols)){k+=dx;a+=tx}
+   else{
+    if(!free[k+dx]||!free[k+dy*cols])return false
+    k+=dx+dy*cols;a+=tx;b+=ty
+   }
+  }
+  return false
+ }
+ const prev=new Int16Array(size),queue=new Int16Array(size)
+ function path(x,y,u,v){
+  if(clear(x,y,u,v))return [[u,v]]
+  const source=cell(x,y),end=cell(u,v)
+  prev.fill(-1);queue[0]=source;prev[source]=source
+  for(let i=0,len=1;i<len&&prev[end]===-1;i++){
+   const k=queue[i]
+   for(const q of adj[k])if(prev[q]===-1){prev[q]=k;queue[len++]=q}
+  }
+  if(prev[end]===-1)return []
+  const back=[[u,v]],out=[]
+  for(let k=end;k!==source;k=prev[k])back.push(center(k))
+  for(let i=back.length-1;i>=0;){
+   let j=0
+   while(j<i&&!clear(x,y,...back[j]))j++
+   out.push(back[j]);[x,y]=back[j];i=j-1
+  }
+  return out
+ }
+ const g={free,tiles,clear,path,snap}
+ mapsCache.set(z,g);return g
+}
 function explorer(){
- if(s.walk?.stage!==stage())s.walk={stage:stage(),x:1615,y:1370,ox:1615,oy:1370,step:0}
+ if(s.walk?.stage!==stage()||!s.walk?.mapped){
+  const [x,y]=terrainGrid().snap(1615,1370)
+  s.walk={stage:stage(),x,y,ox:x,oy:y,step:0,mapped:true}
+ }
  return s.walk
 }
-const bound=(n,limit)=>Math.max(0,Math.min(n,limit))
+// Uma caixa de suprimentos por região a cada renascimento. Não entra no RMT.
+function supplyCache(){
+ const a=explorer(),z=region()
+ if(s.foundCaches?.[z])return
+ if(!a.cache){
+  const off=(z*7+s.cycle*11)%16
+  const [x,y]=terrainGrid().snap(1615+505*Math.cos(off*2.4+2.85),1370+360*Math.sin(off*2.4+2.85))
+  a.cache={x,y}
+ }
+ return a.cache
+}
+function findSupplies(a){
+ const box=supplyCache()
+ if(!box||Math.hypot(a.x-box.x,a.y-box.y)>62)return
+ const stock=supplies()
+ if(stock.every(v=>v.qty>=9999))return
+ for(const v of stock)v.qty=Math.min(9999,v.qty+2)
+ ;(s.foundCaches??={})[region()]=true
+ s.claimedBox=s.turn
+ log('Suprimentos encontrados • 2 poções de cada tipo')
+}
 function destination(x,y){
- const a=explorer()
  if(!Number.isFinite(x)||!Number.isFinite(y))return
- a.pin=[bound(x,landW),bound(y,landH)]
+ const a=explorer()
+ a.pin=terrainGrid().snap(x,y)
+ delete a.route
+}
+function routeOf(a){
+ const goal=a.star?[a.star.x,a.star.y]:a.pin||a.goal
+ if(!goal)return []
+ if(a.route?.u!==goal[0]||a.route?.v!==goal[1])
+  a.route={u:goal[0],v:goal[1],points:terrainGrid().path(a.x,a.y,...goal)}
+ return a.route.points
 }
 function moveExplorer(canWalk){
  const a=explorer()
  a.ox=a.x;a.oy=a.y
  if(!canWalk||guarded()||s.camp)return false
- // A trilha automática visita setores distantes. Os cliques substituem o próximo destino.
+ const g=terrainGrid()
  if(!a.goal||Math.hypot(a.goal[0]-a.x,a.goal[1]-a.y)<65){
-  let k=a.step++,n=k*2.39996+(stage()-1)*.784+.54
-  a.goal=[1800+1680*Math.cos(n),1150+1040*Math.sin(n)]
+  const n=a.step++*2.39996+(stage()-1)*.784+.54
+  a.goal=g.snap(1800+1680*Math.cos(n),1150+1040*Math.sin(n))
  }
- const [x,y]=a.star?[a.star.x,a.star.y]:a.pin||a.goal
- const d=Math.hypot(x-a.x,y-a.y)
- const p=Math.min(1,(a.star||a.pin?99:47)/Math.max(d,1))
- a.x+=(x-a.x)*p;a.y+=(y-a.y)*p
- if(p===1&&!a.star)delete a.pin
+ const route=routeOf(a)
+ if(!route.length)return false
+ const [x,y]=route[0],d=Math.hypot(x-a.x,y-a.y),speed=a.star||a.pin?99:47
+ if(d<=speed){a.x=x;a.y=y;route.shift()}
+ else{a.x+=(x-a.x)*speed/d;a.y+=(y-a.y)*speed/d}
+ if(!route.length&&!a.star)delete a.pin
+ if(!g.clear(a.ox,a.oy,a.x,a.y)){
+  a.x=a.ox;a.y=a.oy;delete a.route;delete a.goal;delete a.pin;return false
+ }
  return d>0
 }
 function exploreTurn(){
@@ -262,6 +436,7 @@ function exploreTurn(){
  if(a.stage!==stage())return
  const moved=moveExplorer(walkable&&!s.rest)
  if(moved){
+  findSupplies(a)
   s.pathKills=(s.pathKills||0)+Math.max(0,s.k[s.a]-before)
   if(s.pathKills>=patrolSize){
    s.waitingHunts=(s.waitingHunts||0)+Math.floor(s.pathKills/patrolSize)
@@ -327,15 +502,17 @@ function combatTurn(){
 }
 const bonusGold=()=>bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15)?15:0)
 const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
-function reward(i,boss){
+function reward(i,boss,seq=targetSeq()){
+ const kind=creatureID(region(),seq)
+ if(!boss)census()[kind]++
  if(s.rift)s.rift.kills++
  ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
- const g=Math.ceil(adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round(degree()[3]*(8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ const g=Math.ceil((!boss&&kind>=48?2:1)*adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round(degree()[3]*(8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
  let xp=xpBase
  if(paidVIP()){const fifths=xpBase+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
  training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));s.g+=active(7)?g*2:g;s.x+=xp;
- log((s.boss?nameNow():nameOf(i))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
+ log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
   if(preparation())huntToken().prep=(huntToken().prep||0)+1;mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
@@ -683,7 +860,7 @@ function volley(){
   const u=m[j]
   if(!u.extra)continue
   u.life=(u.life??mobHP(u.n))-u.extra;u.extra=0
-  if(u.life<=0){reward(3*region()+u.n%3,false);m.splice(j,1)}
+  if(u.life<=0){reward(3*region()+u.n%3,false,u.n);m.splice(j,1)}
  }
 }
 

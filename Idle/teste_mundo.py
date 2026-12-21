@@ -28,7 +28,7 @@ with sync_playwright() as w:
  p.keyboard.press('ArrowRight')
  assert js('explorer().pin[0]>explorer().x')
  p.click('#radar',position={'x':4,'y':8})
- assert js('explorer().pin[0]<300')
+ assert js('JSON.stringify(explorer().pin)===JSON.stringify(terrainGrid().snap(99,200))')  # o canto noroeste tem uma casa e uma encosta
  js('s.paused=true;commit()')
  for width in (1366,1024,768,390,320):
   p.set_viewport_size({'width':width,'height':812})

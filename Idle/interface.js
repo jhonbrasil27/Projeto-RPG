@@ -7,21 +7,12 @@ function sheet(name,data){
 const grounds=[sheet('atlas',atlas),sheet('front',front)]
 const atlasPeople=sheet('portraits',portraits),atlasOrders=sheet('orders',orders)
 sheet('gear',gearArt);sheet('skills',skillArt);sheet('relics',relicArt)
-const heroes=chars.map(image),monsters=areas.flatMap(x=>x[1].map(m=>image(m[1]))),big=giants.map(image);
+const heroes=chars.map(image),big=giants.map(image);
 const bar=(n,m,color='#f7bf66')=>'<div class="bar"><div style="width:'+Math.min(100,100*n/m)+'%;background:'+color+'"></div></div>';
 const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','👕','💍','📿','🛡','🏹','📖','🪖','👢','🧤','🧥','🎗'];
 let tab=0,signature='',audio=false;
 let noticeTimer
 function notice(str){clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,6500);$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
-try{
- const data=JSON.parse(localStorage.getItem(keys));if(data){s=data;if(!data.version){try{localStorage.setItem(keys+'-backup',JSON.stringify(data))}catch{notice('Sem espaço para a cópia do save antigo.')}}}
- else{
- const old=JSON.parse(localStorage.getItem('idle1'));
- if(!old){s.beginner=classes.map(()=>true);assignFree()}
- if(old){for(const k of ['hero','lv','x','g','w','book','k','a','paused','auto'])s[k]=old[k];s.wins=s.a;if(old.pet>=0)s.party=[old.pet];notice('Progresso do protótipo recuperado.')}
- }
-}catch{notice('Não foi possível recuperar o progresso.')}
-migrateGear();selectParty()
 function save(){try{localStorage.setItem(keys,JSON.stringify(s))}catch{notice('O navegador não permitiu salvar.')}}
 function commit(){save();render()}
 function party(i){if(s.book[i]<3||s.holds?.['ally'+i])return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
@@ -229,7 +220,7 @@ function draw(){
  const turn=s.turn,prev=pack[0],beforeZone=region(),wasBoss=s.boss
  advance()
  if($('hall').open){requestAnimationFrame(draw);return}
- if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now(),zone:beforeZone,idx:wasBoss?bossArt[beforeZone]:3*beforeZone+prev.n%3,enemy:prev.n,boss:!!wasBoss}
+ if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now(),zone:beforeZone,idx:wasBoss?bossArt[beforeZone]:creatureID(beforeZone,prev.n),enemy:prev.n,boss:!!wasBoss}
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()
  frozen=now
@@ -239,6 +230,7 @@ function draw(){
  const zone=region()
  c.setTransform(1,0,0,1,0,0)
  const motion=paintWorld(c,mix,X,Y,now)
+ alignPack(pack,X,Y,motion)
  if(stage()>N){
   const tint=c.createLinearGradient(0,0,0,600)
   tint.addColorStop(0,['','#f02a3b6e','#759fff80','#57108792'][conditions.indexOf(condition())])
@@ -263,16 +255,16 @@ function draw(){
   const dx=m.x-X,dy=m.y-Y
   m.a=Math.atan2(dy,dx)
   const to=1;m.p=active(5)||s.rest?1:0.5
-  const idx=s.boss?bossArt[zone]:3*zone+m.n%3
+  const idx=s.boss?bossArt[zone]:creatureID(zone,m.n)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?1:2):(dy>0?3:0)
-  const w=s.boss?147:j?79:91
+  const w=s.boss?(idx<0?188:136):idx>=48?99:j?77:84
   sprites.push([m.y,()=>{
    if(j&&m.life){c.fillStyle='#080c17';c.fillRect(m.x-16,m.y+6,32,6);c.fillStyle='#ff715e';c.fillRect(m.x-15,m.y+7,30*m.life/mobHP(m.n),4)}
    if(m.bind>=s.turn)ring(m.x,m.y,24,'#68deff')
    if(!j)ring(m.x,m.y,28+Math.sin(now/130)*3,'#ff5145',4)
    const f=Math.floor(now/90)%24
    if(idx<0)unit(big[-idx-1],m.x,m.y,w,192,f%6,Math.floor(f/6))
-   else if(!paintFoe(c,idx,m.x,m.y,w,dx>0,m.p<to?walk+j:1))unit(monsters[idx],m.x,m.y,w,64,m.p<to?(walk+j)%8:Math.floor(now/290)%8,row)
+   else paintFoe(c,idx,m.x,m.y,w,dx>0,m.p<to?walk+j:1)
    if(!j&&s.boss){
     c.font='bold 24px dm';c.lineWidth=5;c.strokeStyle='#45112b';c.fillStyle='#ffdd76';c.textAlign='center'
     c.strokeText('!',m.x,m.y-w*.68);c.fillText('!',m.x,m.y-w*.68)
@@ -290,7 +282,7 @@ function draw(){
   const attacking=!s.paused&&t>.32&&t<.59
   if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a),76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
- s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');if(!paintFoe(c,i,X-46+92*j,Y+52,59,motion.dx<0,walk))unit(monsters[i],X-46+92*j,Y+52,64,64,walk,3)}]))
+ s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');paintFoe(c,i,X-46+92*j,Y+52,45,motion.dx<0,walk)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
  if(!s.rest&&!s.paused&&s.turn&&impact&&impact.zone===zone&&now-impact.time<920){
   const gone=target.n!==impact.enemy||!!s.boss!==impact.boss
@@ -298,7 +290,7 @@ function draw(){
   if(gone&&t<.65){
    c.save();c.globalAlpha=unitTime((.65-t)*5)
    const n=impact.idx
-   if(n<0||!paintFoe(c,n,ux,uy,impact.boss?147:91,ux>X,0))unit(n<0?big[-1-n]:monsters[n],ux,uy,impact.boss?155:102,n<0?192:64,0,0);c.restore()
+   if(n<0)unit(big[-1-n],ux,uy,188,192,0,0);else paintFoe(c,n,ux,uy,impact.boss?136:84,ux>X,0);c.restore()
   }
   attackFX(c,s.hero,X,Y-32,ux,uy-30,t,!!s.flash||s.crit)
  }
@@ -369,13 +361,7 @@ function draw(){
  }
  if($('gallery').open)previewAttack(artHero,(performance.now()%1350)/1350)
  if($('rebirth').open){
-  const target=bossArt[0],im=target<0?big[-1-target]:monsters[target]
-  if(im.naturalWidth){
-   const d=$('guardian').getContext('2d'),size=target<0?192:64
-   const k=Math.floor(performance.now()/135)%(target<0?24:8)
-   d.imageSmoothingEnabled=false;d.clearRect(0,0,112,112)
-   d.drawImage(im,(target<0?k%6:k)*size,target<0?Math.floor(k/6)*size:0,size,size,0,0,112,112)
-  }
+  guideIcon($('guardian'),bossArt[0],frame)
  }
  if($('medal')&&heroes[s.hero].naturalWidth){
   const d=$('medal').getContext('2d');d.clearRect(0,0,80,80)
@@ -386,7 +372,10 @@ function draw(){
  if(im.naturalWidth)d.drawImage(im,frame*80,s.paused?0:240,80,80,0,0,80,80)
  }
  for(let el of document.querySelectorAll('[data-m],#portrait')){
- const d=el.getContext('2d');d.clearRect(0,0,70,65);const m=el.dataset.m,im=m?monsters[m]:heroes[s.hero];if(im.naturalWidth){const z=m?64:80;d.drawImage(im,frame*z,0,z,z,m?0:-5,0,z,z)}}
+ const d=el.getContext('2d');d.clearRect(0,0,70,65);if(el.dataset.m!=null)guideIcon(el,+el.dataset.m,frame)
+ else if(heroes[s.hero].naturalWidth)d.drawImage(heroes[s.hero],frame*80,0,80,80,-5,0,80,80)}
+ if(currentPane==='fauna')animateGuide(now)
+
  if($('league').open)drawLeague()
  requestAnimationFrame(draw)
 }

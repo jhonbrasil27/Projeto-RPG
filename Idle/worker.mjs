@@ -1,7 +1,7 @@
 // O provedor de hospedagem valida o login e injeta a identidade no servidor.
 const reply=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'private, no-store'}})
 const sort=' ORDER BY best DESC, achieved, nick'
-async function online(req,db,ms){
+async function online(req,db,ms,profile){
  const id=req.headers.get('oai-authenticated-user-id')
  const {week,day,end}=League.clock(ms)
  if(!id)return reply({login:true,week,end},401)
@@ -23,7 +23,7 @@ async function online(req,db,ms){
    run=League.start(b.choice,Cofre.ranked(v));attempts++
   }else if(!League.act(run,week,b.choice))return reply({error:'Ação indisponível'},409)
   const improved=run.done&&run.score>(row?.best||0)
-  const nick=row?.nick||'Caçador '+crypto.randomUUID().slice(0,8).toUpperCase()
+  const nick=row?.nick||profile?.name||'Caçador '+crypto.randomUUID().slice(0,8).toUpperCase()
   const params=[week,id,nick,day,attempts,b.rev+1,improved?run.score:(row?.best||0),improved?run.hero:(row?.hero??run.hero),improved?ms:(row?.achieved||ms),JSON.stringify(run)]
   const changed=await sql(`INSERT INTO standings (week,player,nick,played_day,attempts,rev,best,hero,achieved,run)
    VALUES (?,?,?,?,?,?,?,?,?,?)
@@ -42,6 +42,20 @@ async function online(req,db,ms){
 export default {
  async fetch(req,env){
   const path=new URL(req.url).pathname
+  const api=['/perfil','/grupo','/liga','/cofre'].includes(path)
+  const id=req.headers.get('oai-authenticated-user-id')
+  if(api&&!id)return reply({login:true},401)
+  let profile
+  if(api||['/','/idle/','/idle','/index.html'].includes(path)){
+   try{
+    await startSeason(env.DB)
+    if(api){
+     profile=await profileFor(env.DB,id)
+     if(path==='/perfil')return await profileRequest(req,env.DB,id,profile)
+     if(!profile||profile.uid!==req.headers.get('X-Eclipse-Profile'))return reply({error:'Entre pelo menu inicial desta temporada.'},403)
+    }
+   }catch{return reply({error:'Não foi possível consultar o perfil. Tente novamente.'},503)}
+  }
   if(path==='/grupo'){
    try{return await partyRequest(req,env.DB,Date.now())}catch{return reply({error:'Falha ao consultar a sala. Tente reconectar.'},503)}
   }
@@ -49,7 +63,7 @@ export default {
    try{return await vaultRequest(req,env.DB,Date.now())}catch{return reply({error:'Cofre indisponível. Atualize antes de repetir a ação.'},503)}
   }
   if(path==='/liga'){
-   try{return await online(req,env.DB,Date.now())}catch{return reply({error:'Falha ao consultar a liga. Tente atualizar.'},503)}
+   try{return await online(req,env.DB,Date.now(),profile)}catch{return reply({error:'Falha ao consultar a liga. Tente atualizar.'},503)}
   }
   if(!['/','/idle/','/idle','/index.html'].includes(path))return new Response('Página ausente',{status:404})
   return new Response(GAME,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}})
