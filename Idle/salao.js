@@ -118,7 +118,7 @@ $('confirmDeal').onclick=()=>{
  if(done){counter=act==='reserve'?2:0;commit()}
  storeView(done?(act==='reserve'?'Reserva salva neste navegador.':'Negociação concluída com a guilda.'):'Confira seu saldo ou a disponibilidade da peça.')
 }
-for(const id of ['trade','gallery'])$(id).onclose=()=>{s.t=Date.now();commit()}
+for(const id of ['trade','gallery'])$(id).onclose=()=>{commit()}
 function huntMeter(){
  const r=s.run??={kills:0,time:0,xp:0,gold:0,taken:0}
  const seconds=Math.floor(.9*r.time)

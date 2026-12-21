@@ -19,7 +19,7 @@ function syncRebirth(){
 }
 function initVault(){
  s.legacyRites??=s.cycle
- $('eternal').onclose=()=>{s.t=Date.now();commit()}
+ $('eternal').onclose=()=>{commit()}
  refreshVault()
  setInterval(()=>{
   const v=vaultState?.v

@@ -1,3 +1,56 @@
+let ownsGame=false,releaseGame,lastSaved=null,backupAt=0
+function loseGame(){
+ if(!ownsGame)return
+ ownsGame=false
+ releaseGame?.()
+ if(avatar)location.reload()
+}
+function takeGame(){
+ if(ownsGame)return true
+ if(!navigator.locks){ownsGame=true;return true}
+ return new Promise((resolve,reject)=>{
+  navigator.locks.request('eclipse-active-'+(hostedVault?'online':'local'),{ifAvailable:true},lock=>{
+   if(!lock){resolve(false);return}
+   ownsGame=true
+   return new Promise(end=>{releaseGame=end;resolve(true)})
+  }).catch(reject)
+ })
+}
+window.addEventListener('storage',e=>{
+ if(ownsGame&&avatar&&(!e.key||e.key===keys||(!hostedVault&&e.key===trialKey)))loseGame()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+function decodeState(raw,profile){
+ try{
+  const x=JSON.parse(raw)
+  if(!x||typeof x!=='object'||Array.isArray(x))return null
+  if(profile)return typeof x.uid==='string'&&x.uid.length&&typeof x.name==='string'&&Number.isInteger(x.hero)&&classes[x.hero]?x:null
+  if(!['lv','hero','wins','a','cycle','turn','w','t','seed','g','x'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0))return null
+  if(!classes[x.hero]||x.lv<1||x.t<1||x.cycle>100000||x.wins>N+x.cycle||x.a>x.wins)return null
+  if(!['k','book','gear','bag','party','log'].every(k=>Array.isArray(x[k])))return null
+  if(![...x.gear,...x.bag].every(it=>!it||Number.isInteger(it.j)&&slots[it.j]&&Number.isFinite(it.v)))return null
+  return x
+ }catch{return null}
+}
+function recovery(key,profile=false){
+ const copy=localStorage.getItem(key+'-backup')
+ $('recoverGame').hidden=false
+ $('welcome').hidden=false;$('creation').hidden=true
+ $('gateAlert').textContent='Progresso ilegível. O registro original será preservado antes de qualquer alteração.'
+ $('restoreGame').hidden=!decodeState(copy,profile)
+ const repair=async value=>{
+  if(!ownsGame)return
+  try{
+   const bad=localStorage.getItem(key)
+   if(bad!==null)localStorage.setItem(key+'-danificado-'+Date.now(),bad)
+   if(value)localStorage.setItem(key,value)
+   else localStorage.removeItem(key)
+   location.reload()
+  }catch{$('gateAlert').textContent='Sem espaço para guardar a cópia. Libere espaço e tente de novo.'}
+ }
+ $('restoreGame').onclick=()=>repair(copy)
+ $('restartGame').onclick=()=>{if(confirm('Recomeçar a campanha no nível 1? Uma cópia do registro atual ficará neste navegador.'))repair(null)}
+}
 let avatar,choiceHero=0,keys
 const trialKey='eclipse-teste-01'
 const accountFetch=(url,opts)=>fetch(url,{...opts,headers:{...opts.headers,'X-Eclipse-Profile':avatar.uid}})
@@ -18,19 +71,22 @@ function enterGame(found){
  if(avatar)return
  keys=trialKey+'-'+found.uid
  vaultKey=keys+'-cofre'
- const data=JSON.parse(localStorage.getItem(keys))
+ lastSaved=localStorage.getItem(keys)
+ const data=decodeState(lastSaved,false)
+ if(lastSaved!==null&&!data)return recovery(keys)
  if(data)s=data
  else{
   s=fresh();s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
  }
+ try{migrateGear();selectParty();maxLife();atk();archive();training();supplies()}catch{return recovery(keys)}
  avatar=found
- migrateGear();selectParty()
  $('gate').hidden=true
  document.body.classList.remove('waiting')
  $('exitGame').textContent=hostedVault?'Sair da conta':'Voltar à entrada'
  $('exitGame').href=hostedVault?'/signout-with-chatgpt?return_to=/':location.href
  startWorld();initVault()
- advance();commit();draw();window.onpagehide=save
+ window.onpagehide=()=>{save();ownsGame=false;releaseGame?.()}
+ advance();commit();draw()
 }
 async function loginGame(create=false){
  if(avatar)return
@@ -42,6 +98,10 @@ async function loginGame(create=false){
  }
  for(const id of ['enter','createAvatar','backLogin'])$(id).disabled=true
  try{
+  if(!await takeGame()){
+   $('gateAlert').textContent='Jogo aberto em outra aba. Feche a outra aba e tente de novo.'
+   return
+  }
   let found
   if(hostedVault){
    const opts=create?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,hero:choiceHero})}:{}
@@ -55,19 +115,24 @@ async function loginGame(create=false){
    if(!r.ok){$('gateAlert').textContent=data.error||'Tente entrar novamente.';return}
    found=data.profile
   }else{
-   found=JSON.parse(localStorage.getItem(trialKey))
+   const raw=localStorage.getItem(trialKey)
+   found=decodeState(raw,true)
+   if(raw!==null&&!found)return recovery(trialKey,true)
    if(create&&!found){
     found={name,hero:choiceHero,uid:serial()}
     localStorage.setItem(trialKey,JSON.stringify(found))
    }
   }
-  if(found)return enterGame(found)
+  if(found){
+   if(!hostedVault)localStorage.setItem(trialKey+'-backup',JSON.stringify(found))
+   return enterGame(found)
+  }
   $('welcome').hidden=true;$('creation').hidden=false
   chooseHero(choiceHero);animateClass()
  }catch(e){
   if(avatar)throw e
   $('gateAlert').textContent='Falha ao abrir o perfil. Confira a conexão e permita o armazenamento neste navegador.'
- }finally{for(const id of ['enter','createAvatar','backLogin'])$(id).disabled=false}
+ }finally{if(!avatar&&$('recoverGame').hidden)loseGame();for(const id of ['enter','createAvatar','backLogin'])$(id).disabled=false}
 }
 function bootLogin(){
  sheet('eclipse',gateArt)

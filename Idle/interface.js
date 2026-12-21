@@ -13,7 +13,18 @@ const tones=['#bad1ee','#69c4ff','#de93ff','#ffc560'],symbols=['⚔','👕','�
 let tab=0,signature='',audio=false;
 let noticeTimer
 function notice(str){clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,6500);$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
-function save(){try{localStorage.setItem(keys,JSON.stringify(s))}catch{notice('O navegador não permitiu salvar.')}}
+function save(){
+ if(!avatar||!ownsGame)return
+ try{
+  const raw=JSON.stringify(s)
+  if(raw!==lastSaved){
+   if(localStorage.getItem(keys)!==lastSaved){loseGame();return}
+   if(lastSaved&&Date.now()-backupAt>30000){
+    localStorage.setItem(keys+'-backup',lastSaved);backupAt=Date.now()
+   }
+   localStorage.setItem(keys,raw);lastSaved=raw
+  }
+ }catch{notice('O navegador não permitiu salvar.')}}
 function commit(){save();render()}
 function party(i){if(s.book[i]<3||s.holds?.['ally'+i])return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');capVitals();commit()}
 const traits=['Onda • perde 12% dos PV máximos a cada 5 golpes, antes do modificador de ciclo.','Couraça • recebe 40% menos dano nos 5 primeiros golpes.','Regeneração • recupera 16% dos PV no nono golpe.','Frenesi • dano dobrado nos 6 últimos golpes.']
@@ -55,8 +66,8 @@ function route(){
  const count=Math.max(routeLimit(),s.wins,s.a+1)
  $('chapters').innerHTML=''
  $('map').innerHTML=Array.from({length:count},(_,i)=>{
-  const r=region(i),name=mapName(i).replace('Talking Island, Eastern Territory','Talking Island East')
-  return `<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;commit()"><i style="background:${mapThumbnail(i)}"></i><span>${stage(i)} · ${name}${i>=N?' <small class=ascentXP>+25% XP</small>':''}</span>${i<s.wins?'✓':i===s.a?'◆':''}</button>`
+  const r=region(i),name=mapName(i)
+  return `<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" title="Rendimento de XP e adena · ${Math.round(routeYield(i)*100)}%" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;commit()"><i style="background:${mapThumbnail(i)}"></i><span>${stage(i)} · ${name}${i<s.wins&&routeYield(i)<1?' <small>XP e adena '+Math.round(routeYield(i)*100)+'%</small>':''}${i>=N?' <small class=ascentXP>+25% XP</small>':''}</span>${i<s.wins?'✓':i===s.a?'◆':''}</button>`
  }).join('')
 }
 function resetHint(){
@@ -113,7 +124,7 @@ function render(){
  $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':!hasKey()?'Faltam '+(tokenNeed()-huntToken().qty)+' troféu(s)':preparation()?'Preparação · '+preparation()+' abates':'Desafiar guardião';
  $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Fúria pronta':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
- $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
+ $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;s.manualSmith=!this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
  $('forge').onclick=()=>{forge();commit()};
  $('quest').innerHTML='<h3>Contrato da guilda</h3><div id=goal></div><button id=claim class=cta>Resgatar</button>';
@@ -142,8 +153,10 @@ function render(){
  if(s.rest){$('boss').disabled=true;$('boost').disabled=true}
  $('meter').textContent=resource[s.hero]+' '+(s.meter||0)+'/100'
 
- $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
+ $('advice').textContent=s.camp?'Acampamento • a forja reativa a caça assim que houver adena.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
  if(stage()>N&&!s.camp&&!s.recover&&!s.shelter&&!s.boss&&!s.trial&&!gateClosed())$('advice').textContent=condition()[0]+' • '+condition()[1]
+ if(gateClosed())$('advice').textContent='Rota concluída • '+Math.round(routeYield()*100)+'% de XP e adena de caça. Renasça para abrir a próxima fase.'
+ if(s.boss&&s.a>=11&&s.cycle>=5)$('advice').textContent='Pulso a cada 4 golpes • defesa, poções e experiência contra o chefe reduzem o risco.'
  if(rupture())$('advice').textContent='Seu herói se defende sozinho.'
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(routeLimit(),s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
@@ -214,8 +227,26 @@ $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
+let catching=false
 function advance(){
- if($('hall').open||$('eternal').open||$('league').open||$('lossDialog').open||$('trade').open||$('gallery').open||$('raids').open||$('statsDialog').open||$('rebirth').open){s.t=Date.now();return}
+ if(catching||!ownsGame)return
+ const now=Date.now()
+ if(!s.paused&&now-s.t>=900*180){
+  const end=now,start=Math.max(s.t,end-32000*900),before=kills(),lv=s.lv
+  s.t=start;catching=true
+  const dlg=$('processing')
+  dlg.oncancel=e=>e.preventDefault()
+  dlg.showModal()
+  const step=()=>{
+   if(!ownsGame)return
+   catchup(end,100)
+   $('elapsed').value=(s.t-start)/(end-start)
+   if(end-s.t>=900){setTimeout(step,0);return}
+   catching=false;dlg.close();commit();checkTrail()
+   notice('Retorno • '+(kills()-before)+' abates · +'+(s.lv-lv)+' níveis')
+  }
+  setTimeout(step,0);return
+ }
  const old=kills(),level=s.lv,g=s.g,turn=s.turn;
  const n=catchup(Date.now());
  if(n>30)notice('Volta à caça • '+(kills()-old)+' abates • +'+num(s.g-g)+' adena • +'+(s.lv-level)+' níveis');
@@ -239,7 +270,8 @@ let pack=[],fieldKey='',frozen=performance.now(),lastPaint=frozen,impact=null
 function draw(){
  const turn=s.turn,prev=pack[0],beforeZone=region(),wasBoss=s.boss
  advance()
- if($('hall').open){requestAnimationFrame(draw);return}
+ if(!ownsGame)return
+ if(catching||$('hall').open){requestAnimationFrame(draw);return}
  if(turn!==s.turn&&prev)impact={x:prev.x,y:prev.y,time:performance.now(),zone:beforeZone,idx:wasBoss?bossArt[beforeZone]:creatureID(beforeZone,prev.n),enemy:prev.n,boss:!!wasBoss}
  let t=s.paused?0:Math.min(1,(Date.now()-s.t)/900),frame=Math.floor(7.99*t);
  const now=s.paused?frozen:performance.now()

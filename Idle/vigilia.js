@@ -79,7 +79,7 @@ $('groupOpen').onclick=()=>{
 }
 $('hall').onclose=()=>{
  hallSession++;queuedParty='';roomBusy=false;clearTimeout(pollParty);cancelAnimationFrame(hallFrame)
- room=null;s.t=Date.now();commit()
+ room=null;commit()
 }
 function trainHorde(){
  if(s.lv<Horda.entry||roomBusy)return

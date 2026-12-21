@@ -21,10 +21,12 @@ def uri(p):
   payload=data.getvalue()
   if path:path.write_bytes(payload)
  return 'data:image/webp;base64,'+base64.b64encode(payload).decode('ascii')
-db=json.load(open('../Monstros/indice.json'))
-areas=[]
-for i in '49 56 2 33 5 18 19 98 103 112 134 143 208 164 186 191'.split():
- areas.append([next(x[1] for x in db['locais'] if x[0]==i)])
+areas=[[name] for name in [
+ 'Costa de Nácar','Bosque dos Fios','Enseada das Vozes','Desfiladeiro Rubro',
+ 'Forte da Alvorada','Claustro Cinzento','Pântano das Lanternas','Torre do Ocaso',
+ 'Vale da Raiz Antiga','Trono Partido','Estreito das Geadas','Fundição dos Titãs',
+ 'Cripta das Máscaras','Forja do Alvorecer','Bastião das Cinzas','Coroa do Sol'
+]]
 h=json.load(open('../Animacoes/indice.json'))['arquivos']
 def font(n):return 'data:font/ttf;base64,'+base64.b64encode(pathlib.Path('../Jogo/fontes/'+n+'.ttf').read_bytes()).decode()
 s=pathlib.Path('modelo.html').read_text().replace('FONT1',font('dm')).replace('FONT2',font('pixel')).replace('ASSETS',json.dumps([areas,[uri('../Animacoes/'+h[i]) for i in [22,79,127,20,50,105,42,148,75,168,61,144]],uri('campos.png'),[uri('../Chefes/'+n+'/espera.png') for n in ['Náuria','Varkor','Orryx']],uri('fronteira.png'),uri('arsenal.png'),uri('tecnicas.png'),uri('reliquias.png'),uri('retratos.png'),uri('ordens.png'),[uri('../Jogo/arte/arena%d.png'%i) for i in range(3)],[uri('../Chefes/'+n+'/especial.png') for n in ['Náuria','Varkor','Orryx']],[uri(n+'.png') for n in ['travessia','horizontes','confins','ruinas','coroas','legados','santuarios']],[uri(n+'.png') for n in ['legiao','andarilhos','trovadores','fauna']],[uri('especies%d.png'%i) for i in range(6)],uri('eclipse.png')]))

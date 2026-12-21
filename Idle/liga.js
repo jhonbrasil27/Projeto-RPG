@@ -32,7 +32,7 @@ function openLosses(){
  }
  $('lossDialog').showModal()
 }
-for(const id of ['league','lossDialog'])$(id).onclose=()=>{s.t=Date.now();commit()}
+for(const id of ['league','lossDialog'])$(id).onclose=()=>{commit()}
 const leagueURL='https://eclipse-idle-liga.nearbyflour8.chatgpt.site'
 let ranked=true,ladder=null,trainingRun=null,leagueBusy=false,leagueError='',leagueHit=0
 const playing=()=>ranked?ladder?.run:trainingRun

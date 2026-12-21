@@ -1,4 +1,5 @@
 <body class="waiting">
+<dialog id="processing" aria-labelledby="elapsedTitle"><h2 id="elapsedTitle">Calculando progresso…</h2><progress id="elapsed" max="1" value="0"></progress><p>A caça continua nos menus. Use Pausar para interromper.</p></dialog>
 <div id="gate">
  <div class="gateway">
   <div id="welcome">
@@ -22,6 +23,7 @@
    <div class="fine">Você pode mudar de classe em Personagem.<br>A campanha fica salva neste navegador.</div>
    <button type="button" id="backLogin">Voltar</button>
   </form>
+  <div id="recoverGame" hidden><button type="button" id="restoreGame">Restaurar cópia</button> <button type="button" id="restartGame">Recomeçar</button></div>
   <p id="gateAlert" role="alert"></p>
  </div>
 </div>

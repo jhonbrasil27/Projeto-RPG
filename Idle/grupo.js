@@ -67,7 +67,7 @@ $('setStats').onclick=()=>{
  s.beginner??=[];s.beginner[s.hero]=$('beginner').checked
  $('statsDialog').close()
 }
-$('statsDialog').onclose=()=>{s.t=Date.now();commit()}
+$('statsDialog').onclose=()=>{commit()}
 
 // Encontro na arena. O relógio e a vida são independentes da caça.
 const lands=arenaImages.map(image),specials=attacks.map(image)
@@ -99,7 +99,7 @@ function openTraining(){
  $('raids').showModal();raidAnimation=requestAnimationFrame(paintRaid)
 }
 $('leave').onclick=()=>$('raids').close()
-$('raids').onclose=()=>{cancelAnimationFrame(raidAnimation);raid=null;s.t=Date.now();commit()}
+$('raids').onclose=()=>{cancelAnimationFrame(raidAnimation);raid=null;commit()}
 $('begin').onclick=()=>{
  const retreat=raid.live&&!raid.done
  raid=raidStart(raid.i);raid.live=!retreat
