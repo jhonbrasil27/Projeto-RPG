@@ -38,7 +38,7 @@ Em **Poções**, cada unidade de vida custa 16 adena e recupera 36%. Cada unidad
 
 A tela inicial tem apenas o campo, a barra de atalhos e os controles de combate. Abra uma opção pelo topo e feche com o mesmo botão, ×, Esc ou um clique fora da janela. O retrato contém a troca de classe e a forja. O Menu reúne todos os atalhos, inclusive no celular. A caça continua sob os painéis simples. Os diálogos de configuração pausam o combate.
 
-As 16 regiões têm terreno próprio com uma área navegável de 3.600 × 2.300 unidades. O herói patrulha automaticamente. Clique no campo ou no minimapa ou use WASD e setas para dar um destino temporário. A viagem para durante chefes, Fendas, postura defensiva, derrotas, acampamento e pausa. O movimento estratégico pela região é separado da esquiva tática. A arte do terreno é decorativa, sem colisões por obstáculo.
+As 16 regiões iniciais e os oito cenários de renascimento têm terreno próprio com uma área navegável de 3.600 × 2.300 unidades. O herói patrulha automaticamente. Clique no campo ou no minimapa ou use WASD e setas para dar um destino temporário. A viagem para durante chefes, Fendas, postura defensiva, derrotas, acampamento e pausa. O movimento estratégico pela região é separado da esquiva tática. A navegação contorna as áreas bloqueadas em cada mapa.
 
 A cada 10 abates comuns em movimento, uma caçada de exploração entra na fila. A chance por caçada é independente, de 1 em 100.000, sem VIP nem garantia. O cofre sorteia no servidor, limita os lotes pelo relógio e pela sequência da conta e retém os vestígios pendentes até a coleta automática. A campanha e sua contagem de abates ainda são locais. Antes de abrir vendas públicas, valide os combates no servidor. A reserva RMT é privada e não efetua transferências nem cobranças. Reservar todas as cópias suspende o efeito da conta na campanha. Não há efeito no PvP nem na Liga.
 
@@ -132,7 +132,24 @@ Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa seg
 
 Oito regiões da Costa e oito do Império, com três espécies por região. Kiting prioriza distância e evita bordas. As emboscadas duram nove turnos a cada 24. O retorno após a morte leva 12 turnos de 900 ms. Com avanço automático, três mortes na mesma área causam recuo por 20 abates, dobrando em repetições até 500. Dois recuos sem forja e sem automação da forja ativam acampamento. O herói caça em área anterior até a reativação do avanço.
 
-O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. Vença quatro guardiões no ciclo ou alcance o nível 12. O custo inicial é de 4.200 adena, 16 fragmentos astrais e 1 núcleo ancestral. O preço em adena após n renascimentos é 4.200 + 2.250 × n + 150 × n × min(n,10). Os fragmentos aumentam em dois por ciclo até 40. Os núcleos aumentam em um no segundo, quarto e sexto ciclos até 4. Você recebe +5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Após a 16ª vitória, a rota está completa. A caça continua para obter recursos.
+O guardião deve cair em 15 golpes. Falhar concede 6% de dano adicional por tentativa até 60% naquela região. O botão **Renascer** acima do mapa mostra os requisitos e a próxima região. O nível é obrigatório, mesmo quando a rota foi concluída. Após R resets, o próximo exige nível 50 + 15 × R, 32.000 + 18.000 × R + 3.200 × R² adena, 16 + 2 × R fragmentos e 1 + ⌊(R+1)/2⌋ núcleos. A forja automática reserva uma parcela crescente do preço até atingir o nível exigido.
+
+| Reset | Nível mínimo | Adena | Fragmentos | Núcleos | Nova fase após o reset |
+|---|---:|---:|---:|---:|---|
+| 1 | 50 | 32.000 | 16 | 1 | 17 · Bosque Carmesim |
+| 2 | 65 | 53.200 | 18 | 2 | 18 · Observatório de Vésper |
+| 3 | 80 | 80.800 | 20 | 2 | 19 · Templo das Serpentes |
+| 4 | 95 | 114.800 | 22 | 3 | 20 · Cais dos Esquecidos |
+| 5 | 110 | 155.200 | 24 | 3 | 21 · Geleira da Aurora |
+| 6 | 125 | 202.000 | 26 | 4 | 22 · Pátio de Esmeralda |
+| 7 | 140 | 255.200 | 28 | 4 | 23 · Catedral do Sangue |
+| 8 | 155 | 314.800 | 30 | 5 | 24 · Cidadela do Eclipse |
+
+Cada renascimento acrescenta uma fase ao fim da rota. Vença os guardiões da campanha para chegar até ela. A partir da fase 25, os oito cenários reaparecem com nomes numerados, guardiões e modificadores rotativos. Da fase 17 em diante, a recompensa de experiência ganha um multiplicador de 1,25. As famílias de criaturas e as cartas dessas fases pertencem ao bestiário original.
+
+O personagem ganha 5% de ataque base e 6 pontos permanentes por classe. Cada vitória da quinta à oitava acrescenta um ponto ao prêmio. Ao confirmar, escolha ainda +5% de vida máxima, experiência ou adena. Esses bônus valem para todas as classes da campanha, somam-se aos anteriores e ficam fora do ranking e do comércio. A opção inicial é vida máxima. É possível renascer antes de concluir a rota.
+
+O comando `node teste_resets.cjs` simula nove ciclos por classe e verifica os primeiros 100 preços e níveis. O comando `python -B teste_portal.py` testa a escolha das bênçãos, o acesso aos novos mapas e a persistência do personagem. Os resultados em `Resets.csv` são simulações com equipamento automático, divisão equilibrada dos pontos, forja, bloqueio e fúria. Cada turno equivale a 0,9 segundo.
 
 O quarto e o décimo segundo guardiões têm 2,2 vezes a vida padrão. O oitavo e o décimo sexto têm 4,25 vezes a vida de um guardião comum da mesma fase e resistem até o primeiro impacto. Os quatro preparam a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
 

@@ -17,26 +17,26 @@ for(const defend of [true,false]){
 }
 s=fresh();s.g=fee();s.lv=11;s.wins=3
 assert(!eligible())
-s.lv=12;assert(!eligible());[rite().shards,rite().cores]=riteCost();assert(eligible());s.boss=12;assert(!eligible());s.boss=0
+s.lv=resetLevel();assert(!eligible());[rite().shards,rite().cores]=riteCost();assert(eligible());s.boss=12;assert(!eligible());s.boss=0
 s.g--;assert(!eligible());s.g++
 s.rift={};assert(!eligible());s.rift=null
 ascend();assert.equal(stage(),1);assert.equal(legacyBudget(),6)
 s.lv=1;s.g=fee();s.wins=4;[rite().shards,rite().cores]=riteCost()
-assert(eligible());assert(!applyStatus([0,0,0,0,0,0],[7,0,0,0,0,0]))
+assert(!eligible());s.lv=resetLevel();assert(eligible());assert(!applyStatus([0,0,0,0,0,0],[7,0,0,0,0,0]))
 assert(applyStatus([1,1,0,0,0,3],[1,1,1,1,1,1]))
 assert(agility()>0)
 ascend();assert.equal(stage(),1);assert.equal(legacyBudget(),12)
 assert.deepEqual(attributes(true),[1,1,1,1,1,1]);assert.equal(spent(attributes()),0)
 switchHero(1);assert.equal(spent(attributes(true)),0);switchHero(0);assert.equal(stat(5),1)
-s=fresh();s.cycle=2;s.attributes=[[0,0,1,0,4]];s.wins=13;[rite().shards,rite().cores]=riteCost();s.a=13;s.g=fee()
+s=fresh();s.cycle=2;s.attributes=[[0,0,1,0,4]];s.wins=13;[rite().shards,rite().cores]=riteCost();s.a=13;s.g=fee();s.lv=resetLevel()
 assert.equal(stat(4),4);assert.equal(stat(5),0)
 assert.equal(legacyBudget(),20);assert.equal(stage(),46)
 ascend();assert.equal(stage(),1);assert.equal(legacyBudget(),30)
 for(let n=0;n<1500;n++){
- s.wins=GATE;[rite().shards,rite().cores]=riteCost();s.a=7;s.g=fee();s.k[7]=req();huntToken().qty=tokenNeed()
+ s.lv=resetLevel();s.wins=routeLimit();[rite().shards,rite().cores]=riteCost();s.a=7;s.g=fee();s.k[7]=req();huntToken().qty=tokenNeed()
  const next=1
  challenge();assert(!s.boss)
- travel(GATE);assert.equal(s.a,7)
+ travel(routeLimit());assert.equal(s.a,7)
  assert(eligible());ascend()
  assert.equal(stage(),next);assert(region()>=0&&region()<16)
  assert(Number.isFinite(hp())&&hp()>0)
@@ -58,7 +58,7 @@ for(let h=0;h<3;h++){
    if(!first&&eligible())first=s.turn
   }
   console.log(classes[h],run+1,stage(),s.wins,s.lv,s.g,first,s.turn)
-  assert.equal(s.wins,GATE);assert(eligible());assert(first)
+  assert.equal(s.wins,routeLimit());assert(eligible());assert(first)
   const wins=s.wins,here=s.a
   for(let j=0;j<100;j++)tick()
   assert.equal(s.wins,wins);assert(s.a<=here)

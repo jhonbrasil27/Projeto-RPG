@@ -717,3 +717,38 @@ body{grid-template-columns:minmax(0,1fr)}
 #hall .partyHeader button{white-space:nowrap}
 #hall .member>div>span{font-size:11px}
 @media(max-width:510px){#roomTag{font-size:10px}#hall .partyHeader h2{font:600 16px dm}#roster .member{min-width:144px}#hall #waveCount{font-size:12px}}
+
+/* Portal de renascimento */
+#rebirth{width:min(95vw,630px);background:linear-gradient(150deg,#202840,#0d1325 80%);border:1px solid #a98654;box-shadow:0 15px 80px #020415cc}
+#rebirth #rebScene{min-height:95px;padding:10px 16px;border-color:#8a7353}
+#rebirth #rebTitle{font:28px Georgia,serif;color:#ffdb95;margin:5px 0}
+#rebTag{font-size:11px;letter-spacing:.13em}
+#nextRegion{font-size:13px;color:#cee3fb}
+#guardian{width:90px;max-width:24%}
+#rebReq{margin-top:12px}
+#rebReq .row{margin:5px 0}
+#rebirth #rebBonus{background:#342939;color:#f0dabe;font-size:12px;margin:10px 0;padding:9px 12px}
+#pactPanel>strong{font-size:14px;font-weight:600}
+#pactPanel>small{display:block;color:#b1bfd5;font-size:12px;line-height:1.3}
+#pactList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+#pactList button{background:#151c31;border:1px solid #414e6e;color:#d5dcef;text-align:center;padding:7px 2px;display:grid;gap:4px;justify-items:center;min-width:0;font-size:13px;white-space:normal}
+#pactList .token{width:32px;height:32px}
+#pactList small{font-size:12px;color:inherit;letter-spacing:normal}
+#pactList button[aria-pressed=true],#pactList button:hover{background:linear-gradient(125deg,#4b352b,#302033);border-color:#ffce80;color:#ffdf9e;box-shadow:inset 0 0 16px #efa85224}
+#rebirth>p{color:#bdcbe0;font-size:12px;line-height:1.4;margin:10px 0 13px}
+#rebirth>p b{color:#ffdf9e}
+#rebirth>.row:last-child{position:sticky;bottom:-18px;background:#0e1426;padding:9px 0;z-index:2}
+#rebirth>.row:last-child button{min-height:38px}
+#unlockNext{margin-top:10px;display:flex;width:100%;gap:12px;align-items:center;padding:8px;text-align:left;color:#ffde95;border-color:#92754e;background:#29243a}
+#unlockNext i{width:74px;height:52px;flex:none;border-radius:5px}
+#unlockNext small,.ascentXP{color:#92e3cc;letter-spacing:.08em;font-size:10px}
+@media(max-width:540px){
+ #rebirth #rebScene{padding:9px;min-height:82px}
+ #rebirth #rebTitle{font-size:20px}
+ #nextRegion,#pactList button,#pactList small{font-size:11px}
+ #rebirth #rebTag{font-size:10px;letter-spacing:.02em}
+ #pactList{gap:4px}
+ #rebirth #rebBonus strong{font-size:14px}
+ #rebirth>.row:last-child{bottom:-12px}
+ #rebirth>.row:last-child button{font-size:12px;padding:6px}
+}

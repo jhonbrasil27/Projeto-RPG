@@ -47,24 +47,35 @@ function partyView(){
  <p>Após 3 abates, cada espécie pode entrar no grupo. O modo automático compara os bônus e respeita o limite de crítico. Clique em um aliado para assumir o controle manual.</p>
  <div class=slots>${people.map(i=>`<button class="item ${s.party.includes(i)?'on':''}" onclick="s.assist=0;signature='';party(${i})" ${s.book[i]<3?'disabled':''}><canvas width=64 height=64 data-m="${i}"></canvas><span>${nameOf(i)}<div class=mini>${s.book[i]<3?s.book[i]+'/3 • '+areas[Math.floor(i/3)][0]:(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+effects[i%3]}</div></span></button>`).join('')}</div>`
 }
+function mapThumbnail(a){
+ const scene=scenes[mapKind(a)],k=(scene-1)%4
+ return 'var(--land'+Math.ceil(scene/4)+') '+(scene?k%2*100:50)+'% '+(scene?(k>>1)*100:50)+'%/'+(scene?'200% 200%':'cover')
+}
 function route(){
- const count=Math.max(GATE,s.wins,s.a+1)
+ const count=Math.max(routeLimit(),s.wins,s.a+1)
  $('chapters').innerHTML=''
  $('map').innerHTML=Array.from({length:count},(_,i)=>{
-  const r=region(i),name=areas[r][0].replace('Talking Island, Eastern Territory','Talking Island East')
-  return `<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;commit()"><i style="background-image:var(--${r>=8?'front':'atlas'});background-position:${r%2?83:17}% ${iPos(r%8)}%"></i><span>${stage(i)} · ${name}</span>${i<s.wins?'✓':i===s.a?'◆':''}</button>`
+  const r=region(i),name=mapName(i).replace('Talking Island, Eastern Territory','Talking Island East')
+  return `<button ${s.boss||s.rift||i>s.wins?'disabled':''} class="${i===s.a?'on':''}" onclick="travel(${i});s.recover=0;s.backoffs=0;s.camp=false;s.auto=false;commit()"><i style="background:${mapThumbnail(i)}"></i><span>${stage(i)} · ${name}${i>=N?' <small class=ascentXP>+25% XP</small>':''}</span>${i<s.wins?'✓':i===s.a?'◆':''}</button>`
  }).join('')
+}
+function resetHint(){
+ if(!unlocked())return 'Nível '+s.lv+' / '+resetLevel()
+ if(s.g<fee())return 'Faltam '+num(fee()-s.g)+' adena'
+ return gathered()?'+'+inheritance()+' pontos permanentes':'Reúna os materiais'
 }
 function roadView(){
  const sealed=gateClosed()
- $('roadTitle').textContent=sealed?'Rota completa':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+GATE
- $('roadHint').textContent=sealed?'Renascer reinicia no mapa 1':!unlocked()?'4 guardiões ou nível 12':s.g<fee()?'Faltam '+num(fee()-s.g)+' adena':!gathered()?'Reúna os materiais':'+'+inheritance()+' pontos permanentes'
+ $('roadTitle').textContent=sealed?'Rota completa':'Ciclo '+(s.cycle+1)+' · '+s.wins+'/'+routeLimit()
+ $('roadHint').textContent=resetHint()
+ $('rebOpen').title='Renascimento '+(s.cycle+1)+' · '+resetHint()
+ $('unlockNext').innerHTML=`<i style="background:${mapThumbnail(routeLimit())}"></i><div><small>APÓS O RENASCIMENTO ${s.cycle+1}</small><br>Fase ${routeLimit()+1} · ${mapName(routeLimit())}</div>`
  const key=[s.cycle,s.wins,s.a,baseStage()].join('-')
  if($('road').dataset.key!==key){
   $('road').dataset.key=key
-  $('road').classList.toggle('longRoute',stage(GATE-1)>=1000)
-  $('road').innerHTML=Array.from({length:GATE},(_,i)=>{
-   const j=Math.max(0,s.wins-GATE)+i
+  $('road').classList.toggle('longRoute',stage(routeLimit()-1)>=1000)
+  $('road').innerHTML=Array.from({length:routeLimit()},(_,i)=>{
+   const j=Math.max(0,s.wins-routeLimit())+i
    return `<span class="${j<s.wins?'won':j===s.a?'here':''}" title="Fase ${stage(j)} · ${bosses[region(j)]}">${stage(j)}</span>`
   }).join('')
  }
@@ -75,15 +86,15 @@ function roadView(){
 }
 function rebRequirements(){
  const diff=Math.max(0,fee()-s.g),r=rite(),[sh,co]=riteCost()
- return `<div class="row"><span>${unlocked()?'✓ ':''}4 guardiões ou nível 12</span><b>${unlocked()?'Pronto':s.wins+'/4 · Nv. '+s.lv+'/12'}</b></div>
- ${bar(Math.min(1,Math.max(s.wins/4,s.lv/12)),1,'#65dfbd')}
- <div class=row><span>◈ Custo de ${num(fee())} adena</span><b>${diff?'Faltam '+num(diff):'Saldo após pagar · '+num(s.g-fee())}</b></div>
+ const level=resetLevel()
+ return `<div class="row"><span>${unlocked()?'✓ ':''}Nível obrigatório</span><b>${s.lv} / ${level}</b></div>
+ ${bar(s.lv,level,'#65dfbd')}
+ <div class=row><span>◈ ${num(fee())} adena</span><b>${diff?'Faltam '+num(diff):'Sobra de '+num(s.g-fee())}</b></div>
  ${bar(s.g,fee())}
  <div class=riteList><div><b>✦ Fragmentos astrais · ${Math.min(r.shards,sh)}/${sh}</b>
- <div class=mini>10% por monstro · ${r.shards>=sh?'Completo':'garantido em até '+(10-r.dry)+' abates'}</div></div>
- <div><b>◆ Núcleo ancestral · ${Math.min(r.cores,co)}/${co}</b><div class=mini>A cada 3 guardiões ou 120 monstros · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
- <div class=mini>Os materiais são consumidos ao renascer. Próximo custo · ${num(fee(s.cycle+1))} adena.</div>
- <p>${gateClosed()?'Você concluiu a rota. Renasça na fase 1 ou continue caçando para alcançar o nível 100.':'Você pode renascer antes do portal. Do quinto ao oitavo guardião, ganhe um ponto permanente por vitória.'}</p>`
+ <div class=mini>${paidVIP()?15:10}% por monstro · ${r.shards>=sh?'Completo':'garantia em até '+(10-r.dry)+' abates'}</div></div>
+ <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>3 guardiões ou 120 abates · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
+ <div class=mini>Depois deste reset, o próximo exige nível ${resetLevel(s.cycle+1)} e ${num(fee(s.cycle+1))} adena.</div>`
 }
 function render(){
  roadView()
@@ -92,7 +103,7 @@ function render(){
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'❚❚ Pausar';
  $('region').title=condition()[1]
- $('zone').textContent=areas[region()][0];$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
+ $('zone').textContent=mapName();$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
  $('parry').hidden=!rupture()
  $('parry').disabled=s.paused||!!s.parry
  $('parry').textContent=s.parry?(s.partial?'◐ Defesa parcial':'✓ Defesa preparada'):(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
@@ -111,9 +122,9 @@ function render(){
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
- $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'%</b></div><div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
- $('saving').textContent='Reserva '+num(fee())+' adena para renascer.'
+ $('saving').textContent='Reserva atual da forja · '+num(forgeReserve())+' de '+num(fee())+' adena.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();
@@ -137,7 +148,7 @@ function render(){
  if(rupture())$('advice').textContent=s.parry?'Defesa pronta. O escudo cai no primeiro impacto.':'Escudo até o 1º impacto. Bloqueie e vença por +3 de pó.'
  if(incoming())$('advice').textContent=s.parry?(s.partial?'Bloqueio parcial · a guarda está cansada.':'Defesa pronta para a emboscada.'):strained()&&incoming()>1?'Guarda cansada · espere a contagem chegar a 1 para bloquear tudo.':'Perigo! Bloqueie antes do impacto.'
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
- $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(GATE,s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
+ $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(routeLimit(),s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
  worldHud()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
@@ -168,26 +179,37 @@ function render(){
 function iPos(i){return Math.floor(i/2)*100/3}
 $('parry').onclick=()=>{if(parry())commit()}
 $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
+let pactChoice=0
+function selectPact(i){
+ pactChoice=i
+ for(const [j,btn] of [...$('pactList').children].entries()){
+  btn.setAttribute('aria-pressed',i===j)
+  btn.querySelector('small').textContent='+'+blessingPct(j)+'%'+(i===j?' → +'+(5+blessingPct(j))+'%':'')
+ }
+}
 function openRebirth(){
  if(s.boss||s.rift||s.rest||$('rebirth').open)return
- $('rebTag').textContent=gateClosed()?'✦ PORTAL SELADO':'✦ RENASCIMENTO · CICLO '+(s.cycle+1)
- $('rebTitle').textContent='Ciclo '+(s.cycle+2)+' · Nível 1 · Fase 1'
- const next=0
- $('rebScene').style.backgroundImage='linear-gradient(90deg,#12162efa 5%,#1a2548c2 48%,#090b2540),var(--'+(next>=8?'front':'atlas')+')'
- $('rebScene').style.backgroundPosition='center,'+(next%2?90:10)+'% '+iPos(next%8)+'%'
- $('nextRegion').textContent=areas[next][0]+' · '+bosses[next]
- $('rebBonus').innerHTML=`<strong>+${inheritance()} pontos permanentes por classe</strong><br>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}%`
+ const next=routeLimit()
+ $('rebTag').textContent='✦ RENASCIMENTO '+(s.cycle+1)+'  /  NOVO MAPA'
+ $('rebTitle').textContent=mapName(next)
+ $('rebScene').style.background='linear-gradient(90deg,#0c1125fa 1%,#12162eb8 48%,#0a102431),'+mapThumbnail(next)
+ $('nextRegion').textContent='Fase '+(next+1)+' · +25% de XP após a fase '+next
+ $('rebBonus').innerHTML=`<strong>+${inheritance()} pontos permanentes por classe</strong><br>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}% · +1 ponto por vitória do 5º ao 8º guardião.`
+ $('pactList').innerHTML=blessings.map((name,i)=>`<button type=button onclick="selectPact(${i})">${token([1,7,0][i])}<b>${name}</b><small></small></button>`).join('')
+ selectPact(0)
  $('rebReq').innerHTML=rebRequirements()
  $('acceptRebirth').disabled=!eligible()
+ $('acceptRebirth').textContent=eligible()?'Renascer por '+num(fee())+' adena':'Requisitos pendentes'
  $('rebirth').showModal()
+ $('rebirth').scrollTop=0
 }
 $('boss').onclick=()=>{if(gateClosed())return openRebirth();challenge();commit()}
 $('cancelRebirth').onclick=()=>$('rebirth').close()
 $('acceptRebirth').onclick=()=>{
  if(!$('rebirth').open||!eligible())return
  $('rebirth').close()
- ascend();folio=null;tab=3;commit()
- notice('✦ Ciclo '+(s.cycle+1)+' iniciado • +'+5*s.cycle+'% de ataque base')
+ ascend(pactChoice);folio=null;tab=3;signature="";commit()
+ notice('✦ Reset '+s.cycle+' · +5% de ataque e +5% de '+blessings[pactChoice].toLowerCase()+' · '+mapName(routeLimit()-1)+' liberado')
  closePane()
 }
 $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
@@ -361,7 +383,7 @@ function draw(){
  }
  if($('gallery').open)previewAttack(artHero,(performance.now()%1350)/1350)
  if($('rebirth').open){
-  guideIcon($('guardian'),bossArt[0],frame)
+  guideIcon($('guardian'),region(routeLimit())*3,frame)
  }
  if($('medal')&&heroes[s.hero].naturalWidth){
   const d=$('medal').getContext('2d');d.clearRect(0,0,80,80)
@@ -428,7 +450,7 @@ function updateRift(){
 $('enterRift').onclick=()=>{
  if(!canRift())return
  $('riftDialog').dataset.zone=s.a
- $('riftZone').textContent=areas[region()][0]
+ $('riftZone').textContent=mapName()
  $('prize').innerHTML=token(region())+relics[region()][0]+(archive().owned.includes(region())?' • repetida, +8 de pó':'')
  $('rate').textContent=pct(nextVaultRate())+' de chance'
  $('badluck').textContent='Cofres vencidos sem relíquia • '+(archive().dry||0)+'/4. A próxima vitória após quatro tentativas sem relíquia garante a peça local.'

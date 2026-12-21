@@ -24,7 +24,7 @@ with sync_playwright() as w:
  p.click('[data-relic="0"]');p.click('[data-relic="1"]')
  assert p.is_disabled('[data-relic="2"]')
  p.locator('#panel').screenshot(path=out/'Reliquias.png')
- p.evaluate('s.wins=N;[rite().shards,rite().cores]=riteCost();s.g=fee();commit()')
+ p.evaluate('s.wins=N;s.lv=resetLevel();[rite().shards,rite().cores]=riteCost();s.g=fee();commit()')
  p.click('#huntOpen');p.click('#boss');p.click('#acceptRebirth');p.reload()
  assert p.evaluate('archive().cards[0]===2&&worn(0)&&worn(1)&&s.cycle===1')
  p.set_viewport_size({'width':390,'height':844})

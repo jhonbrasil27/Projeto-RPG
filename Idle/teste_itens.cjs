@@ -9,8 +9,8 @@ const old=s.gear.slice(0,3);s.gear=old.slice();migrateGear()
 assert.deepEqual(old,s.gear.slice(0,3));assert.equal(s.gear.length,12)
 for(let i=0;i<20;i++){
  s.g=fee()+77;ascend();assert.equal(s.cycle,i)
- s.wins=16;[rite().shards,rite().cores]=riteCost();s.g=fee()-1;ascend();assert.equal(s.cycle,i)
- assert.equal(s.g,4199+2250*i+150*i*Math.min(10,i))
+ s.wins=16;s.lv=resetLevel();[rite().shards,rite().cores]=riteCost();s.g=fee()-1;ascend();assert.equal(s.cycle,i)
+ assert.equal(s.g,31999+18000*i+3200*i*i)
  s.g+=78;ascend();assert.equal(s.cycle,i+1);assert.equal(s.g,77)
 }
 console.log('OK')

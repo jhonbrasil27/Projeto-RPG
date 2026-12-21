@@ -27,7 +27,7 @@ function openLosses(){
  box.textContent=s.losses?.length?'':'Nenhuma morte registrada nesta versão.'
  for(const l of s.losses||[]){
   const row=document.createElement('div')
-  row.textContent='Fase '+l.stage+' · '+areas[l.zone]?.[0]+' · '+classes[l.hero]+' · '+l.cause+' · '+l.mob+' (−'+l.d+' PV)'
+  row.textContent='Fase '+l.stage+' · '+(l.stage>N?mapName(l.stage-1):areas[l.zone]?.[0])+' · '+classes[l.hero]+' · '+l.cause+' · '+l.mob+' (−'+l.d+' PV)'
   box.append(row)
  }
  $('lossDialog').showModal()

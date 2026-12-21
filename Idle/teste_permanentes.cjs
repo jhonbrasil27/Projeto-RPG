@@ -13,7 +13,7 @@ for(let i=0;i<3;i++){
  const before=[atk(),maxLife(),critical(),reduction()]
  setPermanent([14,14,14,14,14])
  ;[atk(),maxLife(),critical(),reduction()].forEach((x,j)=>assert.ok(x>before[j]))
- s.wins=4;s.g=fee();[rite().shards,rite().cores]=riteCost()
+ s.wins=4;s.g=fee();s.lv=resetLevel();[rite().shards,rite().cores]=riteCost()
  ascend()
  assert.equal(s.cycle,1)
  assert.deepEqual(s.permaBonus,[14,14,14,14,14])

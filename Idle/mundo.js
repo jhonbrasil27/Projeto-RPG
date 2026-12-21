@@ -2,7 +2,7 @@
 const paneNames={fauna:'Bestiário',flask:'Poções automáticas',hero:'Personagem e forja',route:'Rotas de caça',hunt:'Caça e estratégia',book:'Inventário',more:'Menu do jogo'}
 const bookNames=['Equipamentos','Mochila','Aliados','Legado','Expedições','Talentos','Acervo']
 const bookButtons=['kitOpen','bagOpen','allyOpen','','','talentOpen','archiveOpen']
-const landscapes=landArt.map(image)
+const landscapes=landArt.map((src,i)=>sheet('land'+i,src))
 let currentPane='',viewPoint=null
 function closePane(){
  currentPane=''
@@ -105,7 +105,7 @@ function worldHud(){
 }
 // O radar e a câmera usam a mesma transformação. A margem desenhada fora do espaço
 // percorrível garante cobertura em paisagem e em retrato, inclusive nos cantos.
-const scenes=[0,5,8,1,9,10,11,12,13,4,6,7,2,14,15,16]
+const scenes=[0,5,8,1,9,10,11,12,13,4,6,7,2,14,15,16,17,18,19,20,21,22,23,24]
 function terrain(zone){
  const i=scenes[zone],im=landscapes[Math.ceil(i/4)],k=(i-1)%4
  const w=im.naturalWidth/(i?2:1),h=im.naturalHeight/(i?2:1)
@@ -113,7 +113,7 @@ function terrain(zone){
 }
 function paintWorld(d,mix,X,Y,now){
  const a=explorer(),x=mix(a.ox,a.x),y=mix(a.oy,a.y)
- const W=d.canvas.width,H=d.canvas.height,z=cameraScale(),land=terrain(region())
+ const W=d.canvas.width,H=d.canvas.height,z=cameraScale(),land=terrain(mapKind())
  const vw=W/z,vh=H/z
  const camX=Math.max(vw/2-750,Math.min(landW+750-vw/2,x))
  const camY=Math.max(vh/2-570,Math.min(landH+570-vh/2,y-vh*.04))
@@ -267,7 +267,7 @@ function paintScenery(d,x,y,t){
   d.fillStyle='#ffd35b';d.fillRect(-10,-10,20,20);d.fillStyle='#fff7da';d.fillRect(-5,-5,10,10)
   d.restore()
  }
- const z=region()
+ const z=mapKind()
  for(const place of towers[z]||[]){
   const [u,v]=worldXY(z,...place)
   d.save();d.translate(u,v)

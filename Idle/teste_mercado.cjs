@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const areas=Array.from({length:16},()=>['Zona',[['A'],['B'],['C']]])
 new Function('areas','assert',require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
-s=fresh();s.seed=303;s.g=fee();s.lv=12
+s=fresh();s.seed=303;s.g=fee();s.lv=resetLevel()
 assert(!eligible())
 const a=rite()
 for(let i=0;i<10;i++)ritualDrop(false)

@@ -30,7 +30,7 @@ assert.equal(training().xp,8)
 setup(0);training().xp=120
 unlock(3);assert(!has(3));unlock(1);unlock(3);unlock(2);unlock(4)
 assert(has(3)&&!has(4))
-s.wins=N;[rite().shards,rite().cores]=riteCost();s.g=fee();ascend();assert(has(3)&&!has(4))
+s.wins=N;s.lv=resetLevel();[rite().shards,rite().cores]=riteCost();s.g=fee();ascend();assert(has(3)&&!has(4))
 for(let h=0;h<3;h++)for(let k=0;k<4;k++)for(let side=1;side<=2;side++){
  setup(h);training().xp=120
  for(const n of [k*5,k*5+side,k*5+side+2]){unlock(n);assert(has(n))}

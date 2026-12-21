@@ -36,7 +36,7 @@ with sync_playwright() as w:
   p.wait_for_timeout(130)
   assert js('artHero')==i
  p.keyboard.press('Escape')
- js('s.a=s.wins=4;s.lv=12;s.w=8;s.k[4]=18;s.paused=true;assignFree();commit()')
+ js('s.a=s.wins=4;s.g=fee()+10000;s.lv=resetLevel();s.w=8;s.k[4]=18;s.paused=true;assignFree();commit()')
  p.click('#rebOpen')
  assert p.is_disabled('#acceptRebirth')
  p.locator('#rebirth').screenshot(path=out/'Ritual.png')

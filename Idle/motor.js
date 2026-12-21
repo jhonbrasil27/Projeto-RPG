@@ -9,9 +9,17 @@ const classes=['Paladino','Arqueira','Feiticeira','Duelista','Mago de Cura','Ass
 const N=bosses.length
 const slots=['Arma','Roupa','Anel','Colar','Escudo','Aljava','Grimório','Elmo','Botas','Luvas','Capa','Cinto'],quality=['Comum','Raro','Épico','Lendário'],effects=['ATQ','adena','crítico','XP','defesa','dano crítico','dano de chefe','PV máximos','movimento','ataque','recarga da fúria','cura por abate'];
 const baseGear=[4,8,3,5,4,6,4,12,1,2,4,1]
-const fee=(n=s.cycle)=>4200+2250*n+150*n*Math.min(10,n)
-// Respeitar a fase de um save antigo até o primeiro novo renascimento.
+// R é a quantidade de renascimentos concluídos. Os requisitos não param de crescer.
+const resetLevel=(r=s.cycle)=>50+15*r
+const fee=(r=s.cycle)=>32000+18000*r+3200*r*r
+const routeLimit=(r=s.cycle)=>N+r
 const GATE=N
+const newLands=['Bosque Carmesim','Observatório de Vésper','Templo das Serpentes','Cais dos Esquecidos','Geleira da Aurora','Pátio de Esmeralda','Catedral do Sangue','Cidadela do Eclipse']
+const mapKind=(a=s.a)=>a<N?region(a):N+(a-N)%newLands.length
+const mapName=(a=s.a)=>a<N?areas[region(a)][0]:newLands[mapKind(a)-N]+(a<N+newLands.length?'':' · '+(1+Math.floor((a-N)/newLands.length)))
+const blessings=['Vida máxima','Experiência','Adena']
+const blessingPct=i=>5*(s.pacts?.[i]||0)
+const forgeReserve=()=>Math.floor(fee()*Math.min(1,(s.lv/resetLevel())**3))
 const levelsOfHunt=[
  ['Fácil',.76,.72,.85,.9,0],
  ['Normal',1,1,1,1,0],
@@ -48,8 +56,8 @@ const baseStage=()=>s.completed??s.cycle*N
 const cleared=()=>baseStage()+s.wins
 const stage=(i=s.a)=>baseStage()+i+1
 const region=(i=s.a)=>(stage(i)-1)%N
-const gateClosed=()=>s.wins>=GATE
-const unlocked=()=>s.wins>=4||s.lv>=12
+const gateClosed=()=>s.wins>=routeLimit()
+const unlocked=()=>s.lv>=resetLevel()
 const eligible=()=>!s.rift&&!s.boss&&!s.rest&&unlocked()&&s.g>=fee()&&gathered()
 const inheritance=()=>6+Math.min(4,Math.max(0,s.wins-4))
 const legacyBudget=()=>s.legacyPoints??10*s.cycle
@@ -96,7 +104,7 @@ const id=()=>3*region()+targetSeq()%3,nameOf=i=>speciesNames[i],nameNow=()=>s.bo
 const variantHP=n=>(77+19*(n%3))*(n%9===5?1.36:1)
 const census=()=>s.sightings??=Array(speciesNames.length).fill(0)
 
-const req=()=>22+s.a*5+Math.max(0,s.a-7)*4+2*Math.min(s.cycle,10), need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills=()=>s.k.reduce((a,b)=>a+b,0);
+const req=()=>22+Math.min(s.a,31)*5+Math.max(0,Math.min(s.a,31)-7)*4+2*Math.min(s.cycle,10), need=()=>50*s.lv,cost=()=>Math.round(32*1.37**s.w),kills=()=>s.k.reduce((a,b)=>a+b,0);
 const strength=i=>Math.min(25,5+Math.floor(Math.sqrt(s.book[i])*2));
 const bonus=j=>s.party.reduce((n,i)=>n+(i%3===j?strength(i):0),0);
 const value=j=>compatible(s.gear[j])?s.gear[j].v:0;
@@ -117,7 +125,7 @@ function learn(){
 }
 const tier=()=>(1+.05*s.cycle+.18*Math.min(10,s.cycle))*(s.rift?1.5:1)
 const pressure=()=>degree()[2]*(1+.08*Math.min(10,s.cycle))*(s.rift?(s.rift.mode?1.7:1.35):1)
-const phaseHealth=()=>degree()[1]*1.61**Math.min(7,s.a)*1.36**Math.max(0,s.a-7)*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
+const phaseHealth=()=>degree()[1]*1.61**Math.min(7,s.a)*1.36**Math.min(8,Math.max(0,s.a-7))*(1+Math.max(0,s.a-15)*.15)*tier()*condition()[2]*(1+Math.min(1,s.cycle*.12)*s.a/7)
 const mobHP=n=>Math.ceil(variantHP(n)*phaseHealth())
 const milestone=()=>s.a%4===3
 const bossLife=()=>420*(s.a%8===7?4.25:milestone()?2.2:1)
@@ -133,7 +141,7 @@ function itemName(j,h=s.hero){return j===0?mainHand[h]:j===1?armor[h]:j===4+affi
 const allowed=(j,h=s.hero)=>j<4||j>6||j===4+affinity[h]
 const compatible=it=>it&&allowed(it.j)&&it.owner===s.hero
 function migrateGear(){
- while(s.k.length<N)s.k.push(0)
+ while(s.k.length<routeLimit())s.k.push(0)
  while(s.book.length<3*N)s.book.push(0)
  while(s.gear.length<slots.length)s.gear.push(0)
  s.lockers??=[[],[],[]]
@@ -249,11 +257,20 @@ function preparation(){
 }
 function challenge(){if(preparation()||gateClosed()||s.rift||s.rest||s.boss||!hasKey()||s.k[s.a]<req()||s.a<s.wins)return;if(s.goal==='prep'){s.life=maxLife();s.ward=true;huntToken().prep=0}
  s.boss=15;s.parry=false;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
-function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(GATE,s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.parry=false;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
+function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(routeLimit(),s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.parry=false;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
-function ascend(){if(!eligible())return;const balance=s.g-fee(),completed=0,legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage;const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s;s={...fresh(),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree();log('Renascimento • +5% ao ataque base')}
+function ascend(choice=0){
+ if(!eligible()||!Number.isInteger(choice)||choice<0||choice>=blessings.length)return false
+ const pacts=s.pacts?.slice()||[0,0,0]
+ pacts[choice]++
+ const balance=s.g-fee(),completed=0,legacyPoints=legacyBudget()+inheritance(),heritage=s.heritage
+ const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s
+ s={...fresh(),pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
+ log('Renascimento '+s.cycle+' • +5% de ataque base e +5% de '+blessings[choice].toLowerCase())
+ return true
+}
 // Deslocamento no continente, independente da simulação tática e do sorteio de loot.
 const landW=3600,landH=2300,patrolSize=10
 const bound=(n,limit)=>Math.max(0,Math.min(n,limit))
@@ -275,7 +292,15 @@ const barriers=[
  [[0,0,163,0,104,48,87,74,53,88,0,97],[384,0,234,0,214,56,252,81,306,87,384,83],[0,96,66,116,129,144,120,153,70,146,0,137],[0,187,107,193,136,256,0,256],[384,131,321,134,299,185,259,200,249,256,384,256],[262,137,8,11]],
  [[0,0,125,0,53,86,0,88],[384,0,291,0,331,84,384,97],[0,150,78,217,94,256,0,256],[384,143,291,235,288,256,384,256]],
  [[0,0,384,0,384,66,291,50,154,43,110,51,20,48,0,68],[0,141,64,197,81,255,0,256],[384,147,350,180,299,209,278,256,384,256]],
- [[0,0,384,0,384,83,310,57,284,40,98,41,66,61,0,74],[0,159,103,239,120,256,0,256],[384,154,295,234,252,256,384,256]]
+ [[0,0,384,0,384,83,310,57,284,40,98,41,66,61,0,74],[0,159,103,239,120,256,0,256],[384,154,295,234,252,256,384,256]],
+ [[0,0,384,0,384,115,330,71,264,44,110,45,43,83,0,119],[82,91,117,67,159,88,147,120,156,138,111,144,77,131],[0,139,66,203,123,231,0,256],[384,152,313,202,225,241,384,256]],
+ [[0,0,104,0,94,60,44,73,0,105],[282,153,26,22],[0,161,107,238,0,256],[384,150,276,242,384,256]],
+ [[0,0,164,0,97,54,32,93,0,125],[69,133,83,83,140,83,154,146,142,161,94,155],[384,0,236,0,261,48,329,62,384,101],[0,150,72,214,143,249,0,256],[384,106,309,191,242,229,384,256]],
+ [[0,0,141,0,109,35,39,84,0,130],[231,100,248,62,280,70,296,107,264,116],[384,0,299,0,362,144,384,155],[0,134,62,211,139,256,0,256],[384,124,304,217,245,256,384,256]],
+ [[105,146,21,16],[0,0,180,0,91,31,44,55,0,83],[250,0,384,0,384,95,318,39],[0,145,91,220,126,256,0,256],[384,135,319,220,260,256,384,256]],
+ [[272,103,26,21],[0,0,148,0,82,33,38,72,0,73],[228,0,384,0,384,83,315,39],[0,131,79,209,112,256,0,256],[384,112,314,204,277,256,384,256]],
+ [[101,117,13,24],[0,0,384,0,384,74,331,48,225,33,195,47,152,33,75,39,0,91],[0,136,71,227,111,256,0,256],[384,151,302,214,252,256,384,256]],
+ [[280,142,22,17],[0,0,384,0,384,98,301,30,88,29,0,115],[0,136,127,255,0,256],[384,147,272,255,384,256]]
 ]
 // Torres materiais suplementares em salões abertos. A posição da base define a colisão.
 const towers={4:[[131,115],[235,165]],6:[[224,89],[115,108]],7:[[116,96],[266,96],[116,169],[266,169]],9:[[106,112],[254,144]],13:[[123,102],[258,102],[106,174],[275,174]],14:[[190,78],[120,182],[280,96],[119,103]],15:[[121,100],[263,100],[121,181],[263,181]]}
@@ -294,7 +319,7 @@ function contains(poly,x,y){
  return inside
 }
 const mapsCache=new Map()
-function terrainGrid(z=region()){
+function terrainGrid(z=mapKind()){
  if(mapsCache.has(z))return mapsCache.get(z)
  const size=cols*rows,free=new Uint8Array(size),pad=z?2:1,tiles=[],adj=Array.from({length:size},()=>[])
  const within=(x,y)=>barriers[z].some(p=>contains(p,x,y))
@@ -378,7 +403,7 @@ function explorer(){
 }
 // Uma caixa de suprimentos por região a cada renascimento. Não entra no RMT.
 function supplyCache(){
- const a=explorer(),z=region()
+ const a=explorer(),z=s.a
  if(s.foundCaches?.[z])return
  if(!a.cache){
   const off=(z*7+s.cycle*11)%16
@@ -393,7 +418,7 @@ function findSupplies(a){
  const stock=supplies()
  if(stock.every(v=>v.qty>=9999))return
  for(const v of stock)v.qty=Math.min(9999,v.qty+2)
- ;(s.foundCaches??={})[region()]=true
+ ;(s.foundCaches??={})[s.a]=true
  s.claimedBox=s.turn
  log('Suprimentos encontrados • 2 poções de cada tipo')
 }
@@ -449,7 +474,7 @@ function tick(){exploreTurn();riftTick()
 }
 function combatTurn(){
  s.events=[];s.rings=[];s.links=[];produce();s.turn++
- if(s.forgeAuto&&s.turn%10===0&&s.g>=fee()+cost())forge()
+ if(s.forgeAuto&&s.turn%10===0&&s.g>=forgeReserve()+cost())forge()
  if(!s.rest){
   s.mp=Math.min(100,(s.mp??100)+2)
   sip(0);sip(1)
@@ -490,24 +515,24 @@ function combatTurn(){
   }
   s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
   if(s.auto&&!gateClosed())travel(s.wins);
-  log(gateClosed()?'Rota completa • renasça na fase 1 ou siga caçando':'Vitória! Fase '+(cleared()+1)+' • '+areas[region(s.wins)][0])
+  log(gateClosed()?'Rota completa • renasça na fase 1 ou siga caçando':'Vitória! Fase '+(cleared()+1)+' • '+mapName(s.wins))
  }else{
   s.field.m.shift()
  }
  s.left=s.boss?0:s.field?.m[0]?.life||0
  if(s.recover&&!--s.recover){s.life=maxLife();s.shelter=150}
- if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a+1<Math.max(GATE,s.wins))travel(s.a+1);
+ if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a+1<Math.max(routeLimit(),s.wins))travel(s.a+1);
  if(s.auto&&!s.retreat)challenge();
  }else if(s.boss&&!--s.boss){learn();s.trial=Math.ceil(100*s.left/(bossLife()*phaseHealth()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
 }
-const bonusGold=()=>bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15)?15:0)
-const bonusXP=()=>value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
+const bonusGold=()=>blessingPct(2)+bonus(1)+value(1)+archive().stats[2]+(worn(5)?25:0)+(worn(15)?15:0)
+const bonusXP=()=>blessingPct(1)+value(3)+archive().stats[3]+(worn(7)?25:0)+(worn(15)?15:0)
 function reward(i,boss,seq=targetSeq()){
  const kind=creatureID(region(),seq)
  if(!boss)census()[kind]++
  if(s.rift)s.rift.kills++
  ritualDrop(boss);sealDrop(boss);rollArchive(i,boss)
- const g=Math.ceil((!boss&&kind>=48?2:1)*adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round(degree()[3]*(8+s.a*6)*(1+bonusXP()/100))*(s.boss?10:1);
+ const g=Math.ceil((!boss&&kind>=48?2:1)*adenaScale()*(5+3*s.a)*(1+guild().rank[1]*.1)*(1+bonusGold()/100)*(s.boss?10:1)),xpBase=Math.round(degree()[3]*(8+s.a*6)*(1+bonusXP()/100)*(s.a<N?1:1.25))*(s.boss?10:1);
  let xp=xpBase
  if(paidVIP()){const fifths=xpBase+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
@@ -549,7 +574,7 @@ function upgrade(j){
 }
 
 function training(){return s.training??={r:[0,0,0,0],xp:0,kite:true,deaths:0}}
-const maxLife=()=>Math.round((130+permanent(1)*6+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
+const maxLife=()=>Math.round((1+blessingPct(0)/100)*(130+permanent(1)*6+4*stat(1)+archive().stats[1]+value(7)+s.lv*7+training().r[1]*30)*(1+(worn(2) ? .18:0)+(worn(11) ? .09:0)))
 const price=i=>5*(training().r[i]+1)
 function train(i){
  const h=training()
@@ -1117,7 +1142,7 @@ function negotiate(action,key,cents){
 
 // Reagentes pessoais do ciclo. Saves anteriores recebem crédito pelo progresso já feito.
 function riteCost(){
- return [16+2*Math.min(s.cycle,12),1+Math.min(3,Math.floor((s.cycle+1)/2))]
+ return [16+2*s.cycle,1+Math.floor((s.cycle+1)/2)]
 }
 function rite(){
  return s.rite??={shards:Math.floor(kills()/8),cores:Math.floor(s.wins/3)+Math.floor(kills()/120),dry:0,step:kills()%120,rng:s.seed}
@@ -1150,7 +1175,7 @@ function huntToken(){
  s.tokens??={}
  return s.tokens[s.a]??={qty:0,dry:0,rng:(s.seed^Math.imul(stage(),1274126177))>>>0}
 }
-const tokenNeed=()=>2+Math.floor(s.a/2)+Math.min(3,Math.floor(s.cycle/2))
+const tokenNeed=()=>2+Math.floor(Math.min(31,s.a)/2)+Math.min(3,Math.floor(s.cycle/2))
 const hasKey=()=>huntToken().qty>=tokenNeed()
 const onFront=()=>s.a===s.wins&&!gateClosed()&&!s.rift
 const huntingHard=()=>!!s.risky&&!s.boss&&onFront()&&!s.recover

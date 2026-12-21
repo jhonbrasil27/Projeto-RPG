@@ -3,16 +3,16 @@ const areas=Array.from({length:16},()=>['Região'])
 new Function('areas','assert',fs.readFileSync(__dirname+'/motor.js','utf8')+`
 const all=new Set()
 let crossed=0,detours=0,segments=0,travelled=0
-for(let z=0;z<N;z++){
- s=fresh();s.a=s.wins=z;s.hero=1;s.auto=false
+for(let z=0;z<N+newLands.length;z++){
+ s=fresh();s.cycle=8;s.completed=0;migrateGear();s.a=s.wins=z;s.hero=1;s.auto=false
  const g=terrainGrid(),a=explorer()
  assert(g.tiles.length>1000&&g.tiles.length<cols*rows)
  assert(g.free[cell(a.x,a.y)])
  for(let i=0;i<36;i++){
-  const kind=creatureID(z,i)
-  assert(speciesZone(kind,z))
+  const kind=creatureID(region(),i)
+  assert(speciesZone(kind,region()))
   all.add(kind)
-  reward(3*z+i%3,false,i)
+  reward(3*region()+i%3,false,i)
   assert(census()[kind]>0)
  }
  const cache=supplyCache()
@@ -48,6 +48,6 @@ for(let z=0;z<N;z++){
 assert.deepEqual(hunted,all)
 assert.equal(all.size,55)
 assert.equal(new Set(speciesNames).size,55)
-assert(detours>100&&crossed>200&&travelled>15000)
-console.log({especies:all.size,rotas:1600,desvios:detours,cliquesBloqueados:crossed,segmentos:segments,passosAutomaticos:travelled})
+assert(detours>100&&crossed>200&&travelled>23000)
+console.log({especies:all.size,rotas:(N+newLands.length)*100,desvios:detours,cliquesBloqueados:crossed,segmentos:segments,passosAutomaticos:travelled})
 `)(areas,assert)
