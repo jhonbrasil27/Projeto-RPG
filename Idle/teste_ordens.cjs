@@ -15,7 +15,7 @@ for(let i=0;i<9;i++){
   for(let j=0;j<40;j++){tick();assert.ok(Number.isFinite(s.life)&&Number.isFinite(atk()))}
  }
  assert.ok(kills()>0)
- s.boss=0;s.rest=0
+ s.boss=0;s.rest=0;s.cycle=30
  const r=raidStart(0)
  for(let j=0;j<10&&!r.done;j++)raidStep(r)
  assert.ok(Number.isFinite(r.hp))

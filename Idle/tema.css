@@ -752,3 +752,38 @@ body{grid-template-columns:minmax(0,1fr)}
  #rebirth>.row:last-child{bottom:-12px}
  #rebirth>.row:last-child button{font-size:12px;padding:6px}
 }
+
+/* Mercado, torre e liga */
+#trader>div{flex:1}
+#trader .forgeChoice{flex:0 1 41%;padding:8px 12px;background:#171f34;border-left:2px solid #f1c874;font-size:13px}
+#trader .forgeChoice b{font-size:15px;color:#ffdf98}
+#trader .forgeChoice button{margin:4px 0}
+.trait,#eternal .trait,#groupBoost{color:#75e4bd}
+#trade .trait{font-size:14px;line-height:1.4}
+#trade .tradeBtns{flex-wrap:wrap;justify-content:flex-end}
+#tierStrip{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+#tierStrip span{border:1px solid #40506d;padding:7px 6px;flex:auto;text-align:center;font-size:12px;border-radius:5px;background:#141c30;color:#aebdd7}
+#tierStrip .clear{color:#6debbd}
+#tierStrip .on,#hall .partyRow .on{border-color:#e2b969;background:#473524;color:#ffe798}
+#hall summary{cursor:pointer;color:#a4d3ff}
+#groupBoost{margin:10px 0}
+#partyDesc{color:#dfe8fb;line-height:1.45;margin-bottom:6px}
+#duelStage{display:block;width:100%;border:1px solid #746040;border-radius:6px;margin:0 auto 8px}
+#eternal [hidden]{display:none!important}
+#roundLive{color:#f3d89c;font-size:14px}
+#duelEnd{padding-top:8px}
+@media(max-width:660px){
+ #trader{flex-wrap:wrap}
+ #trader .forgeChoice{flex-basis:100%;padding:6px}
+ #trade .tradeBtns{justify-content:flex-start}
+ #trade .tradeRow .itemMeta{min-width:0}
+ #tierStrip span{font-size:11px;padding:4px}
+ #hall #partyDesc{font-size:13px}
+ .arenaWatch .row{flex-wrap:wrap}
+}
+
+#formationNote{color:#efd699;font-size:14px;line-height:1.35}
+#partyRoles{font-size:13px;color:#a4e5cd}
+#roomClass{max-width:100%;padding:5px 12px}
+#partyLive>.row{flex-wrap:wrap;gap:6px}
+#parry{pointer-events:none;padding:6px 12px;border-radius:6px;background:#123938;border-color:#68c5b4}

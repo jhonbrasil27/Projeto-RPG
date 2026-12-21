@@ -15,7 +15,7 @@
   <button id=allyOpen onclick="bookPane(2)">Aliados</button>
   <button id=groupOpen>Grupo</button>
   <button id=archiveOpen onclick="bookPane(6)">Acervo</button>
-  <button id=leagueOpen onclick="openLeague()">Liga</button>
+  <button id=leagueOpen onclick="openVault(1)">Liga</button>
   <button id=vaultOpen onclick="openVault()">Permanentes</button>
   <button id=marketOpen onclick="openStore()">Loja</button>
   <button id=rmtOpen onclick="openVault(2)">RMT</button>
@@ -31,7 +31,7 @@
   <button id=expand aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶</button>
   <div id=zoomKeys><button onclick="alterZoom(1)" aria-label="Aproximar a câmera">+</button><button onclick="alterZoom(-1)" aria-label="Afastar a câmera">−</button></div><div id=compass><canvas width=300 height=192 id=radar aria-label="Minimapa. Clique para marcar um destino."></canvas><button id=follow onclick="followRoad()"></button></div>
   <button id=smallFlasks onclick="togglePane('flask')" aria-label="Comprar e configurar poções"></button><div id=quickPlay><button id=pause></button><button id=boost></button><button id=challenge onclick="$('boss').click()" hidden></button></div>
-  <button id=parry hidden></button>
+  <span id=parry hidden></span>
   <div id=notice hidden role=status></div>
   <div id=campPanel hidden><b>Acampamento seguro</b> · Seus troféus estão guardados. Volte com a forja automática ligada e 75 turnos de proteção.<button id=returnCamp onclick="returnCamp();commit()"></button></div>
 <div id=ritual hidden><small id=countRift></small><b id=callRift></b><div id=choices></div></div>
@@ -49,7 +49,7 @@
 <div id=portal><span id=infoRift></span><button id=enterRift></button></div>
 </div></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
    <div id=flaskPane hidden><section><div class=row><h3>Boticário</h3><strong id=shopGold></strong></div><div id=flaskCards></div>
- <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
+ <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera pelo menos 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
  <div id=routePane hidden><section><p>O losango dourado no minimapa marca um baú. Toque nele para buscar duas poções de vida e duas de mana. Há um baú por região a cada renascimento.</p><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
 <button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div><button id=unlockNext onclick="openRebirth()"></button></section></div>
    <div id=bookPane hidden><section><nav id="tabs"></nav><div id="panel"></div></section></div>
@@ -70,7 +70,7 @@
 <div id=vaultFooter></div>
 </dialog>
 <dialog id=league aria-labelledby=leagueTitle>
-<div class=row><div><small id=leagueDates></small><h2 id=leagueTitle>Liga do Eclipse</h2></div>
+<div class=row><div><small id=leagueDates></small><h2 id=leagueTitle>Provação PvE</h2></div>
 <button onclick="$('league').close()" aria-label="Fechar liga">×</button></div>
 <div class=row id=leagueNav><div><button id=rankMode onclick="setLeagueMode(true)">Ranqueada</button><button id=drillMode onclick="setLeagueMode(false)">Treino livre</button></div><button id=syncLeague onclick="syncLeague()">Atualizar</button></div>
 <div id=leagueStatus role=status></div>
@@ -78,25 +78,25 @@
 <div><div id=leagueHud></div><div id=duelScene><canvas width=600 height=224 id=duel></canvas><div id=foeTitle></div></div>
 <div id=duelActions></div><div id=leagueHistory></div></div>
 <div class=podium><div id=leagueMe></div><h3>Classificação semanal</h3><div id=standing></div>
-<div id=prizes><small>Recompensas da liga</small><p><b>400 · 1.100 · 1.800</b> · Resgate 8 cristais por marco semanal em Permanentes.</p><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
+<div id=prizes><small>Recompensas da Provação</small><p><b>400 · 1.100 · 1.800</b> · Resgate 8 cristais por marco semanal em Permanentes.</p><p><b>1.200 pontos</b> · Aura prismática permanente na arena da liga.</p>
 <p><b>1º · 2º · 3º</b> · Coroa do Eclipse, Chama de prata e Chama de bronze. O título aparece na liga na semana seguinte.</p>
 Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 </div>
-<details><summary>Regras e pontuação</summary><p>A liga usa somente as cinco peças permanentes, com até 4 pontos de poder por espaço. O conjunto fica fixo do início ao fim da tentativa. A campanha fica pausada enquanto a liga está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
-<p>São 12 encontros e três chefes. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
+<details><summary>Regras e pontuação</summary><p>A Provação usa somente as cinco peças permanentes, com até 4 pontos de poder por espaço. O conjunto fica fixo do início ao fim da tentativa. A campanha fica pausada enquanto a Provação está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
+<p>O herói enfrenta 12 encontros, incluindo três chefes, e escolhe a resposta e as poções automaticamente. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
 </dialog>
 <dialog id=gallery aria-label="Galeria de combate">
 <div class=row><h2>Galeria de combate</h2><button onclick="$('gallery').close()" aria-label="Fechar galeria">×</button></div>
 <div id=artTabs></div>
 <div id=artLayout><div id=artFace></div><div><small id=artRole></small><h2 id=artName></h2><p id=artDesc></p><div class=row><b id=artMove></b><small>Prévia</small></div><canvas id=artCanvas width=540 height=234></canvas></div></div></dialog>
 <dialog id=trade aria-label="Mercado da guilda">
-<div class=row><h2>Auras da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
-<button onclick="$('trade').close();openVault(2)">Reservas de equipamentos permanentes ↗</button><div id=tradeTabs></div><div id=trader></div>
+<div class=row><h2>Mercado da guilda</h2><b id=wallet></b><button onclick="$('trade').close()" aria-label="Fechar trade">×</button></div>
+<button onclick="$('trade').close();openVault(2)">Arsenal permanente e reservas RMT ↗</button><div id=tradeTabs></div><div id=trader></div>
 <div id=tradeNote role=status></div><div id=shelves></div>
 <div id=deal hidden><h3 id=dealLabel></h3><div id=priceWrap><label>Preço pretendido em R$ <input id=askBRL inputmode=decimal placeholder="0,00" maxlength=9></label>
 <p>A peça fica bloqueada até você cancelar a reserva. Este rascunho é local e não gera cobrança nem anúncio público.</p></div>
 <div class=row><button onclick="openStore(counter)">Voltar</button><button class=cta id=confirmDeal></button></div></div>
-<p class=mini>Comércio local com NPCs · Auras de coleção permanecem após renascer. Primeira caça garantida. Depois, 0,15% por monstro e 12% por guardião. Limite de 60 peças. Sem pagamentos reais.</p></dialog>
+<p class=mini>Loja de NPCs · 60 auras por conta local. Primeira caça garantida. Chances base de 0,15% por monstro e 12% por guardião. As melhorias permanecem ao renascer e não aumentam a revenda. Sem pagamentos reais.</p></dialog>
 <dialog id="statsDialog" aria-label="Distribuir status">
 <div class=row><h2 id=statTitle></h2><button onclick="$('statsDialog').close()" aria-label="Fechar status">×</button></div>
 <div class=assistBox><label><input type=checkbox id=beginner> <b>Modo iniciante</b> · distribuição automática</label><div id=beginDesc></div><div class=mini>Distribui o saldo livre das duas reservas e os próximos pontos. Ajustar manualmente desativa a automação.</div></div>
@@ -105,26 +105,31 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=rows></div><div id=previewStats></div>
 <div class="row statFoot"><button id=clearStats>Redistribuir</button><button id=suggest>Sugerir</button><button class=cta id=setStats>Aplicar pontos</button></div></dialog>
 <dialog id=hall aria-label="Grupo e hordas">
- <div class="row partyHeader"><div><small id=roomTag></small><h2>Vigília das Cinzas</h2></div><button id=closeHall onclick="$('hall').close()">Voltar à caça</button></div>
+ <div class="row partyHeader"><div><small id=roomTag></small><h2 id=partyTitle>Torre da Vigília</h2></div><button id=closeHall onclick="$('hall').close()">Voltar à caça</button></div>
  <div id=partyStart>
-  <div class=partyCover><div><strong>Hordas · Nível 100</strong><p>2 a 5 jogadores · 3 ondas · 68 inimigos</p><span id=roomGoal></span></div></div>
-  <p id=accessNote></p>
+  <div class=partyCover><div><strong id=towerFloor></strong><p id=groupMap></p><span id=roomGoal></span></div></div>
+  <div class=partyRow><button id=towerPick onclick="chooseHall('tower')">Torre · Nv. 100</button><button id=bossPick onclick="chooseHall('boss')">Chefe diário · 30 resets</button></div>
+  <div id=tierStrip></div><b id=formationNote></b><p id=partyDesc></p><p id=accessNote></p>
   <div class=partyRow><button id=createHall class=cta onclick="roomSend('create')">Criar sala</button>
    <input type=text id=joinCode aria-label="Código da sala" autocomplete=off placeholder="Código da sala" maxlength=8>
    <button id=joinHall onclick="roomSend('join')">Entrar</button>
    <button id=restoreHall onclick="roomSend('watch')">Reconectar</button></div>
-  <p>Convide um Mago de Cura e pelo menos um combatente. Ataques e curas básicas são automáticos. Use a barreira antes do pulso do capitão. Na sala, cada jogador leva até três poções por tipo ativo. O uso é automático com até 45% de vida ou 30% de mana. A vitória online rende 5.000 adena por jogador.</p>
-  <div class=partyRow><button id=practiceHall onclick="trainHorde()">Treinar hordas · bots</button><button id=soloRaid onclick="$('hall').close();openTraining()">Treinar chefes · bots</button></div>
+  <details><summary>Composição, poções e prêmios</summary>
+  <p>2 a 5 jogadores até o Inferno. Do Inferno + em diante, 3 a 5. Cada herói mantém a autocura. O tanque intercepta pulsos, a cura remove maldições e os atacantes rompem armaduras. Após 10 turnos na mesma onda, o dano inimigo cresce. Berserker pode cobrir o tanque e Barda pode cobrir a cura no Inferno + e ++. A classe escolhida na sala vale apenas para o grupo. O líder abre no próprio andar. Quem já passou pode ajudar sem repetir o prêmio. A torre sobe sozinha enquanto alguém acompanha a sala. Uma derrota encerra a série.</p>
+  <p>O arsenal permanente dá força ao grupo. Até três poções por tipo ativo por sala, com gatilhos de 45% de vida e 30% de mana. A força é atualizada a cada andar. Deixe espaço no cofre ou resgate as entregas depois.</p></details>
+  <div id=groupBoost class=mini></div>
+  <div class=partyRow><button id=practiceHall onclick="trainHorde()">Treinar torre · bots</button><button id=soloRaid onclick="$('hall').close();openTraining()">Treinar chefes · bots</button></div>
  </div>
  <div id=partyLive hidden>
   <div class="row roomTop"><strong id=roomNumber></strong><button id=copyCode onclick="copyPartyCode()">Copiar código</button><span id=waveCount></span></div>
+  <div class=row><span id=partyRoles></span><select hidden aria-label="Classe na torre" id=roomClass onchange="roomSend('class')"></select></div>
   <div id=roster></div>
   <div class=partyField><canvas width=1280 height=620 id=swarm></canvas></div>
   <div id=partyTip></div><div id=pulseTime aria-hidden=true></div>
   <div class=partyRow>
+   <button id=nextFloor class=cta onclick="roomSend('next')">Subir andar</button>
    <button id=beginWave class=cta onclick="roomSend('start')">Iniciar hordas</button>
-   <button id=burstWave onclick="roomSend('burst')"></button>
-   <button id=blockWave onclick="roomSend('block')">Barreira · 30 MP</button>
+   <button id=autoClimb onclick="roomSend('toggle')"></button>
    <button id=leaveHall onclick="roomSend('leave')">Sair do grupo</button></div>
  </div>
  <div id=roomError role=status></div>
@@ -134,10 +139,10 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div id=raidPick></div>
 <div class=raidScene><canvas width=1280 height=720 id=raidCanvas></canvas></div>
 <div id=raidInfo></div>
-<div id=command><button data-lane="0">← Esquerda</button><button data-lane="1">Centro</button><button data-lane="2">Direita →</button><button id=begin class=cta>Iniciar combate</button></div>
+<div id=command><span>Esquiva automática</span><button id=begin class=cta>Iniciar combate</button></div>
 </dialog><dialog id=riftDialog>
 <small>Fenda · 1 chave</small><h2 id=riftZone></h2>
-<p>Derrote 8 monstros em até 28 turnos. Toque no símbolo pedido duas vezes, no início e no turno 11. Cada selo dura 8 turnos. Escolher o símbolo errado, morrer ou deixar o tempo acabar consome a chave sem prêmio.</p>
+<p>Derrote 8 monstros em até 28 turnos. Os dois selos são ativados automaticamente. Morrer ou deixar o tempo acabar consome a chave sem prêmio.</p>
 <p>Os monstros têm +50% de PV. A região e a classe ficam travadas. O desafio continua se você sair. Pause na arena para interromper o relógio.</p>
 <button id=cardTrial onclick="startTrial(0)"><b>Fenda das Cartas • +35% de dano inimigo</b><br>Ganhe uma carta local inédita ou 3 de pó se já tiver as três.</button>
 <button id=relicTrial onclick="startTrial(1)"><b>Fenda do Cofre • +70% de dano inimigo</b><br>Ganhe 2 de pó e <span id=rate></span> de obter <span id=prize></span></button>
@@ -154,10 +159,10 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <p><b>Você volta ao nível 1 no primeiro mapa.</b> O ritual consome adena e materiais. Equipamentos da caça, mochila, forja, pontos de nível, troféus e contratos reiniciam. O saldo restante e as conquistas permanentes ficam com você.</p>
 <div class="row"><button id="cancelRebirth">Continuar aqui</button><button class="cta" id="acceptRebirth">Confirmar renascimento</button></div>
 </dialog><dialog id="guide"><h2>Guia de caça</h2><p>Escolha a dificuldade em Rotas e o consumo de poções em Poções. A barra azul é a mana. Com o Mago de Cura, Luz peregrina acerta inimigos próximos ao alvo a cada quatro turnos solo e recupera vida se você estiver ferido. A partir do nível 100, abra Grupo para enfrentar hordas. Renascer volta ao nível 1 e fecha o acesso até subir novamente.</p><p>O herói patrulha sozinho. Clique ou toque no terreno ou no minimapa para ir a um ponto. Use as setas ou WASD para guiar a marcha. A postura defensiva, os chefes, as Fendas, o acampamento e a pausa interrompem a viagem.</p><p>O retrato abre a troca de classe e a forja. Use Caça para ajustar a estratégia e Rotas para mudar de fase. Feche a janela com ×, Esc ou clicando fora. Os painéis da barra mantêm a caçada em andamento.</p><p>Reúna troféus dos monstros comuns da fase, além dos abates, para enfrentar cada guardião. A chance base por abate é de 7%. Na caça de risco, sobe para 14% com 40% a mais de dano recebido e emboscadas mais fortes. A cada 18 abates sem troféu, o último garante a peça. O renascimento zera os troféus do ciclo.</p><p>Selecione a classe em Seu herói. Há nove classes. Cada uma tem 10 espaços e talentos próprios. Derrote monstros para ganhar essência e escolha até duas ativas em Talentos. A técnica de classe dispara automaticamente. Em Domínio, cada classe tem quatro ramos. Os guardiões resistem a 45% do dano direto das novas técnicas. A árvore de domínio dá 2 pontos iniciais e mais um por 15 essências obtidas, até 10. As duas primeiras técnicas já começam aprendidas. Ative a postura do Paladino para suspender o kiting.</p>
-<p>No plano Buscar peça, 60% das vezes você direciona o equipamento comum para o espaço escolhido se o monstro puder deixá-lo. Em Preparar chefe, vença cinco monstros adicionais para começar a luta com vida cheia e proteção. Em Permanentes, receba as cinco peças da conta e abra baús de expedição. Elas também valem na campanha e continuam após o renascimento. No modo iniciante com avanço automático, três mortes a partir da segunda fase já permitem o resgate no acampamento se a arma ainda estiver sem forja. A partir da quarta fase, bloqueios seguidos em menos de 20 turnos cansam a guarda. Espere a contagem de emboscada chegar a 1 para defender tudo.</p><p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
-<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Sem forja, o herói acampa no primeiro recuo no modo iniciante e no segundo nos demais modos. Melhore a arma e reative o avanço.</p>
+<p>No plano Buscar peça, 60% das vezes você direciona o equipamento comum para o espaço escolhido se o monstro puder deixá-lo. Em Preparar chefe, vença cinco monstros adicionais para começar a luta com vida cheia e proteção. Em Permanentes, receba as cinco peças da conta e abra baús de expedição. Elas também valem na campanha e continuam após o renascimento. No modo iniciante com avanço automático, três mortes a partir da segunda fase já permitem o resgate no acampamento se a arma ainda estiver sem forja. Seu herói se protege automaticamente de emboscadas. Parte do dano ainda atravessa a guarda.</p><p>Em Mochila, defina o limite de raridade da venda. Em Aliados, escolha uma prioridade para recrutar automaticamente após 3 abates. Confira os bônus de cada peça em Equipar.</p>
+<p>Vença o guardião em 15 golpes. Cada tentativa frustrada aumenta o dano contra ele em 6%, até 60%. A Fúria dispara sozinha contra o guardião e dobra o dano por dez golpes. Após três mortes com avanço automático, seu herói recua uma região por 20 abates. Recuos consecutivos dobram esse período até 500 abates. Sem forja, o herói acampa no primeiro recuo no modo iniciante e no segundo nos demais modos. Melhore a arma e reative o avanço.</p>
 <p>Em Atributos, ative Modo iniciante e confirme em Aplicar pontos para automatizar a distribuição por classe, inclusive durante ausências. Se preferir, distribua pontos de nível e permanentes por classe. Sugerir reparte os pontos livres conforme a classe. Confirme em Aplicar pontos.</p>
-<p>Os guardiões 4, 8, 12 e 16 resistem até o primeiro impacto. Use Bloquear ruptura durante a contagem para impedir o golpe. Bloqueie pelo menos um impacto e vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
+<p>Os guardiões 4, 8, 12 e 16 resistem até o primeiro impacto. A guarda automática bloqueia a ruptura. Vença a luta para receber 3 de pó. A cada derrota, o golpe enfraquece.</p>
 <p>O primeiro renascimento exige nível 50, 32.000 adena, 16 fragmentos e 1 núcleo. Cada reset eleva o nível exigido em 15, aumenta os custos e abre mais uma fase no fim da campanha. Ganhe +5% de ataque base, 6 a 10 pontos por classe e uma bênção de +5% à sua escolha. As vitórias do 5º ao 8º guardião valem um ponto extra cada. Você pode renascer sem terminar a rota.</p>
 <p>Em Acervo, confira as cartas dos monstros e ative até duas relíquias. Cada abate fora das Fendas dá progresso para a próxima chave, até o limite de três.</p><p>Salvamento local • até 8 horas de caça offline por ausência.</p><button onclick="this.parentElement.close()">Voltar à caça</button></dialog>
 <script>const [areas,chars,atlas,giants,front,gearArt,skillArt,relicArt,portraits,orders,arenaImages,attacks,landArt,actorsArt,speciesArt,gateArt]=ASSETS;

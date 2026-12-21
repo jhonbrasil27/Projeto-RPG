@@ -12,11 +12,15 @@ Clique no terreno ou no minimapa, ou use WASD e as setas. O caminho pontilhado i
 
 **Verificação local** requer Node 24, Python com Pillow, Playwright e Chromium. Rode `python montar.py`, `node teste_perfil.cjs`, `node teste_terreno.cjs` e `python -B teste_inicio.py`. O teste de criação usa SQLite em memória com identidades fictícias. O teste de terreno também confere a coleta única dos baús e os bloqueios da patrulha automática.
 
-## Vigília das Cinzas
+## Torre da Vigília e chefe diário
 
-Em **Grupo** a partir do nível 100, crie uma sala e compartilhe o código com até quatro pessoas que já têm acesso ao site. Cada participante precisa usar sua própria conta. É preciso ter ao menos um Mago de Cura e uma classe de combate. O líder inicia a caçada. Salas de espera expiram em 15 minutos. O combate e os resultados ficam disponíveis por 10 minutos a partir da largada. Fechar a janela não abandona a partida online. Volte em Grupo para reconectar. O botão Sair do grupo libera a vaga na espera. Durante a luta, abandonar retira o personagem sem substituição.
+Em **Grupo**, a partir do nível 100, abra uma sala para 2 a 5 contas. A composição é livre até o Inferno. A torre inicia no andar do líder. O menos avançado deve criar a sala. Os demais podem repetir andares sem duplicar recompensas. No Inferno + e ++ são necessárias três funções distintas. Paladino ou Berserker seguram a linha de frente e Mago de Cura ou Barda curam. Um terceiro atacante rompe a armadura. No Inferno +++ e no chefe diário, Paladino e Mago de Cura são obrigatórios, além do atacante. As outras vagas são livres. O líder inicia a primeira rodada e pode desativar a subida automática. Se faltar uma função no novo patamar, a sala aguarda reforço ou troca de classe sem perder progresso. Enquanto alguém acompanha a sala, o próximo andar começa após cerca de 7 segundos. A série para em caso de derrota, grupo insuficiente ou conclusão. A sala de espera expira em 15 minutos e a sala ativa após 10 minutos de inatividade. **Treinar** usa bots, progresso local separado e nenhum prêmio online.
 
-São 16, 22 e 30 monstros. A cada quinto turno, o capitão emite um pulso. A barreira cobre dois turnos. Revezem a defesa para não desperdiçar mana. O curandeiro recupera o aliado mais ferido e aplica uma cura menor ao grupo. A técnica de cura coletiva restaura 31% de vida. Outras classes recebem ataque em área. As técnicas manuais gastam 30 MP e têm quatro turnos de recarga. Todas as classes usam atributos de combate padronizados por função. Uma vitória online dá 5.000 adena na campanha local. O treino de hordas usa o mesmo simulador e não consome estoque nem dá recompensas.
+A torre percorre os cenários da campanha. Cada dificuldade tem 100 andares com ondas de 16, 22 e 30 monstros. A sequência vai de Fácil a Normal, Difícil, Inferno, Inferno +, Inferno ++ e Inferno +++. Cada herói bloqueia o pulso a cada cinco turnos, regenera vida e usa autocura abaixo de 63% com cinco turnos de recarga. No fim da torre, manter o tanque e o curador vivos protege contra pulsos e maldições. A partir do 11º turno da mesma onda, o inimigo passa a causar mais dano. Cada participante leva até três poções por tipo ativo na sala, consumidas com até 45% de vida ou 30% de mana. O servidor atualiza a força com base no arsenal permanente a cada andar.
+
+O primeiro triunfo em cada andar dá 1 cristal, 2 minutos de bônus de campanha e 3% de chance de uma peça (8% VIP). A cada dez andares, o prêmio passa a 5 cristais, 15 minutos e uma peça garantida. Todos os integrantes precisam de 30 renascimentos registrados para o chefe diário. A primeira vitória do dia UTC dá 12 cristais, 30 minutos e uma peça rara (58%), épica (34%) ou lendária (8%). Bônus de +25% de XP e +30% de adena acumulam tempo. Com o cofre cheio, as peças ficam pendentes em Permanentes.
+
+Execute `node teste_idle.cjs`, `node teste_salas.cjs`, `python -B teste_idle.py` e `python -B teste_pt.py` para conferir as lutas, as divisões, as recompensas e a reconexão.
 
 O servidor autentica as contas, controla o código, as vagas e os turnos da sala e resolve dano, cura, vitória e derrota. A campanha atual ainda é local. O nível e a disponibilidade de poções são informados pelo cliente. O servidor recusa níveis declarados abaixo de 100 e limita as poções por tipo. Isso não protege contra alteração de um save local. Antes de uma competição com prêmio real, leve a progressão e a economia ao servidor.
 
@@ -32,7 +36,7 @@ Em **Poções**, cada unidade de vida custa 16 adena e recupera 36%. Cada unidad
 - `python -B teste_pt.py` abre duas sessões isoladas no Chromium em loopback. A simulação usa o mesmo código de sala do servidor, com autenticação e banco de teste. Não altera a audiência nem a base publicada.
 - `python -B teste_cacada.py` testa poções, adena, câmera, dificuldade, reinício e bloqueio da sala pelo nível.
 - `node simular_nivel.cjs > Nivel100.csv` roda 108 campanhas com status de iniciante, forja, compras de poções, contratos, treino, Fúria e bloqueio. O tempo é de jogo simulado.
-- `node simular_hordas.cjs > Hordas.csv` executa 10.000 lutas, 625 por combinação de comportamento e tamanho da equipe. Os resultados medem as estratégias programadas. Não houve pesquisa com pessoas.
+- `node simular_hordas.cjs` executa 10.000 lutas com quatro composições e duas a cinco vagas nos primeiros 400 andares. Use `node teste_idle.cjs` para incluir os demais andares e chefes.
 
 ## Exploração e barra superior
 
@@ -56,21 +60,21 @@ No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de
 | Arqueira | Franco-atiradora ou Patrulheira | Crítico e ricochete |
 | Feiticeira | Tempestade ou Glacial | Dano em área e controle |
 | Duelista | Dança de aço ou Desafio | Lâminas duplas e golpes contra chefes |
-| Mago de Cura | Santuário ou Exorcismo | Cura o grupo a cada três rodadas e ganha +28% de dano direto contra guardiões |
+| Mago de Cura | Santuário ou Exorcismo | Prioriza o aliado ferido e ganha +28% de dano direto contra guardiões |
 | Assassina | Execução velada ou Cortina de fumaça | Finalização ou esquiva |
 | Necromante | Pacto espectral ou Sino dos mortos | Dreno e vulnerabilidade |
 | Berserker | Carnificina ou Pele de ferro | Alto dano com poucos PV ou proteção |
-| Barda | Canção de ninar ou Hino da guerra | Controle, cura em grupo e bônus de dano em grupo |
+| Barda | Canção de ninar ou Hino da guerra | Dano de área, controle e cura coletiva |
 
 ## Liga do Eclipse e caça de risco
 
 [Versão com liga](https://eclipse-idle-liga.nearbyflour8.chatgpt.site) · [Equilíbrio das nove classes](Equilibrio.html) · [Relatório do arsenal](FeedbackArsenal.html) · [Rodada anterior](Feedback.html)
 
-**Campanha.** A partir da segunda região, ou já na primeira com risco ativo, bloqueie a emboscada durante o aviso. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
+**Campanha.** A partir da segunda região, ou já na primeira com risco ativo, a guarda automática absorve a maior parte da emboscada. O histórico explica as últimas 12 mortes. A caça comum recupera 10 PV por abate antes dos bônus. O botão **Forjar e voltar** no acampamento paga uma melhoria, ativa forja e avanço automáticos e protege por 75 turnos.
 
 Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 9 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
 
-**Ranqueada.** O botão Liga abre um desafio assíncrono separado. A campanha permanece local no navegador e pausa enquanto o painel está aberto. O HTML avulso oferece treino local e um link para competir. No site, a identidade vem do login da plataforma. O ranking usa o nome escolhido para o personagem. O servidor calcula os resultados, rejeita alterações de pontuação pelo cliente e grava as partidas em D1. Não há pagamentos nem transferência entre contas.
+**Provação PvE.** Na aba Liga, selecione Provação PvE para jogar contra monstros. As defesas, os ataques e o consumo de poções acontecem sem cliques. A campanha pausa durante a prova.
 
 Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas poções. Somente os equipamentos permanentes contam. O servidor guarda o poder de cada peça na entrada e o mantém até o fim da tentativa. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
 
@@ -87,7 +91,7 @@ Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajant
 
 - Abra o baú inicial e receba outro a cada 15 minutos, até seis acumulados. O espaço selecionado tem 60% de chance. As chances básicas são 81,5% incomum, 16% raro, 2,3% épico e 0,2% lendário. Há garantia de raro ou superior na 12ª abertura sem raro e de épico ou superior na 80ª sem épico. Sem garantia de lendário.
 - Cada baú dá uma peça e dois cristais. A conta começa com oito cristais. As melhorias de +1 até +5 custam 3, 6, 12, 24 e 48 cristais, sem falha. Reciclar uma peça de expedição destrói a peça e devolve cristais. Também há oito cristais por marco semanal de 400, 1.100 e 1.800 pontos na liga. Resgate antes da virada semanal.
-- A Liga e o PvP usam o poder dividido por três e arredondado para cima, limitado a quatro por peça. Em **PvP**, registre classe e postura de defesa para entrar no placar semanal. A defesa usa a configuração atual das peças ao receber um desafio. São até três ataques por dia UTC, no máximo um por rival. O resultado por ataque vale três pontos por vitória, um por empate e zero por derrota. Se houver queda simultânea o excesso de dano desempata. Treinar não gera pontuação.
+- **Liga 1×1** usa cinco peças permanentes. A divisão considera o poder de cada peça dividido por três, arredondado para cima e limitado a quatro. Cada equipamento incomum ou melhor tem atributo adicional estável, calculado pelo identificador da peça. Força considera divisão, poder total e atributos especiais. Vence a maior força. Se iguais, a postura desempata. Mesma postura e força dão empate. Registre a classe e a postura e escolha até três rivais da divisão por dia UTC, uma vez cada. Cada vitória dá três pontos e um cristal. Empates dão um ponto. O servidor resolve a luta contra a defesa do rival, mesmo offline.
 - **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça, inclusive do conjunto inicial, e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
 - As reservas também incluem cristais e aura prismática no cofre online. Na campanha local, podem incluir cartas, relíquias, aliados, especializações com essência e talentos, melhorias e estoque da guilda, auras, adena, chaves e pó. Os lotes ficam indisponíveis até cancelar. Pontos de status não são reserváveis. Ao cancelar uma especialização, o treinamento feito durante a reserva volta em essência. Os rascunhos não transferem nada.
 - **VIP** oferece a prévia de compra por R$ 9,90 por 30 dias, uma vez por conta. Sem cobrança, renovação ou provedor de pagamentos. Gera 20% de XP extra na campanha com acúmulo de frações e soma 5 pontos percentuais às chances de drop, limitadas a 100%. Aumenta a chance de receber equipamento comum de 23% para 28%, além dos sorteios de coleção, fragmentos, troféus e auras. Nos baús, as chances base VIP são 66,5% incomum, 21% raro, 7,3% épico e 5,2% lendário. O VIP não dá bônus direto em duelos, pontos ou tentativas. O teste gratuito de sete dias permanece separado e oferece apenas dois conjuntos e abertura em lote.
@@ -107,7 +111,7 @@ Para verificar, rode `node teste_permanentes.cjs`, `node teste_liga.cjs`, `pytho
 
 Paladino usa espada, peitoral e escudo. Arqueira usa arco, gibão e aljava. Feiticeira usa cajado, túnica e grimório. Cada classe guarda dez peças, talentos, essência e runas próprios. Nível, forja, mochila e coleção são compartilhados. Itens antigos sem classe passam à classe ativa, exceto os três acessórios exclusivos, que vão para a respectiva classe.
 
-Em Equipar, ative a troca automática por peças melhores. Na Mochila, escolha o limite de raridade da venda ao coletar. Reservas com estrela e lendários ficam protegidos. Com 48 reservas, o sistema guarda a melhor melhoria pendente por posição e classe até uma vaga ser liberada. Outros itens podem ser perdidos. A forja automática só gasta saldo acima da reserva para o renascimento. Em Aliados, escolha Manual, Dano e crítico, Adena ou Equilibrada. Saves antigos podem iniciar com as automações desligadas.
+Em Equipar, ative a troca automática por peças melhores. Na Mochila, escolha o limite de raridade da venda ao coletar. Reservas com estrela e lendários ficam protegidos. Com 48 reservas, o sistema guarda a melhor melhoria pendente por posição e classe até uma vaga ser liberada. Outros itens podem ser perdidos. A forja automática só gasta saldo acima da reserva para o renascimento. Em Aliados, há dez especialidades. A escolha automática pode priorizar dano, adena, equilíbrio, sobrevivência ou mana e cura. Cada 100 pontos acumulados de velocidade de ataque dão um golpe extra. O acervo muda de página quando acabam as melhorias acessíveis da página atual. É possível priorizar a próxima região ou o menor custo, ou desligar a mudança.
 
 Cada abate rende uma essência e cada chefe rende dez. Há 12 pontos para distribuir em quatro passivas de cinco graus. Cada ramo libera duas ativas nos graus 1 e 3. Equipe duas e ajuste a recarga com runas de 9, 12 ou 15 turnos. Selecione uma técnica de classe entre duas opções. O recurso da classe dispara a técnica ao atingir 100.
 
@@ -124,9 +128,9 @@ Abra **Atributos** acima do mapa ou **Distribuir pontos** no painel do herói. C
 | Inteligência | Amplifica as técnicas de domínio e o ataque da Feiticeira, do Mago de Cura, do Necromante e da Barda. Recebe os pontos de Foco dos saves antigos. |
 | Agilidade | Melhora a velocidade de movimento e a chance de esquiva. Na arena de grupo, reduz o dano recebido. |
 
-Em **Grupo → Treinar chefes**, a arena de 1.280 × 720 usa o herói e quatro aliados controlados pelo jogo. A caça fica suspensa durante a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
+Em **Grupo → Arena de esquiva**, após 30 renascimentos a arena de 1.280 × 720 usa o herói e quatro aliados controlados pelo jogo. A caça fica suspensa durante após 30 renascimentos a arena e a edição de status. Esses menus estão disponíveis fora das fendas, dos combates com guardiões e do retorno após a morte.
 
-Escolha Náuria, Varkor ou Orryx. Use as setas, os botões ou toque na faixa segura para deslocar toda a equipe. A cada cinco turnos, o chefe atinge as outras duas faixas. Vença em até 40 turnos para ganhar 2, 4 ou 6 unidades de pó, respectivamente, na primeira vitória contra cada chefe por ciclo. Recuar ou perder preserva seus itens.
+Escolha Náuria, Varkor ou Orryx. O grupo se desloca automaticamente à faixa segura antes do impacto a cada cinco turnos. A equipe tem até 40 turnos.
 
 ## Campanha
 
@@ -151,7 +155,7 @@ O personagem ganha 5% de ataque base e 6 pontos permanentes por classe. Cada vit
 
 O comando `node teste_resets.cjs` simula nove ciclos por classe e verifica os primeiros 100 preços e níveis. O comando `python -B teste_portal.py` testa a escolha das bênçãos, o acesso aos novos mapas e a persistência do personagem. Os resultados em `Resets.csv` são simulações com equipamento automático, divisão equilibrada dos pontos, forja, bloqueio e fúria. Cada turno equivale a 0,9 segundo.
 
-O quarto e o décimo segundo guardiões têm 2,2 vezes a vida padrão. O oitavo e o décimo sexto têm 4,25 vezes a vida de um guardião comum da mesma fase e resistem até o primeiro impacto. Os quatro preparam a Ruptura antes dos golpes 4, 9 e 14. Durante os três turnos de aviso, use **Bloquear ruptura** no campo. O bloqueio anula o dano especial daquele impacto. Bloqueie ao menos um impacto e vença na mesma tentativa para ganhar 3 de pó, uma vez por ciclo. Sem defesa manual, o impacto começa com 78% dos PV máximos antes de reduções. Cada tentativa frustrada diminui essa parcela em 5,5 pontos percentuais até o mínimo de 23%.
+O quarto e o décimo segundo guardiões têm 2,2 vezes a vida padrão. O oitavo e o décimo sexto têm 4,25 vezes a vida de um guardião comum da mesma fase e resistem até o primeiro impacto. Os quatro preparam a Ruptura antes dos golpes 4, 9 e 14. O herói bloqueia a ruptura automaticamente. Vença após o bloqueio para receber três unidades de pó.
 
 Um monstro comum tem 10% de chance de deixar um fragmento. O décimo abate seguido sem fragmento garante um. Você ganha 1 núcleo a cada 120 monstros e a cada 3 guardiões. O botão Renascer exibe o progresso. Os materiais são pessoais e consumidos ao confirmar, inclusive se o personagem volta ao nível 1 na mesma região. A coleta para quando o requisito de cada material é atingido. Saves antigos recebem crédito proporcional aos abates e guardiões do ciclo.
 
@@ -165,7 +169,7 @@ Clique no retrato do herói ou em **Ver ataques**. A galeria apresenta as nove c
 
 O modo iniciante é ativado nos novos jogos. Nos salvamentos antigos, abra **Atributos**, marque **Modo iniciante** e confirme em **Aplicar pontos**. O modo distribui o saldo livre das duas reservas, preserva a alocação anterior e acompanha o personagem durante ausências e renascimentos. Configuração separada por classe. Alterar um ponto manualmente desativa a automação. **Sugerir** atua uma vez apenas na reserva aberta.
 
-O botão **Trade** abre o mercado local. Há seis auras cosméticas, com capacidade de 60 no cofre. A primeira é concedida no primeiro abate com espaço disponível. As seguintes têm chance de 0,15% por monstro e 12% por guardião. É possível comprar e revender com a guilda em adena. O preço de venda é um terço do de compra. Auras no cofre, histórico das últimas 12 movimentações e reservas sobrevivem ao renascimento. Remova a aura ativa para negociar.
+**Loja** permite escolher entre forjar a arma do ciclo e comprar ou gravar uma das seis auras permanentes. Auras dão efeitos visuais e atributos na campanha. Só uma pode estar ativa. A primeira vem do primeiro abate. Chance base de 0,15% por monstro e 12% por guardião. A compra custa de 8.000 a 120.000 adena. Gravações +1, +2 e +3 custam 2, 4 e 8 vezes o preço inicial. O NPC recompra por 140 a 850 adena independentemente das melhorias.
 
 **Reservar RMT** guarda o preço pretendido em centavos no navegador. A peça fica bloqueada até o cancelamento da reserva. Essa tela é exclusiva das auras de coleção e as demais reservas ficam em Permanentes. Não há anúncios públicos, pagamentos ou trocas com outras contas. Os dados locais podem ser alterados pelo próprio jogador. Para uma versão comercial, o inventário e as negociações precisam de contas autenticadas, validação de propriedade e registro transacional em servidor. Os itens locais de teste não constituem comprovante de propriedade.
 
@@ -175,8 +179,8 @@ Edite motor.js, interface.js, grupo.js, efeitos.js, salao.js, tema.css ou modelo
 
 - `node teste_mercado.cjs` confere bloqueios, preços, persistência, itens de renascimento e distribuição offline. `python teste_salao.py` verifica a galeria, o iniciante e o trade em navegador. `node simular_ciclos.cjs 300 --iniciante` testa as prioridades de cada classe em 300 pares de campanhas.
 - `node teste_infinito.cjs` valida os requisitos, a migração de saves, 1.500 renascimentos sintéticos e seis ciclos de combate com cada classe. `python teste_infinito.py` verifica a interface, o armazenamento local e telas de 320 a 1.440 pixels.
-- `node simular_ciclos.cjs` compara 5.000 pares de campanhas com os mesmos personagens e sementes, com até 27 minutos simulados por campanha. Cada perfil usa forja automática, ativa fúria nos chefes e verifica atributos, contratos e treino a cada 20 turnos. Um perfil renasce assim que possível, o outro espera o portal. Use `node simular_ciclos.cjs 300 --defesa` para simular 300 pares com bloqueio de Ruptura.
-- `node simular_grupo.cjs` simula 10.000 lutas locais nos níveis 2, 16 e 37, com forja 0, 9 e 20 respectivamente. Cada perfil tem 1.250 lutas com os mesmos chefes, classes e sementes, combinando quatro taxas de esquiva com pontos livres ou distribuídos. O perfil que erra escolhe uma faixa perigosa deliberadamente.
+- `node simular_ciclos.cjs` compara 5.000 pares de campanhas com os mesmos personagens e sementes, com até 27 minutos simulados por campanha. Cada perfil usa forja automática, ativa fúria nos chefes e verifica atributos, contratos e treino a cada 20 turnos. Um perfil renasce assim que possível e o outro aguarda o portal.
+- `node simular_grupo.cjs` simula 10.000 lutas locais após 30 renascimentos com quatro níveis de investimento em forja e pontos livres ou distribuídos.
 - `node teste_grupo.cjs` verifica distribuição, troca de classe, renascimento, esquivas e recompensas. `python teste_arena.py` testa os controles e mede a estabilidade do campo e dos botões em cinco larguras de tela.
 - `node teste_hunt.cjs` enumera 2.044 combinações de pontos e pares de ativas sem contar técnicas ou runas, além de testar morte e retorno.
 - `node teste_itens.cjs` testa migração, compatibilidade de equipamento, vendas, aliados e custos por 20 ciclos.
@@ -212,7 +216,7 @@ Cada região tem três cartas. A chance por abate da espécie é de 2%, 1% ou 0,
 
 Existem 16 relíquias, uma por região. As taxas independentes são 0,04% por abate comum, 8% por guardião e 20% por vitória na Fenda do Cofre. Após quatro vitórias no Cofre sem receber relíquia, a próxima garante a peça da região escolhida. O contador é compartilhado entre regiões e persiste após renascer. Uma repetida vira 8 pós. Até duas relíquias podem estar equipadas. As trocas são bloqueadas durante guardiões e Fendas.
 
-O jogador começa com uma chave e ganha outra a cada 40 abates de monstros fora das Fendas, até três. A chave é consumida ao abrir. Cada Fenda exige oito abates em 28 turnos e dois selos corretos. Cada selo aceita resposta por oito turnos, o primeiro ao abrir e o segundo após 11 turnos. O desafio expira se o jogador sair sem pausar. Monstros têm 50% mais vida e causam 35% ou 70% mais dano dependendo da escolha. A Fenda das Cartas garante uma inédita da região ou 3 pós com o trio completo. A do Cofre dá 2 pós e uma tentativa de relíquia.
+O jogador começa com uma chave e ganha outra a cada 40 abates de monstros fora das Fendas, até três. A chave é consumida ao abrir. Cada Fenda exige oito abates em 28 turnos e dois selos corretos. Os selos são ativados automaticamente no início e após 11 turnos.
 
 - `node teste_acervo.cjs` verifica evolução, repetidas, chaves, desafios, troca de classe, garantia e persistência.
 - `python teste_coleta.py` testa a interface incorporada via Chromium e captura exemplos com dados de demonstração em output. O teste usa uma rota local simulada.

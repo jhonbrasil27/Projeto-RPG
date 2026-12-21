@@ -12,7 +12,7 @@ for(let i=0;i<40;i++)ritualDrop(false)
 assert(eligible())
 assert.equal(a.shards,16)
 s.g=1;assert(!negotiate('buy',1))
-s.g=fee()+600
+s.g=fee()+auraPrices[0]+180
 assert(negotiate('buy',0))
 sealDrop(false)
 assert.equal(market().stored.length,2)

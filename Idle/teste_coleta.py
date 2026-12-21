@@ -10,10 +10,7 @@ with sync_playwright() as w:
  p.goto(url)
  p.evaluate('s.w=30;s.paused=true;commit()')
  p.click('#huntOpen');p.click('#enterRift');p.click('#cardTrial')
- def seal_now():
-  p.locator('#choices button').nth(p.evaluate('s.rift.symbol')).click()
- seal_now()
- p.evaluate('s.t-=(11-s.rift.age)*900;advance()');seal_now()
+ p.evaluate('s.t-=12*900;advance()')
  p.wait_for_function('!s.rift')
  assert p.evaluate('archive().clears===1')
  p.evaluate('''()=>{s.paused=true;for(let i=0;i<3;i++)awardCard(i);for(let i=0;i<5;i++)awardCard(1);[0,1,2,4,5,7,13,14,15].forEach(awardRelic);commit()}''')
@@ -35,7 +32,8 @@ with sync_playwright() as w:
  p.evaluate('archive().keys=1;commit()')
  p.click('#huntOpen');p.click('#enterRift');p.click('#relicTrial')
  assert p.evaluate('document.body.scrollWidth===390')
- p.locator('#choices button').nth((p.evaluate('s.rift.symbol')+1)%3).click()
- assert p.evaluate('archive().losses===1')
+ assert p.locator('#choices').is_hidden()
+ p.evaluate('s.t-=2*900;advance()')
+ assert p.evaluate('s.rift.seals===1')
  assert not errors,errors[:2]
  print('OK')

@@ -17,18 +17,17 @@ s=JSON.parse(JSON.stringify(s));assert.equal(spent(attributes()),20)
 s.wins=N;s.lv=resetLevel();[rite().shards,rite().cores]=riteCost();s.g=fee();ascend();assert.equal(spent(attributes()),0)
 for(let i=0;i<3;i++){
  s=fresh()
- s.lv=[2,16,37][i];s.w=[0,9,20][i]
+ assert.equal(raidStart(i),null);s.cycle=30;s.lv=[2,16,37][i];s.w=[5,14,25][i]
  let r=raidStart(i)
  assert.equal(r.members.length,5)
- while(!r.done){r.lane=r.safe;raidStep(r)}
+ while(!r.done)raidStep(r)
  console.log(raidNames[i],r.round,r.won,r.prize)
  assert(r.won)
  const balance=archive().dust
  assert.equal(balance,2+2*i)
- r=raidStart(i);while(!r.done){r.lane=r.safe;raidStep(r)}
+ r=raidStart(i);while(!r.done)raidStep(r)
  assert.equal(archive().dust,balance)
- r=raidStart(i);while(!r.done){r.lane=(r.safe+1)%3;raidStep(r)}
- assert(!r.won)
+ assert.ok(r.dodged>0);assert.equal(r.missed,false)
 }
 console.log('OK')
 `)(areas,assert)

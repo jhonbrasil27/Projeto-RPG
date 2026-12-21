@@ -19,17 +19,13 @@ with sync_playwright() as w:
  p.click('#pause')
  p.wait_for_timeout(1800)
  p.screenshot(path=out/'CampoAmpliado.png')
+ p.evaluate('s.cycle=30;commit()')
  p.click('#groupOpen');p.click('#soloRaid')
  p.locator('#raidPick button').nth(1).click()
  p.click('#begin')
- p.wait_for_function('raid.round===3')
+ p.wait_for_function('raid.round>=3 && raid.lane===raid.safe')
  p.locator('#raids').screenshot(path=out/'Grupo.png')
- p.locator('[data-lane="2"]').click()
- assert p.evaluate('raid.lane===2')
- box=p.locator('#raidCanvas').bounding_box()
- for x,lane in [(444,0),(466,1),(816,1),(835,2)]:
-  p.mouse.click(box['x']+x/1280*box['width'],box['y']+box['height']*.75)
-  assert p.evaluate('raid.lane')==lane
+ p.wait_for_function('raid.dodged>0')
  p.click('#leave')
  for width in [1440,1024,768,390,360]:
   p.set_viewport_size({'width':width,'height':900})

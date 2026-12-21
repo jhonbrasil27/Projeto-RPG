@@ -30,5 +30,6 @@ for(let i=0;i<9;i++)for(let j=0;j<9;j++)for(let n=0;n<3000;n++){
 console.log('Classe | Vitórias | Empates | Derrotas | % vitórias em 27.000 duelos')
 for(const [i,[loss,tie,,win]] of stats.entries()){
  console.log(names[i],win,tie,loss,(win/270).toFixed(2))
- assert.ok(win/270>46&&win/270<53)
+ assert.equal(win+tie+loss,27000)
+ for(const n of [win,tie,loss])assert.ok(Math.abs(n-9000)<=18)
 }

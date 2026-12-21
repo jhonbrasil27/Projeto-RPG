@@ -10,9 +10,32 @@ const Cofre=(()=>{
  const slotNames=['Arma','Roupa','Anel','Colar','Capa']
  const rates=['Kit gratuito','81,5%','16%','2,3%','0,2%']
  const make=(slot,q,id)=>({slot,q,id,plus:0})
+ // O identificador da peça fixa o atributo, inclusive nos equipamentos dos saves antigos.
+ function affix(t){
+  if(!t||!t.q)return null
+  let x=0
+  for(const c of t.id)x=(Math.imul(x,31)+c.charCodeAt(0))>>>0
+  const k=[0,2,3,4,5,6,7,8,9][x%9]
+  const size=1+t.q+((x>>>8)%3)+Math.floor(t.plus/3)
+  return [k,k>=8?1:k===2?Math.ceil(size/2):k===7?size*2:size]
+ }
+ function enchants(v){
+  const out=Array(10).fill(0)
+  v.worn.forEach((id,i)=>{
+   const t=find(v,id),a=affix(t)
+   if(a&&i===t.slot&&!t.price)out[a[0]]+=a[1]
+  })
+  return out
+ }
+ function fighter(v){
+  const stats=ranked(v),runes=enchants(v)
+  const essence=runes.reduce((n,x,i)=>n+x*[1,0,2,1,1,1,1,.5,4,4][i],0)
+  const gear=values(v).reduce((a,b)=>a+b,0)
+  return {stats,runes,power:stats.reduce((a,b)=>a+b,0)*10+gear+essence}
+ }
  const starter=(now,uid)=>{
   const items=slotNames.map((_,slot)=>make(slot,0,uid()))
-  return {items,worn:items.map(t=>t.id),shards:8,last:now-interval,opened:0,dry:0,rareDry:0,
+  return {resets:0,items,worn:items.map(t=>t.id),shards:8,last:now-interval,opened:0,dry:0,rareDry:0,
    trail:{at:now,total:0},account:'Guardião '+uid().slice(0,8).toUpperCase(),vip:0,presets:[],log:[]}
  }
  const find=(v,id)=>v.items.find(i=>i.id===id)
@@ -53,6 +76,23 @@ const Cofre=(()=>{
  const blessed=v=>(v.dawn||0)>(v.holds?.dawn?.qty||0)
  function change(v,cmd,now,random,uid){
   const {op,id,slot,price}=cmd,t=find(v,id),worn=v.worn.includes(id)
+  if(op==='inbox'){
+   need(v.inbox?.length&&v.items.length<capacity,'Libere espaço no cofre.')
+   v.items.push(v.inbox.shift())
+   return result(v,'Entrega recebida no arsenal.')
+  }
+  if(op==='rebirth'){
+   const r=v.resets||0
+   need([id,cmd.level,cmd.gold,cmd.fragments,cmd.cores].every(Number.isSafeInteger)&&id===r+1&&cmd.level>=50+15*r&&cmd.gold>=32000+18000*r+3200*r*r&&cmd.fragments>=16+2*r&&cmd.cores>=1+Math.floor(id/2),'O registro não atende ao ritual.')
+   need((v.trail?.total||0)>=4*id+id*r/2,'Aguardando a sincronização das caçadas.')
+   v.resets=id
+   return result(v,'Renascimento '+id+' registrado para a torre.')
+  }
+  if(op==='legacyRites'){
+   need(v.resets==null&&Number.isSafeInteger(id)&&id>0&&id<=10000&&(v.trail?.total||0)>=4*id+id*(id-1)/2,'Histórico de caçadas insuficiente.')
+   v.resets=id
+   return result(v,'Histórico local vinculado · '+id+' renascimentos.')
+  }
   if(op==='explore'){
    const r=v.trail??={at:now-28800000,total:0}
    // Limite físico de nove inimigos por turno de 900 ms. Janela máxima de 8 horas.
@@ -151,29 +191,31 @@ const Cofre=(()=>{
  }
  const tactics=['Escudo solar','Dupla flecha','Orbe arcano','Lâmina dupla','Prece de cura','Punhal oculto','Dreno','Fratura','Acorde vital']
  const stance=['Assalto','Muralha','Finta']
- function duel(a,b,random){
-  const hp=x=>110+x.stats[1]
-  const hit=(x,y,n)=>{
-   const edge=(x.style-y.style+3)%3===1
-   const prime=n%3===0
-   const crit=random()<.12+x.stats[2]*.01
-   const raw=Math.max(1,Math.round((12+Math.floor(random()*7)+x.stats[0]*.25+(edge?3:0)+(prime?4+x.stats[4]*.4:0)-y.stats[3]*.25)*(crit?1.5:1)))
-   if(!prime)return [raw,0]
-   const restore=[3,0,0,0,5,0,2,0,3][x.hero]
-   const swing=[0,1,2,0,0,3,0,2,0][x.hero]
-   return [raw-restore+(swing?(random()<.5?swing:-swing):0),restore]
-  }
-  const turns=[]
-  let margin=0
-  let left=hp(a),right=hp(b)
+ // O poder do equipamento define o dano. Postura desempata poderes iguais.
+ function duel(a,b){
+  const rating=x=>x.power??x.stats.reduce((p,q)=>p+10*q,0)
+  const power=[rating(a),rating(b)]
+  const cap=x=>140+Math.floor(rating(x)/10)
+  const caps=[cap(a),cap(b)],turns=[]
+  let left=caps[0],right=caps[1],margin=0
   for(let n=1;n<=12&&left&&right;n++){
-   const [toB,healA]=hit(a,b,n),[toA,healB]=hit(b,a,n)
-   left=Math.min(hp(a),left+healA);right=Math.min(hp(b),right+healB)
-   margin=(left-toA)-(right-toB)
+   function hit(x,y,i){
+    const spec=n%3===0,style=(x.style-y.style+3)%3
+    const heal=spec?[3,0,0,0,6,0,3,0,4][x.hero]:0
+    const lead=power[i]-power[1-i]
+    const base=16+Math.min(9,Math.ceil(Math.abs(lead)*.10))*Math.sign(lead)+(spec?8:0)
+    const edge=style===1&&lead===0?1:0
+    // Mesmo impacto para equipamentos equivalentes. Cura substitui dano.
+    const total=base+edge
+    return [Math.max(1,total-heal),heal]
+   }
+   const [toB,healA]=hit(a,b,0),[toA,healB]=hit(b,a,1)
+   left=Math.min(caps[0],left+healA);right=Math.min(caps[1],right+healB)
+   margin=(left-toA)/caps[0]-(right-toB)/caps[1]
    left=Math.max(0,left-toA);right=Math.max(0,right-toB)
    turns.push([toB,toA,left,right,healA,healB])
   }
-  return {turns,score:margin===0?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
+  return {turns,caps,power,score:Math.abs(margin)<.001?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
  }
- return {hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
+ return {make,affix,enchants,fighter,hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
 })()

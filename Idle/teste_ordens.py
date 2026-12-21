@@ -55,7 +55,7 @@ with sync_playwright() as pw:
   assert js('document.body.scrollWidth<=innerWidth'),width
   p.click('#vaultOpen')
  p.keyboard.press('Escape')
- p.click('#leagueOpen')
+ p.click('#leagueOpen');p.click('#pveOpen')
  for h in range(9):
   js('i=>{trainingRun=null;leaguePanel();syncLeague("start",i)}',h)
   assert js('trainingRun.hero')==h

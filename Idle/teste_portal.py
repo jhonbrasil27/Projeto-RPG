@@ -38,7 +38,7 @@ with sync_playwright() as w:
   js("""()=>{
     s.a=s.wins=routeLimit()-2
     s.lv=200;s.w=70;s.k[s.a]=req();huntToken().qty=tokenNeed()
-    s.life=maxLife();challenge();parry();s.boss=2;s.left=1;tick()
+    s.life=maxLife();challenge();s.boss=2;s.left=1;tick()
     s.paused=true;commit()
   }""")
   assert js('s.a===routeLimit()-1&&s.wins===s.a&&stage()===17+s.cycle-1&&Number.isFinite(hp())')

@@ -21,7 +21,7 @@ seal(s.rift.symbol);for(let j=0;j<11;j++)tick()
 assert(sealWindow());seal(s.rift.symbol);tick()
 assert(!s.rift);assert.equal(archive().clears,1);assert(archive().cards.some(Boolean))
 archive().keys=2;openRift(1);seal((s.rift.symbol+1)%3);assert.equal(archive().losses,1)
-openRift(0);catchup(s.t+9000);assert.equal(archive().losses,2);assert(!s.rift)
+openRift(0);catchup(s.t+14000);assert.equal(archive().clears,2);assert(!s.rift)
 s=fresh();s.seed=2143
 for(let j=0;j<40;j++)rollArchive(j%3,false)
 assert.equal(archive().keys,2)

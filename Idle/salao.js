@@ -1,15 +1,15 @@
 const partyTitles=[...classes,'Borin','Lyra','Gorun']
 const arts=['Corte do sol','Flecha de jade','Raio astral','Dança de aço','Santuário','Lâmina oculta','Pacto espectral','Carnificina','Hino da guerra','Impacto da forja','Luz do bosque','Punho de pedra']
 const aboutArts=[
- 'Lâmina solar e escudo. +25% contra guardiões. A postura segura a posição e o reflexo pune inimigos próximos.',
+ 'Onda solar atinge inimigos próximos a cada 5 turnos na caça. +25% contra guardiões. A postura segura a posição e o reflexo pune inimigos próximos.',
  'Flechas de energia deixam uma trilha de jade. A saraivada cobre a área e o ricochete salta entre alvos.',
  'Projéteis arcanos e raios. A feiticeira combina meteoros e controle de área com gelo.',
  'Duas lâminas, golpes em sequência e uma postura para derrubar guardiões.',
- 'Causa +28% de dano direto aos guardiões. Em grupo, cura os aliados vivos em 5,5% a cada três rodadas.',
+ 'Causa +28% de dano direto aos guardiões. Na torre, reforça a autocura dos aliados e socorre o mais ferido.',
  'Ganha furtividade com críticos. Finaliza alvos feridos ou desaparece em uma cortina de fumaça.',
  'Drena vida dos inimigos, espalha a peste e aprisiona grupos com grilhões espectrais.',
  'Troca defesa por ataques de machado. Quando ferido, pode optar por Carnificina ou Pele de ferro.',
- 'A harpa adormece os adversários. Em grupo, concede 8% de dano e cura 4% a cada cinco rodadas.',
+ 'A harpa adormece os adversários. Na torre, alterna ataques em área e cura coletiva.',
  'Especialista da mina. O minério melhora o dano da guilda contra chefes.',
  'Especialista do bosque. A seiva aumenta a renda de adena nas caçadas.',
  'Especialista do templo. Os cristais aceleram a recarga da Fúria.'
@@ -67,18 +67,22 @@ function storeView(message=''){
  $('tradeTabs').innerHTML=['Meu cofre · '+m.stored.length,'Loja','Reservas RMT','Histórico'].map((n,i)=>`<button class="${i===counter?'on':''}" onclick="openStore(${i})">${n}</button>`).join('')
  const profile=[9,10,11,9][counter]
  $('trader').innerHTML=face(profile)+`<div><b>${partyTitles[profile]}</b><div>${[
- 'Suas auras são permanentes. Ative uma para mudar o efeito ao redor do herói ou negocie comigo por adena.',
- 'Cada aura é uma peça cosmética. O preço de revenda é um terço do valor da loja.',
+ 'Ative uma aura para ganhar o efeito visual e o atributo na campanha. Grave até +3. Vender ao NPC destrói a peça.',
+ 'Cada aura tem visual e atributo permanentes. Ative uma no cofre após a compra. Bônus exclusivos da campanha.',
  'Aqui você guarda uma intenção de venda em reais. Rascunhos privados, sem publicação, transferência ou pagamento.',
  'Últimas 12 movimentações deste salvamento.'
  ][counter]}</div></div>`
+ if(counter<2){
+  const active=m.stored.find(x=>x.serial===m.aura)
+  $('trader').innerHTML+=`<aside class=forgeChoice><b>Arma +${s.w} → +${s.w+1}</b> · +12,5% ATQ neste ciclo <button onclick="tradeAsk('forge',0)" ${s.g<cost()?'disabled':''}>Forjar · ${num(cost())}</button><div class=mini>${active?sealsTrade[active.kind][0]+' · '+auraText(active.kind,active.rank):'Sem aura ativa'} · ${s.g<fee()?'Faltam '+num(fee()-s.g)+' para o reset':'Reset custa '+num(fee())}</div></aside>`
+ }
  const items=counter===1?sealsTrade.map((_,kind)=>({kind})):m.stored.filter(it=>counter===2?it.price&&!s.holds?.['aura'+it.serial]:!it.price).reverse()
  $('shelves').innerHTML=counter===3?m.ledger.map(msg=>`<div class=tradeRow>${msg}</div>`).join(''):items.map(it=>{
   const id=it.serial,wear=id===m.aura,[name,tint,price]=sealsTrade[it.kind]
-  let buttons=counter===1?`<button onclick="tradeAsk('buy',${it.kind})" ${s.g<3*price||m.stored.length>=60?'disabled':''}>Comprar · ${num(3*price)}</button>`:counter===2?
+  let buttons=counter===1?`<button onclick="tradeAsk('buy',${it.kind})" ${s.g<auraPrices[it.kind]||m.stored.length>=60?'disabled':''}>Comprar · ${num(auraPrices[it.kind])}</button>`:counter===2?
   `<b>${money(it.price)}</b><button onclick="tradeAsk('cancel',${id})">Cancelar reserva</button>`:
-  `<button onclick="tradeAsk('wear',${id})">${wear?'Remover aura':'Usar'}</button><button ${wear?'disabled':''} onclick="tradeAsk('sell',${id})">Vender · ${num(price)}</button><button ${wear?'disabled':''} onclick="tradeAsk('reserve',${id})">Reservar RMT</button>`
-  return `<div class=tradeRow style="--rare:${tint}">${skillIcon([0,5,8,9,3,10][it.kind])}<div class=itemMeta><strong>${name}</strong><div class=mini>${id?'#'+id+' · '+it.origin:'Revenda · '+num(price)+' adena'}${wear?' · Em uso':''}</div></div><div class=tradeBtns>${buttons}</div></div>`
+  `<button onclick="tradeAsk('wear',${id})">${wear?'Remover aura':'Usar'}</button><button ${wear?'disabled':''} onclick="tradeAsk('sell',${id})">Vender · ${num(price)}</button><button ${wear?'disabled':''} onclick="tradeAsk('reserve',${id})">Reservar RMT</button>${etchPrice(it)?`<button onclick="tradeAsk('etch',${id})" ${s.g<etchPrice(it)?'disabled':''}>Gravar · ${num(etchPrice(it))}</button>`:''}`
+  return `<div class=tradeRow style="--rare:${tint}">${skillIcon([0,5,8,9,3,10][it.kind])}<div class=itemMeta><strong>${name}${it.rank?' +'+it.rank:''}</strong><div class=trait>${auraText(it.kind,it.rank)}</div><div class=mini>${id?'#'+id+' · '+it.origin:'Revenda · '+num(price)+' adena'}${wear?' · Em uso':''}</div></div><div class=tradeBtns>${buttons}</div></div>`
  }).join('')
  if(!$('shelves').innerHTML)$('shelves').textContent=['Você ganha a primeira aura no primeiro abate.','', 'Nenhuma aura reservada. Use Reservar RMT no cofre.','Sem movimentações.'][counter]
  $('deal').hidden=!confirmTrade
@@ -92,11 +96,14 @@ function tradeAsk(act,key){
  const it=market().stored.find(v=>v.serial===key),kind=act==='buy'?key:it?.kind
  if(!sealsTrade[kind])return
  const [name,,price]=sealsTrade[kind]
- confirmTrade={act,key}
- $('dealLabel').textContent=(act==='buy'?'Comprar '+name+' por '+num(price*3)+' adena?':act==='sell'?'Vender '+name+' #'+key+' por '+num(price)+' adena?':'Reservar '+name+' #'+key+' para venda futura')
+ const bill=act==='forge'?cost():act==='etch'?etchPrice(it):act==='buy'?auraPrices[kind]:-price
+ confirmTrade={act,key,bill}
+ const next=act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
+ const desc=act==='forge'?'Forjar arma +'+(s.w+1)+' · +12,5% ATQ até renascer':(act==='buy'?'Comprar ':act==='etch'?'Gravar ':act==='sell'?'Vender ':'Reservar ')+name+' · '+next
+ $('dealLabel').textContent=desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
  $('priceWrap').hidden=act!=='reserve'
  $('askBRL').value=''
- $('confirmDeal').textContent=act==='reserve'?'Salvar rascunho':act==='sell'?'Confirmar venda':'Confirmar compra'
+ $('confirmDeal').textContent=act==='reserve'?'Salvar rascunho':act==='sell'?'Confirmar venda':act==='buy'?'Confirmar compra':'Confirmar melhoria'
  storeView()
 }
 $('confirmDeal').onclick=()=>{
@@ -106,7 +113,7 @@ $('confirmDeal').onclick=()=>{
  if(act==='reserve'&&(!/^\d{1,6}([,.]\d{1,2})?$/.test(str)||!cents)){
   $('tradeNote').textContent='Informe um valor entre R$ 0,01 e R$ 999.999,99, sem separador de milhar.';return
  }
- const done=negotiate(act,key,cents)
+ const done=act==='forge'?cost()===confirmTrade.bill&&s.g>=cost()&&(forge(),true):negotiate(act,key,cents)
  confirmTrade=null
  if(done){counter=act==='reserve'?2:0;commit()}
  storeView(done?(act==='reserve'?'Reserva salva neste navegador.':'Negociação concluída com a guilda.'):'Confira seu saldo ou a disponibilidade da peça.')
@@ -116,6 +123,7 @@ function huntMeter(){
  const r=s.run??={kills:0,time:0,xp:0,gold:0,taken:0}
  const seconds=Math.floor(.9*r.time)
  const rows=[['Tempo',Math.floor(seconds/60)+'m '+seconds%60+'s'],['Derrotados',num(r.kills)],['Experiência',num(r.xp)],['XP/h',num(Math.round(r.xp*4000/Math.max(1,r.time)))],['Adena da caça',num(r.gold)],['Dano recebido',num(r.taken)]]
+ if(groupBonus())rows.push(['Bônus',groupBonus()])
  $('huntData').innerHTML=rows.map(([key,val])=>`<div class=row><span>${key}</span><b>${val}</b></div>`).join('')
 }
 function clearMeter(){s.run=null;commit()}

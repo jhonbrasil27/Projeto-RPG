@@ -1,19 +1,18 @@
 const assert=require('node:assert/strict')
 const areas=Array.from({length:16},(_,i)=>['Zona '+i,[['A'],['B'],['C']]])
 new Function('areas','assert',require('fs').readFileSync(__dirname+'/motor.js','utf8')+`
-for(const defend of [true,false]){
- s=fresh();s.seed=42;s.lv=100;s.a=s.wins=GATE-1;s.k[s.a]=req();huntToken().qty=tokenNeed()
- assert(!parry())
+for(const hero of [0,1,2]){
+ s=fresh();s.hero=hero;s.seed=42;s.lv=100;s.a=s.wins=GATE-1;s.k[s.a]=req();huntToken().qty=tokenNeed()
+ assert(!rupture())
  challenge();assert.equal(rupture(),3)
- if(defend){assert(parry());assert(!parry())}
  for(let j=0;j<3;j++)tick()
  assert.equal(s.boss,12)
  assert.equal(rupture(),0)
  const dust=archive().dust
  s.left=1;tick()
- assert.equal(s.parried,defend);assert.equal(archive().dust,dust+(defend?3:0))
+ assert.equal(s.parried,true);assert.equal(archive().dust,dust+3)
  assert.equal(s.wins,GATE)
- assert(defend?s.hit<40:s.hit>200)
+ assert(s.hit<40)
 }
 s=fresh();s.g=fee();s.lv=11;s.wins=3
 assert(!eligible())
@@ -53,7 +52,6 @@ for(let h=0;h<3;h++){
     claim()
     for(const k of [0,1,3,2])train(k)
    }
-   if(s.boss&&s.charge===60){s.charge=0;s.boost=10}
    tick()
    if(!first&&eligible())first=s.turn
   }
@@ -62,7 +60,8 @@ for(let h=0;h<3;h++){
   const wins=s.wins,here=s.a
   for(let j=0;j<100;j++)tick()
   assert.equal(s.wins,wins);assert(s.a<=here)
-  ascend();assert.equal(stage(),1);assert.equal(region(),0)
+  while(s.rest)tick()
+  assert(ascend());assert.equal(stage(),1);assert.equal(region(),0)
   s=JSON.parse(JSON.stringify(s))
  }
 }

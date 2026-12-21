@@ -11,7 +11,7 @@ async function loadVault(db,id,now){
  }
  return row
 }
-const duelist=v=>({hero:v.guard.hero,style:v.guard.style,stats:Cofre.ranked(v),name:v.account})
+const duelist=v=>({hero:v.guard.hero,style:v.guard.style,...Cofre.fighter(v),name:v.account})
 const updateDivision=(v,d)=>{
  const next=Math.max(d.tier||0,Cofre.tier(v))
  if(d.tier!=null&&next>d.tier){d.score=0;d.played=0}
@@ -34,7 +34,7 @@ async function vaultRequest(req,db,now){
   const raw=await req.text()
   if(raw.length>1024)return reply({error:'Pedido muito grande.'},413)
   try{cmd=JSON.parse(raw)}catch{}
-  if(!cmd||typeof cmd.op!=='string'||Object.keys(cmd).some(k=>!['op','rev','id','slot','price','hero','style','target','asset','qty'].includes(k)))return reply({error:'Pedido inválido.'},400)
+  if(!cmd||typeof cmd.op!=='string'||Object.keys(cmd).some(k=>!['op','rev','id','slot','price','hero','style','target','asset','qty','level','gold','fragments','cores'].includes(k)))return reply({error:'Pedido inválido.'},400)
  }
  let row=await loadVault(db,id,now),v=JSON.parse(row.data)
  const q=(s,...a)=>db.prepare(s).bind(...a)
@@ -65,16 +65,18 @@ async function vaultRequest(req,db,now){
     Cofre.need(rival?.guard&&rival.duels?.week===week,'Defensor ausente.')
     Cofre.need((rival.duels.tier??Cofre.tier(rival))===d.tier,'Escolha um rival da mesma divisão.')
     const fight=Cofre.duel({...duelist(v),hero,style},duelist(rival),roll)
+    if(fight.score===3)v.shards++
     v.lastDuel=fight;d.targets.push(target);d.score+=fight.score;d.played++
     message=Cofre.result(v,(fight.score===3?'Vitória':fight.score?'Empate':'Derrota')+' · '+target+' · +'+fight.score+' pts')
    }else message=Cofre.change(v,cmd,now,roll,uid)
+   if(v.guard)v.guard.power=Cofre.fighter(v).power
   }catch(e){return reply({error:e.message},400)}
   updateDivision(v,d)
   changed=await q('UPDATE vaults SET rev=rev+1,data=? WHERE player=? AND rev=?',JSON.stringify(v),id,row.rev).run()
   if(changed.meta.changes!==1)return reply({error:'Dados alterados em outra janela. Atualize o cofre.'},409)
   row.rev++
  }
- const board=await q(`SELECT alias,json_extract(data,'$.guard.hero') AS hero,
+ const board=await q(`SELECT alias,json_extract(data,'$.guard.hero') AS hero,json_extract(data,'$.guard.power') AS power,
    json_extract(data,'$.duels.score') AS score,json_extract(data,'$.duels.played') AS played
    FROM vaults WHERE json_extract(data,'$.duels.week')=? AND json_extract(data,'$.guard.hero') IS NOT NULL AND json_extract(data,'$.duels.tier')=?
    ORDER BY score DESC,played,alias LIMIT 40`,week,d.tier).all()

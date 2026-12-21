@@ -9,7 +9,7 @@ for(let n=0;n<count;n++){
  const p=n%profiles.length,k=Math.floor(n/profiles.length)
  s=fresh();s.seed=(104729*k+307)>>>0;s.hero=k%3
  s.forgeAuto=p>=2;s.beginner=Array(3).fill(p>0);assignFree()
- const shields=[0,0,0,0,1,.86][p],delta=[0,90,36,24,24,12][p]
+ const delta=[0,90,36,24,24,12][p]
  let waiting=0,maxStall=0,last=0,first=0,deathsEarly=0,ready=0,locks=0
  for(let t=0;t<limit&&!gateClosed();t++){
   if(delta&&t%delta===0&&!s.rest&&!s.boss){
@@ -23,7 +23,6 @@ for(let n=0;n<count;n++){
    }
   }
   if(p>=2&&s.boss&&s.charge===60){s.charge=0;s.boost=10}
-  if(rupture()===2&&((k*41+t*17)%100)/100<shields)parry()
   const old=s.wins
   if(typeof huntToken==='function'&&s.a===s.wins&&s.k[s.a]>=req()&&!hasKey()){waiting++;locks|=1<<s.a}
   tick()

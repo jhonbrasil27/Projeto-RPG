@@ -81,8 +81,8 @@ function raidUI(){
  $('raidPick').innerHTML=raidNames.map((name,i)=>`<button ${live?'disabled':''} class="${r.i===i?'on':''}" onclick="setArena(${i})">${name} · ${['Recruta','Elite','Lenda'][i]}</button>`).join('')
  const turns=5-r.round%5
  $('raidInfo').textContent=r.done?(r.won?'Vitória em '+r.round+' turnos! '+(r.prize?'+'+r.prize+' de pó.':'Prêmio já coletado neste ciclo.'):'Derrota • tente novamente sem perder itens.')+' Desvios • '+r.dodged:
- live?'Turno '+r.round+'/40 · '+(turns<=3?'Vá para '+routes[r.safe]+' • impacto em '+turns+'!':'Ataque automático • aguarde o sinal.') :
- 'Você e 4 bots · 40 turnos. Mova o grupo para a faixa verde antes do impacto. '+(s.raidWins?.[r.i]?'Prêmio já coletado.':'Primeira vitória no ciclo • +'+(2+r.i*2)+' de pó.')
+ live?'Turno '+r.round+'/40 · '+(turns<=3?'Esquiva automática para '+routes[r.safe]+' • impacto em '+turns+'!':'Ataque automático • aguarde o sinal.') :
+ 'Você e 4 bots · 40 turnos. O grupo procura a faixa segura sozinho. '+(s.raidWins?.[r.i]?'Prêmio já coletado.':'Primeira vitória no ciclo • +'+(2+r.i*2)+' de pó.')
  $('begin').textContent=r.done?'Jogar de novo':live?'Recuar':'Iniciar combate'
  for(const b of document.querySelectorAll('[data-lane]')){
   b.disabled=!live;b.classList.toggle('on',+b.dataset.lane===r.lane)
@@ -93,6 +93,7 @@ function setArena(i){
  raid=raidStart(i);raidUI()
 }
 function openTraining(){
+ if(s.cycle<30)return
  if(s.boss||s.rest||s.rift)return
  raid=null;setArena(0)
  $('raids').showModal();raidAnimation=requestAnimationFrame(paintRaid)
@@ -104,27 +105,12 @@ $('begin').onclick=()=>{
  raid=raidStart(raid.i);raid.live=!retreat
  raidTime=performance.now();raidUI()
 }
-function moveParty(n){
- if(!raid?.live||raid.done||raid.lane===n)return
- raid.prev=raid.lane;raid.lane=n;travelStart=performance.now();raidUI()
-}
-$('raids').addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-  e.preventDefault();moveParty(Math.max(0,Math.min(2,raid.lane+(e.key==='ArrowLeft'?-1:1))))
- }
-})
-for(const b of document.querySelectorAll('[data-lane]'))b.onclick=()=>moveParty(+b.dataset.lane)
-$('raidCanvas').onclick=e=>{
- const box=e.currentTarget.getBoundingClientRect()
- const x=(e.clientX-box.left)*1280/box.width
- moveParty(Math.max(0,Math.min(2,Math.round((x-270)/370))))
-}
 function paintRaid(now){
  const r=raid
  if(!r||!$('raids').open)return
  const d=raidCtx
  if(r.live&&!r.done&&now-raidTime>=900){
-  raidTime=now;raidStep(r);raidUI()
+  raidTime=now;raidStep(r);if(r.round%5===3)travelStart=now;raidUI()
   if(r.done)save()
  }
  const playing=r.live&&!r.done,stage=r.round%5,t=playing?(now-raidTime)/900:0

@@ -60,8 +60,7 @@ with sync_playwright() as w:
  js('s.boss=14;s.t=Date.now();commit()')
  p.wait_for_timeout(280)
  p.screenshot(path=out/'Ruptura.png')
- p.click('#parry')
- assert js('s.parry||s.parried')
+ assert not p.locator('button#parry').count()
  p.wait_for_function('s.parried')
  js('s.paused=true;commit()')
  assert not errors,errors

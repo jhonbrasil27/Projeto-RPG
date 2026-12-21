@@ -34,8 +34,6 @@ for(let h=0;h<classes.length;h++){
     claim()
     for(const k of [0,1,3,2])train(k)
    }
-   if(s.boss&&s.charge===60){s.charge=0;s.boost=10}
-   if(rupture())parry()
    tick()
    if(!first&&eligible())first=s.turn
   }

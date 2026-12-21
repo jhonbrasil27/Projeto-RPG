@@ -15,7 +15,7 @@ let noticeTimer
 function notice(str){clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,6500);$('notice').hidden=false;$('notice').textContent=str+'   ×';$('notice').onclick=()=>$('notice').hidden=true}
 function save(){try{localStorage.setItem(keys,JSON.stringify(s))}catch{notice('O navegador não permitiu salvar.')}}
 function commit(){save();render()}
-function party(i){if(s.book[i]<3||s.holds?.['ally'+i])return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');commit()}
+function party(i){if(s.book[i]<3||s.holds?.['ally'+i])return;if(s.party.includes(i))s.party=s.party.filter(n=>n!==i);else if(s.party.length<2)s.party.push(i);else notice('Remova um aliado para abrir uma vaga.');capVitals();commit()}
 const traits=['Onda • perde 12% dos PV máximos a cada 5 golpes, antes do modificador de ciclo.','Couraça • recebe 40% menos dano nos 5 primeiros golpes.','Regeneração • recupera 16% dos PV no nono golpe.','Frenesi • dano dobrado nos 6 últimos golpes.']
 function icon(j,h=s.hero){
  const i=[affinity[h],affinity[h]+3,6,7,8,9,10,11,12,13,14,15][j]
@@ -43,9 +43,9 @@ function bagView(){
 }
 function partyView(){
  const people=s.book.map((_,i)=>i).filter(i=>!s.holds?.['ally'+i]).sort((a,b)=>Number(s.party.includes(b))-Number(s.party.includes(a))||s.book[b]-s.book[a])
- return `<div class="row sectionTop"><label>Escolha de aliados ${chooser('assist',['Manual','Dano e crítico','Adena','Equilibrada'],s.assist||0,'s.assist=+this.value;selectParty()')}</label><b>${s.party.length}/2 ativos</b></div>
- <p>Após 3 abates, cada espécie pode entrar no grupo. O modo automático compara os bônus e respeita o limite de crítico. Clique em um aliado para assumir o controle manual.</p>
- <div class=slots>${people.map(i=>`<button class="item ${s.party.includes(i)?'on':''}" onclick="s.assist=0;signature='';party(${i})" ${s.book[i]<3?'disabled':''}><canvas width=64 height=64 data-m="${i}"></canvas><span>${nameOf(i)}<div class=mini>${s.book[i]<3?s.book[i]+'/3 • '+areas[Math.floor(i/3)][0]:(s.party.includes(i)?'✓ ':'')+'+'+strength(i)+'% '+effects[i%3]}</div></span></button>`).join('')}</div>`
+ return `<div class="row sectionTop"><label>Escolha de aliados ${chooser('assist',['Manual','Dano e crítico','Adena','Equilibrada','Sobrevivência','Mana e cura'],s.assist||0,'s.assist=+this.value;selectParty()')}</label><b>${s.party.length}/2 ativos</b></div>
+ <p>Após 3 abates, cada espécie pode entrar no grupo. Crítico até 75%, regeneração até 3% de vida por turno. Velocidade de ataque acumula um golpe extra a cada 100%. Defesa aumenta o divisor do dano. Clique em um aliado para assumir o controle manual.</p>
+ <div class=slots>${people.map(i=>`<button class="item ${s.party.includes(i)?'on':''}" onclick="s.assist=0;signature='';party(${i})" ${s.book[i]<3?'disabled':''}><canvas width=64 height=64 data-m="${i}"></canvas><span>${nameOf(i)}<div class=mini>${s.book[i]<3?s.book[i]+'/3 • '+areas[Math.floor(i/3)][0]+' · '+talents[allyType(i)]:(s.party.includes(i)?'✓ ':'')+traitText(allyType(i),allyPower(i))}</div></span></button>`).join('')}</div>`
 }
 function mapThumbnail(a){
  const scene=scenes[mapKind(a)],k=(scene-1)%4
@@ -105,14 +105,13 @@ function render(){
  $('region').title=condition()[1]
  $('zone').textContent=mapName();$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
  $('parry').hidden=!rupture()
- $('parry').disabled=s.paused||!!s.parry
- $('parry').textContent=s.parry?(s.partial?'◐ Defesa parcial':'✓ Defesa preparada'):(s.boss?'⛨ Bloquear ruptura · ':'⛨ Bloquear emboscada · ')+rupture()
+ $('parry').textContent='⛨ Guarda automática · '+rupture()
  $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
  $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req()||!hasKey()||!!preparation());$('boss').className='cta';
  $('boss').textContent=gateClosed()?(eligible()?'✦ Renascer · '+num(fee()):'Ver renascimento'):s.boss?'♛ '+bosses[region()]:s.a<s.wins?'Guardião vencido':s.retreat&&s.auto?'Nova tentativa em '+s.retreat+' abates':!hasKey()?'Faltam '+(tokenNeed()-huntToken().qty)+' troféu(s)':preparation()?'Preparação · '+preparation()+' abates':'Desafiar guardião';
- $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Ativar fúria ×2':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
+ $('boost').textContent=s.boost?'Fúria • '+s.boost+' golpes':s.charge===60?'✦ Fúria pronta':'✦ Fúria • '+Math.floor(s.charge/60*100)+'%';$('boost').disabled=s.paused||s.charge<60;
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
@@ -145,8 +144,7 @@ function render(){
 
  $('advice').textContent=s.camp?'Acampamento seguro • use a forja e reative o avanço automático.':s.recover?'Recuo tático • '+s.recover+' abates para voltar':s.shelter?'Proteção de retorno • '+s.shelter+' turnos':s.boss?traits[region()%4]:s.trial?'Restaram '+s.trial+'% dos PV do chefe. Estudo +'+6*insight()+'% de dano.':gateClosed()?'Portal selado • renasça para avançar. A caça continua disponível.':bosses[region()]+' • '+traits[region()%4]
  if(stage()>N&&!s.camp&&!s.recover&&!s.shelter&&!s.boss&&!s.trial&&!gateClosed())$('advice').textContent=condition()[0]+' • '+condition()[1]
- if(rupture())$('advice').textContent=s.parry?'Defesa pronta. O escudo cai no primeiro impacto.':'Escudo até o 1º impacto. Bloqueie e vença por +3 de pó.'
- if(incoming())$('advice').textContent=s.parry?(s.partial?'Bloqueio parcial · a guarda está cansada.':'Defesa pronta para a emboscada.'):strained()&&incoming()>1?'Guarda cansada · espere a contagem chegar a 1 para bloquear tudo.':'Perigo! Bloqueie antes do impacto.'
+ if(rupture())$('advice').textContent='Seu herói se defende sozinho.'
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(routeLimit(),s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
@@ -177,7 +175,6 @@ function render(){
  panel.scrollTop=scroll;
 }
 function iPos(i){return Math.floor(i/2)*100/3}
-$('parry').onclick=()=>{if(parry())commit()}
 $('pause').onclick=()=>{s.paused=!s.paused;s.t=Date.now();commit()};
 let pactChoice=0
 function selectPact(i){
@@ -208,10 +205,11 @@ $('cancelRebirth').onclick=()=>$('rebirth').close()
 $('acceptRebirth').onclick=()=>{
  if(!$('rebirth').open||!eligible())return
  $('rebirth').close()
- ascend(pactChoice);folio=null;tab=3;signature="";commit()
+ ascend(pactChoice);syncRebirth();folio=null;tab=3;signature="";commit()
  notice('✦ Reset '+s.cycle+' · +5% de ataque e +5% de '+blessings[pactChoice].toLowerCase()+' · '+mapName(routeLimit()-1)+' liberado')
  closePane()
 }
+$('boost').title='Fúria automática contra guardiões. Toque para antecipar na caça.'
 $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
@@ -363,7 +361,7 @@ function draw(){
  c.fillStyle='#08152a';c.fillRect(X-26,Y+12,52,7)
  c.fillStyle='#45edac';c.fillRect(X-25,Y+13,50*(s.life??maxLife())/maxLife(),5)
  c.fillStyle='#08152a';c.fillRect(X-26,Y+19,52,6)
- c.fillStyle='#64bbff';c.fillRect(X-25,Y+20,50*(s.mp??100)/100,4)
+ c.fillStyle='#64bbff';c.fillRect(X-25,Y+20,50*(s.mp??manaMax())/manaMax(),4)
  if(s.drink?.at===s.turn&&!s.paused){
   c.font='bold 19px dm';c.fillStyle=s.drink.j?'#85dcff':'#9bffb0';c.textAlign='center';c.strokeStyle='#071632';c.lineWidth=4
   const word='+'+s.drink.gain+(s.drink.j?' MP':' PV')
@@ -378,7 +376,7 @@ function draw(){
  if(!s.rest&&impact&&now-impact.time>=350&&now-impact.time<885){
   const p=(now-impact.time-350)/535
   c.save();c.globalAlpha=1-p*p;c.textAlign='center';c.font='bold 27px dm';c.lineWidth=5;c.strokeStyle='#161627';c.fillStyle=s.crit?'#ffce59':'white'
-  const txt='−'+s.damage,y=impact.y-54-p*42
+  const txt=(s.doubleHit?'×2 ':'')+'−'+s.damage,y=impact.y-54-p*42
   c.strokeText(txt,impact.x,y);c.fillText(txt,impact.x,y);c.restore()
  }
  if($('gallery').open)previewAttack(artHero,(performance.now()%1350)/1350)
@@ -405,6 +403,12 @@ let shelf=0,folio=null
 const ink=['#79edce','#84baff','#e1a5ff']
 const pct=n=>num(Math.round(n*10000)/100)+'%'
 const token=i=>`<i class=token style="background-position:${i%4*100/3}% ${(i>>2)*100/3}%"></i>`
+function evolveCard(i){
+ const r=Math.floor(i/3),rank=archive().cards[i]
+ improve(i)
+ if(archive().cards[i]!==rank&&![0,1,2].some(k=>{const c=cardCost(r*3+k);return c&&c<=archive().dust}))folio=nextFolio(r)
+ signature='';commit()
+}
 function collection(){
  const a=archive(),r=folio??region()
  const tabs=['Cartas '+a.cards.filter(Boolean).length+'/48','Relíquias '+a.owned.length+'/16']
@@ -419,6 +423,7 @@ function collection(){
  <div class="row folio"><button aria-label="Região anterior" onclick="folio=${(r+N-1)%N};signature='';render()">‹</button>
  ${chooser('folio',areas.map(([n],i)=>(i+1)+' · '+n+' ('+a.cards.slice(3*i,3*i+3).filter(Boolean).length+'/3)'),r,'folio=+this.value')}
  <button aria-label="Próxima região" onclick="folio=${(r+1)%N};signature='';render()">›</button></div>
+ <div class=row><label>Após evoluir ${chooser('pageMode',['Ficar aqui','Próxima região','Menor custo'],s.cardMode??1,'s.cardMode=+this.value')}</label><button onclick="folio=nextFolio(${r},2);signature='';render()">Buscar evolução</button></div>
  <div class=deck>${[0,1,2].map(j=>{
   const i=r*3+j,k=i%6,rank=a.cards[i],cost=cardCost(i)
   return `<article style="--tone:${ink[j]}" class="${rank?'acquired':'hiddenCard'}">
@@ -428,12 +433,11 @@ function collection(){
   <strong>${nameOf(i)}</strong>
   <span>+${num(cardPower[k]*(rank||1))}${k===1?'':'%'} ${cardStats[k]}</span>
   <div class=mini>${pct(cardRate(i))} por abate</div>
-  ${cost?`<button data-up="${i}" ${a.dust<cost?'disabled':''} onclick="improve(${i});commit()">Evoluir · ${cost} ✦</button>`:`<div class=mini>${rank?'Grau máximo':'Bônus inativo'}</div>`}
+  ${cost?`<button data-up="${i}" ${a.dust<cost?'disabled':''} onclick="evolveCard(${i})">Evoluir · ${cost} ✦</button>`:`<div class=mini>${rank?'Grau máximo':'Bônus inativo'}</div>`}
   </article>`}).join('')}</div>
  <p>O bônus entra em vigor ao coletar. Graus II e III dobram e triplicam o valor inicial. Cada repetida rende 1 de pó.</p>
  <div class="row localRelic">${token(r)}<div><b>${relics[r][0]}</b><div class=mini>${relics[r][1]}</div></div><button onclick="shelf=1;signature='';render()">${a.owned.includes(r)?'Ver relíquia':'Onde obter'}</button></div>`+footer
 }
-const seals=['☀ Sol','☾ Lua','✦ Estrela']
 function updateRift(){
  const a=archive(),r=s.rift
  $('portal').hidden=!!r;$('ritual').hidden=!r
@@ -444,8 +448,8 @@ function updateRift(){
  if(!r)return
  $('boss').disabled=true;$('classPick').disabled=true
  $('countRift').textContent=(r.mode?'Cofre':'Cartas')+' · '+Math.min(8,r.kills)+'/8 abates · '+r.seals+'/2 selos · '+(28-r.age)+' turnos'
- $('callRift').textContent=sealWindow()?'Toque em '+seals[r.symbol]+' • '+(r.seals*11+8-r.age)+' turnos':r.seals===2?'Selos completos. Termine a caça.':'Próximo selo em '+(11-r.age)+' turnos'
- for(const b of $('choices').children)b.disabled=!sealWindow()||s.paused
+ $('callRift').textContent=r.seals===2?'Selos completos. Termine a caça.':'Selos automáticos · '+r.seals+'/2'
+ $('choices').hidden=true
 }
 $('enterRift').onclick=()=>{
  if(!canRift())return
@@ -461,7 +465,6 @@ function startTrial(mode){
  if(+$('riftDialog').dataset.zone!==s.a||!openRift(mode)){notice('A caça avançou. Confira a região antes de abrir.');return}
  archive().result='';closePane();commit()
 }
-$('choices').innerHTML=seals.map((label,i)=>`<button onclick="seal(${i});commit()">${label}</button>`).join('')
 
 let picked=0
 function selectNode(n){picked=n;signature='';render()}

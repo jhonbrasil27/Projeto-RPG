@@ -35,7 +35,7 @@ function localGoods(){
    a.cards[i]=hold?0:r.level
    a.stats[i%6]+=cardPower[i%6]*r.level*(hold?-1:1)
   })
-  add('ally'+i,'Aliado · '+nameOf(i),+(s.book[i]>=3),(_,hold)=>{
+  add('ally'+i,'Aliado · '+nameOf(i)+' · '+traitText(allyType(i),allyPower(i)),+(s.book[i]>=3),(_,hold)=>{
    if(hold)s.party=s.party.filter(j=>j!==i)
   })
  }
@@ -45,7 +45,7 @@ function localGoods(){
  })
  for(const it of market().stored){
   if(it.price&&!s.holds?.['aura'+it.serial])continue
-  add('aura'+it.serial,'Aura · '+sealsTrade[it.kind][0]+' #'+it.serial,1,(_,reserve,r)=>{
+  add('aura'+it.serial,'Aura · '+sealsTrade[it.kind][0]+' #'+it.serial+' · '+auraText(it.kind,it.rank),1,(_,reserve,r)=>{
    if(reserve&&market().aura===it.serial)market().aura=0
    it.price=reserve?r.price:0
   })
@@ -81,7 +81,7 @@ function moveGood(key,price,qty=1){
  }
  archive().rev++;signature=''
  if(s.life!=null)s.life=Math.min(s.life,maxLife())
- selectParty();return true
+ selectParty();capVitals();return true
 }
 function goodsList(v){
  const shared=[{key:'dawn',label:'Estrela da Alvorada · +3% ATQ na campanha',max:v.dawn||0},{key:'shards',label:'Cristais do arsenal',max:v.shards},{key:'prism',label:'Aura prismática da Liga',max:+!!v.prism}]

@@ -38,7 +38,7 @@ assert.equal(Cofre.values(v)[2],15)
 for(const age of [13,14,15]){
  s=fresh();s.a=s.wins=3;s.turn=24;s.lastBlock=10
  field().age=age
- assert.ok(parry());assert.equal(s.partial,age<15)
+ assert.equal(rupture(),16-age);tick();assert.equal(s.lastBlock,age===15?s.turn:10)
 }
 console.log('OK · 3 classes, renascimento, garantias, limite +5, PvP, bloqueios')
 `)(assert,areas)

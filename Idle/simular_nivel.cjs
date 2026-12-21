@@ -15,8 +15,8 @@ for(const mode of [0,1,2,3])for(const hero of [4,0,1,2,3,5,6,7,8]){
    for(const j of [0,1])if(s.g>fee()+500&&supplies()[j].qty<3&&buyVials(j,10))bottles[j]+=10
   }
   if(s.boss&&s.charge===60){s.boost=10;s.charge=0}
-  if(rupture()===1)parry()
   tick()
+  if(s.claimedBox===s.turn)bottles=bottles.map(n=>n+2)
  }
  console.log([classes[hero],degree()[0],n,stage(),s.lv,training().deaths,(s.turn*.015).toFixed(1),...bottles.map((v,i)=>v-supplies()[i].qty)].join(';'))
  }

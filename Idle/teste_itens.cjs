@@ -42,8 +42,8 @@ s.gear[0]={owner:0,j:0,q:3,v:999,uid:80}
 s.sale=2
 for(let i=0;i<200;i++)loot()
 assert(s.sold>0&&s.g>0);assert(s.bag.some(it=>it.lock))
-s.book[0]=8;s.book[2]=40;s.book[1]=100;s.book[4]=45
-s.assist=2;selectParty();assert.deepEqual(s.party,[1,4])
+s.book[0]=8;s.book[2]=40;s.book[1]=100;s.book[11]=45
+s.assist=2;selectParty();assert.deepEqual(s.party,[1,11])
 s.assist=1;selectParty();assert.deepEqual(s.party,[2,0])
 s=fresh();const base=hp();s.cycle=10;assert(hp()>base*3)
 s.g=fee()+cost();s.forgeAuto=true;for(let i=0;i<10;i++)tick()

@@ -71,7 +71,9 @@ async function syncLeague(op,choice){
  }catch(e){leagueError=e.message+' · Atualize a liga para conferir a partida.'}
  finally{leagueBusy=false;leaguePanel()}
 }
+let autoTrial
 function leaguePanel(){
+ clearTimeout(autoTrial)
  const r=playing(),online=ladder&&!ladder.login
  const day=ranked&&ladder?ladder:drillClock
  $('leagueDates').textContent='Até '+new Date(day.end).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'})+' · 00h UTC'
@@ -109,12 +111,12 @@ function leaguePanel(){
   const e=League.foe(r,day.week)
   const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:nameOf(e.idx)
   $('foeTitle').textContent=r.stage+'/12 · '+who+' · '+League.threats[e.type]
-  area.innerHTML=`<div class=row><div><b>${League.threats[e.type]}</b> · ${['Bloqueie a carga.','Rompa o cerco.','Interrompa o feitiço.'][e.type]}</div>
-   <button id=potion ${!r.flasks||r.hp>=cap?'disabled':''} onclick="syncLeague('act',3)">Poção ×${r.flasks} · +${League.heal(r)} PV</button></div>
-   <div class=moves>${League.arts.map((n,i)=>{
-    const o=League.odds(r,day.week,i),dead=o.loss>=r.hp
-    return `<button data-move="${i}" class="${dead?'fatal':o.correct?'counter':''}" onclick="syncLeague('act',${i})">${skillIcon([2,0,5][i])}<strong>${o.marked?'★ ':''}${n}</strong><span>−${o.loss} PV</span><b>${dead?'Mortal':'+'+o.points+' pts'}</b></button>`
-   }).join('')}</div><div class=mini>Verde mantém a sequência. ★ +48 pontos · Repetição −10 PV. Valores já incluídos.</div>`
+  const move=League.counters[e.type],risk=League.odds(r,day.week,move)
+  const potion=r.flasks>0&&r.hp<cap&&(r.hp<=risk.loss||r.hp<=cap*.4)
+  area.innerHTML=`<div class=row><b>${potion?'Cura automática':League.arts[move]+' · automático'}</b><span>Poções ×${r.flasks}</span></div><p>O herói reage ao ataque e usa uma poção quando a vida baixa ou o golpe pode derrubá-lo.</p>`
+  if(!leagueBusy&&!leagueError)autoTrial=setTimeout(()=>{
+   if($('league').open&&playing()===r&&!r.done)syncLeague('act',potion?3:move)
+  },930)
  }
  if(leagueBusy||leagueError&&ranked)area.querySelectorAll('button').forEach(b=>b.disabled=true)
  for(const n of ['syncLeague','rankMode','drillMode'])$(n).disabled=leagueBusy
