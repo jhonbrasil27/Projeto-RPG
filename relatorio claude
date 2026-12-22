@@ -1,0 +1,36 @@
+# Eclipse Idle: relatório para o próximo agente (22/12/2026)
+
+Base: branch `jogo/primeiros-passos`, commit de90e0c. Confira se o código mudou.
+
+## Verificado
+- Testes `teste*.cjs` passaram (Node 22; o projeto pede Node 24). Testes em Python não rodados.
+- Teste curto no navegador, em tela de celular. Grupo, liga e PvP não jogados.
+
+## Melhorias desta branch
+- Menu guiado, Paladino indicado para iniciantes, ajuda dos baús recolhida, PV do inimigo em uma linha.
+
+## Pendências
+1. `vigia-eclipse.yml` (branch `main`) testa `jogo/remake-regioes`, não `jogo/primeiros-passos`.
+2. O bot usa uma sequência de sementes por classe; repetir com várias.
+3. Após 4 h simuladas, as contas de campanha tinham 2 renascimentos. Criar marcos no 3º ciclo.
+4. `simular_economia.cjs` falhou em `jogo/remake-regioes` (VIP e normal com a mesma raridade). Confirmar a regra com o dono.
+5. Ganho e gasto de moedas ainda não analisados.
+6. `Idle.html` tinha cerca de 13 MB na versão anterior; reduzir.
+7. Progressão salva no navegador; levar ao servidor antes de ranking com prêmio real.
+8. Revisar nomes herdados de Lineage 2 (ex.: adena) antes de lançar.
+9. Testar o menu guiado com cinco pessoas (`JORNADA.md`).
+
+## Bot vigia.cjs rodado localmente (4 rodadas de 60 min simulados)
+Testes do bot 8/8; 9/9 contas novas renasceram; mediana 40,2 min.
+
+## Ajuste experimental (NÃO aplicado)
+Em `motor.js`, nas linhas `s.hit=Math.round(s.hit*...`, multiplicar por `(s.cycle>0&&[1,3,5,7].includes(s.hero)?.85:1)`.
+
+| Classe (campanha, 4ª rodada) | Mortes antes → depois | Nível antes → depois |
+|---|---|---|
+| Arqueira | 20 → 15 | 72 → 63 |
+| Assassina | 18 → 14 | 61 → 62 |
+| Berserker | 18 → 13 | 60 → 59 |
+| Duelista | 15 → 12 | 65 → 60 |
+
+Não publicar sem repetir com outras sementes. Depois de alterar, gerar o `Idle.html` com `montar.py`.
