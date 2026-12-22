@@ -2,7 +2,12 @@
 const paneNames={fauna:'Bestiário',flask:'Poções automáticas',hero:'Personagem e forja',route:'Rotas de caça',hunt:'Caça e estratégia',book:'Inventário',more:'Menu do jogo'}
 const bookNames=['Equipamentos','Mochila','Aliados','Legado','Expedições','Talentos','Acervo']
 const bookButtons=['kitOpen','bagOpen','allyOpen','','','talentOpen','archiveOpen']
-const landscapes=landArt.map((src,i)=>sheet('land'+i,src))
+// Na web, só baixar o atlas quando a região entrar em cena ou a miniatura aparecer.
+const landscapes=landArt.map((src,i)=>{
+ if(!src.startsWith('/midia/'))return sheet('land'+i,src)
+ document.documentElement.style.setProperty('--land'+i,'url('+src+')')
+ return new Image()
+})
 let currentPane='',viewPoint=null
 function closePane(){
  currentPane=''
@@ -108,6 +113,7 @@ function worldHud(){
 const scenes=[0,5,8,1,9,10,11,12,13,4,6,7,2,14,15,16,17,18,19,20,21,22,23,24]
 function terrain(zone){
  const i=scenes[zone],im=landscapes[Math.ceil(i/4)],k=(i-1)%4
+ if(!im.src)im.src=landArt[Math.ceil(i/4)]
  const w=im.naturalWidth/(i?2:1),h=im.naturalHeight/(i?2:1)
  return [im,(i?k%2*w:0)+4,(i?(k>>1)*h:0)+4,w-8,h-8]
 }
@@ -250,7 +256,32 @@ function paintPath(d,a,x,y,mini,t){
  d.strokeStyle=a.star?'#ffd57d':'#acfff9';d.lineWidth=mini?18:3
  d.setLineDash(mini?[40,32]:[10,14]);d.lineDashOffset=-t/32;d.stroke();d.restore()
 }
+const coastMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
+const beacon=worldXY(0,122,83)
+const ripples=[[83,100],[74,95],[87,85],[38,94],[50,136],[70,143],[66,151],[39,158],[58,80],[290,207],[304,220],[319,230],[363,200],[338,237]].map(([u,v])=>worldXY(0,u,v))
+function paintCoast(d,t){
+ const [bx,by]=beacon,angle=t/2300
+ d.save()
+ d.translate(bx,by)
+ d.rotate(.36*Math.sin(angle))
+ const ray=d.createLinearGradient(0,0,-1150,0)
+ ray.addColorStop(0,'#fff5ad70');ray.addColorStop(1,'#ffe09800')
+ d.fillStyle=ray;d.beginPath();d.moveTo(0,-13);d.lineTo(-1150,-160);d.lineTo(-1150,160);d.lineTo(0,13);d.fill()
+ const halo=d.createRadialGradient(0,0,0,0,0,155+22*Math.cos(angle*3))
+ halo.addColorStop(0,'#fff5b3cc');halo.addColorStop(1,'#ffa34c00')
+ d.fillStyle=halo;d.fillRect(-180,-180,360,360)
+ d.restore()
+ d.save();d.fillStyle='#ceffff'
+ ripples.forEach(([x,y],i)=>{
+  const phase=t/630+i*4.7
+  d.globalAlpha=.36+.32*Math.sin(phase)
+  const u=x+18*Math.cos(phase),v=y+6*Math.sin(phase)
+  d.fillRect(u,v,32,4);d.fillRect(u+24,v-5,18,5);d.fillRect(u-18,v+14,16,4)
+ })
+ d.restore()
+}
 function paintScenery(d,x,y,t){
+ if(mapKind()===0&&!coastMotion.matches)paintCoast(d,t)
  const box=supplyCache()
  if(box){
   d.save();d.translate(box.x,box.y)

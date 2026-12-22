@@ -2,6 +2,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
 const areas=Array.from({length:16},()=>['Região'])
 new Function('areas','assert',fs.readFileSync(__dirname+'/motor.js','utf8')+`
 const all=new Set()
+const coast=terrainGrid(0)
+for(const [x,y] of [[122,120],[70,105],[317,210],[266,77],[220,175]])assert.equal(coast.free[cell(...worldXY(0,x,y))],0)
+for(const [x,y] of [[194,128],[254,144],[158,143]])assert.equal(coast.free[cell(...worldXY(0,x,y))],1)
 let crossed=0,detours=0,segments=0,travelled=0
 for(let z=0;z<N+newLands.length;z++){
  s=fresh();s.cycle=8;s.completed=0;migrateGear();s.a=s.wins=z;s.hero=1;s.auto=false
