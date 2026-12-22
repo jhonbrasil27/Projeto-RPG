@@ -44,5 +44,5 @@ const League=(()=>{
   else r.stage++
   return true
  }
- return {favorite,clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
+ return {standard:()=>[2,2,2,2,2],favorite,clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
 })()

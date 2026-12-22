@@ -23,6 +23,8 @@ async function run(){
  await send('A','create','',4,99,403)
  await send('A','create','',4,100,400,{damage:5000})
  const {code}=await send('A','create')
+ const w=new Function(read('torneio.js')+';return League.clock')()(now).week
+ sql.prepare("UPDATE vaults SET data=json_set(data,'$.team',json(?)) WHERE player='A'").run(JSON.stringify({week:w,tag:'SOL',score:0}))
  await send('A','create','',1,100,409)
  await send('A','join',code,1,100,409)
  await send('B','watch',code,4,100,403)
@@ -49,7 +51,7 @@ async function run(){
  assert.equal(get('A').tower,1);assert.equal(get('B').tower,1)
  const credit=get('A').shards
  await send('A','watch',code)
- assert.equal(get('A').shards,credit)
+ assert.equal(get('A').shards,credit);assert.equal(get('A').team.score,1)
  now+=7200
  const next=await send('B','watch',code,4)
  assert.equal(next.game.floor,1);assert.equal(next.game.phase,'battle')

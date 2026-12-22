@@ -89,6 +89,7 @@ function enterGame(found){
  advance();commit();draw()
 }
 async function loginGame(create=false){
+ for(const load of deferredImages.splice(0))load()
  if(avatar)return
  $('gateAlert').textContent=''
  const name=$('avatarName').value.normalize('NFC').trim().replace(/ +/g,' ')

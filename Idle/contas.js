@@ -49,7 +49,12 @@ async function vaultRequest(req,db,now){
   const validIndex=n=>[0,1,2].includes(n)
   let changed
   try{
-   if(op==='claim'){
+   if(op==='guild'){
+    const tag=String(target||'').trim().toUpperCase()
+    Cofre.need(/^[A-Z0-9]{3,10}$/.test(tag)&&v.team?.week!==week,'Escolha uma sigla de 3 a 10 letras ou números, apenas uma vez na semana.')
+    v.team={week,tag,score:0}
+    message=Cofre.result(v,'Guilda semanal · '+tag)
+   }else if(op==='claim'){
     const n=bounty()
     Cofre.need(n>0,'Sem prêmio de liga pendente.')
     v.reward={week,count:n+(v.reward?.week===week?v.reward.count:0)}
@@ -80,5 +85,13 @@ async function vaultRequest(req,db,now){
    json_extract(data,'$.duels.score') AS score,json_extract(data,'$.duels.played') AS played
    FROM vaults WHERE json_extract(data,'$.duels.week')=? AND json_extract(data,'$.guard.hero') IS NOT NULL AND json_extract(data,'$.duels.tier')=?
    ORDER BY score DESC,played,alias LIMIT 40`,week,d.tier).all()
- return reply({v,rev:row.rev,now,message,bounty:bounty(),board:board.results})
+ let charts
+ if(new URL(req.url).searchParams.get('charts')==='1'){
+  const power=await q(`SELECT alias,json_extract(data,'$.guard.power') AS points FROM vaults
+   WHERE json_extract(data,'$.guard.power')>0 ORDER BY points DESC, alias LIMIT 20`).all()
+  const guilds=await q(`SELECT json_extract(data,'$.team.tag') AS alias, SUM(json_extract(data,'$.team.score')) AS points,COUNT(*) AS members
+   FROM vaults WHERE json_extract(data,'$.team.week')=? GROUP BY json_extract(data,'$.team.tag') ORDER BY points DESC,1 LIMIT 20`,week).all()
+  charts={power:power.results,guilds:guilds.results,week}
+ }
+ return reply({v,rev:row.rev,now,message,bounty:bounty(),board:board.results,charts})
 }

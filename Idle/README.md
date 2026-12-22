@@ -18,7 +18,7 @@ Em **Grupo**, a partir do nível 100, abra uma sala para 2 a 5 contas. A composi
 
 A torre percorre os cenários da campanha. Cada dificuldade tem 100 andares com ondas de 16, 22 e 30 monstros. A sequência vai de Fácil a Normal, Difícil, Inferno, Inferno +, Inferno ++ e Inferno +++. Cada herói bloqueia o pulso a cada cinco turnos, regenera vida e usa autocura abaixo de 63% com cinco turnos de recarga. No fim da torre, manter o tanque e o curador vivos protege contra pulsos e maldições. A partir do 11º turno da mesma onda, o inimigo passa a causar mais dano. Cada participante leva até três poções por tipo ativo na sala, consumidas com até 45% de vida ou 30% de mana. O servidor atualiza a força com base no arsenal permanente a cada andar.
 
-O primeiro triunfo em cada andar dá 1 cristal, 2 minutos de bônus de campanha e 3% de chance de uma peça (8% VIP). A cada dez andares, o prêmio passa a 5 cristais, 15 minutos e uma peça garantida. Todos os integrantes precisam de 30 renascimentos registrados para o chefe diário. A primeira vitória do dia UTC dá 12 cristais, 30 minutos e uma peça rara (58%), épica (34%) ou lendária (8%). Bônus de +25% de XP e +30% de adena acumulam tempo. Com o cofre cheio, as peças ficam pendentes em Permanentes.
+O primeiro triunfo em cada andar dá 1 cristal, 2 minutos de bônus de campanha e 3% de chance de uma peça. A cada dez andares, o prêmio passa a 5 cristais, 15 minutos e uma peça garantida. Todos os integrantes precisam de 30 renascimentos registrados para o chefe diário. A primeira vitória do dia UTC dá 12 cristais, 30 minutos e uma peça rara (58%), épica (34%) ou lendária (8%). Bônus de +25% de XP e +30% de adena acumulam tempo. Com o cofre cheio, as peças ficam pendentes em Permanentes.
 
 Execute `node teste_idle.cjs`, `node teste_salas.cjs`, `python -B teste_idle.py` e `python -B teste_pt.py` para conferir as lutas, as divisões, as recompensas e a reconexão.
 
@@ -74,9 +74,9 @@ No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de
 
 Complete os abates e junte os troféus daquele mapa para liberar o guardião. São 2 a 9 peças no primeiro ciclo, mais uma a cada dois renascimentos até três extras. A chance por abate é de 7%, com garantia após 18 abates válidos. Na caça de risco ela sobe a 14%, com dano recebido 40% maior e emboscadas mais fortes. As peças ficam no mapa após a morte e o recuo, e reiniciam com o renascimento.
 
-**Provação PvE.** Na aba Liga, selecione Provação PvE para jogar contra monstros. As defesas, os ataques e o consumo de poções acontecem sem cliques. A campanha pausa durante a prova.
+**Provação PvE.** Na aba Liga, selecione Provação PvE para jogar contra monstros. As defesas, os ataques e o consumo de poções acontecem sem cliques. A campanha continua durante a prova.
 
-Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas poções. Somente os equipamentos permanentes contam. O servidor guarda o poder de cada peça na entrada e o mantém até o fim da tentativa. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
+Faça até três entradas por dia UTC, com 12 encontros, três chefes e duas poções. O servidor entrega o mesmo kit de 2 pontos por peça a todos, sem VIP. A semana encerra na segunda às 00h UTC. O melhor placar finalizado vale e os empates favorecem quem marcou primeiro. Com 1.200 pontos, a conta recebe uma aura permanente na arena. Os três primeiros ganham títulos durante a semana seguinte.
 
 **Como reproduzir.** Gere o arquivo local com `python montar.py`. Para empacotar o servidor, use `python build_liga.py <pasta-do-site>` com Pillow e o manifesto de hospedagem configurado para o banco DB. O Worker depende da autenticação confiável do Sites. Não exponha a implementação diretamente aceitando cabeçalhos de identidade do cliente.
 
@@ -94,7 +94,7 @@ Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajant
 - **Liga 1×1** usa cinco peças permanentes. A divisão considera o poder de cada peça dividido por três, arredondado para cima e limitado a quatro. Cada equipamento incomum ou melhor tem atributo adicional estável, calculado pelo identificador da peça. Força considera divisão, poder total e atributos especiais. Vence a maior força. Se iguais, a postura desempata. Mesma postura e força dão empate. Registre a classe e a postura e escolha até três rivais da divisão por dia UTC, uma vez cada. Cada vitória dá três pontos e um cristal. Empates dão um ponto. O servidor resolve a luta contra a defesa do rival, mesmo offline.
 - **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça, inclusive do conjunto inicial, e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
 - As reservas também incluem cristais e aura prismática no cofre online. Na campanha local, podem incluir cartas, relíquias, aliados, especializações com essência e talentos, melhorias e estoque da guilda, auras, adena, chaves e pó. Os lotes ficam indisponíveis até cancelar. Pontos de status não são reserváveis. Ao cancelar uma especialização, o treinamento feito durante a reserva volta em essência. Os rascunhos não transferem nada.
-- **VIP** oferece a prévia de compra por R$ 9,90 por 30 dias, uma vez por conta. Sem cobrança, renovação ou provedor de pagamentos. Gera 20% de XP extra na campanha com acúmulo de frações e soma 5 pontos percentuais às chances de drop, limitadas a 100%. Aumenta a chance de receber equipamento comum de 23% para 28%, além dos sorteios de coleção, fragmentos, troféus e auras. Nos baús, as chances base VIP são 66,5% incomum, 21% raro, 7,3% épico e 5,2% lendário. O VIP não dá bônus direto em duelos, pontos ou tentativas. O teste gratuito de sete dias permanece separado e oferece apenas dois conjuntos e abertura em lote.
+- **VIP** simula 30 dias por R$ 9,90, sem cobrança. Na campanha, concede +20% de XP e +5 pontos percentuais para equipamento temporário, fragmentos e troféus de etapa. Cartas, relíquias, selos, baús permanentes e peças de grupo têm probabilidades idênticas por tentativa com ou sem VIP.
 - **Estoque** mostra as aberturas normais e VIP da conta desde esta versão. Não há dados de outras contas nessa tela.
 - No site as peças são da conta autenticada e as regras são executadas no servidor. No HTML avulso o cofre é de demonstração, separado em armazenamento local. Itens locais não podem ser importados na competição. Não há sincronização do progresso local da campanha entre navegadores.
 
@@ -221,3 +221,11 @@ O jogador começa com uma chave e ganha outra a cada 40 abates de monstros fora 
 - `node teste_acervo.cjs` verifica evolução, repetidas, chaves, desafios, troca de classe, garantia e persistência.
 - `python teste_coleta.py` testa a interface incorporada via Chromium e captura exemplos com dados de demonstração em output. O teste usa uma rota local simulada.
 - `node coleta.cjs > coleta.csv` simula 40 primeiras campanhas por classe com um limite de 78 minutos cada, sem Fendas ou evolução das cartas. São testes locais de progressão.
+
+## Ascensão e disputas
+
+Em Talentos, o 5º renascimento abre três vocações por classe. Veja a trilha para os demais marcos até o 100º. O treino de socorro funciona em modo iniciante com avanço automático e treino vazio. Pode ser desligado. O arsenal permite trocar a afinidade de uma peça épica ou lendária por seis cristais.
+
+Em Permanentes → Rankings, registre a defesa para aparecer por força. Guildas usam sigla aberta por semana UTC. A pontuação é individual por vitória confirmada e somada por sigla. A Provação usa três entradas por dia com kit padronizado. Contas e economia local continuam em avaliação, sem prêmios financeiros.
+
+O arquivo autônomo inclui as artes. No build do site, build_liga.py extrai os arquivos WebP e as fontes para URLs privadas com cache pelo conteúdo. O carregamento das ilustrações da campanha começa ao entrar.

@@ -53,7 +53,7 @@ async function syncLeague(op,choice){
  if(leagueBusy)return
  leagueError=''
  if(op&&!ranked){
-  if(op==='start')trainingRun=League.start(choice,permaRanks())
+  if(op==='start')trainingRun=League.start(choice,League.standard())
   else if(League.act(trainingRun,drillClock.week,choice)&&choice<3)leagueHit=performance.now()
   leaguePanel()
   return
@@ -93,8 +93,8 @@ function leaguePanel(){
   $('standing').append(row)
  }
  if(!ladder?.top?.length)$('standing').textContent=online?'Nenhum resultado nesta semana. Vença um encontro e finalize a partida para abrir o placar.':'Entre na versão online para ver as 20 melhores pontuações.'
- const h=r?.hero??s.hero,preview=r||League.start(h,permaRanks()),cap=League.cap(preview)
- $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??cap}/${cap}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??cap,cap,'#64dbaf')}<div class=mini>✦ Permanentes · ${(preview.gear||[]).reduce((a,b)=>a+b,0)}/20 de poder · ${r&&!r.done?'conjunto fixo da partida':'ajuste antes de entrar'}</div>`
+ const h=r?.hero??s.hero,preview=r||League.start(h,League.standard()),cap=League.cap(preview)
+ $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??cap}/${cap}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??cap,cap,'#64dbaf')}<div class=mini>✦ Provação · kit padronizado · sem bônus VIP</div>`
  $('leagueHistory').textContent=''
  if(r?.record.length){
   const last=r.record.at(-1)
@@ -106,7 +106,7 @@ function leaguePanel(){
   const lock=ranked&&(!online||!ladder.left)
   const title=r?(r.hp?'Conquistou a arena!':'Caiu no encontro '+r.stage)+' · '+num(r.score)+' pontos':'Escolha sua classe'
   area.innerHTML=`<h3>${title}</h3><p>${lock?(online?'Suas entradas voltam às 00h UTC. Treine enquanto espera.':'Entre para competir ou escolha o treino livre.'):(ranked?'Uma entrada será usada ao escolher a classe.':'Escolha uma classe para treinar.')} Cada herói tem uma técnica favorita.</p>
-   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
+   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,League.standard()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
  }else{
   const e=League.foe(r,day.week)
   const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:nameOf(e.idx)

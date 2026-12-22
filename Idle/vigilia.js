@@ -169,7 +169,7 @@ function hallView(){
   $('tierStrip').innerHTML=raid?'<span class="on">Peça do chefe · 58% rara · 34% épica · 8% lendária</span>':Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
   $('towerFloor').textContent=raid?raidNames[Math.floor(nowVault()/86400000)%3]+' · Chefe diário':Horda.title(floor)
   $('groupMap').textContent=raid?resets+' renascimentos registrados · 30 por integrante':floor+'/700 superados · '+mapName(floor%24)+' · 3 ondas'
-  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e '+(v&&Cofre.paid(v,nowVault())?8:3)+'% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
+  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
   $('partyDesc').textContent+=' Bônus de +25% XP e +30% adena na campanha. O tempo acumula. Peças aceitam reserva RMT.'
   if(!locked&&!low)$('roomGoal').textContent=Horda.requirements({floor,mode:hallMode})
   $('formationNote').textContent=raid?'Formação obrigatória · Paladino + Mago de Cura + atacante.':'Inferno + e ++ exigem tanque, cura e dano. No Inferno +++, leve Paladino, Mago de Cura e atacante.'

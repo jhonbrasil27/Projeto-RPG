@@ -15,12 +15,13 @@ async function settleParty(db,game,code,now){
    else v.tower=floor+1
    const checkpoint=(floor+1)%10===0,mins=boss?30:checkpoint?15:2
    const shards=boss?12:checkpoint?5:1
+   if(v.team?.week===League.clock(now).week)v.team.score+=boss?25:checkpoint?5:1
    v.shards+=shards
    const b=v.boosters??={start:now}
    if(Math.max(b.xp||0,b.gold||0)<=now)b.start=now
    for(const k of ['xp','gold'])b[k]=Math.max(now,b[k]||0)+mins*60000
    let loot='+'+shards+' ◆ · +25% XP e +30% adena por '+mins+' min'
-   if(boss||checkpoint||roll()<.03+(Cofre.paid(v,now)?.05:0)){
+   if(boss||checkpoint||roll()<.03){
     const chance=roll(),q=boss?(chance<.08?4:chance<.42?3:2):chance<.005?4:chance<.06?3:chance<.35?2:1
     const item=Cofre.make(Math.floor(roll()*5),q,uid())
     item.source=boss?'Chefe diário':Horda.title(floor)

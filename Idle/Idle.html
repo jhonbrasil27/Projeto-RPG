@@ -788,6 +788,17 @@ body{grid-template-columns:minmax(0,1fr)}
 #roomClass{max-width:100%;padding:5px 12px}
 #partyLive>.row{flex-wrap:wrap;gap:6px}
 #parry{pointer-events:none;padding:6px 12px;border-radius:6px;background:#123938;border-color:#68c5b4}
+.fate{margin:10px 0 15px;padding:14px;background:linear-gradient(120deg,#202938,#151e2b 80%);border:1px solid #7a6548;border-radius:8px;color:#ced7e5}
+.fate b,.fate summary{color:#f6cd87}
+.fate summary{cursor:pointer;margin-top:12px}
+.fate .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:7px;margin:8px 0}
+.fate .paths button{text-align:left;white-space:normal;min-height:66px;padding:10px;line-height:1.3}
+.fate .paths button small{display:block;margin-top:5px;font-size:12px;color:#c0cbdb}
+.fate .paths button.on{background:#1b4243;border-color:#6cc7ad;opacity:1}
+.fate .paths button:disabled:not(.on){opacity:.72}
+.fate p{margin:7px 0;font-size:13px;line-height:1.45}
+#processing progress{accent-color:#75d2bd}
+#vaultNav{overflow-x:auto}
 body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
 #gate{position:fixed;inset:0;background:linear-gradient(90deg,#03041200 35%,#05081c42 56%,#05061999),var(--eclipse) 38% center/cover;overflow:auto;display:flex;align-items:safe center;justify-content:flex-end;isolation:isolate}
 #gate::before{content:'';position:fixed;inset:0;background:linear-gradient(0deg,#060718a8,transparent 22%);pointer-events:none;z-index:-1}
@@ -963,7 +974,7 @@ body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
 <p><b>1º · 2º · 3º</b> · Coroa do Eclipse, Chama de prata e Chama de bronze. O título aparece na liga na semana seguinte.</p>
 Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 </div>
-<details><summary>Regras e pontuação</summary><p>A Provação usa somente as cinco peças permanentes, com até 4 pontos de poder por espaço. O conjunto fica fixo do início ao fim da tentativa. A campanha fica pausada enquanto a Provação está aberta. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
+<details><summary>Regras e pontuação</summary><p>A Provação fornece os mesmos cinco itens com 2 pontos por espaço para todos. A campanha continua durante a prova. Você tem três entradas por dia, renovadas à meia-noite UTC. A semana muda na segunda às 00h UTC e encerra partidas pendentes. Conta o seu melhor resultado finalizado.</p>
 <p>O herói enfrenta 12 encontros, incluindo três chefes, e escolhe a resposta e as poções automaticamente. Uma defesa correta aumenta a sequência até 4, valendo 6 pontos por elo. Repetir uma técnica custa 10 PV extras. A técnica marcada com uma estrela rende 48 pontos a mais. Cada classe perde 3 PV a menos e recebe 14 pontos a mais na sua especialidade. Uma poção repõe até 32 PV e deixa o mesmo inimigo na arena. Se cair, só os pontos dos encontros vencidos contam. Vencer os 12 dá 200 pontos mais os PV restantes e 35 por poção guardada.</p></details>
 </dialog>
 <dialog id=gallery aria-label="Galeria de combate">
@@ -1032,7 +1043,7 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <dialog id="rebirth" aria-labelledby="rebTitle">
 <div id=rebScene><div><small id=rebTag></small>
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
-<div id=rebReq></div>
+<div id=rebReq></div><p id=groupHint></p>
 <div id="rebBonus"></div>
 <div id=pactPanel><strong>Escolha um bônus permanente de +5%</strong>
 <div id=pactList role=group aria-label="Bônus permanente da campanha"></div>
@@ -1441,7 +1452,7 @@ function setPermanent(values){
  s.permaBonus=[...values]
  if(life!=null&&life>0)s.life=Math.min(maxLife(),Math.max(1,Math.round(life*maxLife()/before)))
 }
-const atk=()=>Math.round((s.blessing?1.03:1)*(1+powerBonus()+(caster()?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
+const atk=()=>Math.round((1+(s.cycle>=10&&s.training?.sigil===1 ? .1:0)+(s.cycle>=20?(s.training?.polish||0)*.03:0)+(s.cycle>=50?(s.ancients||0)*.02:0))*(s.blessing?1.03:1)*(1+powerBonus()+(caster()?focusBonus()*.5:0))*(1+permanent(0)/100)*(9+s.lv*2+value(0))*(1+value(9)/100)*(1+training().r[0]*.08)*1.125**s.w*(1+bonus(0)/100)*(1+s.cycle*.05)
  *(1+(archive().stats[0]+(worn(0)?9:0)+(worn(11)?6:0)+(s.rift&&worn(8)?16:0)+(worn(12)&&s.life<maxLife()/2?18:0))/100)*[1.28,1,.92,1.09,1.055,1.01,1.09,1.04,1.14][s.hero]);
 const critical=()=>Math.min(75,6+permanent(2)/2+.3*stat(2)+archive().stats[4]+(worn(1)?6:0)+value(2)+bonus(2));
 function insight(){return Math.min(10,s.failures?.[s.a]||0)}
@@ -1489,7 +1500,7 @@ function switchHero(h){
  s.lockers??=[[],[],[]];s.lockers[s.hero]=s.gear
  s.builds??=[];s.builds[s.hero]=training()
  s.ward=false;s.storm=0;s.frost=0;if(s.beginner&&s.beginner[h]==null)s.beginner[h]=true
- s.hero=h;s.training=s.builds[h];s.builds[h]=null
+ s.resilience=0;s.hero=h;s.training=s.builds[h];s.builds[h]=null
  s.gear=slots.map((_,j)=>s.lockers[h]?.[j]||0);s.lockers[h]=[]
  if(s.smart)fitBest()
  assignFree();s.life=Math.ceil(maxLife()*fraction);s.meter=0;s.flash=null
@@ -1581,7 +1592,7 @@ function preparation(){
  return Math.max(0,5-(huntToken().prep||0))
 }
 function challenge(){if(preparation()||gateClosed()||s.rift||s.rest||s.boss||!hasKey()||s.k[s.a]<req()||s.a<s.wins)return;if(s.goal==='prep'){s.life=maxLife();s.ward=true;huntToken().prep=0}
- s.boss=15;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
+ s.damage=0;s.boss=15;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
 function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(routeLimit(),s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
@@ -1594,7 +1605,7 @@ function ascend(choice=0){
  const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s
  const receipts=s.resetRecords||[]
  receipts.push({op:'rebirth',id:cycle+1,level:s.lv,gold:s.g,fragments:rite().shards,cores:rite().cores})
- s={...fresh(),manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
+ s={...fresh(),echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
  log('Renascimento '+s.cycle+' • +5% de ataque base e +5% de '+blessings[choice].toLowerCase())
  return true
 }
@@ -1799,13 +1810,29 @@ function exploreTurn(){
 function tick(){exploreTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
+function autoRescue(){
+ const h=training()
+ if(!s.beginner?.[s.hero]||h.manual||s.rift||s.boss||s.rest||!s.auto||s.turn%5)return
+ if(!h.rescue){
+  if(h.deaths<2&&insight()<3)return
+  if(points()!==12||loadout().length)return
+  h.rescue=true
+  log('Treino assistido • Vitalidade, Cura e Rajada')
+ }
+ for(const j of [1,0,3]){
+  if(h.r[j]<3)train(j)
+ }
+ if(!loadout().includes(3))slot(3)
+ if(!loadout().includes(1))slot(1)
+}
 function combatTurn(){
+ autoRescue()
  if(s.camp&&!s.rest&&s.g>=cost())returnCamp()
  if(s.boss&&s.charge===60&&!s.boost&&!s.rest){s.charge=0;s.boost=10}
- s.events=[];s.rings=[];s.links=[];produce();s.turn++
+ s.wasArea=!!(s.rings?.length||s.links?.length);s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=forgeReserve()+cost())forge()
  if(!s.rest){
-  s.mp=Math.min(manaMax(),(s.mp??manaMax())+2+bonus(8))
+  s.mp=Math.min(manaMax(),(s.mp??manaMax())+2+bonus(8)-(s.echo?1:0)+(vocation()===25?3:0))
   if(s.life>0&&bonus(9))s.life=Math.min(maxLife(),s.life+Math.ceil(maxLife()*Math.min(3,bonus(9))/100))
   sip(0);sip(1)
  }
@@ -1834,7 +1861,7 @@ function combatTurn(){
  if(s.doubleHit){s.haste-=100;s.damage+=Math.round(atk()*skillPower())}
  if(s.boost)s.boost--;
  if(s.boss){
-  const shield=region()%4===1&&s.boss>10 ? .6 : 1
+  const shield=rivalKind()===4&&s.boss%4===2 ? .65:region()%4===1&&s.boss>10 ? .6 : 1
   s.damage=Math.round(s.damage*shield*(s.hero===4?1.28:s.hero===0?1.25:1)*(1+.06*insight())*(1+guild().rank[0]*.08+(value(6)+permanent(4))/100+archive().stats[5]/100+(worn(3) ? .2:0)+(worn(14) ? .3:0)))
  }
  volley()
@@ -1846,7 +1873,7 @@ function combatTurn(){
   if(milestone()&&s.parried){
    archive().dust+=3;recordDrop('Ruptura bloqueada • +3 de pó')
   }
-  s.failedBoss=0;s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
+  s.resilience=0;s.failedBoss=0;s.streak=0;s.backoffs=0;s.shelter=0;loot(true);s.boss=0;s.wins++;s.retreat=0;
   if(s.auto&&!gateClosed())travel(s.wins);
   log(gateClosed()?'Rota completa • renasça na fase 1 ou siga caçando':'Vitória! Fase '+(cleared()+1)+' • '+mapName(s.wins))
  }else{
@@ -1959,7 +1986,7 @@ function hunt(){
  if(h.kite&&!guarded()){
   let best=-Infinity
   for(const [dx,dy] of paths){
-   const speed=(active(4)?90:56)*(1+agility()+bonus(6)/100)+value(8)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
+   const speed=(s.cycle>=75?1.2:1)*(active(4)?90:56)*(1+agility()+bonus(6)/100)+value(8)+h.r[2]*3,x=f.ox+dx*speed,y=f.oy+dy*speed
    if(x< -98||x>866||y<18||y>407)continue
    let score=-((x-384)**2+(y-220)**2)*.00018
    for(const m of f.m)score-=1e6/(1800+(x-m.x)**2+(y-m.y)**2)
@@ -1976,6 +2003,7 @@ function hunt(){
  }
  if(region()>=8&&f.age%6===0&&f.ambush)s.hit+=Math.ceil((6+s.a)*pressure())
  if(s.boss){
+  s.hit+=rivalHit()
   if(milestone()&&s.boss%5===2){
    s.parried=true;log('Guarda automática • ruptura bloqueada')
   }
@@ -1999,9 +2027,13 @@ function hunt(){
  if(guarded()&&has(3))s.life=Math.min(maxLife(),s.life+Math.ceil(.02*maxLife()))
  s.dodged=!!(s.hit&&agility()&&random()<agility())
  if(s.dodged)s.hit=0
- s.hit=Math.round(s.hit*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ const specialization=vocation()
+ const mitigation=specialization===0 ? .78:specialization===19 ? .82:specialization===23 ? .75:1
+ s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.09*(s.resilience||0):1)*mitigation*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ if(!s.life&&s.cycle>=100&&!s.reborn){s.reborn=true;s.life=maxLife();log('Lenda • segunda vida')}
  if(s.life)return true
  s.flash=null
+ if(s.beginner?.[s.hero]&&!s.rift)s.resilience=Math.min(5,(s.resilience||0)+1)
  s.losses??=[]
  s.losses.unshift({zone:region(),stage:stage(),mob:nameNow(),d:s.hit,turn:s.turn,hero:s.hero,cause:ambush?'Emboscada':s.boss&&s.boss%5===2&&milestone()?'Ruptura':s.boss?'Guardião':'Cerco'})
  s.losses.length=Math.min(12,s.losses.length)
@@ -2021,7 +2053,7 @@ function slot(i){
 function respec(){
  const h=training()
  h.xp+=h.r.reduce((sum,n)=>sum+5*n*(n+1)/2,0)
- h.r=[0,0,0,0];h.slots=[];h.effects={};s.life=Math.min(s.life??maxLife(),maxLife())
+ h.reserve=[];h.r=[0,0,0,0];h.slots=[];h.effects={};s.life=Math.min(s.life??maxLife(),maxLife())
 }
 function active(i){return loadout().includes(i)&&training().effects?.[i]>s.turn}
 // A técnica de cada classe consome 100 de energia.
@@ -2042,8 +2074,9 @@ function ultimate(){
  s.flash=null
  s.meter=(s.meter||0)+[14+(s.hit?14:0),12+(s.crit?18:0),14+(h.casting?22:0),16+(s.crit?9:0),13+(s.hit?7:0),14+(s.crit?14:0),17,14+(s.hit?12:0),18][s.hero]
  if(s.meter<100)return 1
- if((s.mp??manaMax())<18){s.meter=100;return 1}
- s.mp=(s.mp??manaMax())-18
+ const energy=s.cycle>=40?12:18
+ if((s.mp??manaMax())<energy){s.meter=100;return 1}
+ s.mp=(s.mp??manaMax())-energy
  s.meter-=100
  s.flash=pathsByClass[s.hero][p][0]
  log('✦ '+s.flash)
@@ -2226,7 +2259,38 @@ function volley(){
   if(due(5,6))circle(f,has(6)?240:154,has(7)?1.15:.6,'Nova glacial',has(8)?4:2)
   if(due(10,4))chain(true)
  }
+ const chance=vocation(),turn=s.turn
+ if(s.cycle>=25&&turn%5===0)strike(t,power*.8,'Despertar')
+ if(chance>=0){
+  const tag=vocations[h][chance%3],hit=k=>strike(t,power*k,tag)
+  switch(chance){
+   case 1:if(s.hit)strike(t,s.hit*2.5,tag);break
+   case 2:if(turn%4===0)heal(.08);break
+   case 3:if(turn%4===0)chain(false);break
+   case 4:if(s.crit)hit(.4);break
+   case 5:if(s.crit)f.poison=true;if(f.poison)hit(.30);break
+   case 6:if(turn%6===0)circle(t,222,.4,tag,2);break
+   case 7:if(turn%4===0)circle(t,210,1.2,tag);break
+   case 8:if(turn%5===0)chain(true);break
+   case 9:if(turn%2===0)hit(.55);break
+   case 10:if(s.hit)hit(1.3);break
+   case 11:if(s.life<maxLife()*.7)hit(.35);break
+   case 12:if(turn%3===0)heal(.05);break
+   case 13:if(turn%5===0)s.ward=true;break
+   case 14:if(s.boss)hit(.65);break
+   case 15:if(s.left>0&&s.left<hp()*.4)hit(.9);break
+   case 17:if(turn%4===0)circle(t,195,1.1,tag);break
+   case 18:if(turn%2===0)hit(.75);break
+   case 20:if(s.crit)heal(.06);break
+   case 21:if(s.life<maxLife()*.6)hit(.8);break
+   case 22:if(turn%4===0)heal(.07);break
+   case 24:if(s.party.length>=2)hit(.35);break
+   case 25:if(turn%4===0)heal(.04);break
+   case 26:if(turn%3===0)circle(t,200,.9,tag);break
+  }
+ }
  s.events=events
+ if(s.echo&&s.turn%25===0)strike(t,power*1.5,"Tríplice eco")
  s.damage+=t.extra||0;t.extra=0
  for(let j=m.length-1;j>=1;j--){
   const u=m[j]
@@ -2251,7 +2315,7 @@ const cardStats=['ataque','PV máximos','adena','XP','crítico','dano em chefes'
 const cardPower=[.5,5,1,1,.25,.75]
 const cardRates=[.02,.01,.005]
 const relicRate=.0004,guardianRate=.08,riftRate=.20
-const nextVaultRate=()=>archive().dry>=4?1:dropChance(riftRate)
+const nextVaultRate=()=>archive().dry>=4?1:(riftRate)
 function archive(){
  return s.archive??={cards:Array(N*3).fill(0),stats:cardStats.map(()=>0),owned:[],sockets:[],dust:0,keys:1,progress:0,history:[],clears:0,losses:0,rev:0}
 }
@@ -2261,7 +2325,7 @@ function recordDrop(message){
  a.history.unshift(message);a.history.length=Math.min(6,a.history.length);a.rev++
  log(message)
 }
-function cardRate(i){return dropChance(cardRates[i%3]*(worn(13)?1.5:1))}
+function cardRate(i){return (cardRates[i%3]*(worn(13)?1.5:1))}
 function awardCard(i){
  const a=archive(),j=i%6
  if(a.cards[i]||s.holds?.["card"+i]){a.dust++;recordDrop('Carta repetida • '+nameOf(i)+' • +1 pó');return}
@@ -2302,9 +2366,9 @@ function improve(i){
 }
 function rollArchive(i,boss){
  const a=archive()
- if(boss){if(random()<dropChance(guardianRate))awardRelic(region());return}
+ if(boss){if(random()<(guardianRate))awardRelic(region());return}
  if(random()<cardRate(i))awardCard(i)
- if(random()<dropChance(relicRate))awardRelic(region())
+ if(random()<(relicRate))awardRelic(region())
  if(!s.rift&&a.keys+(s.holds?.keys?.qty||0)<3&&++a.progress>=40){a.progress=0;a.keys++;a.rev++}
 }
 function canRift(){return archive().keys>0&&!s.boss&&!s.rest&&!s.rift&&!s.camp&&!s.recover}
@@ -2367,7 +2431,7 @@ const stat=i=>attributes()[i]+attributes(true)[i]
 const reduction=()=>1-1/(1+.009*stat(3)+.01*(permanent(3)+bonus(3)))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
 const focusBonus=()=>.6*stat(4)/(stat(4)+35)
-const agility=()=>.32*stat(5)/(stat(5)+50)
+const agility=()=>(vocation()===16 ? .12:0)+.32*stat(5)/(stat(5)+50)
 function validBuild(build,budget){
  return Array.isArray(build)&&build.length===6&&Array.from(build).every(n=>Number.isSafeInteger(n)&&n>=0)&&spent(build)<=budget
 }
@@ -2471,7 +2535,7 @@ function sealDrop(boss){
  const m=market()
  if(!m.gift){m.gift=!!grantSeal(s.hero%6,'Primeira caça');return}
  m.rng=(Math.imul(m.rng,22695477)+1)>>>0
- if(m.rng/4294967296<dropChance(boss ? .12 : .0015)){
+ if(m.rng/4294967296<(boss ? .12 : .0015)){
   const roll=(m.rng%100)
   grantSeal(roll<3?5:roll<12?4:roll<25?3:roll%3,'Fase '+stage())
  }
@@ -2576,9 +2640,74 @@ function returnCamp(){
  return true
 }
 
-const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=url=>{let a=new Image();a.src=url;return a};
+// A vocação complementa as técnicas do herói e acompanha o treino da classe.
+const vocations=[
+ ['Fortaleza','Reflexão','Guardião sagrado'],
+ ['Ricochete','Precisão','Veneno'],
+ ['Gelo','Fogo','Tempestade'],
+ ['Sangramento','Contra-ataque','Fúria'],
+ ['Cura divina','Proteção','Exorcismo'],
+ ['Execução','Sombras','Toxinas'],
+ ['Invocação','Maldição','Vampirismo'],
+ ['Frenesi','Resistência','Colosso'],
+ ['Inspiração','Harmonia','Discórdia']
+]
+const vocationInfo=[
+ ['−22% de dano sofrido','Devolve 250% do dano recebido','Cura 8% dos PV a cada 4 turnos'],
+ ['Salta entre alvos a cada 4 golpes','Críticos causam +40% do ataque','Perfura com 30% do ataque por turno após o 1º crítico da luta'],
+ ['Congela a área por 2 turnos a cada 6 golpes','Queima a área por 120% a cada 4 golpes','Raio encadeado a cada 5 golpes'],
+ ['+55% do ataque a cada golpe par','Contra-ataca com 130% ao sofrer dano','+35% do ataque abaixo de 70% dos PV'],
+ ['Cura 5% dos PV a cada 3 turnos','Protege o próximo golpe a cada 5 turnos','+65% do ataque contra chefes'],
+ ['+90% do ataque contra alvos abaixo de 40%','+12 pontos de esquiva','Envenena a área a cada 4 golpes'],
+ ['Um espectro golpeia por 75% a cada 2 turnos','−18% de dano recebido','Recupera 6% dos PV em críticos'],
+ ['+80% do ataque abaixo de 60% dos PV','Cura 7% dos PV a cada 4 turnos','−25% de dano sofrido'],
+ ['+35% do ataque com dois aliados','+3 MP por turno e 4% de cura a cada 4 turnos','Onda de 90% na área a cada 3 golpes']
+]
+const milestones=[[5,'Vocação','Escolha uma das três especializações da classe.'],[10,'Runa','Escolha entre força e proteção.'],[15,'Segunda página','Alterne entre duas combinações de ativas.'],[20,'Refinamento','Invista adena para reforçar o ataque da classe.'],[25,'Despertar','O quinto golpe soma 80% do ataque.'],[30,'Chefe mundial','Grupo a partir do nível 100 e 30 renascimentos por membro.'],[40,'Ascensão','A técnica de classe gasta 12 MP em vez de 18.'],[50,'Arsenal ancestral','Peças permanentes épicas ou melhores somam 2% de ataque cada.'],[75,'Montaria','O corcel astral aumenta o deslocamento tático em 20%.'],[100,'Lenda','Evita a morte uma vez por renascimento e restaura todos os PV.']]
+function vocation(){
+ const choice=s.training?.specialty
+ return s.cycle>=5&&Number.isInteger(choice)?s.hero*3+choice:-1
+}
+function refineCost(){return 250000*2**(training().polish||0)}
+function changeFate(action,n=0){
+ if(s.boss||s.rest||s.rift)return false
+ const h=training()
+ if(action==='specialty'&&s.cycle>=5&&[0,1,2].includes(n))h.specialty=n
+ else if(action==='rune'&&s.cycle>=10&&[1,2].includes(n))h.sigil=n
+ else if(action==='page'&&s.cycle>=15){
+  const current=loadout();h.slots=h.reserve||[];h.reserve=current;h.page=!h.page;h.effects={}
+ }else if(action==='polish'&&s.cycle>=20&&(h.polish||0)<5&&s.g>=refineCost()){
+  s.g-=refineCost();h.polish=(h.polish||0)+1
+ }else return false
+ return true
+}
+const guardianRules=[
+ ['Devorador de mana','Drena 12 MP a cada três turnos. Leve poções de mana.'],
+ ['Rei dos Espinhos','A cada três turnos, reflete até 12% dos seus PV. Prepare cura.'],
+ ['Imperador das Cinzas','Queimadura crescente. Vença cedo ou use proteção.'],
+ ['Senhor dos Mortos','Invoca lacaios. Técnicas de área ou ataques encadeados dispersam o cerco.'],
+ ['Dragão do Eclipse','Alterna sopro e escamas. Entre com vida cheia e mantenha a cura automática.']
+]
+function rivalKind(){return s.rift||s.a<11?-1:(s.a-11)%5}
+function rivalHit(){
+ const k=rivalKind(),turn=16-s.boss
+ if(k<0)return 0
+ const hp=maxLife(),strength=degree()[2]*(1-insight()*.055)
+ if(k===0&&turn%3===0)s.mp=Math.max(0,(s.mp??manaMax())-12)
+ if(k===1&&turn%3===0)return Math.ceil(Math.min(hp*.12,(s.damage||0)*.025)*strength)
+ if(k===2)return Math.ceil(hp*.007*turn*strength)
+ if(k===3&&turn%3===0){
+  const dispersed=s.wasArea||active(5)
+  log(dispersed?'Lacaios dispersos':'Cerco dos lacaios')
+  return Math.ceil(hp*(dispersed ? .035:.14)*strength)
+ }
+ return k===4&&turn%4===1&&turn>1?Math.ceil(hp*.23*strength):0
+}
+
+const deferredImages=[]
+const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=url=>{let a=new Image();if(url.startsWith("/midia/")&&url!==gateArt)deferredImages.push(()=>{a.src=url});else a.src=url;return a};
 function sheet(name,data){
- const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(',')[1]),v=>v.charCodeAt(0))],{type:data.slice(5,data.indexOf(';'))}))
+ const url=data.startsWith("/")?data:URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(',')[1]),v=>v.charCodeAt(0))],{type:data.slice(5,data.indexOf(';'))}))
  document.documentElement.style.setProperty('--'+name,'url('+url+')')
  return image(url)
 }
@@ -2695,7 +2824,7 @@ function render(){
  $('zone').textContent=mapName();$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
  $('parry').hidden=!rupture()
  $('parry').textContent='⛨ Guarda automática · '+rupture()
- $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
+ $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+'<span style="white-space:nowrap">'+num(s.left||hp())+' PV</span>'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
  $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req()||!hasKey()||!!preparation());$('boss').className='cta';
@@ -2739,9 +2868,10 @@ function render(){
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(routeLimit(),s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
+ if(rivalKind()>=0&&!s.rest&&!gateClosed())$('advice').textContent=guardianRules[rivalKind()].join(' · ')
  worldHud()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
- const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths,!!s.rest,s.g>=refineCost()]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
@@ -2758,7 +2888,7 @@ function render(){
   <div class=row><b>+${inheritance()} pontos permanentes · Ataque +${5*s.cycle}% → +${5*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
  if(tab===6)panel.innerHTML=collection()
- if(tab===5)panel.innerHTML=mapBoard()+tree()
+ if(tab===5)panel.innerHTML=fatePanel()+mapBoard()+tree()
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  panel.innerHTML=squad()
@@ -2786,6 +2916,7 @@ function openRebirth(){
  $('pactList').innerHTML=blessings.map((name,i)=>`<button type=button onclick="selectPact(${i})">${token([1,7,0][i])}<b>${name}</b><small></small></button>`).join('')
  selectPact(0)
  $('rebReq').innerHTML=rebRequirements()
+ $('groupHint').textContent=s.lv<100?'Quer jogar em grupo? Faltam '+(100-s.lv)+' níveis. Escolha Continuar aqui para chegar ao nível 100 antes de renascer.':'Grupo liberado pelo nível. Se renascer agora, você precisa voltar ao nível 100 para entrar em outra sala.'
  $('acceptRebirth').disabled=!eligible()
  $('acceptRebirth').textContent=eligible()?'Renascer por '+num(fee())+' adena':'Requisitos pendentes'
  $('rebirth').showModal()
@@ -2910,7 +3041,9 @@ function draw(){
   const dx=motion.dx,dy=motion.dy,moving=!s.rest&&!s.paused&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
   const attacking=!s.paused&&t>.32&&t<.59
-  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a),76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
+  const mounted=s.cycle>=75&&!s.rest
+  if(mounted)drawSteed(c,X,Y,(attacking||!moving)?target.x<X:dx<0,moving?walk%4:0)
+  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a)-(mounted?14:0),mounted?57:76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');paintFoe(c,i,X-46+92*j,Y+52,45,motion.dx<0,walk)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
@@ -3027,7 +3160,7 @@ function collection(){
  const footer=`<p>Compartilhado por todas as classes deste save. Sobrevive ao renascimento e fica fora da venda automática.</p><div class=mini>${list}</div>`
  if(shelf)return title+`<p>Ative duas relíquias. A troca fica bloqueada em Fendas e chefes. Repetidas rendem 8 de pó.</p>
  <div class=bonds>${[0,1].map(k=>{const j=a.sockets[k];return j==null?'<div>◇ Espaço livre</div>':`<button ${s.rift||s.boss?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}${relics[j][0]} ×</button>`}).join('')}</div>
- <p>Chance da relíquia local por monstro ${pct(dropChance(relicRate))} · guardião ${pct(dropChance(guardianRate))} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
+ <p>Chance da relíquia local por monstro ${pct((relicRate))} · guardião ${pct((guardianRate))} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
  <div class=hoard>${relics.map(([name,bonus],j)=>`<button data-relic="${j}" class="${worn(j)?'on':''} ${a.owned.includes(j)?'':'unknown'}" ${s.rift||s.boss||!a.owned.includes(j)||(!worn(j)&&a.sockets.length===2)?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}<b>${name}</b><span>${bonus}</span><small>${worn(j)?'Ativa':a.owned.includes(j)?'Guardada':areas[j][0]}</small></button>`).join('')}</div>`+footer
  return title+`<div class=perks>${a.stats.map((v,j)=>`<span><b>+${num(v)}${j===1?'':'%'}</b> ${cardStats[j]}</span>`).join('')}</div>
  <div class="row folio"><button aria-label="Região anterior" onclick="folio=${(r+N-1)%N};signature='';render()">‹</button>
@@ -3120,7 +3253,7 @@ $('kite').onchange=e=>{training().kite=e.target.checked;commit()}
 
 function tree(){
  const h=training()
- return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="respec();commit()">Redistribuir</button></div>
+ return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="training().manual=true;respec();commit()">Redistribuir</button></div>
  <div class=schools>${pathsByClass[s.hero].map(([name,d],i)=>`<button ${s.boss?'disabled':''} class="${i===(h.path||0)?'on':''}" onclick="training().path=${i};signature='';commit()"><b>${(h.path||0)===i?'◆ ':'◇ '}${name}</b><span>${d}</span></button>`).join('')}</div>
  <p>${resource[s.hero]} • ${['+14 por golpe e +14 ao sofrer dano','+12 por golpe e +18 em críticos','+14 por golpe e +22 ao conjurar','+16 por golpe e +9 em críticos','+13 por golpe e +7 sob ataque','+14 por golpe e +14 em críticos','+17 por golpe','+14 por golpe e +12 sob ataque','+18 por golpe'][s.hero]}. Aos 100, dispara sua técnica. Escolha duas ativas nos graus 1 e 3.</p>
  <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>
@@ -3130,6 +3263,48 @@ function tree(){
  ${loadout().length?'<h4>Runas das habilidades</h4>':''}
  ${loadout().map(j=>`<div class=row><b>${spells[j]}</b>${chooser('rune'+j,['Equilíbrio · 12 turnos','Pressa · 9 turnos','Potência · 15 turnos'],rune(j),'(training().runes??={})['+j+']=+this.value')}</div>`).join('')}
  <p>Pressa reduz a duração em 1 turno. Potência estende o efeito em 3 turnos ou aumenta Cura para 55%. Cada abate rende 1 essência e cada chefe rende 10. Redistribuir devolve a essência investida.</p>`
+}
+
+function fateAction(op,n){
+ if(!changeFate(op,n))return
+ signature='';commit()
+}
+function fatePanel(){
+ const h=training(),lock=s.boss||s.rift||s.rest
+ const pick=(action,i,name,description,on,locked=false)=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${lock||locked||on?'disabled':''} onclick="fateAction('${action}',${i})"><b>${on?'◆ ':''}${name}</b><small>${description}</small></button>`
+ const next=milestones.find(x=>x[0]>s.cycle)
+ return `<section class=fate><label><input type="checkbox" ${!h.manual?'checked':''} onchange="training().manual=!this.checked;signature='';commit()"> Socorro de iniciante</label><p>Com modo iniciante e avanço automático, se o treino estiver vazio após duas mortes ou três falhas no chefe, o herói usa essência para aprender Vitalidade, Força e Armadura até grau 3 e equipa Cura e Rajada. Desmarque para treinar por conta própria.</p><div class=row><b>Ascensão · ${classes[s.hero]}</b><span>${s.cycle} renascimentos</span></div>
+ <p>${next?'Próximo marco · '+next[1]+' no '+next[0]+'º renascimento':'Todos os marcos alcançados'}${lock?' · Ajustes liberados após a luta ou recuperação.':''}</p>
+ <div class=paths>${vocations[s.hero].map((n,i)=>pick('specialty',i,n,vocationInfo[s.hero][i],i===h.specialty,s.cycle<5)).join('')}</div>
+ ${s.cycle>=10?`<div class=paths>${pick('rune',1,'Runa de brasa','+10% ataque',h.sigil===1)}${pick('rune',2,'Runa de pedra','−10% dano recebido',h.sigil===2)}</div>`:''}
+ ${s.cycle>=15?`<button ${lock?'disabled':''} onclick="fateAction('page')">Ativas · página ${h.page?'II':'I'} · alternar</button>`:''}
+ ${s.cycle>=20?`<button ${lock||h.polish>=5||s.g<refineCost()?'disabled':''} onclick="fateAction('polish')">Refino +${(h.polish||0)*3}% ataque · ${h.polish>=5?'Máximo':'+3% por '+num(refineCost())+' adena'}</button>`:''}
+ <details ontoggle="window.fateVisible=this.open" ${window.fateVisible?'open':''}><summary>Trilha de renascimentos</summary>
+ ${milestones.map(([k,n,d])=>`<p><b>${s.cycle>=k?'◆':'◇'} ${k} · ${n}</b> — ${d}</p>`).join('')}</details></section>`
+}
+
+// Montaria da campanha. O passo acompanha a direção e o ciclo de caminhada.
+function drawSteed(d,x,y,left,frame){
+ const pixels=[
+ '                  c  c  ',
+ '                ppdccd  ',
+ '               pbbffbdb ',
+ '              ppbfbbbedb',
+ '           pp ppbfbdbbbb',
+ '   ppppbbbbbbppbfbbd ddd',
+ ' ccppbbffggggggbfbbd    ',
+ ' cp dbfbggcggggbbbd     ',
+ 'cp  dbbbbbbbbbbbbd      ',
+ 'p   debbdeedddbebd      ']
+ const colors={c:'#9cf9f7',b:'#4c6387',f:'#91accb',p:'#4873b7',d:'#162137',e:'#e9fff4',g:'#c08549'}
+ d.save();d.translate(Math.round(x),Math.round(y));d.scale(left?-3:3,3)
+ for(let k=0;k<4;k++){
+  const shift=[0,1,0,-1][(frame+k)%4]
+  d.fillStyle=k%2?colors.b:colors.d;d.fillRect((k<2?-7:3)+k%2*2,-5,2,3)
+  d.fillRect((k<2?-7:3)+k%2*2+shift,-3,2,2);d.fillStyle=colors.c;d.fillRect((k<2?-7:3)+k%2*2+shift,-1,2,1)
+ }
+ pixels.forEach((r,i)=>[...r].forEach((v,j)=>{if(colors[v]){d.fillStyle=colors[v];d.fillRect(j-12,i-14,1,1)}}))
+ d.restore()
 }
 
 // As duas reservas são confirmadas juntas. Fechar cancela a prévia.
@@ -3685,7 +3860,11 @@ const Cofre=(()=>{
   const out=Array(10).fill(0)
   v.worn.forEach((id,i)=>{
    const t=find(v,id),a=affix(t)
-   if(a&&i===t.slot&&!t.price)out[a[0]]+=a[1]
+   if(a&&i===t.slot&&!t.price){
+    out[a[0]]+=a[1]
+    if(t.aspect===1){out[0]+=6;out[3]-=3}
+    if(t.aspect===2){out[3]+=6;out[0]-=3}
+   }
   })
   return out
  }
@@ -3718,7 +3897,7 @@ const Cofre=(()=>{
  }
  function take(v,slot,random,uid,boost){
   const roll=random()
-  let q=boost?(roll<.052?4:roll<.125?3:roll<.335?2:1):(roll<.002?4:roll<.025?3:roll<.185?2:1)
+  let q=(roll<.002?4:roll<.025?3:roll<.185?2:1)
   if(v.dry>=79)q=Math.max(q,3)
   if(v.rareDry>=11)q=Math.max(q,2)
   v.dry=q>=3?0:v.dry+1;v.rareDry=q>=2?0:v.rareDry+1
@@ -3830,6 +4009,10 @@ const Cofre=(()=>{
   switch(op){
    case 'equip':v.worn[t.slot]=id;return result(v,name+' em uso.')
    case 'off':need(worn,'Esta peça não está equipada.');v.worn[t.slot]=null;return result(v,name+' guardado no cofre.')
+   case 'aspect':
+    need(t.q>=3&&[0,1,2].includes(slot)&&slot!==(t.aspect||0)&&v.shards>=6,'Escolha outra afinidade e reserve 6 cristais.')
+    v.shards-=6;t.aspect=slot
+    return result(v,name+' · '+['Equilíbrio','Ímpeto','Vigília'][slot])
    case 'upgrade':{
     const pay=cost(t)
     need(pay>0&&v.shards>=pay,'Faltam cristais ou a peça já está no máximo.')
@@ -3928,7 +4111,7 @@ const League=(()=>{
   else r.stage++
   return true
  }
- return {favorite,clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
+ return {standard:()=>[2,2,2,2,2],favorite,clock,foe,odds,act,start,maxHP,cap,heal,threats,arts,counters,titles}
 })()
 
 function showHuntGoal(){
@@ -3986,7 +4169,7 @@ async function syncLeague(op,choice){
  if(leagueBusy)return
  leagueError=''
  if(op&&!ranked){
-  if(op==='start')trainingRun=League.start(choice,permaRanks())
+  if(op==='start')trainingRun=League.start(choice,League.standard())
   else if(League.act(trainingRun,drillClock.week,choice)&&choice<3)leagueHit=performance.now()
   leaguePanel()
   return
@@ -4026,8 +4209,8 @@ function leaguePanel(){
   $('standing').append(row)
  }
  if(!ladder?.top?.length)$('standing').textContent=online?'Nenhum resultado nesta semana. Vença um encontro e finalize a partida para abrir o placar.':'Entre na versão online para ver as 20 melhores pontuações.'
- const h=r?.hero??s.hero,preview=r||League.start(h,permaRanks()),cap=League.cap(preview)
- $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??cap}/${cap}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??cap,cap,'#64dbaf')}<div class=mini>✦ Permanentes · ${(preview.gear||[]).reduce((a,b)=>a+b,0)}/20 de poder · ${r&&!r.done?'conjunto fixo da partida':'ajuste antes de entrar'}</div>`
+ const h=r?.hero??s.hero,preview=r||League.start(h,League.standard()),cap=League.cap(preview)
+ $('leagueHud').innerHTML=`<div class=row><b>${classes[h]} · ♥ ${r?.hp??cap}/${cap}</b><strong>${num(r?.score||0)} pts</strong></div>${bar(r?.hp??cap,cap,'#64dbaf')}<div class=mini>✦ Provação · kit padronizado · sem bônus VIP</div>`
  $('leagueHistory').textContent=''
  if(r?.record.length){
   const last=r.record.at(-1)
@@ -4039,7 +4222,7 @@ function leaguePanel(){
   const lock=ranked&&(!online||!ladder.left)
   const title=r?(r.hp?'Conquistou a arena!':'Caiu no encontro '+r.stage)+' · '+num(r.score)+' pontos':'Escolha sua classe'
   area.innerHTML=`<h3>${title}</h3><p>${lock?(online?'Suas entradas voltam às 00h UTC. Treine enquanto espera.':'Entre para competir ou escolha o treino livre.'):(ranked?'Uma entrada será usada ao escolher a classe.':'Escolha uma classe para treinar.')} Cada herói tem uma técnica favorita.</p>
-   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,permaRanks()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
+   <div class=moves>${classes.map((n,i)=>`<button ${lock?'disabled':''} onclick="syncLeague('start',${i})">${face(i)}<strong>${n}</strong><span>♥ ${League.cap(League.start(i,League.standard()))} · ${League.arts[League.favorite[i]]}</span></button>`).join('')}</div>`
  }else{
   const e=League.foe(r,day.week)
   const who=e.boss?['Náuria','Varkor','Orryx'][e.idx]:nameOf(e.idx)
@@ -4115,7 +4298,7 @@ function openVault(page=0){
  refreshVault()
 }
 function changeVaultTab(page){
- sectionVault=page;vaultMessage='';vaultConfirm=null;showVault()
+ sectionVault=page;vaultMessage='';vaultConfirm=null;showVault();if(page===5&&hostedVault)refreshVault()
 }
 async function refreshVault(cmd){
  if(vaultBusy)return
@@ -4126,7 +4309,7 @@ async function refreshVault(cmd){
   let data
   if(hostedVault){
    const opts=cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cmd,rev:vaultState.rev})}:{}
-   const res=await accountFetch('/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
+   const res=await accountFetch(sectionVault===5?'/cofre?charts=1':'/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
    data=await res.json()
    if(!res.ok)throw Error(data.login?'Entre na conta para abrir o arsenal.':data.error||'Atualize o cofre.')
    serverDelta=data.now-Date.now()
@@ -4140,6 +4323,8 @@ async function refreshVault(cmd){
   vaultState=data
   s.blessing=Cofre.blessed(data.v)
   syncTrail(data.v)
+  s.echo=!!Cofre.find(data.v,data.v.worn[0])?.q && Cofre.find(data.v,data.v.worn[0]).q===4
+  s.ancients=data.v.worn.filter(id=>Cofre.find(data.v,id)?.q>=3).length
   s.enchants=Cofre.enchants(data.v)
   s.boosters=data.v.boosters?{...data.v.boosters,offset:serverDelta}:null
   capVitals()
@@ -4171,7 +4356,7 @@ function pickSlot(j,id=''){
 }
 function describeAffix(t){
  const a=Cofre.affix(t)
- return a?'✦ '+traitText(...a):'Sem atributo especial'
+ return a?'✦ '+traitText(...a)+(t.aspect===1?' · +6% ataque / −3 defesa':t.aspect===2?' · +6 defesa / −3% ataque':'')+(t.slot===0&&t.q===4?' · Tríplice eco a cada 25 turnos / −1 MP regenerado por turno na campanha':''):'Sem atributo especial'
 }
 function vaultTile(t,on=false){
  return `<button style="--quality:${vaultColors[t.q]}" class="vaultTile ${on?'selected':''}" onclick="pickSlot(${t.slot},'${t.id}')">${permaIcon(t.slot)}<span>${permaName(t)} <b>+${t.plus}</b><small>${Cofre.names[t.q]} · ${t.price?'Reservado':vaultState.v.worn.includes(t.id)?'Equipado':permaStat(t.slot,Cofre.power(t))}</small><small class=trait>${describeAffix(t)}</small></span></button>`
@@ -4192,7 +4377,7 @@ function showVault(){
  const v=vaultState?.v
  $('eternalTitle').textContent=sectionVault===1?'Liga do Eclipse':'Arsenal permanente'
  $('vaultAccount').textContent=(hostedVault?'Conta online':'Treino local')+(v?' · '+v.account:'')
- $('vaultNav').innerHTML=['Equipamentos','Liga 1×1','Reservas RMT','VIP','Estoque'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
+ $('vaultNav').innerHTML=['Equipamentos','Liga 1×1','Reservas RMT','VIP','Estoque','Rankings'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
  $('vaultMessage').textContent=vaultMessage||(v?v.log[0]:'')||'Conjunto do Viajante equipado. Escolha uma peça e abra seu primeiro baú.'
  $('vaultFooter').innerHTML=hostedVault?'':'Treino neste navegador · Não transfere itens para a conta. <a target="_blank" rel="noopener" href="'+leagueURL+'">Ir para o jogo online ↗</a>'
  if(!v){$('vaultContent').textContent=vaultMessage?'Use Atualizar para tentar novamente.':'Conectando ao cofre…';return}
@@ -4201,7 +4386,7 @@ function showVault(){
   $('vaultContent').querySelector('p').textContent=vaultConfirm.msg
   return
  }
- $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply][sectionVault](v)
+ $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply,vaultCharts][sectionVault](v)
 }
 function vaultGear(v){
  const star=v.dawn?`<div class="vaultBox dawnInfo"><b>✦ Estrela da Alvorada ×${v.dawn}</b> · ${Cofre.blessed(v)?'+3% de ataque na campanha':'Em reserva'}<p>Bônus único para todas as classes desta conta. Sem efeito em duelos e na Liga.</p><button onclick="chosenGood='dawn';changeVaultTab(2)">Reservas RMT</button></div>`:''
@@ -4222,7 +4407,7 @@ function vaultGear(v){
  <div class=row><strong id=nextChest>${chestClock(v)}</strong><button class=cta id=rollChest onclick="refreshVault({op:'open',slot:focused})" ${!Cofre.count(v,nowVault())||v.items.length>=60?'disabled':''}>Abrir baú</button></div>
  ${vip?`<button id=multiChest onclick="refreshVault({op:'multi',slot:focused})">Abrir todos · VIP</button>`:''}
  <div class=mini>60% de vir ${Cofre.slotNames[j].toLowerCase()} · +2 cristais por baú</div>
- <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.paid(v,nowVault())?['66,5%','21%','7,3%','5,2%'][k]:Cofre.rates[k+1]}</b></div>`).join('')}
+ <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.rates[k+1]}</b></div>`).join('')}
  <p>Um baú a cada 15 min, até 6. Raro ou melhor em até ${12-v.rareDry} aberturas. Épico ou melhor em até ${80-v.dry}. A garantia eleva a raridade mínima sem aumentar a chance de lendário.</p></details></div>
  <div class=row><strong>${Cofre.slotNames[j]} · ${items.length}</strong><span>Cofre ${v.items.length}/60</span></div>
  <div class=pieceList>${items.map(t=>vaultTile(t,t.id===it.id)).join('')}</div></div>
@@ -4230,7 +4415,8 @@ function vaultGear(v){
  <strong>${permaName(it)} +${it.plus}</strong><span>${'✦'.repeat(it.plus)+'✧'.repeat(5-it.plus)}</span></div></div>
  <div class=statPair><span>Campanha</span><b>${permaStat(j,p)} ${worn?'':delta?'('+(delta>0?'+':'')+delta+' poder)':'(igual)'}</b></div>
  <div class=statPair><span>Atributo extra</span><b class=trait>${describeAffix(it)}</b></div>
- <div class=statPair><span>Provação PvE</span><b>${compStat(j,Math.min(4,Math.ceil(p/3)))}</b></div>
+ ${it.q>=3&&!it.price?`<div class=fate><b>Afinidade · 6 cristais por troca</b><p>Ímpeto soma 6% de ataque e reduz a defesa em 3. Vigília soma 6 de defesa e reduz o ataque em 3%. Equilíbrio remove a troca.</p>${['Equilíbrio','Ímpeto','Vigília'].map((n,k)=>`<button class="${k===(it.aspect||0)?'on':''}" ${k===(it.aspect||0)||v.shards<6?'disabled':''} onclick="refreshVault({op:'aspect',id:selectedId,slot:${k}})">${n}</button>`).join('')}</div>`:''}
+ <div class=statPair><span>Provação semanal</span><b>Kit igual para todos</b></div>
  <div class=statPair><span>PvP · ${['dano','vida','crítico','bloqueio','especial'][j]}</span><b>${Math.min(4,Math.ceil(p/3))}/4</b></div>
  ${it.price?`<div class=offerControls><input id=offerPrice aria-label="Novo preço" value="${(it.price/100).toFixed(2).replace('.',',')}" inputmode=decimal maxlength=9><button onclick="askVault('list')">Alterar preço</button></div><button onclick="refreshVault({op:'cancel',id:selectedId})">Cancelar reserva · ${money(it.price)}</button>`:`
  <div class=gearButtons><button onclick="refreshVault({op:'${worn?'off':'equip'}',id:selectedId})">${worn?'Guardar':'Equipar'}</button>
@@ -4247,8 +4433,8 @@ function previewPass(){
 function vaultVip(v){
  const live=Cofre.active(v,nowVault()),paid=Cofre.paid(v,nowVault())
  return `<div class="vipBox vaultBox"><small>Clube da Vigília · prévia de compra</small><h2>VIP · R$ 9,90 por 30 dias</h2>
- <div class="passPerks"><b>+20% XP na campanha</b><b>+5 pontos percentuais de drop</b></div>
- <p>100 XP viram 120 XP. A chance de fragmento vai de 10% para 15%. No baú, raros sobem a 21%, épicos a 7,3% e lendários a 5,2%. O restante é incomum. Os bônus não alteram dano, vida, pontos ou tentativas no PvP.</p>
+ <div class="passPerks"><b>+20% XP na campanha</b><b>+5 pontos percentuais nos drops da campanha</b></div>
+ <p>100 XP viram 120 XP. A chance de fragmento vai de 10% para 15%. Vale para troféus, fragmentos e equipamento temporário. Cartas, selos, relíquias, baús e peças de grupo mantêm as chances normais. Lendário de baú continua em 0,2%. Os bônus não alteram dano, vida, pontos ou tentativas no PvP.</p>
  ${paid?`<b>Plano simulado ativo até ${new Date(v.pass.end).toLocaleString('pt-BR')}</b>`:v.pass?'A prévia de compra terminou.':`<button class=cta onclick="previewPass()">Simular compra · R$ 9,90</button>`}
  <p class=mini>Sem cobrança nem renovação. A prévia não se acumula com o teste de conveniência.</p>
  <h3>Conjuntos e abertura em lote</h3>
@@ -4332,6 +4518,17 @@ function playLeague(){
   else{$('duelEnd').hidden=false;status.textContent=message()}
  }
  duelFrame=requestAnimationFrame(draw)
+}
+
+function vaultCharts(v){
+ const charts=vaultState.charts
+ const list=rows=>rows?.length?rows.map((r,i)=>`<p class=row><b>${i+1} · ${String(r.alias).replace(/[<>&]/g,'')}${r.members?' · '+r.members+' membros':''}</b><span>${num(r.points)} pts</span></p>`).join(''):'<p>Aguardando resultados.</p>'
+ return `<div class=fate><b>Estratégia semanal</b><p>Veja o placar na Provação. São 3 tentativas diárias com equipamento padronizado e sem VIP.</p>
+ <button onclick="$('eternal').close();openLeague()">Abrir Provação</button></div>
+ <div class=gearColumns><div class=vaultBox><h3>Poder permanente</h3><p>Registre a defesa na Liga 1×1 para participar.</p>${list(charts?.power)}</div>
+ <div class=vaultBox><h3>Guildas da semana</h3><p>Combine uma sigla com os amigos. A adesão é aberta e vale até segunda às 00h UTC. Cada integrante soma 1 ponto por novo andar, 5 no décimo e 25 por chefe diário.</p>
+ ${!hostedVault?'Disponível no servidor privado.':!charts?'Atualize para consultar o placar.':v.team?.week===charts.week?`<b>${v.team.tag} · sua contribuição ${v.team.score}</b>`:`<label>Sigla semanal <input id="teamTag" placeholder="SOL" maxlength="10"></label><button onclick="const tag=$('teamTag').value.trim().toUpperCase();if(confirm('Entrar em '+tag+' até o final da semana?'))refreshVault({op:'guild',target:tag})">Participar</button>`}
+ ${list(charts?.guilds)}</div></div>`
 }
 
 function setPlan(name){
@@ -5104,7 +5301,7 @@ function hallView(){
   $('tierStrip').innerHTML=raid?'<span class="on">Peça do chefe · 58% rara · 34% épica · 8% lendária</span>':Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
   $('towerFloor').textContent=raid?raidNames[Math.floor(nowVault()/86400000)%3]+' · Chefe diário':Horda.title(floor)
   $('groupMap').textContent=raid?resets+' renascimentos registrados · 30 por integrante':floor+'/700 superados · '+mapName(floor%24)+' · 3 ondas'
-  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e '+(v&&Cofre.paid(v,nowVault())?8:3)+'% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
+  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
   $('partyDesc').textContent+=' Bônus de +25% XP e +30% adena na campanha. O tempo acumula. Peças aceitam reserva RMT.'
   if(!locked&&!low)$('roomGoal').textContent=Horda.requirements({floor,mode:hallMode})
   $('formationNote').textContent=raid?'Formação obrigatória · Paladino + Mago de Cura + atacante.':'Inferno + e ++ exigem tanque, cura e dano. No Inferno +++, leve Paladino, Mago de Cura e atacante.'
@@ -5387,6 +5584,7 @@ function enterGame(found){
  advance();commit();draw()
 }
 async function loginGame(create=false){
+ for(const load of deferredImages.splice(0))load()
  if(avatar)return
  $('gateAlert').textContent=''
  const name=$('avatarName').value.normalize('NFC').trim().replace(/ +/g,' ')

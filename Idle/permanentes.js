@@ -40,7 +40,7 @@ function openVault(page=0){
  refreshVault()
 }
 function changeVaultTab(page){
- sectionVault=page;vaultMessage='';vaultConfirm=null;showVault()
+ sectionVault=page;vaultMessage='';vaultConfirm=null;showVault();if(page===5&&hostedVault)refreshVault()
 }
 async function refreshVault(cmd){
  if(vaultBusy)return
@@ -51,7 +51,7 @@ async function refreshVault(cmd){
   let data
   if(hostedVault){
    const opts=cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cmd,rev:vaultState.rev})}:{}
-   const res=await accountFetch('/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
+   const res=await accountFetch(sectionVault===5?'/cofre?charts=1':'/cofre',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
    data=await res.json()
    if(!res.ok)throw Error(data.login?'Entre na conta para abrir o arsenal.':data.error||'Atualize o cofre.')
    serverDelta=data.now-Date.now()
@@ -65,6 +65,8 @@ async function refreshVault(cmd){
   vaultState=data
   s.blessing=Cofre.blessed(data.v)
   syncTrail(data.v)
+  s.echo=!!Cofre.find(data.v,data.v.worn[0])?.q && Cofre.find(data.v,data.v.worn[0]).q===4
+  s.ancients=data.v.worn.filter(id=>Cofre.find(data.v,id)?.q>=3).length
   s.enchants=Cofre.enchants(data.v)
   s.boosters=data.v.boosters?{...data.v.boosters,offset:serverDelta}:null
   capVitals()
@@ -96,7 +98,7 @@ function pickSlot(j,id=''){
 }
 function describeAffix(t){
  const a=Cofre.affix(t)
- return a?'✦ '+traitText(...a):'Sem atributo especial'
+ return a?'✦ '+traitText(...a)+(t.aspect===1?' · +6% ataque / −3 defesa':t.aspect===2?' · +6 defesa / −3% ataque':'')+(t.slot===0&&t.q===4?' · Tríplice eco a cada 25 turnos / −1 MP regenerado por turno na campanha':''):'Sem atributo especial'
 }
 function vaultTile(t,on=false){
  return `<button style="--quality:${vaultColors[t.q]}" class="vaultTile ${on?'selected':''}" onclick="pickSlot(${t.slot},'${t.id}')">${permaIcon(t.slot)}<span>${permaName(t)} <b>+${t.plus}</b><small>${Cofre.names[t.q]} · ${t.price?'Reservado':vaultState.v.worn.includes(t.id)?'Equipado':permaStat(t.slot,Cofre.power(t))}</small><small class=trait>${describeAffix(t)}</small></span></button>`
@@ -117,7 +119,7 @@ function showVault(){
  const v=vaultState?.v
  $('eternalTitle').textContent=sectionVault===1?'Liga do Eclipse':'Arsenal permanente'
  $('vaultAccount').textContent=(hostedVault?'Conta online':'Treino local')+(v?' · '+v.account:'')
- $('vaultNav').innerHTML=['Equipamentos','Liga 1×1','Reservas RMT','VIP','Estoque'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
+ $('vaultNav').innerHTML=['Equipamentos','Liga 1×1','Reservas RMT','VIP','Estoque','Rankings'].map((name,i)=>`<button class="${sectionVault===i?'on':''}" onclick="changeVaultTab(${i})">${name}</button>`).join('')+'<button class="syncV" onclick="refreshVault()">↻ Atualizar</button>'
  $('vaultMessage').textContent=vaultMessage||(v?v.log[0]:'')||'Conjunto do Viajante equipado. Escolha uma peça e abra seu primeiro baú.'
  $('vaultFooter').innerHTML=hostedVault?'':'Treino neste navegador · Não transfere itens para a conta. <a target="_blank" rel="noopener" href="'+leagueURL+'">Ir para o jogo online ↗</a>'
  if(!v){$('vaultContent').textContent=vaultMessage?'Use Atualizar para tentar novamente.':'Conectando ao cofre…';return}
@@ -126,7 +128,7 @@ function showVault(){
   $('vaultContent').querySelector('p').textContent=vaultConfirm.msg
   return
  }
- $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply][sectionVault](v)
+ $('vaultContent').innerHTML=[vaultGear,vaultPvp,vaultOffers,vaultVip,vaultSupply,vaultCharts][sectionVault](v)
 }
 function vaultGear(v){
  const star=v.dawn?`<div class="vaultBox dawnInfo"><b>✦ Estrela da Alvorada ×${v.dawn}</b> · ${Cofre.blessed(v)?'+3% de ataque na campanha':'Em reserva'}<p>Bônus único para todas as classes desta conta. Sem efeito em duelos e na Liga.</p><button onclick="chosenGood='dawn';changeVaultTab(2)">Reservas RMT</button></div>`:''
@@ -147,7 +149,7 @@ function vaultGear(v){
  <div class=row><strong id=nextChest>${chestClock(v)}</strong><button class=cta id=rollChest onclick="refreshVault({op:'open',slot:focused})" ${!Cofre.count(v,nowVault())||v.items.length>=60?'disabled':''}>Abrir baú</button></div>
  ${vip?`<button id=multiChest onclick="refreshVault({op:'multi',slot:focused})">Abrir todos · VIP</button>`:''}
  <div class=mini>60% de vir ${Cofre.slotNames[j].toLowerCase()} · +2 cristais por baú</div>
- <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.paid(v,nowVault())?['66,5%','21%','7,3%','5,2%'][k]:Cofre.rates[k+1]}</b></div>`).join('')}
+ <details><summary>Raridades e garantias</summary>${Cofre.names.slice(1).map((name,k)=>`<div class=row><span style="color:${vaultColors[k+1]}">${name}</span><b>${Cofre.rates[k+1]}</b></div>`).join('')}
  <p>Um baú a cada 15 min, até 6. Raro ou melhor em até ${12-v.rareDry} aberturas. Épico ou melhor em até ${80-v.dry}. A garantia eleva a raridade mínima sem aumentar a chance de lendário.</p></details></div>
  <div class=row><strong>${Cofre.slotNames[j]} · ${items.length}</strong><span>Cofre ${v.items.length}/60</span></div>
  <div class=pieceList>${items.map(t=>vaultTile(t,t.id===it.id)).join('')}</div></div>
@@ -155,7 +157,8 @@ function vaultGear(v){
  <strong>${permaName(it)} +${it.plus}</strong><span>${'✦'.repeat(it.plus)+'✧'.repeat(5-it.plus)}</span></div></div>
  <div class=statPair><span>Campanha</span><b>${permaStat(j,p)} ${worn?'':delta?'('+(delta>0?'+':'')+delta+' poder)':'(igual)'}</b></div>
  <div class=statPair><span>Atributo extra</span><b class=trait>${describeAffix(it)}</b></div>
- <div class=statPair><span>Provação PvE</span><b>${compStat(j,Math.min(4,Math.ceil(p/3)))}</b></div>
+ ${it.q>=3&&!it.price?`<div class=fate><b>Afinidade · 6 cristais por troca</b><p>Ímpeto soma 6% de ataque e reduz a defesa em 3. Vigília soma 6 de defesa e reduz o ataque em 3%. Equilíbrio remove a troca.</p>${['Equilíbrio','Ímpeto','Vigília'].map((n,k)=>`<button class="${k===(it.aspect||0)?'on':''}" ${k===(it.aspect||0)||v.shards<6?'disabled':''} onclick="refreshVault({op:'aspect',id:selectedId,slot:${k}})">${n}</button>`).join('')}</div>`:''}
+ <div class=statPair><span>Provação semanal</span><b>Kit igual para todos</b></div>
  <div class=statPair><span>PvP · ${['dano','vida','crítico','bloqueio','especial'][j]}</span><b>${Math.min(4,Math.ceil(p/3))}/4</b></div>
  ${it.price?`<div class=offerControls><input id=offerPrice aria-label="Novo preço" value="${(it.price/100).toFixed(2).replace('.',',')}" inputmode=decimal maxlength=9><button onclick="askVault('list')">Alterar preço</button></div><button onclick="refreshVault({op:'cancel',id:selectedId})">Cancelar reserva · ${money(it.price)}</button>`:`
  <div class=gearButtons><button onclick="refreshVault({op:'${worn?'off':'equip'}',id:selectedId})">${worn?'Guardar':'Equipar'}</button>
@@ -172,8 +175,8 @@ function previewPass(){
 function vaultVip(v){
  const live=Cofre.active(v,nowVault()),paid=Cofre.paid(v,nowVault())
  return `<div class="vipBox vaultBox"><small>Clube da Vigília · prévia de compra</small><h2>VIP · R$ 9,90 por 30 dias</h2>
- <div class="passPerks"><b>+20% XP na campanha</b><b>+5 pontos percentuais de drop</b></div>
- <p>100 XP viram 120 XP. A chance de fragmento vai de 10% para 15%. No baú, raros sobem a 21%, épicos a 7,3% e lendários a 5,2%. O restante é incomum. Os bônus não alteram dano, vida, pontos ou tentativas no PvP.</p>
+ <div class="passPerks"><b>+20% XP na campanha</b><b>+5 pontos percentuais nos drops da campanha</b></div>
+ <p>100 XP viram 120 XP. A chance de fragmento vai de 10% para 15%. Vale para troféus, fragmentos e equipamento temporário. Cartas, selos, relíquias, baús e peças de grupo mantêm as chances normais. Lendário de baú continua em 0,2%. Os bônus não alteram dano, vida, pontos ou tentativas no PvP.</p>
  ${paid?`<b>Plano simulado ativo até ${new Date(v.pass.end).toLocaleString('pt-BR')}</b>`:v.pass?'A prévia de compra terminou.':`<button class=cta onclick="previewPass()">Simular compra · R$ 9,90</button>`}
  <p class=mini>Sem cobrança nem renovação. A prévia não se acumula com o teste de conveniência.</p>
  <h3>Conjuntos e abertura em lote</h3>
@@ -257,4 +260,15 @@ function playLeague(){
   else{$('duelEnd').hidden=false;status.textContent=message()}
  }
  duelFrame=requestAnimationFrame(draw)
+}
+
+function vaultCharts(v){
+ const charts=vaultState.charts
+ const list=rows=>rows?.length?rows.map((r,i)=>`<p class=row><b>${i+1} · ${String(r.alias).replace(/[<>&]/g,'')}${r.members?' · '+r.members+' membros':''}</b><span>${num(r.points)} pts</span></p>`).join(''):'<p>Aguardando resultados.</p>'
+ return `<div class=fate><b>Estratégia semanal</b><p>Veja o placar na Provação. São 3 tentativas diárias com equipamento padronizado e sem VIP.</p>
+ <button onclick="$('eternal').close();openLeague()">Abrir Provação</button></div>
+ <div class=gearColumns><div class=vaultBox><h3>Poder permanente</h3><p>Registre a defesa na Liga 1×1 para participar.</p>${list(charts?.power)}</div>
+ <div class=vaultBox><h3>Guildas da semana</h3><p>Combine uma sigla com os amigos. A adesão é aberta e vale até segunda às 00h UTC. Cada integrante soma 1 ponto por novo andar, 5 no décimo e 25 por chefe diário.</p>
+ ${!hostedVault?'Disponível no servidor privado.':!charts?'Atualize para consultar o placar.':v.team?.week===charts.week?`<b>${v.team.tag} · sua contribuição ${v.team.score}</b>`:`<label>Sigla semanal <input id="teamTag" placeholder="SOL" maxlength="10"></label><button onclick="const tag=$('teamTag').value.trim().toUpperCase();if(confirm('Entrar em '+tag+' até o final da semana?'))refreshVault({op:'guild',target:tag})">Participar</button>`}
+ ${list(charts?.guilds)}</div></div>`
 }

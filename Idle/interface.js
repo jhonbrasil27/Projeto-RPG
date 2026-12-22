@@ -1,6 +1,7 @@
-const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=url=>{let a=new Image();a.src=url;return a};
+const deferredImages=[]
+const $=k=>document.getElementById(k), num=n=>n.toLocaleString('pt-BR'),image=url=>{let a=new Image();if(url.startsWith("/midia/")&&url!==gateArt)deferredImages.push(()=>{a.src=url});else a.src=url;return a};
 function sheet(name,data){
- const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(',')[1]),v=>v.charCodeAt(0))],{type:data.slice(5,data.indexOf(';'))}))
+ const url=data.startsWith("/")?data:URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(',')[1]),v=>v.charCodeAt(0))],{type:data.slice(5,data.indexOf(';'))}))
  document.documentElement.style.setProperty('--'+name,'url('+url+')')
  return image(url)
 }
@@ -117,7 +118,7 @@ function render(){
  $('zone').textContent=mapName();$('region').textContent='Fase '+num(stage())+' · '+degree()[0];
  $('parry').hidden=!rupture()
  $('parry').textContent='⛨ Guarda automática · '+rupture()
- $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+num(s.left||hp())+' PV'+bar(s.left||hp(),hp(),'#ff677a');
+ $('victim').innerHTML=(s.boss?'♛ ':'')+nameNow()+' · '+'<span style="white-space:nowrap">'+num(s.left||hp())+' PV</span>'+bar(s.left||hp(),hp(),'#ff677a');
  $('progress').textContent=s.boss?s.boss+' golpes restantes':s.a<s.wins?'✓ Área dominada':Math.min(s.k[s.a],req())+' / '+req()+' abates';
  $('auto').checked=s.auto;$('track').innerHTML=s.boss?bar(s.boss,15,'#fc6d72'):bar(s.k[s.a],req());
  $('boss').disabled=!gateClosed()&&(!!s.boss||s.a<s.wins||s.k[s.a]<req()||!hasKey()||!!preparation());$('boss').className='cta';
@@ -161,9 +162,10 @@ function render(){
  if(s.rest&&s.losses?.length){const l=s.losses[0];$('advice').textContent='Derrota • '+l.cause+' de '+l.mob+' (−'+l.d+' PV). Seus troféus estão salvos.'}
  $('summary').innerHTML='<b>'+num(cleared())+' fases vencidas</b> · '+h.deaths+' derrotas<br>Portal após a fase '+num(baseStage()+Math.max(routeLimit(),s.wins))+(condition()[1]?'<br>'+condition()[0]+' · '+condition()[1]:'')
  updateRift()
+ if(rivalKind()>=0&&!s.rest&&!gateClosed())$('advice').textContent=guardianRules[rivalKind()].join(' · ')
  worldHud()
  if($('panel').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
- const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
+ const hash=[tab,archive().rev,!!s.rift,guarded(),learned(),Object.keys(s.cache||{}).length,s.hero,s.sold,s.smart,s.assist,s.sale,tab===3?[s.g,s.lv,!!s.rest,rite().shards,rite().cores,rite().step]:0,tab===5?[h.xp,h.r,h.slots,h.deaths,!!s.rest,s.g>=refineCost()]:0,tab===4?JSON.stringify(guild()):"",s.a,s.wins,!!s.boss,s.bag.map(x=>x.uid),s.gear.map(x=>x?.uid),s.party,s.book,s.cycle].join('|');
  if(hash===signature)return;
  signature=hash;
  route()
@@ -180,7 +182,7 @@ function render(){
   <div class=row><b>+${inheritance()} pontos permanentes · Ataque +${5*s.cycle}% → +${5*(s.cycle+1)}%</b><button class=cta onclick="openRebirth()" ${ready?'':'disabled'}>Renascer</button></div>`
  }
  if(tab===6)panel.innerHTML=collection()
- if(tab===5)panel.innerHTML=mapBoard()+tree()
+ if(tab===5)panel.innerHTML=fatePanel()+mapBoard()+tree()
  if(tab===4){
  if(panel.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){signature='';return}
  panel.innerHTML=squad()
@@ -208,6 +210,7 @@ function openRebirth(){
  $('pactList').innerHTML=blessings.map((name,i)=>`<button type=button onclick="selectPact(${i})">${token([1,7,0][i])}<b>${name}</b><small></small></button>`).join('')
  selectPact(0)
  $('rebReq').innerHTML=rebRequirements()
+ $('groupHint').textContent=s.lv<100?'Quer jogar em grupo? Faltam '+(100-s.lv)+' níveis. Escolha Continuar aqui para chegar ao nível 100 antes de renascer.':'Grupo liberado pelo nível. Se renascer agora, você precisa voltar ao nível 100 para entrar em outra sala.'
  $('acceptRebirth').disabled=!eligible()
  $('acceptRebirth').textContent=eligible()?'Renascer por '+num(fee())+' adena':'Requisitos pendentes'
  $('rebirth').showModal()
@@ -332,7 +335,9 @@ function draw(){
   const dx=motion.dx,dy=motion.dy,moving=!s.rest&&!s.paused&&(dx||dy)
   const row=Math.abs(dx)>Math.abs(dy)?(dx>0?7:6):(dy>0?5:8)
   const attacking=!s.paused&&t>.32&&t<.59
-  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a),76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
+  const mounted=s.cycle>=75&&!s.rest
+  if(mounted)drawSteed(c,X,Y,(attacking||!moving)?target.x<X:dx<0,moving?walk%4:0)
+  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a)-(mounted?14:0),mounted?57:76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');paintFoe(c,i,X-46+92*j,Y+52,45,motion.dx<0,walk)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
@@ -449,7 +454,7 @@ function collection(){
  const footer=`<p>Compartilhado por todas as classes deste save. Sobrevive ao renascimento e fica fora da venda automática.</p><div class=mini>${list}</div>`
  if(shelf)return title+`<p>Ative duas relíquias. A troca fica bloqueada em Fendas e chefes. Repetidas rendem 8 de pó.</p>
  <div class=bonds>${[0,1].map(k=>{const j=a.sockets[k];return j==null?'<div>◇ Espaço livre</div>':`<button ${s.rift||s.boss?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}${relics[j][0]} ×</button>`}).join('')}</div>
- <p>Chance da relíquia local por monstro ${pct(dropChance(relicRate))} · guardião ${pct(dropChance(guardianRate))} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
+ <p>Chance da relíquia local por monstro ${pct((relicRate))} · guardião ${pct((guardianRate))} · próximo Cofre ${pct(nextVaultRate())}. Após 4 Cofres vencidos sem relíquia, o próximo garante a da região.</p>
  <div class=hoard>${relics.map(([name,bonus],j)=>`<button data-relic="${j}" class="${worn(j)?'on':''} ${a.owned.includes(j)?'':'unknown'}" ${s.rift||s.boss||!a.owned.includes(j)||(!worn(j)&&a.sockets.length===2)?'disabled':''} onclick="equipRelic(${j});commit()">${token(j)}<b>${name}</b><span>${bonus}</span><small>${worn(j)?'Ativa':a.owned.includes(j)?'Guardada':areas[j][0]}</small></button>`).join('')}</div>`+footer
  return title+`<div class=perks>${a.stats.map((v,j)=>`<span><b>+${num(v)}${j===1?'':'%'}</b> ${cardStats[j]}</span>`).join('')}</div>
  <div class="row folio"><button aria-label="Região anterior" onclick="folio=${(r+N-1)%N};signature='';render()">‹</button>
@@ -542,7 +547,7 @@ $('kite').onchange=e=>{training().kite=e.target.checked;commit()}
 
 function tree(){
  const h=training()
- return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="respec();commit()">Redistribuir</button></div>
+ return `<div class="row sectionTop"><div><small>${classes[s.hero]} • ${h.xp} essência</small><h2>${points()} de 12 pontos de treino</h2></div><button onclick="training().manual=true;respec();commit()">Redistribuir</button></div>
  <div class=schools>${pathsByClass[s.hero].map(([name,d],i)=>`<button ${s.boss?'disabled':''} class="${i===(h.path||0)?'on':''}" onclick="training().path=${i};signature='';commit()"><b>${(h.path||0)===i?'◆ ':'◇ '}${name}</b><span>${d}</span></button>`).join('')}</div>
  <p>${resource[s.hero]} • ${['+14 por golpe e +14 ao sofrer dano','+12 por golpe e +18 em críticos','+14 por golpe e +22 ao conjurar','+16 por golpe e +9 em críticos','+13 por golpe e +7 sob ataque','+14 por golpe e +14 em críticos','+17 por golpe','+14 por golpe e +12 sob ataque','+18 por golpe'][s.hero]}. Aos 100, dispara sua técnica. Escolha duas ativas nos graus 1 e 3.</p>
  <div class=tree>${['Força','Vitalidade','Agilidade','Armadura'].map((n,i)=>`<div><b>${n} · ${h.r[i]}/5</b>
@@ -552,4 +557,46 @@ function tree(){
  ${loadout().length?'<h4>Runas das habilidades</h4>':''}
  ${loadout().map(j=>`<div class=row><b>${spells[j]}</b>${chooser('rune'+j,['Equilíbrio · 12 turnos','Pressa · 9 turnos','Potência · 15 turnos'],rune(j),'(training().runes??={})['+j+']=+this.value')}</div>`).join('')}
  <p>Pressa reduz a duração em 1 turno. Potência estende o efeito em 3 turnos ou aumenta Cura para 55%. Cada abate rende 1 essência e cada chefe rende 10. Redistribuir devolve a essência investida.</p>`
+}
+
+function fateAction(op,n){
+ if(!changeFate(op,n))return
+ signature='';commit()
+}
+function fatePanel(){
+ const h=training(),lock=s.boss||s.rift||s.rest
+ const pick=(action,i,name,description,on,locked=false)=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${lock||locked||on?'disabled':''} onclick="fateAction('${action}',${i})"><b>${on?'◆ ':''}${name}</b><small>${description}</small></button>`
+ const next=milestones.find(x=>x[0]>s.cycle)
+ return `<section class=fate><label><input type="checkbox" ${!h.manual?'checked':''} onchange="training().manual=!this.checked;signature='';commit()"> Socorro de iniciante</label><p>Com modo iniciante e avanço automático, se o treino estiver vazio após duas mortes ou três falhas no chefe, o herói usa essência para aprender Vitalidade, Força e Armadura até grau 3 e equipa Cura e Rajada. Desmarque para treinar por conta própria.</p><div class=row><b>Ascensão · ${classes[s.hero]}</b><span>${s.cycle} renascimentos</span></div>
+ <p>${next?'Próximo marco · '+next[1]+' no '+next[0]+'º renascimento':'Todos os marcos alcançados'}${lock?' · Ajustes liberados após a luta ou recuperação.':''}</p>
+ <div class=paths>${vocations[s.hero].map((n,i)=>pick('specialty',i,n,vocationInfo[s.hero][i],i===h.specialty,s.cycle<5)).join('')}</div>
+ ${s.cycle>=10?`<div class=paths>${pick('rune',1,'Runa de brasa','+10% ataque',h.sigil===1)}${pick('rune',2,'Runa de pedra','−10% dano recebido',h.sigil===2)}</div>`:''}
+ ${s.cycle>=15?`<button ${lock?'disabled':''} onclick="fateAction('page')">Ativas · página ${h.page?'II':'I'} · alternar</button>`:''}
+ ${s.cycle>=20?`<button ${lock||h.polish>=5||s.g<refineCost()?'disabled':''} onclick="fateAction('polish')">Refino +${(h.polish||0)*3}% ataque · ${h.polish>=5?'Máximo':'+3% por '+num(refineCost())+' adena'}</button>`:''}
+ <details ontoggle="window.fateVisible=this.open" ${window.fateVisible?'open':''}><summary>Trilha de renascimentos</summary>
+ ${milestones.map(([k,n,d])=>`<p><b>${s.cycle>=k?'◆':'◇'} ${k} · ${n}</b> — ${d}</p>`).join('')}</details></section>`
+}
+
+// Montaria da campanha. O passo acompanha a direção e o ciclo de caminhada.
+function drawSteed(d,x,y,left,frame){
+ const pixels=[
+ '                  c  c  ',
+ '                ppdccd  ',
+ '               pbbffbdb ',
+ '              ppbfbbbedb',
+ '           pp ppbfbdbbbb',
+ '   ppppbbbbbbppbfbbd ddd',
+ ' ccppbbffggggggbfbbd    ',
+ ' cp dbfbggcggggbbbd     ',
+ 'cp  dbbbbbbbbbbbbd      ',
+ 'p   debbdeedddbebd      ']
+ const colors={c:'#9cf9f7',b:'#4c6387',f:'#91accb',p:'#4873b7',d:'#162137',e:'#e9fff4',g:'#c08549'}
+ d.save();d.translate(Math.round(x),Math.round(y));d.scale(left?-3:3,3)
+ for(let k=0;k<4;k++){
+  const shift=[0,1,0,-1][(frame+k)%4]
+  d.fillStyle=k%2?colors.b:colors.d;d.fillRect((k<2?-7:3)+k%2*2,-5,2,3)
+  d.fillRect((k<2?-7:3)+k%2*2+shift,-3,2,2);d.fillStyle=colors.c;d.fillRect((k<2?-7:3)+k%2*2+shift,-1,2,1)
+ }
+ pixels.forEach((r,i)=>[...r].forEach((v,j)=>{if(colors[v]){d.fillStyle=colors[v];d.fillRect(j-12,i-14,1,1)}}))
+ d.restore()
 }

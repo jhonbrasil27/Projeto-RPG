@@ -64,7 +64,7 @@ async function proveAccounts(){
  assert.ok(power[t.slot]>1)
  const r=await request('new')
  const start=await request('new',packet(r,'start',1))
- assert.deepEqual(start.run.gear,power)
+ assert.deepEqual(start.run.gear,[2,2,2,2,2])
  await act('list',{id,price:1899},400)
  await act('off',{id})
  await act('list',{id,price:-1},400)
@@ -77,7 +77,7 @@ async function proveAccounts(){
  const other=await account('rival',{op:'guard',rev:b.rev,hero:0,style:0})
  assert.ok(!JSON.stringify(other).includes(id)&&!JSON.stringify(other.board).includes('price'))
  await account('rival',{op:'cancel',rev:other.rev,id},400)
- assert.deepEqual((await request('new')).run.gear,power)
+ assert.deepEqual((await request('new')).run.gear,[2,2,2,2,2])
  const challenge={target:b.v.account,hero:2,style:1}
  await act('fight',challenge)
  assert.ok(a.v.lastDuel.turns.length)

@@ -19,8 +19,7 @@ async function online(req,db,ms,profile){
   let run=row?JSON.parse(row.run):null,attempts=used
   if(b.op==='start'){
    if(used>=3||run&&!run.done)return reply({error:'Partida indisponível'},409)
-   const v=JSON.parse((await loadVault(db,id,ms)).data)
-   run=League.start(b.choice,Cofre.ranked(v));attempts++
+   run=League.start(b.choice,League.standard());attempts++
   }else if(!League.act(run,week,b.choice))return reply({error:'Ação indisponível'},409)
   const improved=run.done&&run.score>(row?.best||0)
   const nick=row?.nick||profile?.name||'Caçador '+crypto.randomUUID().slice(0,8).toUpperCase()
@@ -42,7 +41,11 @@ async function online(req,db,ms,profile){
 export default {
  async fetch(req,env){
   const path=new URL(req.url).pathname
-  const api=['/perfil','/grupo','/liga','/cofre'].includes(path)
+  if(path.startsWith('/midia/')&&typeof MEDIA!=='undefined'&&Object.hasOwn(MEDIA,path)){
+   const [type,body]=MEDIA[path]
+   return new Response(Uint8Array.from(atob(body),x=>x.charCodeAt(0)),{headers:{'Content-Type':type,'Cache-Control':'private, max-age=31536000, immutable'}})
+  }
+  const api=['/perfil' ,'/grupo','/liga','/cofre'].includes(path)
   const id=req.headers.get('oai-authenticated-user-id')
   if(api&&!id)return reply({login:true},401)
   let profile

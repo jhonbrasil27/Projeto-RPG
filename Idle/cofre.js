@@ -23,7 +23,11 @@ const Cofre=(()=>{
   const out=Array(10).fill(0)
   v.worn.forEach((id,i)=>{
    const t=find(v,id),a=affix(t)
-   if(a&&i===t.slot&&!t.price)out[a[0]]+=a[1]
+   if(a&&i===t.slot&&!t.price){
+    out[a[0]]+=a[1]
+    if(t.aspect===1){out[0]+=6;out[3]-=3}
+    if(t.aspect===2){out[3]+=6;out[0]-=3}
+   }
   })
   return out
  }
@@ -56,7 +60,7 @@ const Cofre=(()=>{
  }
  function take(v,slot,random,uid,boost){
   const roll=random()
-  let q=boost?(roll<.052?4:roll<.125?3:roll<.335?2:1):(roll<.002?4:roll<.025?3:roll<.185?2:1)
+  let q=(roll<.002?4:roll<.025?3:roll<.185?2:1)
   if(v.dry>=79)q=Math.max(q,3)
   if(v.rareDry>=11)q=Math.max(q,2)
   v.dry=q>=3?0:v.dry+1;v.rareDry=q>=2?0:v.rareDry+1
@@ -168,6 +172,10 @@ const Cofre=(()=>{
   switch(op){
    case 'equip':v.worn[t.slot]=id;return result(v,name+' em uso.')
    case 'off':need(worn,'Esta peça não está equipada.');v.worn[t.slot]=null;return result(v,name+' guardado no cofre.')
+   case 'aspect':
+    need(t.q>=3&&[0,1,2].includes(slot)&&slot!==(t.aspect||0)&&v.shards>=6,'Escolha outra afinidade e reserve 6 cristais.')
+    v.shards-=6;t.aspect=slot
+    return result(v,name+' · '+['Equilíbrio','Ímpeto','Vigília'][slot])
    case 'upgrade':{
     const pay=cost(t)
     need(pay>0&&v.shards>=pay,'Faltam cristais ou a peça já está no máximo.')
