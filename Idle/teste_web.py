@@ -30,6 +30,7 @@ with sync_playwright() as w:
  p.click('#heroOpen');p.select_option('#classPick',label='Paladino')
  assert js('s.gear[4]&&s.gear[5]===0&&s.gear[6]===0')
  p.reload();p.click('#heroOpen');p.select_option('#classPick',label='Arqueira')
+ p.click("#moreOpen");p.click("#layoutSwitch");p.click("#closePane")
  assert js('s.sale===2&&s.assist===2&&rune(1)===1&&training().path===1&&loadout().length===2')
  p.set_viewport_size({'width':390,'height':844})
  for i in range(6):

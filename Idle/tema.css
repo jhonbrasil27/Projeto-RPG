@@ -798,3 +798,40 @@ body{grid-template-columns:minmax(0,1fr)}
 .fate p{margin:7px 0;font-size:13px;line-height:1.45}
 #processing progress{accent-color:#75d2bd}
 #vaultNav{overflow-x:auto}
+
+/* Navegação guiada e leitura do combate */
+#ribbon #topTabs button.later,.guided #fullMenu .later,.guided #fullMenu [data-original=rmtOpen],
+.guided #tradeTabs button:nth-child(3),.guided #vaultNav button:nth-child(3),
+.guided #trade>button[onclick*="openVault"],.guided #trade button[onclick*="reserve"],
+.guided .offerControls [placeholder="R$ 0,00"],.guided .offerControls [placeholder="R$ 0,00"]+button,
+.guided .offerControls:has([placeholder="R$ 0,00"])+.mini,
+.guided #drawer.equipment #tabs,.guided #statsDialog:not(.detailed) #rows [id^=desc],
+.guided #statsDialog:not(.detailed) #previewStats>div:nth-child(n+4),
+#gearNav,.heroLinks,#detailsLabel,#trail:empty{display:none}
+.guided #detailsLabel{display:block;margin:8px auto;color:#9ce5da}
+.guided #drawer.equipment #gearNav,.guided #heroPane .heroLinks{display:flex;gap:5px;margin-bottom:10px}
+.heroLinks button{flex:1;min-width:0;padding:9px 2px;font-size:13px}
+.guided #heroPane #quickStats{display:none}
+#trail{font-size:11px;color:#8be9d7;margin-top:2px}
+#world #victim span{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#layoutSwitch{margin:8px 12px;background:#193e47;color:#bdfff3;border-color:#4eaca5}
+#coming{margin:0 12px;color:#efce94}
+#coming:empty{display:none}
+#ribbon #topTabs button{max-width:106px}
+#topTabs{justify-content:safe center}
+#masteries .node.picked{scale:1.18;transform-origin:0 0;z-index:2}
+#masteries .node:not(.picked) span{display:none}
+#masteries .readout{border-left:3px solid #e7bb74}
+.nextGoal{padding:11px 12px;color:#b7fff1;background:#123039;border-left:3px solid #58cbb6;font-size:14px;margin:10px 0}
+#routePane summary,#masteries summary{cursor:pointer;color:#9adad7;padding:8px 0}
+@media(max-width:620px){
+ #ribbon #topTabs button{font-size:11px}
+ #trail{font-size:10px}
+ #world #victim{max-width:43vw;text-align:right}
+ .guided #statsDialog:not(.detailed) #previewStats{grid-template-columns:repeat(3,1fr)}
+}
+.nextGoal summary{cursor:pointer;margin-top:8px;color:#ffd48e}
+@media(max-width:620px){
+ .guided #heroOpen{position:relative}
+ .guided #heroOpen:after{content:'Herói';position:absolute;bottom:0;left:3px;right:3px;background:#0d121bcc;color:#ffe4ae;font-size:11px}
+}

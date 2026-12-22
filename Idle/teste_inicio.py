@@ -49,6 +49,10 @@ try:
   p.screenshot(path=out/'Trilha.png')
   p.wait_for_function('s.foundCaches?.[0]')
   assert js("supplies().every(v=>v.qty===2)")
+  assert not p.is_visible('#faunaOpen')
+  p.click('#moreOpen')
+  p.click('#layoutSwitch')
+  p.click('#closePane')
   p.click('#faunaOpen')
   assert p.locator('#guideGrid button').count()==55
   js("""()=>{for(let i=0;i<55;i++)for(let n=0;n<2;n++){

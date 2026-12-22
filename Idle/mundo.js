@@ -19,7 +19,10 @@ function togglePane(name,force=false){
  closePane()
  currentPane=name
  for(const n in paneNames)$(n+'Pane').hidden=n!==name
- $('paneTitle').textContent=name==='book'?bookNames[tab]:paneNames[name]
+ const gear=name==='book'&&tab<2
+ $('drawer').classList.toggle('equipment',gear)
+ ;[...$('gearNav').children].forEach((el,i)=>el.classList.toggle('on',i===tab+1))
+ $('paneTitle').textContent=gear||name==='hero'?'Herói':name==='book'?bookNames[tab]:paneNames[name]
  $('drawer').dataset.open=name
  $(name==='book'?bookButtons[tab]||'moreOpen':name+'Open').classList.add('on')
  $('shade').hidden=false
@@ -43,6 +46,7 @@ function startWorld(){
  $('fullMenu').innerHTML='<button onclick="togglePane(\'hero\')">'+icon(7)+'Herói e forja</button>'+
   buttons.map(b=>`<button data-original="${b.id}" onclick="$('${b.id}').click()">${b.innerHTML}</button>`).join('')+
   `<button onclick="bookPane(4)">${face(9)}Expedições</button><button onclick="bookPane(3)">${token(2)}Legado</button><button onclick="closePane();openVault(3)">${token(1)}VIP</button>`
+ $('heroOpen').setAttribute('aria-label','Herói, equipamentos e mochila')
  $('topTabs').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('topTabs').scrollLeft+=e.deltaY}
  const canvas=$('fight')
  canvas.addEventListener('click',e=>{

@@ -96,6 +96,44 @@ function roadView(){
  $('rebOpen').classList.toggle('sealed',sealed)
  $('rebOpen').disabled=!!(s.rift||s.boss||s.rest)
 }
+const shortcutLevels={huntOpen:1,flaskOpen:1,routeOpen:1,talentOpen:4,allyOpen:8,faunaOpen:12,archiveOpen:16,marketOpen:20,rebOpen:25,vaultOpen:30,leagueOpen:40,groupOpen:100}
+function switchLayout(){
+ s.guided=!s.guided;signature='';commit()
+}
+let lastMilestone
+function showJourney(){
+ if(s.journey>lastMilestone&&s.cycle===1)notice('Trilha solar · '+journeySteps[s.journey-1][1])
+ lastMilestone=s.journey||0
+ document.body.classList.toggle('guided',!!s.guided)
+ $('layoutSwitch').textContent=s.guided?'Mostrar menu completo':'Voltar ao menu guiado'
+ let next=''
+ for(const b of $('topTabs').children){
+  const lv=shortcutLevels[b.id]
+  const ready=s.lv>=lv||s.cycle>0&&lv<100
+  b.classList.toggle('later',!!s.guided&&!ready)
+  const twin=$('fullMenu').querySelector('[data-original="'+b.id+'"]')
+  if(twin)twin.classList.toggle('later',!!s.guided&&!ready)
+  if(!ready&&lv&&(!next||lv<next.lv))next={lv,title:b.textContent}
+ }
+ $('coming').textContent=s.guided&&next?'Próximo atalho · '+next.title+' no nível '+next.lv:''
+ const j=s.journey||0,step=journeySteps[j]
+ $('trail').textContent=s.cycle===1&&step?'Nv. '+step[0]+' · '+['Poções','Pó do acervo','Insígnia solar','Pó do acervo'][j]:s.cycle===1?'✦ Trilha completa':s.guided&&next&&next.lv<100?'Nv. '+next.lv+' · '+next.title:''
+}
+function nextGoal(){
+ const next=s.cycle===1&&journeySteps[s.journey||0]
+ const lv=Math.min(resetLevel(),s.lv+5-s.lv%5,next?next[0]:Infinity)
+ if(lv>s.lv){
+  let xp=-s.x
+  for(let i=s.lv;i<lv;i++)xp+=xpToLevel(i,s.cycle)
+  const eta=s.run?.time>=40&&s.run.xp>0?' · ~'+Math.max(1,Math.ceil(xp*s.run.time*.015/s.run.xp))+' min no ritmo atual':' · calculando tempo de caça'
+  return 'Próxima meta · nível '+lv+eta+(next?' · Nv. '+next[0]+' concede '+next[1]:'')
+ }
+ const [sh,co]=riteCost(),r=rite()
+ if(r.shards<sh)return 'Encontre mais '+(sh-r.shards)+' fragmentos astrais.'
+ if(r.cores<co)return 'Próximo núcleo · faltam '+(120-r.step)+' abates ou até 3 guardiões.'
+ if(s.g<fee())return 'Junte mais '+num(fee()-s.g)+' adena para renascer.'
+ return 'Ritual pronto · escolha um atributo permanente.'
+}
 function rebRequirements(){
  const diff=Math.max(0,fee()-s.g),r=rite(),[sh,co]=riteCost()
  const level=resetLevel()
@@ -110,6 +148,7 @@ function rebRequirements(){
  <div class=mini>Depois deste reset, o próximo exige nível ${resetLevel(s.cycle+1)} e ${num(fee(s.cycle+1))} adena.</div>`
 }
 function render(){
+ showJourney()
  roadView()
  showHuntGoal();planView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
@@ -211,6 +250,9 @@ function openRebirth(){
  $('rebBonus').innerHTML=`<strong>+${inheritance()} pontos permanentes por classe</strong><br>Ataque base +${5*s.cycle}% → +${5*(s.cycle+1)}% · +1 ponto por vitória do 5º ao 8º guardião.`
  $('pactList').innerHTML=blessings.map((name,i)=>`<button type=button onclick="selectPact(${i})">${token([1,7,0][i])}<b>${name}</b><small></small></button>`).join('')
  selectPact(0)
+ $('nextGoal').innerHTML=nextGoal()+(s.cycle===1?
+  '<details><summary>Trilha solar · '+(s.journey||0)+'/4</summary>'+
+  journeySteps.map(([lv,reward],i)=>'<div>'+(i<s.journey?'✓ ':'○ ')+'Nv. '+lv+' · '+reward+'</div>').join('')+'</details>':'')
  $('rebReq').innerHTML=rebRequirements()
  $('groupHint').textContent=s.lv<100?'Quer jogar em grupo? Faltam '+(100-s.lv)+' níveis. Escolha Continuar aqui para chegar ao nível 100 antes de renascer.':'Grupo liberado pelo nível. Se renascer agora, você precisa voltar ao nível 100 para entrar em outra sala.'
  $('acceptRebirth').disabled=!eligible()
@@ -330,8 +372,16 @@ function draw(){
  })
  const target=pack[0],a=target.a
  const lunge=!s.rest&&[0,3,5,7].includes(s.hero)?Math.sin(t*Math.PI)**4*15:0
- sprites.push([Y,()=>{
-  ring(X,Y,24,s.hit?'#ff5656':'#71ffff')
+ sprites.push([Infinity,()=>{
+  ring(X,Y,31,'#101529',8)
+  ring(X,Y,31,s.hit?'#ff6c66':'#70ffe2',4)
+  if(!s.rest){
+   c.save();c.translate(X,Y-(s.cycle>=75?104:93))
+   c.fillStyle=(s.journey||0)>=3?'#ffcf50':'#75ffed';c.strokeStyle='#101529';c.lineWidth=3
+   c.beginPath();c.moveTo(-11,-7);c.lineTo(0,7);c.lineTo(11,-7);c.lineTo(0,-3);c.closePath();c.stroke();c.fill()
+   if((s.journey||0)>=3){c.rotate(Math.PI/4);c.fillRect(-16,-16,9,9)}
+   c.restore()
+  }
   if(guarded())ring(X,Y,40,'#ffcc69',5)
   if(active(2)||s.ward)ring(X,Y,46,'#69bfff')
   const dx=motion.dx,dy=motion.dy,moving=!s.rest&&!s.paused&&(dx||dy)
@@ -339,7 +389,7 @@ function draw(){
   const attacking=!s.paused&&t>.32&&t<.59
   const mounted=s.cycle>=75&&!s.rest
   if(mounted)drawSteed(c,X,Y,(attacking||!moving)?target.x<X:dx<0,moving?walk%4:0)
-  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a)-(mounted?14:0),mounted?57:76,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
+  if(s.rest||!paintHero(c,s.hero,X+lunge*Math.cos(a),Y+lunge*Math.sin(a)-(mounted?14:0),mounted?63:83,(attacking||!moving)?target.x<X:dx<0,attacking?3:moving?[0,1,2,1][walk%4]:1))unit(heroes[s.hero],X+lunge*Math.cos(a),Y+lunge*Math.sin(a),109,80,s.rest?7:moving?walk:frame,s.rest?12:s.paused?0:moving?row:caster()?10:9,!moving&&target.x>X)
  }])
  s.party.forEach((i,j)=>sprites.push([Y+52,()=>{ring(X-46+92*j,Y+52,20,'#68ffc1');paintFoe(c,i,X-46+92*j,Y+52,45,motion.dx<0,walk)}]))
  sprites.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
@@ -541,7 +591,7 @@ function mapBoard(){
  <div class=crest><canvas width=80 height=80 id=medal></canvas></div>${buttons}</div>
  <div class="readout"><div><b>${name}</b> <small> / ${picked%5?talent(picked-picked%5)[0]:"Técnica"}</small><div>${details}</div></div>
  ${!picked&&s.hero===0&&has(0)?`<button onclick="stance(!guarded());signature='';commit()" class="${guarded()?'on':'cta'}">${guarded()?'Sair da postura':'Firmar postura'}</button>`:`<button id=study class=cta onclick="unlock(picked);signature='';commit()" ${reason?'disabled':''}>${reason||'Aprender • 1 pt'}</button>`}</div>
- <p>${insightPoints()===10?'Limite de 10 pontos atingido.':(15-total%15)+' essências até o próximo ponto.'} Escolha um final por ramo. Guardiões resistem a 45% do dano das técnicas de domínio. Refazer devolve os pontos da árvore sem custo.</p></div>`
+ <p>${insightPoints()===10?'Limite de 10 pontos atingido.':(15-total%15)+' essências até o próximo ponto.'}</p><details><summary>Como funciona a árvore?</summary>Escolha um final por ramo. Guardiões resistem a 45% do dano das técnicas de domínio. Refazer devolve os pontos da árvore sem custo.</details></div>`
 }
 
 $('guard').onclick=()=>{stance(!guarded());commit()}

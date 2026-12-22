@@ -118,6 +118,17 @@ const variantHP=n=>(77+19*(n%3))*(n%9===5?1.36:1)
 const census=()=>s.sightings??=Array(speciesNames.length).fill(0)
 
 // A introdução mantém o ritmo. A partir do nível 16, o peso do legado cresce com os ciclos.
+const journeySteps=[[20,'10 poções de vida e 10 de mana'],[40,'15 de pó para o acervo'],[55,'Insígnia solar permanente'],[60,'30 de pó para o acervo']]
+function journeyRewards(){
+ if(s.cycle!==1)return
+ s.journey??=0
+ while(s.journey<journeySteps.length&&s.lv>=journeySteps[s.journey][0]){
+  const i=s.journey++
+  if(i===0)for(const v of supplies())v.qty=Math.min(9999,v.qty+10)
+  if(i===1||i===3)archive().dust+=i===1?15:30
+  log('Segundo ciclo • '+journeySteps[i][1])
+ }
+}
 function xpToLevel(level,cycle){
  const depth=Math.max(0,level-15)
  return level*50+Math.round(Math.min(depth,35)*(95+10*Math.sqrt(cycle))+Math.max(0,depth-35)*25)
@@ -309,7 +320,7 @@ function ascend(choice=0){
  const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s
  const receipts=s.resetRecords||[]
  receipts.push({op:'rebirth',id:cycle+1,level:s.lv,gold:s.g,fragments:rite().shards,cores:rite().cores})
- s={...fresh(),echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
+ s={...fresh(),guided:s.guided,journey:s.journey,echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
  log('Renascimento '+s.cycle+' • +5% de ataque base e +5% de '+blessings[choice].toLowerCase())
  return true
 }
@@ -525,7 +536,7 @@ function exploreTurn(){
   }
  }
 }
-function tick(){exploreTurn();riftTick()
+function tick(){journeyRewards();exploreTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
 function autoRescue(){
@@ -635,7 +646,7 @@ function reward(i,boss,seq=targetSeq()){
  const target=goalKind()
  if(target>=0)s.market.savedFifths=Math.min(5*auraPrices[target],(s.market.savedFifths||0)+coins)
  log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
- while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
+ while(s.x>=need()){s.x-=need();s.lv++;assignFree();journeyRewards();log('Nível '+s.lv+' alcançado')}
  if(!boss){
   if(preparation())huntToken().prep=(huntToken().prep||0)+1;mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));

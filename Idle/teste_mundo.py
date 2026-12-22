@@ -52,6 +52,7 @@ with sync_playwright() as w:
  p.wait_for_selector('#discovered')
  assert js("s.blessing&&vaultState.v.dawn===1")
  p.click('#discovered button:first-child')
+ p.click('#moreOpen');p.click('#layoutSwitch');p.click('#closePane')
  p.click('#rmtOpen')
  p.select_option('#goods','dawn')
  p.fill('#goodsPrice','15,50')

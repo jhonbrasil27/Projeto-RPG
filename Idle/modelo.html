@@ -26,7 +26,7 @@
 <main id=world>
  <div class=scene>
   <canvas id=fight width=1152 height=600 aria-label="Área de caça. Clique para caminhar ou use as setas."></canvas>
-  <button id=location onclick="togglePane('route')"><span id=region></span><b id=zone></b><span id=advanceLabel></span><span id=phaseBar></span></button>
+  <button id=location onclick="togglePane('route')"><span id=region></span><b id=zone></b><span id=advanceLabel></span><span id=phaseBar></span><span id=trail></span></button>
   <div id=victim></div>
   <button id=expand aria-label="Alternar tela cheia" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶</button>
   <div id=zoomKeys><button onclick="alterZoom(1)" aria-label="Aproximar a câmera">+</button><button onclick="alterZoom(-1)" aria-label="Afastar a câmera">−</button></div><div id=compass><canvas width=300 height=192 id=radar aria-label="Minimapa. Clique para marcar um destino."></canvas><button id=follow onclick="followRoad()"></button></div>
@@ -40,7 +40,7 @@
  <div id=drawer role=region aria-labelledby=paneTitle>
   <div class=windowTitle><b id=paneTitle></b><button aria-label="Fechar janela" onclick="closePane()" id=closePane>×</button></div>
   <div id=paneScroll>
-   <div id=heroPane hidden><section id="char"></section></div>
+   <div id=heroPane hidden><nav class=heroLinks><button class=on>Herói</button><button onclick="bookPane(0)">Equipar</button><button onclick="bookPane(1)">Mochila</button><button onclick="document.getElementById('distribute').click()">Atributos</button></nav><section id="char" ></section></div>
    <div id=huntPane hidden><section class=arena><div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="row" id=sealTrack><div><b id=sealTarget></b><div id=sealDesc></div></div><button id=risk onclick="changeHunt();commit()"></button></div>
 <div class="huntChoice"><label for=huntPlan>Plano de caça</label><select id=huntPlan onchange="setPlan(this.value)"><option value=normal>Normal</option><option value=focus>Buscar peça</option><option value=risk>Emboscada</option><option value=prep>Preparar chefe</option></select><select id=huntSlot aria-label="Peça desejada" onchange="s.targetSlot=+this.value;commit()" hidden></select><span id=planTip></span></div>
 <div id=actionBar><div id=actionLine></div><button id=demo onclick="showArt(s.hero)">▷ Ver ataques</button></div>
@@ -50,11 +50,11 @@
 </div></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
    <div id=flaskPane hidden><section><div class=row><h3>Boticário</h3><strong id=shopGold></strong></div><div id=flaskCards></div>
  <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera pelo menos 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
- <div id=routePane hidden><section><p>O losango dourado no minimapa marca um baú. Toque nele para buscar duas poções de vida e duas de mana. Há um baú por região a cada renascimento.</p><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
-<button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div><button id=unlockNext onclick="openRebirth()"></button></section></div>
-   <div id=bookPane hidden><section><nav id="tabs"></nav><div id="panel"></div></section></div>
+ <div id=routePane hidden><section><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
+<button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><details><summary>ⓘ Como encontrar baús?</summary><p>O losango dourado no minimapa marca um baú. Toque nele para buscar duas poções de vida e duas de mana. Há um baú por região a cada renascimento.</p></details><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div><button id=unlockNext onclick="openRebirth()"></button></section></div>
+   <div id=bookPane hidden><nav class=heroLinks id=gearNav><button onclick="togglePane('hero')">Herói</button><button onclick="bookPane(0,true)">Equipar</button><button onclick="bookPane(1,true)">Mochila</button></nav><section><nav id="tabs"></nav><div id="panel"></div></section></div>
    <div id=faunaPane hidden><div id="guideHeader"><select id="guideZone" aria-label="Região do bestiário" onchange="updateGuide()"></select><strong id="guideTotal"></strong></div><div id="guideInfo"></div><div id="guideGrid"></div></div>
-   <div id=morePane hidden><a id=exitGame target="_top"></a><div id=fullMenu></div><div class="row"><button id=sound>Som desligado</button><button id=help>Guia de caça</button><button onclick="document.getElementById('expand').click()">Tela cheia</button></div></div>
+   <div id=morePane hidden><button id=layoutSwitch onclick="switchLayout()"></button><p id=coming></p><a id=exitGame target="_top"></a><div id=fullMenu></div><div class="row"><button id=sound>Som desligado</button><button id=help>Guia de caça</button><button onclick="document.getElementById('expand').click()">Tela cheia</button></div></div>
   </div>
  </div></div>
  <div id=discovered hidden role=status><button onclick="this.parentNode.hidden=true" aria-label="Dispensar">×</button><span>✧</span><small>ACHADO DE EXPLORAÇÃO</small><h2>Estrela da Alvorada</h2><p>+3% de ataque para todas as classes na campanha. Guardada entre os permanentes da conta.</p><button onclick="$('discovered').hidden=true;openVault()">Ver permanente</button></div>
@@ -101,7 +101,7 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <div class=row><h2 id=statTitle></h2><button onclick="$('statsDialog').close()" aria-label="Fechar status">×</button></div>
 <div class=assistBox><label><input type=checkbox id=beginner> <b>Modo iniciante</b> · distribuição automática</label><div id=beginDesc></div><div class=mini>Distribui o saldo livre das duas reservas e os próximos pontos. Ajustar manualmente desativa a automação.</div></div>
 <div id=pools><button id=normalPool></button><button id=permaPool></button></div>
-<div id=statNote></div><div class=row><b id=budget></b><label>Por clique <select id=amount><option>1</option><option>5</option><option>10</option></select></label></div>
+<label id=detailsLabel><input type=checkbox id=showDetails onchange="document.getElementById('statsDialog').classList.toggle('detailed',this.checked)"> Mostrar cálculos detalhados</label><div id=statNote></div><div class=row><b id=budget></b><label>Por clique <select id=amount><option>1</option><option>5</option><option>10</option></select></label></div>
 <div id=rows></div><div id=previewStats></div>
 <div class="row statFoot"><button id=clearStats>Redistribuir</button><button id=suggest>Sugerir</button><button class=cta id=setStats>Aplicar pontos</button></div></dialog>
 <dialog id=hall aria-label="Grupo e hordas">
@@ -151,7 +151,7 @@ Somente prêmios virtuais. Empates favorecem quem marcou primeiro.</div></div>
 <dialog id="rebirth" aria-labelledby="rebTitle">
 <div id=rebScene><div><small id=rebTag></small>
 <h2 id="rebTitle"></h2><span id=nextRegion></span></div><canvas id=guardian width=112 height=112></canvas></div>
-<div id=rebReq></div><p id=groupHint></p>
+<div id=nextGoal class=nextGoal></div><div id=rebReq></div><p id=groupHint></p>
 <div id="rebBonus"></div>
 <div id=pactPanel><strong>Escolha um bônus permanente de +5%</strong>
 <div id=pactList role=group aria-label="Bônus permanente da campanha"></div>

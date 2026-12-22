@@ -58,7 +58,7 @@ function chooseHero(i){
  choiceHero=i
  for(const [j,b] of [...$('classes').children].entries())b.setAttribute('aria-pressed',j===i)
  $('roleName').textContent=classes[i]+' · '+['Defesa','Precisão','Área','Duelo','Suporte','Críticos','Dreno','Fúria','Suporte'][i]
- $('roleText').textContent=aboutArts[i]
+ $('roleText').textContent=([0,4,6,8].includes(i)?'Indicada para iniciantes':[1,5,7].includes(i)?'Exige mais atenção':'Dificuldade média')+' · '+aboutArts[i]
 }
 function animateClass(){
  if($('creation').hidden||avatar)return
@@ -79,6 +79,8 @@ function enterGame(found){
   s=fresh();s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
  }
  try{migrateGear();selectParty();maxLife();atk();archive();training();supplies()}catch{return recovery(keys)}
+ s.guided??=true
+ s.zoom??=2
  avatar=found
  $('gate').hidden=true
  document.body.classList.remove('waiting')

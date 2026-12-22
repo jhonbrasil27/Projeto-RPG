@@ -8,7 +8,7 @@ def uri(p):
  raw=Path(p).read_bytes()
  small=p in ['campos.png','fronteira.png','retratos.png','ordens.png']
  reduced=small or p.startswith('especies')
- key=('teste02-' if reduced else 'vigilia-')+hashlib.sha256(raw).hexdigest()
+ key='jornada-v1-'+hashlib.sha256(raw).hexdigest()
  path=cache/(key+'.webp') if cache else None
  if path and path.exists(): payload=path.read_bytes()
  else:
@@ -17,7 +17,7 @@ def uri(p):
   if small: im.thumbnail((900,600),Image.Resampling.LANCZOS)
   if p.startswith('especies'):im.thumbnail((512,512),Image.Resampling.LANCZOS)
   data=io.BytesIO()
-  im.save(data,'WEBP',quality=78,method=4,lossless=im.width<620 and not reduced)
+  im.save(data,'WEBP',quality=68 if im.width<900 else 62,method=5,lossless=False)
   payload=data.getvalue()
   if path:path.write_bytes(payload)
  return 'data:image/webp;base64,'+base64.b64encode(payload).decode('ascii')

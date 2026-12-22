@@ -26,7 +26,7 @@ function statusView(){
  const orig=attributes(),perm=attributes(true)
  const values=()=>[atk(),maxLife(),critical(),100*reduction(),100*focusBonus(),100*agility()]
  const before=values()
- const round=x=>num(Math.round(x*100)/100)
+ const round=x=>num(Math.round(x*10)/10)
  let after,desc
  try{
   s.attributes[s.hero]=drafts[0];s.heritage[s.hero]=drafts[1]
