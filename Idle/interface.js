@@ -106,6 +106,7 @@ function rebRequirements(){
  <div class=riteList><div><b>✦ Fragmentos astrais · ${Math.min(r.shards,sh)}/${sh}</b>
  <div class=mini>${paidVIP()?15:10}% por monstro · ${r.shards>=sh?'Completo':'garantia em até '+(10-r.dry)+' abates'}</div></div>
  <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>3 guardiões ou 120 abates · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
+ <div class=mini>${s.cycle?"Vença todos os guardiões para ganhar +"+clearBonus()+"% de XP na última fase deste ciclo.":"A partir do primeiro renascimento, completar a rota dá +15% de XP na última fase. O bônus cresce até 100%."}</div>
  <div class=mini>Depois deste reset, o próximo exige nível ${resetLevel(s.cycle+1)} e ${num(fee(s.cycle+1))} adena.</div>`
 }
 function render(){
@@ -133,7 +134,7 @@ function render(){
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
- $('stats').innerHTML='<div class=row><small>XP'+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
+ $('stats').innerHTML='<div class=row><small>XP'+(routeXP()?' · Rota +'+routeXP()+'%':'')+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
  $('saving').textContent='Reserva atual da forja · '+num(forgeReserve())+' de '+num(fee())+' adena.'
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();

@@ -27,7 +27,7 @@ for(let h=0;h<classes.length;h++){
  s=fresh();s.seed=h+12543;s.hero=h;s.forgeAuto=true
  for(let r=0;r<9;r++){
   let first=0
-  for(let j=0;j<40000&&(!eligible()||!gateClosed());j++){
+  for(let j=0;j<40000+5000*r&&(!eligible()||!gateClosed());j++){
    if(j%15===0&&!s.boss&&!s.rest){
     const build=n=>Array.from({length:6},(_,i)=>Math.floor(n/6)+(i<n%6?1:0))
     applyStatus(build(statusBudget()),build(legacyBudget()))

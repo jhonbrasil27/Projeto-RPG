@@ -110,7 +110,7 @@ function worldHud(){
 }
 // O radar e a câmera usam a mesma transformação. A margem desenhada fora do espaço
 // percorrível garante cobertura em paisagem e em retrato, inclusive nos cantos.
-const scenes=[0,5,8,1,9,10,11,12,13,4,6,7,2,14,15,16,17,18,19,20,21,22,23,24]
+const scenes=[0, 5, 8, 1, 9, 4, 10, 11, 12, 2, 6, 7, 3, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
 function terrain(zone){
  const i=scenes[zone],im=landscapes[Math.ceil(i/4)],k=(i-1)%4
  if(!im.src)im.src=landArt[Math.ceil(i/4)]
@@ -299,26 +299,11 @@ function paintScenery(d,x,y,t){
   d.restore()
  }
  const z=mapKind()
- for(const place of towers[z]||[]){
-  const [u,v]=worldXY(z,...place)
-  d.save();d.translate(u,v)
-  d.fillStyle='#080a2070';d.beginPath();d.ellipse(0,2,62,23,0,0,7);d.fill()
-  for(const [off,w,h] of [[0,98,14],[13,84,13],[25,55,68],[90,72,11],[100,84,12]]){
-   d.fillStyle='#161427';d.fillRect(-w/2-2,-off-h-2,w+4,h+4)
-   d.fillStyle='#565479';d.fillRect(-w/2,-off-h,w,h)
-   d.fillStyle='#8482a0';d.fillRect(-w/2,-off-h,w*.2,h)
-   d.fillStyle='#292746';d.fillRect(w*.22,-off-h,w*.28,h)
-   d.fillStyle='#e4b875';d.fillRect(-w/2,-off-h,w,4)
-  }
-  d.fillStyle='#ffe6a6';d.fillRect(-3,-82,6,42)
-  d.shadowBlur=16;d.shadowColor='#54d5fb'
-  d.translate(0,-137+5*Math.sin(t/430+u));d.rotate(Math.PI/4)
-  d.fillStyle='#43d5f2';d.fillRect(-13,-13,26,26);d.fillStyle='#e5ffff';d.fillRect(-10,-10,12,12)
-  d.restore()
- }
- d.fillStyle=[10,7].includes(z)?'#f7fdffaf':[3,6,14].includes(z)?'#ffb356db':'#fff8acb5'
+ if(coastMotion.matches)return
+ const snow=[10,17,20].includes(z),ember=[3,11,13,14,22,23].includes(z)
+ d.fillStyle=snow?'#f2feff':ember?'#ffad58':z===16?'#ff624b':z===6?'#a4ff93':'#ffeda8'
  for(let j=0;j<135;j++){
-  const u=(j*2339+z*311)%3600,v=(j*3317+z*997)%2300
+  const u=(j*2339+z*311)%3600,v=(j*3317+z*997+(snow?t/24:ember?-t/19:0)%2300+2300)%2300
   if(Math.abs(u-x)>1460||Math.abs(v-y)>1040)continue
   d.globalAlpha=.43+.38*Math.sin(t/530+j*14)
   d.fillRect(u+32*Math.cos(t/1450+j),v+21*Math.sin(t/1150+j*2),5,5)

@@ -45,7 +45,7 @@ for(let h=0;h<3;h++){
  s=fresh();s.seed=h+456;s.hero=h;s.forgeAuto=true
  for(let run=0;run<6;run++){
   let first=0
-  for(let j=0;j<18000&&(!gateClosed()||!eligible());j++){
+  for(let j=0;j<18000+5000*run&&(!gateClosed()||!eligible());j++){
    if(j%15===0&&!s.boss&&!s.rest){
     const distribute=n=>Array.from({length:6},(_,i)=>Math.floor(n/6)+(i<n%6?1:0))
     applyStatus(distribute(statusBudget()),distribute(legacyBudget()))
