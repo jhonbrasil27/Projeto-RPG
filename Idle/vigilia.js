@@ -156,7 +156,9 @@ async function roomSend(op,quiet=false){
 function hallView(){
  const g=room?.game,live=g?.phase==='battle',wait=g?.phase==='wait',me=roomActor()
  const v=vaultState?.v,raid=(g?.mode||hallMode)==='boss',floor=g?.floor??v?.tower??0
- $('partyTitle').textContent=raid&&g?raidNames[(g.day??Math.floor(nowVault()/86400000))%3]+' · Chefe diário':raid?'Conselho das Sombras':g?Horda.title(floor)+' · '+mapName(g.zone):'Torre da Vigília'
+ const raidDay=g?.day??Math.floor(nowVault()/86400000)
+ const relic=raid?Cofre.relicFor(raidDay):null
+ $('partyTitle').textContent=raid&&g?relic.boss+' · Chefe diário':raid?'Conselho das Sombras':g?Horda.title(floor)+' · '+mapName(g.zone):'Torre da Vigília'
  $('partyStart').hidden=!!g;$('partyLive').hidden=!g
  $('roomTag').textContent=(room?.local?'TREINO COM BOTS':'GRUPO ONLINE')+' · '+classes[s.hero]+' · Nv. '+s.lv
  if(!g){
@@ -168,15 +170,15 @@ function hallView(){
   const locked=raid?resets<30:floor>=700
   $('towerPick').classList.toggle('on',!raid)
   $('bossPick').classList.toggle('on',raid)
-  $('tierStrip').innerHTML=raid?'<span class="on">Peça do chefe · 58% rara · 34% épica · 8% lendária</span>':Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
-  $('towerFloor').textContent=raid?raidNames[Math.floor(nowVault()/86400000)%3]+' · Chefe diário':Horda.title(floor)
+  $('tierStrip').innerHTML=raid?`<span class="on">${relic.name} · ${Cofre.slotNames[relic.slot]} · +4 a 6% de ${talents[relic.trait]}</span><span>58% rara · 34% épica · 8% lendária</span>`:Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
+  $('towerFloor').textContent=raid?relic.boss+' · Chefe diário':Horda.title(floor)
   $('groupMap').textContent=raid?resets+' renascimentos registrados · 30 por integrante':floor+'/700 superados · '+mapName(floor%24)+' · 3 ondas'
-  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
+  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória online do dia (UTC) garante a peça exclusiva deste chefe, 12 cristais e 30 min de bônus.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
   $('partyDesc').textContent+=' Bônus de +25% XP e +30% adena na campanha. O tempo acumula. Peças aceitam reserva RMT.'
   if(!locked&&!low)$('roomGoal').textContent=Horda.requirements({floor,mode:hallMode})
   $('formationNote').textContent=raid?'Formação obrigatória · Paladino + Mago de Cura + atacante.':'Inferno + e ++ exigem tanque, cura e dano. No Inferno +++, leve Paladino, Mago de Cura e atacante.'
   if(locked)$('roomGoal').textContent=raid?'Faltam '+(30-resets)+' renascimentos registrados.':'Todos os andares vencidos.'
-  if(raid&&v?.raidDay===Math.floor(nowVault()/86400000))$('roomGoal').textContent='Prêmio de hoje já recebido. Você pode ajudar outros grupos.'
+  if(raid&&v?.raidDay===raidDay)$('roomGoal').textContent='Prêmio de hoje já recebido. Você pode ajudar outros grupos.'
   $('groupBoost').textContent=(groupBonus()?groupBonus()+' · ':'')+'Treino privado com bots · progresso separado, sem custos ou prêmios online.'
   $('createHall').disabled=low||!hostedVault||locked
   $('soloRaid').disabled=s.cycle<30||resets<30

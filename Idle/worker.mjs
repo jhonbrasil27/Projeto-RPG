@@ -45,7 +45,7 @@ export default {
    const [type,body]=MEDIA[path]
    return new Response(Uint8Array.from(atob(body),x=>x.charCodeAt(0)),{headers:{'Content-Type':type,'Cache-Control':'private, max-age=31536000, immutable'}})
   }
-  const api=['/perfil' ,'/grupo','/liga','/cofre'].includes(path)
+  const api=['/perfil' ,'/grupo','/liga','/cofre','/trocas'].includes(path)
   const id=req.headers.get('oai-authenticated-user-id')
   if(api&&!id)return reply({login:true},401)
   let profile
@@ -61,6 +61,9 @@ export default {
   }
   if(path==='/grupo'){
    try{return await partyRequest(req,env.DB,Date.now())}catch{return reply({error:'Falha ao consultar a sala. Tente reconectar.'},503)}
+  }
+  if(path==='/trocas'){
+   try{return await barterRequest(req,env.DB,Date.now())}catch{return reply({error:'Troca indisponível. Consulte a oferta antes de repetir.'},503)}
   }
   if(path==='/cofre'){
    try{return await vaultRequest(req,env.DB,Date.now())}catch{return reply({error:'Cofre indisponível. Atualize antes de repetir a ação.'},503)}

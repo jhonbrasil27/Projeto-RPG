@@ -6,7 +6,7 @@ const nowVault=()=>Date.now()+serverDelta
 const permaRanks=()=>vaultState?.v?Cofre.ranked(vaultState.v):[1,1,1,1,1]
 const vaultColors=['#b1c6de','#73e2b7','#79bbff','#d195ff','#ffc36c']
 const serial=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),a=>a.toString(16).padStart(2,'0')).join('')
-const permaName=t=>itemName([0,1,2,3,10][t.slot])+ ' '+Cofre.sets[t.q]
+const permaName=t=>t.relic!=null?Cofre.itemLabel(t):itemName([0,1,2,3,10][t.slot])+ ' '+Cofre.sets[t.q]
 const permaIcon=(j,h=s.hero)=>icon([0,1,2,3,10][j],h)
 function syncRebirth(){
  const v=vaultState?.v
@@ -200,15 +200,19 @@ function trainDuel(){
  vaultMessage='Treino local sem pontos de classificação.'
  showVault();playLeague()
 }
+function duelPower(fight){
+ if(!fight.effective)return fight.power?.join(' × ')||'Registro anterior'
+ return fight.effective.map((p,i)=>p===fight.power[i]?p:('('+fight.power[i]+' + '+(p-fight.power[i])+')')).join(' × ')
+}
 function vaultPvp(v){
  const d=v.duels||{score:0,targets:[]},fight=trainingDuel||v.lastDuel
  return `<div class="gearBanner">${face(s.hero)}<div><small>PvP assíncrono · ${Cofre.divisions[d.tier??Cofre.tier(v)]} · ${d.score} ${d.score===1?'ponto':'pontos'}</small><strong>${classes[s.hero]} · ${Cofre.fighter(v).power} de força · ${permaRanks().reduce((a,b)=>a+b,0)}/20</strong>
  Defesa · ${v.guard?classes[v.guard.hero]+' / '+Cofre.stance[v.guard.style]:'Ainda não registrada'}</div><button onclick="trainDuel()">Treinar agora</button></div>
  <div class="row pvpActions">${Cofre.stance.map((n,i)=>`<button class="${rivalStyle===i?'on':''}" onclick="rivalStyle=${i};showVault()">${n}</button>`).join('')}<button class=cta ${hostedVault?'':'disabled'} onclick="refreshVault({op:'guard',hero:s.hero,style:rivalStyle})">${v.guard?'Atualizar postura':'Entrar na Liga'}</button></div>
  <div class=row><b>Liga idle · 1 contra 1</b><button id=pveOpen onclick="$('eternal').close();openLeague()">Provação PvE ↗</button></div>
- <p>Escolha um rival da sua divisão. Os heróis lutam sozinhos, mesmo com o rival offline. Vence quem tem mais força.</p>
- <details><summary>Como o arsenal e a postura decidem o duelo</summary><p>A força soma o poder das peças, 10 por ponto de divisão e o valor dos atributos especiais. Ataque, defesa, vida e velocidades valem 1 por ponto. Crítico vale 2, mana vale 0,5 e regeneração vale 4. O VIP e os níveis de campanha ficam fora do cálculo.</p><p>Em igualdade de força, Muralha vence Assalto, Assalto vence Finta e Finta vence Muralha. Posturas iguais empatam. A cada três rodadas, algumas classes convertem parte do ataque em cura.</p></details>
- ${fight?`<div class="vaultBox duelResult"><div class=arenaWatch><canvas width=800 height=238 id=duelStage hidden></canvas><div class=row><b id=roundLive>${fight.power?.join(' × ')||'Registro anterior'} · ${Cofre.tactics[fight.hero]} × ${Cofre.tactics[fight.enemy]}</b><button onclick="playLeague()">Rever luta</button></div></div><div id=duelEnd class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
+ <p><b>${Cofre.stance[rivalStyle]}</b> ganha +${Cofre.stanceBonus} de força contra ${Cofre.stance[(rivalStyle+2)%3]}. A defesa rival só aparece na luta. Os heróis lutam sozinhos, mesmo com o rival offline.</p>
+ <details><summary>Como o arsenal e a postura decidem o duelo</summary><p>A força soma o poder das peças, 10 por ponto de divisão e o valor dos atributos especiais. Ataque, defesa, vida e velocidades valem 1 por ponto. Crítico vale 2, mana vale 0,5 e regeneração vale 4. O VIP e os níveis de campanha ficam fora do cálculo.</p><p>Muralha recebe o bônus contra Assalto, Assalto contra Finta e Finta contra Muralha. O bônus vale só no duelo. Se faltar exatamente ${Cofre.stanceBonus} de força, a postura certa garante empate. Com uma diferença maior, vence o arsenal mais forte. Posturas iguais deixam a força original de cada lado. A cada três rodadas, algumas classes convertem parte do ataque em cura.</p></details>
+ ${fight?`<div class="vaultBox duelResult"><div class=arenaWatch><canvas width=800 height=238 id=duelStage hidden></canvas><div class=row><b id=roundLive>${duelPower(fight)} · ${Cofre.tactics[fight.hero]} × ${Cofre.tactics[fight.enemy]}</b><button onclick="playLeague()">Rever luta</button></div></div><div id=duelEnd class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
  <details><summary>Ver golpes do duelo</summary>${fight.turns.map(([a,b,hp,enemy,healA,healB],i)=>`<div class=statPair>${i+1} · ${healA?'+'+healA+' PV · ':''}Você −${b} PV (${hp})<span>${healB?'+'+healB+' PV · ':''}Rival −${a} PV (${enemy})</span></div>`).join('')}</details></div>`:''}
  <h3>Placar PvP · ${3-d.targets.length}/3 desafios hoje</h3>
  <p class=mini>Recrutas até 10 de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A maior divisão atingida na semana é mantida. Ao subir, a nova disputa começa com zero pontos. Um ataque por rival ao dia. Vitória vale 3 pontos e 1 cristal, empate vale 1 ponto. Só ataques pontuam. Semana de segunda a domingo em UTC. A Provação PvE tem premiação separada.</p>
@@ -255,13 +259,24 @@ function playLeague(){
    if(t>0&&t<1)attackFX(d,heroes[j],positions[j],153,positions[1-j],153,t,prime)
   }
   word('R '+(i+1),400,40,'#ffdc90',22)
-  $('roundLive').textContent=(trainingDuel?'Treino · ':'')+(prime?heroes.map(h=>Cofre.tactics[h]).join(' × '):'Ataque básico')+' · '+(battle.power?.join(' × ')||'')
+  $('roundLive').textContent=(trainingDuel?'Treino · ':'')+(prime?heroes.map(h=>Cofre.tactics[h]).join(' × '):'Ataque básico')+' · '+duelPower(battle)
   if(clock<rounds.length)duelFrame=requestAnimationFrame(draw)
   else{$('duelEnd').hidden=false;status.textContent=message()}
  }
  duelFrame=requestAnimationFrame(draw)
 }
 
+function guildProgress(g,team){
+ if(!g)return ''
+ const ready=g.goals.filter(t=>t.ready&&!t.taken).reduce((a,t)=>a+t.prize,0)
+ return `<section class=beacons><h3>Faróis da aliança</h3>
+ <p>${g.points} pontos · ${g.active} contribuindo</p>
+ ${g.goals.map((t,i)=>`<div class=beacon><div class=row><b>${['Vigília','Alvorada','Sol eterno'][i]}</b><span>${t.taken?'✓ Recebido':'+'+t.prize+' ◆'}</span></div>
+ ${bar(g.points,t.points,'#6ce0c2')}
+ <small>${Math.min(g.points,t.points)}/${t.points} pts · ${Math.min(g.active,t.active)}/${t.active} ativos · você ${Math.min(team.score,t.personal)}/${t.personal}</small></div>`).join('')}
+ <button class=cta ${ready?'':'disabled'} onclick="refreshVault({op:'guildPrize'})">${ready?'Receber '+ready+' cristais':g.goals.every(t=>t.taken)?'Metas concluídas':'Metas pendentes'}</button>
+ <button onclick="refreshVault()">Atualizar</button><p>Resgate antes de segunda, 00h UTC. Cada membro precisa atingir sua meta pessoal.</p></section>`
+}
 function vaultCharts(v){
  const charts=vaultState.charts
  const list=rows=>rows?.length?rows.map((r,i)=>`<p class=row><b>${i+1} · ${String(r.alias).replace(/[<>&]/g,'')}${r.members?' · '+r.members+' membros':''}</b><span>${num(r.points)} pts</span></p>`).join(''):'<p>Aguardando resultados.</p>'
@@ -270,5 +285,5 @@ function vaultCharts(v){
  <div class=gearColumns><div class=vaultBox><h3>Poder permanente</h3><p>Registre a defesa na Liga 1×1 para participar.</p>${list(charts?.power)}</div>
  <div class=vaultBox><h3>Guildas da semana</h3><p>Combine uma sigla com os amigos. A adesão é aberta e vale até segunda às 00h UTC. Cada integrante soma 1 ponto por novo andar, 5 no décimo e 25 por chefe diário.</p>
  ${!hostedVault?'Disponível no servidor privado.':!charts?'Atualize para consultar o placar.':v.team?.week===charts.week?`<b>${v.team.tag} · sua contribuição ${v.team.score}</b>`:`<label>Sigla semanal <input id="teamTag" placeholder="SOL" maxlength="10"></label><button onclick="const tag=$('teamTag').value.trim().toUpperCase();if(confirm('Entrar em '+tag+' até o final da semana?'))refreshVault({op:'guild',target:tag})">Participar</button>`}
- ${list(charts?.guilds)}</div></div>`
+ ${guildProgress(charts?.project,v.team)}${list(charts?.guilds)}</div></div>`
 }

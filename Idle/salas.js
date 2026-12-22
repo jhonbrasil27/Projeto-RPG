@@ -23,13 +23,13 @@ async function settleParty(db,game,code,now){
    let loot='+'+shards+' ◆ · +25% XP e +30% adena por '+mins+' min'
    if(boss||checkpoint||roll()<.03){
     const chance=roll(),q=boss?(chance<.08?4:chance<.42?3:2):chance<.005?4:chance<.06?3:chance<.35?2:1
-    const item=Cofre.make(Math.floor(roll()*5),q,uid())
-    item.source=boss?'Chefe diário':Horda.title(floor)
+    const item=boss?Cofre.makeRelic(game.day,q,uid()):Cofre.make(Math.floor(roll()*5),q,uid())
+    if(!boss)item.source=Horda.title(floor)
     if(v.items.length>=Cofre.capacity){
      ;(v.inbox??=[]).push(item)
      loot+=' · na entrega'
     }else v.items.push(item)
-    loot+=' · '+Cofre.slotNames[item.slot]+' '+Cofre.sets[q]
+    loot+=' · '+Cofre.itemLabel(item)+(boss?' · '+Cofre.names[q]:'')
    }
    v.receipt={key,loot}
    Cofre.result(v,loot)

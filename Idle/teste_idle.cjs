@@ -7,7 +7,7 @@ const rand=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n
 const duel=(hero,power,style)=>({hero,power,style,name:'Treino',stats:[1,1,1,1,1]})
 for(let a=0;a<9;a++)for(let b=0;b<9;b++)for(let i=0;i<3;i++)for(let j=0;j<3;j++){
  for(const power of [60,155,299]){
-  const x=duel(a,power,i),y=duel(b,power+1,j)
+  const x=duel(a,power,i),y=duel(b,power+C.stanceBonus+1,j)
   assert.equal(C.duel(x,y).score,0)
   assert.equal(C.duel(y,x).score,3)
   y.power=power

@@ -45,7 +45,7 @@ function startWorld(){
  })
  $('fullMenu').innerHTML='<button onclick="togglePane(\'hero\')">'+icon(7)+'Herói e forja</button>'+
   buttons.map(b=>`<button data-original="${b.id}" onclick="$('${b.id}').click()">${b.innerHTML}</button>`).join('')+
-  `<button onclick="bookPane(4)">${face(9)}Expedições</button><button onclick="bookPane(3)">${token(2)}Legado</button><button onclick="closePane();openVault(3)">${token(1)}VIP</button>`
+  `<button onclick="closePane();openVault(5)">${token(7)}Guildas</button><button onclick="closePane();openBarter()">${token(15)}Trocas</button><button onclick="bookPane(4)">${face(9)}Expedições</button><button onclick="bookPane(3)">${token(2)}Legado</button><button onclick="closePane();openVault(3)">${token(1)}VIP</button>`
  $('heroOpen').setAttribute('aria-label','Herói, equipamentos e mochila')
  $('topTabs').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('topTabs').scrollLeft+=e.deltaY}
  const canvas=$('fight')

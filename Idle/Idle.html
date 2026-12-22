@@ -850,6 +850,13 @@ body{grid-template-columns:minmax(0,1fr)}
 .restock small{color:#b5cad8}
 #trip summary{cursor:pointer;color:#f9d391}
 #tripAction:not([hidden]){display:block;margin-top:9px;width:100%;color:#baf9df;background:#153e42;border-color:#3b7477}
+.beacons{padding:14px;margin:12px 0;border-radius:9px;background:linear-gradient(140deg,#193041,#181f32);border:1px solid #426779}
+.beacon{padding:9px 0;border-top:1px solid #344960}
+.beacon b{color:#ffdb9b}
+.beacon span{color:#89ebce}
+.beacon small{color:#c4d2ea}
+.beacons button{margin:6px 5px 0 0}
+#barter{max-width:95vw;overflow-wrap:anywhere}
 body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
 #gate{position:fixed;inset:0;background:linear-gradient(90deg,#03041200 35%,#05081c42 56%,#05061999),var(--eclipse) 38% center/cover;overflow:auto;display:flex;align-items:safe center;justify-content:flex-end;isolation:isolate}
 #gate::before{content:'';position:fixed;inset:0;background:linear-gradient(0deg,#060718a8,transparent 22%);pointer-events:none;z-index:-1}
@@ -4104,9 +4111,23 @@ const Cofre=(()=>{
  const slotNames=['Arma','Roupa','Anel','Colar','Capa']
  const rates=['Kit gratuito','81,5%','16%','2,3%','0,2%']
  const make=(slot,q,id)=>({slot,q,id,plus:0})
+ // Mesma rotação UTC do Conselho das Sombras. O atributo exclusivo substitui o sorteio.
+ const relics=[
+  {boss:'Náuria',name:'Capa de Espinhos',slot:4,trait:3},
+  {boss:'Varkor',name:'Lâmina da Caldeira',slot:0,trait:0},
+  {boss:'Orryx',name:'Anel do Eclipse Radial',slot:2,trait:4}
+ ]
+ const relicFor=day=>relics[day%relics.length]
+ function makeRelic(day,q,id){
+  const relic=relicFor(day)
+  return {...make(relic.slot,q,id),relic:day%relics.length,source:'Chefe diário · '+relic.boss}
+ }
+ const itemLabel=t=>relics[t.relic]?.name||slotNames[t.slot]+' '+sets[t.q]
  // O identificador da peça fixa o atributo, inclusive nos equipamentos dos saves antigos.
  function affix(t){
   if(!t||!t.q)return null
+  const relic=relics[t.relic]
+  if(relic)return [relic.trait,2+t.q+Math.floor(t.plus/3)]
   let x=0
   for(const c of t.id)x=(Math.imul(x,31)+c.charCodeAt(0))>>>0
   const k=[0,2,3,4,5,6,7,8,9][x%9]
@@ -4262,7 +4283,7 @@ const Cofre=(()=>{
   }
   need(t,'Peça ausente.')
   need(!t.price||op==='cancel'||op==='list','Cancele a reserva antes de usar esta peça.')
-  const name=slotNames[t.slot]+' '+sets[t.q]
+  const name=itemLabel(t)
   switch(op){
    case 'equip':v.worn[t.slot]=id;return result(v,name+' em uso.')
    case 'off':need(worn,'Esta peça não está equipada.');v.worn[t.slot]=null;return result(v,name+' guardado no cofre.')
@@ -4293,33 +4314,33 @@ const Cofre=(()=>{
  }
  const tactics=['Escudo solar','Dupla flecha','Orbe arcano','Lâmina dupla','Prece de cura','Punhal oculto','Dreno','Fratura','Acorde vital']
  const stance=['Assalto','Muralha','Finta']
- // O poder do equipamento define o dano. Postura desempata poderes iguais.
+ // Uma contra-postura equivale a um ponto de divisão só durante o combate.
+ const stanceBonus=10
  function duel(a,b){
   const rating=x=>x.power??x.stats.reduce((p,q)=>p+10*q,0)
   const power=[rating(a),rating(b)]
-  const cap=x=>140+Math.floor(rating(x)/10)
-  const caps=[cap(a),cap(b)],turns=[]
+  const matchup=(a.style-b.style+3)%3
+  const effective=power.map((p,i)=>p+(matchup===i+1?stanceBonus:0))
+  const caps=effective.map(p=>140+Math.floor(p/10)),turns=[]
   let left=caps[0],right=caps[1],margin=0
   for(let n=1;n<=12&&left&&right;n++){
-   function hit(x,y,i){
-    const spec=n%3===0,style=(x.style-y.style+3)%3
+   function hit(x,i){
+    const spec=n%3===0
     const heal=spec?[3,0,0,0,6,0,3,0,4][x.hero]:0
-    const lead=power[i]-power[1-i]
-    const base=16+Math.min(9,Math.ceil(Math.abs(lead)*.10))*Math.sign(lead)+(spec?8:0)
-    const edge=style===1&&lead===0?1:0
+    const lead=effective[i]-effective[1-i]
+    const total=16+Math.min(9,Math.ceil(Math.abs(lead)*.10))*Math.sign(lead)+(spec?8:0)
     // Mesmo impacto para equipamentos equivalentes. Cura substitui dano.
-    const total=base+edge
     return [Math.max(1,total-heal),heal]
    }
-   const [toB,healA]=hit(a,b,0),[toA,healB]=hit(b,a,1)
+   const [toB,healA]=hit(a,0),[toA,healB]=hit(b,1)
    left=Math.min(caps[0],left+healA);right=Math.min(caps[1],right+healB)
    margin=(left-toA)/caps[0]-(right-toB)/caps[1]
    left=Math.max(0,left-toA);right=Math.max(0,right-toB)
    turns.push([toB,toA,left,right,healA,healB])
   }
-  return {turns,caps,power,score:Math.abs(margin)<.001?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
+  return {turns,caps,power,effective,score:Math.abs(margin)<.001?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
  }
- return {make,affix,enchants,fighter,hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
+ return {makeRelic,relicFor,itemLabel,make,affix,enchants,fighter,hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,stanceBonus,duel,result,need}
 })()
 
 // Motor sem dependências executado no servidor. Somente o treino usa o motor local.
@@ -4521,7 +4542,7 @@ const nowVault=()=>Date.now()+serverDelta
 const permaRanks=()=>vaultState?.v?Cofre.ranked(vaultState.v):[1,1,1,1,1]
 const vaultColors=['#b1c6de','#73e2b7','#79bbff','#d195ff','#ffc36c']
 const serial=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),a=>a.toString(16).padStart(2,'0')).join('')
-const permaName=t=>itemName([0,1,2,3,10][t.slot])+ ' '+Cofre.sets[t.q]
+const permaName=t=>t.relic!=null?Cofre.itemLabel(t):itemName([0,1,2,3,10][t.slot])+ ' '+Cofre.sets[t.q]
 const permaIcon=(j,h=s.hero)=>icon([0,1,2,3,10][j],h)
 function syncRebirth(){
  const v=vaultState?.v
@@ -4715,15 +4736,19 @@ function trainDuel(){
  vaultMessage='Treino local sem pontos de classificação.'
  showVault();playLeague()
 }
+function duelPower(fight){
+ if(!fight.effective)return fight.power?.join(' × ')||'Registro anterior'
+ return fight.effective.map((p,i)=>p===fight.power[i]?p:('('+fight.power[i]+' + '+(p-fight.power[i])+')')).join(' × ')
+}
 function vaultPvp(v){
  const d=v.duels||{score:0,targets:[]},fight=trainingDuel||v.lastDuel
  return `<div class="gearBanner">${face(s.hero)}<div><small>PvP assíncrono · ${Cofre.divisions[d.tier??Cofre.tier(v)]} · ${d.score} ${d.score===1?'ponto':'pontos'}</small><strong>${classes[s.hero]} · ${Cofre.fighter(v).power} de força · ${permaRanks().reduce((a,b)=>a+b,0)}/20</strong>
  Defesa · ${v.guard?classes[v.guard.hero]+' / '+Cofre.stance[v.guard.style]:'Ainda não registrada'}</div><button onclick="trainDuel()">Treinar agora</button></div>
  <div class="row pvpActions">${Cofre.stance.map((n,i)=>`<button class="${rivalStyle===i?'on':''}" onclick="rivalStyle=${i};showVault()">${n}</button>`).join('')}<button class=cta ${hostedVault?'':'disabled'} onclick="refreshVault({op:'guard',hero:s.hero,style:rivalStyle})">${v.guard?'Atualizar postura':'Entrar na Liga'}</button></div>
  <div class=row><b>Liga idle · 1 contra 1</b><button id=pveOpen onclick="$('eternal').close();openLeague()">Provação PvE ↗</button></div>
- <p>Escolha um rival da sua divisão. Os heróis lutam sozinhos, mesmo com o rival offline. Vence quem tem mais força.</p>
- <details><summary>Como o arsenal e a postura decidem o duelo</summary><p>A força soma o poder das peças, 10 por ponto de divisão e o valor dos atributos especiais. Ataque, defesa, vida e velocidades valem 1 por ponto. Crítico vale 2, mana vale 0,5 e regeneração vale 4. O VIP e os níveis de campanha ficam fora do cálculo.</p><p>Em igualdade de força, Muralha vence Assalto, Assalto vence Finta e Finta vence Muralha. Posturas iguais empatam. A cada três rodadas, algumas classes convertem parte do ataque em cura.</p></details>
- ${fight?`<div class="vaultBox duelResult"><div class=arenaWatch><canvas width=800 height=238 id=duelStage hidden></canvas><div class=row><b id=roundLive>${fight.power?.join(' × ')||'Registro anterior'} · ${Cofre.tactics[fight.hero]} × ${Cofre.tactics[fight.enemy]}</b><button onclick="playLeague()">Rever luta</button></div></div><div id=duelEnd class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
+ <p><b>${Cofre.stance[rivalStyle]}</b> ganha +${Cofre.stanceBonus} de força contra ${Cofre.stance[(rivalStyle+2)%3]}. A defesa rival só aparece na luta. Os heróis lutam sozinhos, mesmo com o rival offline.</p>
+ <details><summary>Como o arsenal e a postura decidem o duelo</summary><p>A força soma o poder das peças, 10 por ponto de divisão e o valor dos atributos especiais. Ataque, defesa, vida e velocidades valem 1 por ponto. Crítico vale 2, mana vale 0,5 e regeneração vale 4. O VIP e os níveis de campanha ficam fora do cálculo.</p><p>Muralha recebe o bônus contra Assalto, Assalto contra Finta e Finta contra Muralha. O bônus vale só no duelo. Se faltar exatamente ${Cofre.stanceBonus} de força, a postura certa garante empate. Com uma diferença maior, vence o arsenal mais forte. Posturas iguais deixam a força original de cada lado. A cada três rodadas, algumas classes convertem parte do ataque em cura.</p></details>
+ ${fight?`<div class="vaultBox duelResult"><div class=arenaWatch><canvas width=800 height=238 id=duelStage hidden></canvas><div class=row><b id=roundLive>${duelPower(fight)} · ${Cofre.tactics[fight.hero]} × ${Cofre.tactics[fight.enemy]}</b><button onclick="playLeague()">Rever luta</button></div></div><div id=duelEnd class=row>${face(fight.hero)}<strong>${trainingDuel?'Treino · ':''}${fight.score===3?'Vitória':fight.score?'Empate':'Derrota'} vs. ${fight.opponent}<br>${Cofre.stance[fight.style]} × ${Cofre.stance[fight.enemyStyle]} · ${fight.turns.length} rodadas</strong>${face(fight.enemy)}</div>
  <details><summary>Ver golpes do duelo</summary>${fight.turns.map(([a,b,hp,enemy,healA,healB],i)=>`<div class=statPair>${i+1} · ${healA?'+'+healA+' PV · ':''}Você −${b} PV (${hp})<span>${healB?'+'+healB+' PV · ':''}Rival −${a} PV (${enemy})</span></div>`).join('')}</details></div>`:''}
  <h3>Placar PvP · ${3-d.targets.length}/3 desafios hoje</h3>
  <p class=mini>Recrutas até 10 de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A maior divisão atingida na semana é mantida. Ao subir, a nova disputa começa com zero pontos. Um ataque por rival ao dia. Vitória vale 3 pontos e 1 cristal, empate vale 1 ponto. Só ataques pontuam. Semana de segunda a domingo em UTC. A Provação PvE tem premiação separada.</p>
@@ -4770,13 +4795,24 @@ function playLeague(){
    if(t>0&&t<1)attackFX(d,heroes[j],positions[j],153,positions[1-j],153,t,prime)
   }
   word('R '+(i+1),400,40,'#ffdc90',22)
-  $('roundLive').textContent=(trainingDuel?'Treino · ':'')+(prime?heroes.map(h=>Cofre.tactics[h]).join(' × '):'Ataque básico')+' · '+(battle.power?.join(' × ')||'')
+  $('roundLive').textContent=(trainingDuel?'Treino · ':'')+(prime?heroes.map(h=>Cofre.tactics[h]).join(' × '):'Ataque básico')+' · '+duelPower(battle)
   if(clock<rounds.length)duelFrame=requestAnimationFrame(draw)
   else{$('duelEnd').hidden=false;status.textContent=message()}
  }
  duelFrame=requestAnimationFrame(draw)
 }
 
+function guildProgress(g,team){
+ if(!g)return ''
+ const ready=g.goals.filter(t=>t.ready&&!t.taken).reduce((a,t)=>a+t.prize,0)
+ return `<section class=beacons><h3>Faróis da aliança</h3>
+ <p>${g.points} pontos · ${g.active} contribuindo</p>
+ ${g.goals.map((t,i)=>`<div class=beacon><div class=row><b>${['Vigília','Alvorada','Sol eterno'][i]}</b><span>${t.taken?'✓ Recebido':'+'+t.prize+' ◆'}</span></div>
+ ${bar(g.points,t.points,'#6ce0c2')}
+ <small>${Math.min(g.points,t.points)}/${t.points} pts · ${Math.min(g.active,t.active)}/${t.active} ativos · você ${Math.min(team.score,t.personal)}/${t.personal}</small></div>`).join('')}
+ <button class=cta ${ready?'':'disabled'} onclick="refreshVault({op:'guildPrize'})">${ready?'Receber '+ready+' cristais':g.goals.every(t=>t.taken)?'Metas concluídas':'Metas pendentes'}</button>
+ <button onclick="refreshVault()">Atualizar</button><p>Resgate antes de segunda, 00h UTC. Cada membro precisa atingir sua meta pessoal.</p></section>`
+}
 function vaultCharts(v){
  const charts=vaultState.charts
  const list=rows=>rows?.length?rows.map((r,i)=>`<p class=row><b>${i+1} · ${String(r.alias).replace(/[<>&]/g,'')}${r.members?' · '+r.members+' membros':''}</b><span>${num(r.points)} pts</span></p>`).join(''):'<p>Aguardando resultados.</p>'
@@ -4785,7 +4821,7 @@ function vaultCharts(v){
  <div class=gearColumns><div class=vaultBox><h3>Poder permanente</h3><p>Registre a defesa na Liga 1×1 para participar.</p>${list(charts?.power)}</div>
  <div class=vaultBox><h3>Guildas da semana</h3><p>Combine uma sigla com os amigos. A adesão é aberta e vale até segunda às 00h UTC. Cada integrante soma 1 ponto por novo andar, 5 no décimo e 25 por chefe diário.</p>
  ${!hostedVault?'Disponível no servidor privado.':!charts?'Atualize para consultar o placar.':v.team?.week===charts.week?`<b>${v.team.tag} · sua contribuição ${v.team.score}</b>`:`<label>Sigla semanal <input id="teamTag" placeholder="SOL" maxlength="10"></label><button onclick="const tag=$('teamTag').value.trim().toUpperCase();if(confirm('Entrar em '+tag+' até o final da semana?'))refreshVault({op:'guild',target:tag})">Participar</button>`}
- ${list(charts?.guilds)}</div></div>`
+ ${guildProgress(charts?.project,v.team)}${list(charts?.guilds)}</div></div>`
 }
 
 function setPlan(name){
@@ -4967,7 +5003,7 @@ function startWorld(){
  })
  $('fullMenu').innerHTML='<button onclick="togglePane(\'hero\')">'+icon(7)+'Herói e forja</button>'+
   buttons.map(b=>`<button data-original="${b.id}" onclick="$('${b.id}').click()">${b.innerHTML}</button>`).join('')+
-  `<button onclick="bookPane(4)">${face(9)}Expedições</button><button onclick="bookPane(3)">${token(2)}Legado</button><button onclick="closePane();openVault(3)">${token(1)}VIP</button>`
+  `<button onclick="closePane();openVault(5)">${token(7)}Guildas</button><button onclick="closePane();openBarter()">${token(15)}Trocas</button><button onclick="bookPane(4)">${face(9)}Expedições</button><button onclick="bookPane(3)">${token(2)}Legado</button><button onclick="closePane();openVault(3)">${token(1)}VIP</button>`
  $('heroOpen').setAttribute('aria-label','Herói, equipamentos e mochila')
  $('topTabs').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('topTabs').scrollLeft+=e.deltaY}
  const canvas=$('fight')
@@ -5565,7 +5601,9 @@ async function roomSend(op,quiet=false){
 function hallView(){
  const g=room?.game,live=g?.phase==='battle',wait=g?.phase==='wait',me=roomActor()
  const v=vaultState?.v,raid=(g?.mode||hallMode)==='boss',floor=g?.floor??v?.tower??0
- $('partyTitle').textContent=raid&&g?raidNames[(g.day??Math.floor(nowVault()/86400000))%3]+' · Chefe diário':raid?'Conselho das Sombras':g?Horda.title(floor)+' · '+mapName(g.zone):'Torre da Vigília'
+ const raidDay=g?.day??Math.floor(nowVault()/86400000)
+ const relic=raid?Cofre.relicFor(raidDay):null
+ $('partyTitle').textContent=raid&&g?relic.boss+' · Chefe diário':raid?'Conselho das Sombras':g?Horda.title(floor)+' · '+mapName(g.zone):'Torre da Vigília'
  $('partyStart').hidden=!!g;$('partyLive').hidden=!g
  $('roomTag').textContent=(room?.local?'TREINO COM BOTS':'GRUPO ONLINE')+' · '+classes[s.hero]+' · Nv. '+s.lv
  if(!g){
@@ -5577,15 +5615,15 @@ function hallView(){
   const locked=raid?resets<30:floor>=700
   $('towerPick').classList.toggle('on',!raid)
   $('bossPick').classList.toggle('on',raid)
-  $('tierStrip').innerHTML=raid?'<span class="on">Peça do chefe · 58% rara · 34% épica · 8% lendária</span>':Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
-  $('towerFloor').textContent=raid?raidNames[Math.floor(nowVault()/86400000)%3]+' · Chefe diário':Horda.title(floor)
+  $('tierStrip').innerHTML=raid?`<span class="on">${relic.name} · ${Cofre.slotNames[relic.slot]} · +4 a 6% de ${talents[relic.trait]}</span><span>58% rara · 34% épica · 8% lendária</span>`:Horda.tiers.map((t,j)=>`<span class="${floor>=100*(j+1)?'clear':floor>=100*j?'on':''}">${t}${floor>=100*(j+1)?' ✓':''}</span>`).join('')
+  $('towerFloor').textContent=raid?relic.boss+' · Chefe diário':Horda.title(floor)
   $('groupMap').textContent=raid?resets+' renascimentos registrados · 30 por integrante':floor+'/700 superados · '+mapName(floor%24)+' · 3 ondas'
-  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória do dia (UTC) dá 12 cristais, 30 min de bônus e uma peça rara ou melhor.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
+  $('partyDesc').textContent=raid?'Nível 100 e 30 renascimentos por integrante. A primeira vitória online do dia (UTC) garante a peça exclusiva deste chefe, 12 cristais e 30 min de bônus.':'Cada 100 andares abre outra dificuldade. Primeiro triunfo por andar dá 1 cristal, 2 min de bônus e 3% de chance de peça permanente. A cada 10 andares, 5 cristais, 15 min e peça garantida.'
   $('partyDesc').textContent+=' Bônus de +25% XP e +30% adena na campanha. O tempo acumula. Peças aceitam reserva RMT.'
   if(!locked&&!low)$('roomGoal').textContent=Horda.requirements({floor,mode:hallMode})
   $('formationNote').textContent=raid?'Formação obrigatória · Paladino + Mago de Cura + atacante.':'Inferno + e ++ exigem tanque, cura e dano. No Inferno +++, leve Paladino, Mago de Cura e atacante.'
   if(locked)$('roomGoal').textContent=raid?'Faltam '+(30-resets)+' renascimentos registrados.':'Todos os andares vencidos.'
-  if(raid&&v?.raidDay===Math.floor(nowVault()/86400000))$('roomGoal').textContent='Prêmio de hoje já recebido. Você pode ajudar outros grupos.'
+  if(raid&&v?.raidDay===raidDay)$('roomGoal').textContent='Prêmio de hoje já recebido. Você pode ajudar outros grupos.'
   $('groupBoost').textContent=(groupBonus()?groupBonus()+' · ':'')+'Treino privado com bots · progresso separado, sem custos ou prêmios online.'
   $('createHall').disabled=low||!hostedVault||locked
   $('soloRaid').disabled=s.cycle<30||resets<30
@@ -5770,6 +5808,129 @@ function animateGuide(now){
   guideIcon(tile.firstElementChild,i,0)
   tile.lastElementChild.textContent=(i>=48?'Elite · ':'')+(n?num(n)+(n===1?' abate':' abates'):'Por caçar')
  }
+}
+
+function openBarter(){
+ if(document.getElementById('barter'))return
+ const d=document.createElement('dialog')
+ d.id='barter'
+ d.style.cssText='width:490px;max-height:88dvh;overflow:auto;color:#efedf4'
+ d.innerHTML=`<style>
+ #barter label{display:block;margin:8px 0;color:#bccbe3}
+ #barter select,#barter input{display:block;width:100%;margin-top:4px}
+ #barter input{font:16px monospace;letter-spacing:1px;background:#101624;color:white;padding:10px;border:1px solid #526685;border-radius:6px}
+ #barter p{margin:7px 0}#barter section{padding:12px;margin:12px 0;background:#101624}
+ #barter [role=status]{color:#ffd17b}#barter button{white-space:normal}
+ </style><div class=row><h2>Troca direta</h2><button>Fechar</button></div>
+ <p role=status></p><div class=tradeBody></div>`
+ document.body.append(d)
+ d.querySelector('button').onclick=()=>d.close()
+ d.onclose=()=>{d.remove();if(hostedVault)refreshVault()}
+ d.showModal()
+ const status=d.querySelector('[role=status]'),body=d.querySelector('.tradeBody')
+ if(!hostedVault){
+  status.textContent='As trocas exigem duas contas no servidor online. O cofre desta partida local fica neste dispositivo.'
+  return
+ }
+ const el=(parent,tag,text)=>{
+  const node=document.createElement(tag)
+  if(text)node.textContent=text
+  parent.append(node)
+  return node
+ }
+ const button=(parent,text,action)=>{
+  const btn=el(parent,'button',text)
+  btn.onclick=action
+  return btn
+ }
+ const select=(parent,label,options)=>{
+  const menu=el(el(parent,'label',label),'select')
+  for(const text of options)menu.add(new Option(text))
+  return menu
+ }
+ const label=t=>Cofre.itemLabel(t)+' +'+t.plus+' · '+Cofre.names[t.q]
+ function detail(panel,item){
+  el(panel,'b',label(item)).style.color=vaultColors[item.q]
+  el(panel,'p',describeAffix(item))
+ }
+ function picker(panel,items){
+  const list=select(panel,'Você entrega',items.map(label)),info=el(panel,'p')
+  const current=()=>items[list.selectedIndex]
+  list.onchange=()=>{info.textContent=describeAffix(current())}
+  list.onchange()
+  return current
+ }
+ const terms=o=>Cofre.slotNames[o.slot]+' · '+Cofre.names[o.min]+' ou superior'
+ async function request(cmd){
+  const opts=cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cmd)}:{}
+  const r=await accountFetch('/trocas',{...opts,cache:'no-store',signal:AbortSignal.timeout(12000)})
+  const data=await r.json()
+  if(!r.ok)throw Error(data.error||'Entre na sua conta para trocar.')
+  return data
+ }
+ async function run(cmd){
+  body.inert=true
+  status.textContent='Consultando o cofre…'
+  try{
+   const result=await request(cmd)
+   if(cmd?.op==='accept')await refreshVault()
+   const data=cmd&&!result.offer?await request():result
+   body.replaceChildren()
+   status.textContent=result.message||(result.code?'Proposta criada. Compartilhe o código em privado.':'')
+   if(data.offer)review(data)
+   else home(data)
+  }catch(e){
+   status.textContent=e.name==='Error'?e.message:'Conexão interrompida. Confira o cofre antes de repetir.'
+   body.replaceChildren()
+   button(body,'Atualizar',()=>run())
+  }finally{body.inert=false}
+ }
+ function home({mine,items,rev}){
+  const lookup=el(body,'section')
+  const field=el(el(lookup,'label','Código recebido'),'input')
+  field.placeholder='16 letras e números'
+  field.autocomplete='off'
+  const inspect=()=>run({op:'inspect',code:field.value.trim().toUpperCase()})
+  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inspect()}}
+  button(lookup,'Consultar proposta',inspect)
+  const panel=el(body,'section')
+  if(mine){
+   el(panel,'h3','Sua proposta')
+   detail(panel,mine.item)
+   el(panel,'p','Pedido · '+terms(mine))
+   const code=el(el(panel,'label','Código da troca'),'input')
+   code.readOnly=true;code.value=mine.code;code.onclick=()=>code.select()
+   button(panel,'Copiar código',async()=>{
+    try{await navigator.clipboard.writeText(mine.code);status.textContent='Código copiado.'}
+    catch{code.select();status.textContent='Copie o código selecionado.'}
+   })
+   el(panel,'p',mine.active?'Válida até '+new Date(mine.expires).toLocaleString('pt-BR'):'Peça alterada ou indisponível. Cancele para criar outra proposta.')
+   button(panel,'Cancelar proposta',()=>run({op:'cancel',code:mine.code}))
+  }else{
+   el(panel,'h3','Criar proposta')
+   if(items.length){
+    const current=picker(panel,items)
+    const slot=select(panel,'Você pede',Cofre.slotNames)
+    const min=select(panel,'Raridade mínima',Cofre.names.slice(1))
+    el(panel,'p','Por 24 horas, quem tiver o código pode concluir a troca com qualquer peça que atenda ao pedido. Deixe sua peça livre e sem alterações.')
+    button(panel,'Gerar código',()=>run({op:'create',rev,id:current().id,slot:slot.selectedIndex,min:min.selectedIndex+1}))
+   }else el(panel,'p','Abra um baú ou guarde uma peça no cofre. Peças iniciais, equipadas ou reservadas ficam protegidas.')
+  }
+  button(body,'Atualizar',()=>{refreshVault();run()})
+ }
+ function review({offer,items,rev}){
+  const panel=el(body,'section')
+  el(panel,'h3','Você recebe de '+offer.name)
+  detail(panel,offer.item)
+  el(panel,'p','Pedido · '+terms(offer))
+  if(items.length){
+   const current=picker(panel,items)
+   el(panel,'p','A troca é definitiva e cancela qualquer proposta sua com esta peça.')
+   button(panel,'Confirmar troca',()=>run({op:'accept',code:offer.code,rev,id:current().id}))
+  }else el(panel,'p','Você não tem uma peça livre que atenda ao pedido.')
+  button(body,'Voltar',()=>run())
+ }
+ run()
 }
 
 let ownsGame=false,releaseGame,lastSaved=null,backupAt=0

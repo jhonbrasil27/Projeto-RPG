@@ -10,9 +10,23 @@ const Cofre=(()=>{
  const slotNames=['Arma','Roupa','Anel','Colar','Capa']
  const rates=['Kit gratuito','81,5%','16%','2,3%','0,2%']
  const make=(slot,q,id)=>({slot,q,id,plus:0})
+ // Mesma rotação UTC do Conselho das Sombras. O atributo exclusivo substitui o sorteio.
+ const relics=[
+  {boss:'Náuria',name:'Capa de Espinhos',slot:4,trait:3},
+  {boss:'Varkor',name:'Lâmina da Caldeira',slot:0,trait:0},
+  {boss:'Orryx',name:'Anel do Eclipse Radial',slot:2,trait:4}
+ ]
+ const relicFor=day=>relics[day%relics.length]
+ function makeRelic(day,q,id){
+  const relic=relicFor(day)
+  return {...make(relic.slot,q,id),relic:day%relics.length,source:'Chefe diário · '+relic.boss}
+ }
+ const itemLabel=t=>relics[t.relic]?.name||slotNames[t.slot]+' '+sets[t.q]
  // O identificador da peça fixa o atributo, inclusive nos equipamentos dos saves antigos.
  function affix(t){
   if(!t||!t.q)return null
+  const relic=relics[t.relic]
+  if(relic)return [relic.trait,2+t.q+Math.floor(t.plus/3)]
   let x=0
   for(const c of t.id)x=(Math.imul(x,31)+c.charCodeAt(0))>>>0
   const k=[0,2,3,4,5,6,7,8,9][x%9]
@@ -168,7 +182,7 @@ const Cofre=(()=>{
   }
   need(t,'Peça ausente.')
   need(!t.price||op==='cancel'||op==='list','Cancele a reserva antes de usar esta peça.')
-  const name=slotNames[t.slot]+' '+sets[t.q]
+  const name=itemLabel(t)
   switch(op){
    case 'equip':v.worn[t.slot]=id;return result(v,name+' em uso.')
    case 'off':need(worn,'Esta peça não está equipada.');v.worn[t.slot]=null;return result(v,name+' guardado no cofre.')
@@ -199,31 +213,31 @@ const Cofre=(()=>{
  }
  const tactics=['Escudo solar','Dupla flecha','Orbe arcano','Lâmina dupla','Prece de cura','Punhal oculto','Dreno','Fratura','Acorde vital']
  const stance=['Assalto','Muralha','Finta']
- // O poder do equipamento define o dano. Postura desempata poderes iguais.
+ // Uma contra-postura equivale a um ponto de divisão só durante o combate.
+ const stanceBonus=10
  function duel(a,b){
   const rating=x=>x.power??x.stats.reduce((p,q)=>p+10*q,0)
   const power=[rating(a),rating(b)]
-  const cap=x=>140+Math.floor(rating(x)/10)
-  const caps=[cap(a),cap(b)],turns=[]
+  const matchup=(a.style-b.style+3)%3
+  const effective=power.map((p,i)=>p+(matchup===i+1?stanceBonus:0))
+  const caps=effective.map(p=>140+Math.floor(p/10)),turns=[]
   let left=caps[0],right=caps[1],margin=0
   for(let n=1;n<=12&&left&&right;n++){
-   function hit(x,y,i){
-    const spec=n%3===0,style=(x.style-y.style+3)%3
+   function hit(x,i){
+    const spec=n%3===0
     const heal=spec?[3,0,0,0,6,0,3,0,4][x.hero]:0
-    const lead=power[i]-power[1-i]
-    const base=16+Math.min(9,Math.ceil(Math.abs(lead)*.10))*Math.sign(lead)+(spec?8:0)
-    const edge=style===1&&lead===0?1:0
+    const lead=effective[i]-effective[1-i]
+    const total=16+Math.min(9,Math.ceil(Math.abs(lead)*.10))*Math.sign(lead)+(spec?8:0)
     // Mesmo impacto para equipamentos equivalentes. Cura substitui dano.
-    const total=base+edge
     return [Math.max(1,total-heal),heal]
    }
-   const [toB,healA]=hit(a,b,0),[toA,healB]=hit(b,a,1)
+   const [toB,healA]=hit(a,0),[toA,healB]=hit(b,1)
    left=Math.min(caps[0],left+healA);right=Math.min(caps[1],right+healB)
    margin=(left-toA)/caps[0]-(right-toB)/caps[1]
    left=Math.max(0,left-toA);right=Math.max(0,right-toB)
    turns.push([toB,toA,left,right,healA,healB])
   }
-  return {turns,caps,power,score:Math.abs(margin)<.001?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
+  return {turns,caps,power,effective,score:Math.abs(margin)<.001?1:margin>0?3:0,opponent:b.name,enemy:b.hero,hero:a.hero,style:a.style,enemyStyle:b.style}
  }
- return {make,affix,enchants,fighter,hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,duel,result,need}
+ return {makeRelic,relicFor,itemLabel,make,affix,enchants,fighter,hiddenDraw,blessed,tactics,paid,band,tier,divisions,interval,limit,capacity,names,sets,slotNames,rates,starter,find,power,values,ranked,count,cost,salvaged,active,change,stance,stanceBonus,duel,result,need}
 })()

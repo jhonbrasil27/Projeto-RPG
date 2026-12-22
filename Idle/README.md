@@ -52,7 +52,7 @@ Use `python montar.py` para reconstruir, `node teste_trilha.cjs` para validar a 
 
 Escolha **Normal**, **Buscar peça**, **Emboscada** ou **Preparar chefe** acima da arena. Buscar peça direciona o equipamento comum para o espaço escolhido em 60% das tentativas elegíveis. O sorteio restante segue a tabela do monstro. Emboscada aumenta o risco e a chance de troféu. Preparar chefe custa cinco abates após os requisitos e recupera toda a vida, com proteção para o primeiro impacto.
 
-No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A divisão semanal só sobe. Ao subir, a pontuação da nova divisão começa em zero e permanece o limite diário de três ataques. A cada terceira rodada o duelo aplica a técnica da classe. Prece recupera vida e Punhal oculto varia o dano. A postura também influencia a luta. A Liga continua com suas próprias regras.
+No PvP, Recrutas vão até 10 pontos de poder, Veteranos de 11 a 15 e Mestres de 16 a 20. A divisão semanal só sobe. Ao subir, a pontuação da nova divisão começa em zero e permanece o limite diário de três ataques. A cada terceira rodada o duelo aplica a técnica da classe. Prece recupera vida e Punhal oculto tem dano determinístico. A postura também influencia a luta. A Liga continua com suas próprias regras.
 
 | Classe | Especializações | Papel |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Em **Permanentes**, cada conta recebe arma, roupa, anel, colar e capa do Viajant
 
 - Abra o baú inicial e receba outro a cada 15 minutos, até seis acumulados. O espaço selecionado tem 60% de chance. As chances básicas são 81,5% incomum, 16% raro, 2,3% épico e 0,2% lendário. Há garantia de raro ou superior na 12ª abertura sem raro e de épico ou superior na 80ª sem épico. Sem garantia de lendário.
 - Cada baú dá uma peça e dois cristais. A conta começa com oito cristais. As melhorias de +1 até +5 custam 3, 6, 12, 24 e 48 cristais, sem falha. Reciclar uma peça de expedição destrói a peça e devolve cristais. Também há oito cristais por marco semanal de 400, 1.100 e 1.800 pontos na liga. Resgate antes da virada semanal.
-- **Liga 1×1** usa cinco peças permanentes. A divisão considera o poder de cada peça dividido por três, arredondado para cima e limitado a quatro. Cada equipamento incomum ou melhor tem atributo adicional estável, calculado pelo identificador da peça. Força considera divisão, poder total e atributos especiais. Vence a maior força. Se iguais, a postura desempata. Mesma postura e força dão empate. Registre a classe e a postura e escolha até três rivais da divisão por dia UTC, uma vez cada. Cada vitória dá três pontos e um cristal. Empates dão um ponto. O servidor resolve a luta contra a defesa do rival, mesmo offline.
+- **Liga 1×1** usa cinco peças permanentes. A divisão considera o poder de cada peça dividido por três, arredondado para cima e limitado a quatro. Cada equipamento incomum ou melhor tem atributo adicional estável, calculado pelo identificador da peça. Força considera divisão, poder total e atributos especiais. Muralha vence Assalto, Finta vence Muralha e Assalto vence Finta. A postura favorável acrescenta 10 de força somente no duelo. Vence a maior força ajustada. Em igualdade, há empate. Registre a classe e a postura e escolha até três rivais da divisão por dia UTC, uma vez cada. Cada vitória dá três pontos e um cristal. Empates dão um ponto. O servidor resolve a luta contra a defesa do rival, mesmo offline.
 - **Reservas RMT** mantém um preço pretendido privado em centavos. Para criar, guarde uma peça, inclusive do conjunto inicial, e informe o preço entre R$ 0,01 e R$ 999.999,99. É possível editar ou cancelar a reserva. Enquanto reservada, a peça não pode ser equipada, reciclada ou melhorada. Não há catálogo público, compra, venda, transferência nem saque. Os rascunhos antigos das auras ficam no Trade local.
 - As reservas também incluem cristais e aura prismática no cofre online. Na campanha local, podem incluir cartas, relíquias, aliados, especializações com essência e talentos, melhorias e estoque da guilda, auras, adena, chaves e pó. Os lotes ficam indisponíveis até cancelar. Pontos de status não são reserváveis. Ao cancelar uma especialização, o treinamento feito durante a reserva volta em essência. Os rascunhos não transferem nada.
 - **VIP** simula 30 dias por R$ 9,90, sem cobrança. Na campanha, concede +20% de XP e +5 pontos percentuais para equipamento temporário, fragmentos e troféus de etapa. Cartas, relíquias, selos, baús permanentes e peças de grupo têm probabilidades idênticas por tentativa com ou sem VIP.
@@ -229,3 +229,22 @@ Em Talentos, o 5º renascimento abre três vocações por classe. Veja a trilha 
 Em Permanentes → Rankings, registre a defesa para aparecer por força. Guildas usam sigla aberta por semana UTC. A pontuação é individual por vitória confirmada e somada por sigla. A Provação usa três entradas por dia com kit padronizado. Contas e economia local continuam em avaliação, sem prêmios financeiros.
 
 O arquivo autônomo inclui as artes. No build do site, build_liga.py extrai os arquivos WebP e as fontes para URLs privadas com cache pelo conteúdo. O carregamento das ilustrações da campanha começa ao entrar.
+
+
+## Alianças
+
+Abra **Menu → Guildas** e combine uma sigla semanal. A adesão vale até segunda às 00h UTC. Novos andares, décimos andares e chefes valem respectivamente 1, 5 e 25 pontos por participante. Os faróis exigem esforço coletivo e individual.
+
+| Farol | Pontos do grupo | Membros com pontos | Sua meta | Cristais |
+|---|---:|---:|---:|---:|
+| Vigília | 10 | 2 | 1 | 2 |
+| Alvorada | 50 | 2 | 5 | 4 |
+| Sol eterno | 150 | 3 | 10 | 6 |
+
+Use Receber para recolher todos os prêmios elegíveis antes do fim da semana. O servidor valida contribuições, semana e revisão do cofre.
+
+A primeira vitória diária contra o chefe online concede a peça do dia. Náuria concede Capa de Espinhos, Varkor concede Lâmina da Caldeira e Orryx concede Anel do Eclipse Radial. Raridades de 58% rara, 34% épica e 8% lendária. A entrega aguarda espaço quando o cofre está cheio.
+
+**Menu → Trocas** permite oferecer uma peça permanente livre, incomum ou melhor, por outra de tipo e raridade mínima definidos. O código vale por 24 horas e qualquer conta com o código e uma peça compatível pode concluir a troca. Compartilhe em privado. Antes do aceite, quem criou a proposta pode cancelar. Alterar a peça pode invalidar a oferta. O servidor transfere os dois itens juntos, preservando atributos e melhorias. Nenhuma operação envolve dinheiro ou publica uma reserva RMT.
+
+Teste integrado com duas contas temporárias em memória via `python teste_social.py`. Os testes `teste_aliancas.cjs`, `teste_posturas.cjs`, `teste_reliquias.cjs` e `teste_trocas.cjs` cobrem as regras. A migração 0004 adiciona apenas a tabela de ofertas. O treino HTML não conecta contas reais.

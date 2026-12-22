@@ -849,3 +849,10 @@ body{grid-template-columns:minmax(0,1fr)}
 .restock small{color:#b5cad8}
 #trip summary{cursor:pointer;color:#f9d391}
 #tripAction:not([hidden]){display:block;margin-top:9px;width:100%;color:#baf9df;background:#153e42;border-color:#3b7477}
+.beacons{padding:14px;margin:12px 0;border-radius:9px;background:linear-gradient(140deg,#193041,#181f32);border:1px solid #426779}
+.beacon{padding:9px 0;border-top:1px solid #344960}
+.beacon b{color:#ffdb9b}
+.beacon span{color:#89ebce}
+.beacon small{color:#c4d2ea}
+.beacons button{margin:6px 5px 0 0}
+#barter{max-width:95vw;overflow-wrap:anywhere}

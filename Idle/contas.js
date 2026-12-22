@@ -42,6 +42,18 @@ async function vaultRequest(req,db,now){
  v.prism=!!(await q('SELECT 1 FROM standings WHERE player=? AND best>=1200 LIMIT 1',id).first())
  const bounty=()=>[400,1100,1800].filter(n=>n<=league?.best).length-(v.reward?.week===week?v.reward.count:0)
  const d=duelSeason(v,week,day)
+ // A meta inclui todos os membros, mesmo quando a guilda não está no top 20.
+ const project=async()=>{
+  if(v.team?.week!==week)return null
+  const totals=await q(`SELECT SUM(json_extract(data,'$.team.score')) AS points,
+   SUM(CASE WHEN json_extract(data,'$.team.score')>0 THEN 1 ELSE 0 END) AS active
+   FROM vaults WHERE json_extract(data,'$.team.week')=? AND json_extract(data,'$.team.tag')=?`,week,v.team.tag).first()
+  const goals=[[10,2,1,2],[50,2,5,4],[150,3,10,6]].map(([points,active,personal,prize],i)=>({
+   points,active,personal,prize,taken:i<(v.team.paid||0),
+   ready:totals.points>=points&&totals.active>=active&&v.team.score>=personal
+  }))
+  return {...totals,goals}
+ }
  let message=''
  if(cmd){
   if(cmd.rev!==row.rev)return reply({error:'O cofre mudou. Atualize para continuar.'},409)
@@ -54,6 +66,14 @@ async function vaultRequest(req,db,now){
     Cofre.need(/^[A-Z0-9]{3,10}$/.test(tag)&&v.team?.week!==week,'Escolha uma sigla de 3 a 10 letras ou números, apenas uma vez na semana.')
     v.team={week,tag,score:0}
     message=Cofre.result(v,'Guilda semanal · '+tag)
+   }else if(op==='guildPrize'){
+    const g=await project()
+    const ready=g?.goals.filter(t=>t.ready&&!t.taken)||[]
+    Cofre.need(ready.length,'Nenhuma meta de guilda disponível.')
+    const n=ready.reduce((a,t)=>a+t.prize,0)
+    v.team.paid=(v.team.paid||0)+ready.length
+    v.shards+=n
+    message=Cofre.result(v,'Guilda · +'+n+' cristais.')
    }else if(op==='claim'){
     const n=bounty()
     Cofre.need(n>0,'Sem prêmio de liga pendente.')
@@ -91,7 +111,7 @@ async function vaultRequest(req,db,now){
    WHERE json_extract(data,'$.guard.power')>0 ORDER BY points DESC, alias LIMIT 20`).all()
   const guilds=await q(`SELECT json_extract(data,'$.team.tag') AS alias, SUM(json_extract(data,'$.team.score')) AS points,COUNT(*) AS members
    FROM vaults WHERE json_extract(data,'$.team.week')=? GROUP BY json_extract(data,'$.team.tag') ORDER BY points DESC,1 LIMIT 20`,week).all()
-  charts={power:power.results,guilds:guilds.results,week}
+  charts={power:power.results,guilds:guilds.results,week,project:await project()}
  }
  return reply({v,rev:row.rev,now,message,bounty:bounty(),board:board.results,charts})
 }

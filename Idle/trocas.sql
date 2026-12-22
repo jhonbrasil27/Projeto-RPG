@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS barter (
+ player TEXT PRIMARY KEY NOT NULL,
+ code TEXT UNIQUE NOT NULL,
+ item TEXT NOT NULL CHECK(json_valid(item)),
+ slot INTEGER NOT NULL CHECK(slot BETWEEN 0 AND 4),
+ minimum INTEGER NOT NULL CHECK(minimum BETWEEN 1 AND 4),
+ expires INTEGER NOT NULL,
+ claim TEXT
+);

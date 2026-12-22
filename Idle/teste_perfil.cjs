@@ -3,7 +3,7 @@ const fs=require('node:fs'),{DatabaseSync}=require('node:sqlite'),assert=require
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8')
 function fixture(game){
  const sql=new DatabaseSync(':memory:')
- for(const f of ['liga','cofre','grupos','perfis'])sql.exec(read(f+'.sql'))
+ for(const f of ['liga','cofre','grupos','perfis','trocas'])sql.exec(read(f+'.sql'))
  const db={
   prepare(stmt){
    const st=sql.prepare(stmt)
@@ -18,7 +18,7 @@ function fixture(game){
    catch(e){sql.exec('ROLLBACK');throw e}
   }
  }
- const worker=new Function('GAME',['cofre.js','torneio.js','contas.js','hordas.js','salas.js','perfil.js','worker.mjs'].map(read).join('\n').replace('export default','return '))(game)
+ const worker=new Function('GAME',['cofre.js','torneio.js','contas.js','trocas.js','hordas.js','salas.js','perfil.js','worker.mjs'].map(read).join('\n').replace('export default','return '))(game)
  return {sql,fetch:r=>worker.fetch(r,{DB:db})}
 }
 const base='https://local.example'
