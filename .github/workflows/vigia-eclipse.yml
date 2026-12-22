@@ -1,0 +1,50 @@
+name: Vigia do Eclipse
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vigia-eclipse.yml']
+permissions:
+  contents: read
+concurrency:
+  group: eclipse-vigia
+  cancel-in-progress: false
+jobs:
+  campanha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: jogo/remake-regioes
+          persist-credentials: false
+          sparse-checkout: Idle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: dados-vigia/estado.json
+          key: vigia-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vigia-v1-
+      - name: Testar campanha e retomada
+        run: |
+          export VERSION=$(git rev-parse --short HEAD)
+          node Idle/vigia.cjs dados-vigia
+      - if: always()
+        run: |
+          if test -f dados-vigia/relatorio.md; then
+            cat dados-vigia/relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Teste interrompido. Consulte o log da campanha." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eclipse-relatorio
+          path: |
+            dados-vigia/relatorio.md
+            dados-vigia/rodada-*.json
+          retention-days: 30
