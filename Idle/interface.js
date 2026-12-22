@@ -113,6 +113,7 @@ function render(){
  roadView()
  showHuntGoal();planView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
+ if($('trade').open)updateWallet()
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'❚❚ Pausar';
  $('region').title=condition()[1]
@@ -136,7 +137,7 @@ function render(){
  statSummary();updateActions();huntMeter()
  $('stats').innerHTML='<div class=row><small>XP'+(routeXP()?' · Rota +'+routeXP()+'%':'')+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
- $('saving').textContent='Reserva atual da forja · '+num(forgeReserve())+' de '+num(fee())+' adena.'
+ $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*campaignGuard())+'% do dano restante.':'')
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();

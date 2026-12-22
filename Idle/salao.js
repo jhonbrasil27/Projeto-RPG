@@ -60,6 +60,21 @@ function openStore(page=0){
  if(!$('trade').open)$('trade').showModal()
  storeView()
 }
+function updateWallet(){
+ $('wallet').textContent=num(s.g)+' adena'
+ const line=$('shopBudget'),k=goalKind()
+ if(line)line.textContent='Livre após o custo do reset · '+num(Math.max(0,s.g-fee()))+(k<0?'':' · '+sealsTrade[k][0]+' · '+num(auraReserve())+' / '+num(auraPrices[k])+' protegidas da forja automática')
+ for(const btn of $('shelves').querySelectorAll('[data-buy]'))btn.disabled=s.g<auraPrices[btn.dataset.buy]||market().stored.length>=60
+ if(confirmTrade&&confirmTrade.bill>0){
+  const left=s.g-confirmTrade.bill
+  $('dealLabel').textContent=confirmTrade.desc+' · '+num(confirmTrade.bill)+' adena · Saldo final '+num(left)+(left<fee()?' · Faltarão '+num(fee()-left)+' para renascer.':' · Custo do reset coberto.')
+  $('confirmDeal').disabled=left<0
+ }
+}
+function chooseSavings(kind){
+ if(!planAura(kind))return
+ commit();storeView(goalKind()<0?'Meta cancelada. O saldo não mudou.':'Meta ativa. A compra exige confirmação.')
+}
 function storeView(message=''){
  const m=market()
  $('wallet').textContent=num(s.g)+' adena'
@@ -68,23 +83,25 @@ function storeView(message=''){
  const profile=[9,10,11,9][counter]
  $('trader').innerHTML=face(profile)+`<div><b>${partyTitles[profile]}</b><div>${[
  'Ative uma aura para ganhar o efeito visual e o atributo na campanha. Grave até +3. Vender ao NPC destrói a peça.',
- 'Cada aura tem visual e atributo permanentes. Ative uma no cofre após a compra. Bônus exclusivos da campanha.',
+ 'Aura permanente para a campanha. Poupar protege da forja automática 20% da adena de caça até o preço da aura. A reserva do reset vem primeiro.',
  'Aqui você guarda uma intenção de venda em reais. Rascunhos privados, sem publicação, transferência ou pagamento.',
  'Últimas 12 movimentações deste salvamento.'
  ][counter]}</div></div>`
  if(counter<2){
   const active=m.stored.find(x=>x.serial===m.aura)
-  $('trader').innerHTML+=`<aside class=forgeChoice><b>Arma +${s.w} → +${s.w+1}</b> · +12,5% ATQ neste ciclo <button onclick="tradeAsk('forge',0)" ${s.g<cost()?'disabled':''}>Forjar · ${num(cost())}</button><div class=mini>${active?sealsTrade[active.kind][0]+' · '+auraText(active.kind,active.rank):'Sem aura ativa'} · ${s.g<fee()?'Faltam '+num(fee()-s.g)+' para o reset':'Reset custa '+num(fee())}</div></aside>`
+  $('trader').innerHTML+=`<aside class=forgeChoice><b>Arma +${s.w} → +${s.w+1}</b> · +12,5% ATQ neste ciclo <button onclick="tradeAsk('forge',0)" ${s.g<cost()?'disabled':''}>Forjar · ${num(cost())}</button><div class=mini>${active?sealsTrade[active.kind][0]+' · '+auraText(active.kind,active.rank):'Sem aura ativa'} · ${s.g<fee()?'Faltam '+num(fee()-s.g)+' para o reset':'Reset custa '+num(fee())}</div><div id=shopBudget class=mini></div></aside>`
  }
  const items=counter===1?sealsTrade.map((_,kind)=>({kind})):m.stored.filter(it=>counter===2?it.price&&!s.holds?.['aura'+it.serial]:!it.price).reverse()
  $('shelves').innerHTML=counter===3?m.ledger.map(msg=>`<div class=tradeRow>${msg}</div>`).join(''):items.map(it=>{
   const id=it.serial,wear=id===m.aura,[name,tint,price]=sealsTrade[it.kind]
-  let buttons=counter===1?`<button onclick="tradeAsk('buy',${it.kind})" ${s.g<auraPrices[it.kind]||m.stored.length>=60?'disabled':''}>Comprar · ${num(auraPrices[it.kind])}</button>`:counter===2?
+  let buttons=counter===1?`<button data-buy="${it.kind}" onclick="tradeAsk('buy',${it.kind})" ${s.g<auraPrices[it.kind]||m.stored.length>=60?'disabled':''}>Comprar · ${num(auraPrices[it.kind])}</button><button onclick="chooseSavings(${it.kind})">${goalKind()===it.kind?'Cancelar meta':goalKind()>=0?'Trocar meta':'Poupar'}</button>`:counter===2?
   `<b>${money(it.price)}</b><button onclick="tradeAsk('cancel',${id})">Cancelar reserva</button>`:
   `<button onclick="tradeAsk('wear',${id})">${wear?'Remover aura':'Usar'}</button><button ${wear?'disabled':''} onclick="tradeAsk('sell',${id})">Vender · ${num(price)}</button><button ${wear?'disabled':''} onclick="tradeAsk('reserve',${id})">Reservar RMT</button>${etchPrice(it)?`<button onclick="tradeAsk('etch',${id})" ${s.g<etchPrice(it)?'disabled':''}>Gravar · ${num(etchPrice(it))}</button>`:''}`
   return `<div class=tradeRow style="--rare:${tint}">${skillIcon([0,5,8,9,3,10][it.kind])}<div class=itemMeta><strong>${name}${it.rank?' +'+it.rank:''}</strong><div class=trait>${auraText(it.kind,it.rank)}</div><div class=mini>${id?'#'+id+' · '+it.origin:'Revenda · '+num(price)+' adena'}${wear?' · Em uso':''}</div></div><div class=tradeBtns>${buttons}</div></div>`
  }).join('')
  if(!$('shelves').innerHTML)$('shelves').textContent=['Você ganha a primeira aura no primeiro abate.','', 'Nenhuma aura reservada. Use Reservar RMT no cofre.','Sem movimentações.'][counter]
+ $('confirmDeal').disabled=false
+ updateWallet()
  $('deal').hidden=!confirmTrade
  $('shelves').hidden=!!confirmTrade
 }
@@ -100,6 +117,7 @@ function tradeAsk(act,key){
  confirmTrade={act,key,bill}
  const next=act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
  const desc=act==='forge'?'Forjar arma +'+(s.w+1)+' · +12,5% ATQ até renascer':(act==='buy'?'Comprar ':act==='etch'?'Gravar ':act==='sell'?'Vender ':'Reservar ')+name+' · '+next
+ confirmTrade.desc=desc
  $('dealLabel').textContent=desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
  $('priceWrap').hidden=act!=='reserve'
  $('askBRL').value=''

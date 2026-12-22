@@ -19,7 +19,18 @@ const mapKind=(a=s.a)=>a<N?region(a):N+(a-N)%newLands.length
 const mapName=(a=s.a)=>a<N?areas[region(a)][0]:newLands[mapKind(a)-N]+(a<N+newLands.length?'':' · '+(1+Math.floor((a-N)/newLands.length)))
 const blessings=['Vida máxima','Experiência','Adena']
 const blessingPct=i=>5*(s.pacts?.[i]||0)
-const forgeReserve=()=>Math.floor(fee()*Math.min(1,(s.lv/resetLevel())**3))
+const resetReserve=()=>Math.floor(fee()*Math.min(1,(s.lv/resetLevel())**3))
+// A meta limita só a forja automática. Toda a adena continua no saldo.
+const goalKind=()=>Number.isInteger(s.market?.goal)&&auraPrices[s.market.goal]?s.market.goal:-1
+const auraReserve=()=>goalKind()<0?0:Math.max(0,Math.min(Math.floor((s.market.savedFifths||0)/5),auraPrices[goalKind()],s.g-resetReserve()))
+const forgeReserve=()=>resetReserve()+auraReserve()
+function planAura(kind){
+ if(!Number.isInteger(kind)||kind<0||kind>=auraPrices.length)return false
+ const m=market()
+ if(kind===m.goal){delete m.goal;delete m.savedFifths}
+ else{m.goal=kind;m.savedFifths=0}
+ return true
+}
 const levelsOfHunt=[
  ['Fácil',.76,.72,.85,.9,0],
  ['Normal',1,1,1,1,0],
@@ -619,7 +630,10 @@ function reward(i,boss,seq=targetSeq()){
  let xp=Math.round(xpBase*(1+routeXP()/100))
  if(paidVIP()){const fifths=xp+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
- training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));s.g+=active(7)?g*2:g;s.x+=xp;
+ training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));const coins=active(7)?g*2:g
+ s.g+=coins;s.x+=xp
+ const target=goalKind()
+ if(target>=0)s.market.savedFifths=Math.min(5*auraPrices[target],(s.market.savedFifths||0)+coins)
  log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
@@ -736,7 +750,7 @@ function hunt(){
  if(s.dodged)s.hit=0
  const specialization=vocation()
  const mitigation=specialization===0 ? .78:specialization===19 ? .82:specialization===23 ? .75:1
- s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
  if(!s.life&&s.cycle>=100&&!s.reborn){s.reborn=true;s.life=maxLife();log('Lenda • segunda vida')}
  if(s.life)return true
  s.flash=null
@@ -1135,6 +1149,9 @@ function attributes(permanent=false){
 }
 const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
+// Mitigação adicional sobre o dano restante da campanha, sem alterar os atributos exportados.
+const guardByClass={Arqueira:.14,Duelista:.14,Assassina:.20,Berserker:.16}
+const campaignGuard=()=>s.rift?0:(guardByClass[classes[s.hero]]||0)
 const reduction=()=>1-1/(1+.009*stat(3)+.01*(permanent(3)+bonus(3)))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
 const focusBonus=()=>.6*stat(4)/(stat(4)+35)
@@ -1254,6 +1271,7 @@ function negotiate(action,key,cents){
   const fee=auraPrices[key]
   if(s.g<fee)return false
   s.g-=fee
+  if(goalKind()===key)planAura(key)
   return !!grantSeal(key,'Compra −'+fee+' adena')
  }
  const i=m.stored.findIndex(it=>it.serial===key)

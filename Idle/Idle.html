@@ -1335,7 +1335,18 @@ const mapKind=(a=s.a)=>a<N?region(a):N+(a-N)%newLands.length
 const mapName=(a=s.a)=>a<N?areas[region(a)][0]:newLands[mapKind(a)-N]+(a<N+newLands.length?'':' · '+(1+Math.floor((a-N)/newLands.length)))
 const blessings=['Vida máxima','Experiência','Adena']
 const blessingPct=i=>5*(s.pacts?.[i]||0)
-const forgeReserve=()=>Math.floor(fee()*Math.min(1,(s.lv/resetLevel())**3))
+const resetReserve=()=>Math.floor(fee()*Math.min(1,(s.lv/resetLevel())**3))
+// A meta limita só a forja automática. Toda a adena continua no saldo.
+const goalKind=()=>Number.isInteger(s.market?.goal)&&auraPrices[s.market.goal]?s.market.goal:-1
+const auraReserve=()=>goalKind()<0?0:Math.max(0,Math.min(Math.floor((s.market.savedFifths||0)/5),auraPrices[goalKind()],s.g-resetReserve()))
+const forgeReserve=()=>resetReserve()+auraReserve()
+function planAura(kind){
+ if(!Number.isInteger(kind)||kind<0||kind>=auraPrices.length)return false
+ const m=market()
+ if(kind===m.goal){delete m.goal;delete m.savedFifths}
+ else{m.goal=kind;m.savedFifths=0}
+ return true
+}
 const levelsOfHunt=[
  ['Fácil',.76,.72,.85,.9,0],
  ['Normal',1,1,1,1,0],
@@ -1935,7 +1946,10 @@ function reward(i,boss,seq=targetSeq()){
  let xp=Math.round(xpBase*(1+routeXP()/100))
  if(paidVIP()){const fifths=xp+(s.xpRemainder||0);xp+=Math.floor(fifths/5);s.xpRemainder=fifths%5}
  if(s.run){s.run.kills++;s.run.xp+=xp;s.run.gold+=active(7)?g*2:g}
- training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));s.g+=active(7)?g*2:g;s.x+=xp;
+ training().xp+=s.boss?10:1;s.life=Math.min(maxLife(),s.life+(worn(6)?12:0)+value(11)+(s.boss?100:10));const coins=active(7)?g*2:g
+ s.g+=coins;s.x+=xp
+ const target=goalKind()
+ if(target>=0)s.market.savedFifths=Math.min(5*auraPrices[target],(s.market.savedFifths||0)+coins)
  log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();log('Nível '+s.lv+' alcançado')}
  if(!boss){
@@ -2052,7 +2066,7 @@ function hunt(){
  if(s.dodged)s.hit=0
  const specialization=vocation()
  const mitigation=specialization===0 ? .78:specialization===19 ? .82:specialization===23 ? .75:1
- s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
  if(!s.life&&s.cycle>=100&&!s.reborn){s.reborn=true;s.life=maxLife();log('Lenda • segunda vida')}
  if(s.life)return true
  s.flash=null
@@ -2451,6 +2465,9 @@ function attributes(permanent=false){
 }
 const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
+// Mitigação adicional sobre o dano restante da campanha, sem alterar os atributos exportados.
+const guardByClass={Arqueira:.14,Duelista:.14,Assassina:.20,Berserker:.16}
+const campaignGuard=()=>s.rift?0:(guardByClass[classes[s.hero]]||0)
 const reduction=()=>1-1/(1+.009*stat(3)+.01*(permanent(3)+bonus(3)))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
 const focusBonus=()=>.6*stat(4)/(stat(4)+35)
@@ -2570,6 +2587,7 @@ function negotiate(action,key,cents){
   const fee=auraPrices[key]
   if(s.g<fee)return false
   s.g-=fee
+  if(goalKind()===key)planAura(key)
   return !!grantSeal(key,'Compra −'+fee+' adena')
  }
  const i=m.stored.findIndex(it=>it.serial===key)
@@ -2842,6 +2860,7 @@ function render(){
  roadView()
  showHuntGoal();planView()
  $('statOpen').disabled=$('groupOpen').disabled=!!(s.rest||s.boss||s.rift)
+ if($('trade').open)updateWallet()
  $('gold').textContent='◈ '+num(s.g)+' adena';
  $('pause').textContent=s.paused?'▶ Retomar':'❚❚ Pausar';
  $('region').title=condition()[1]
@@ -2865,7 +2884,7 @@ function render(){
  statSummary();updateActions();huntMeter()
  $('stats').innerHTML='<div class=row><small>XP'+(routeXP()?' · Rota +'+routeXP()+'%':'')+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
- $('saving').textContent='Reserva atual da forja · '+num(forgeReserve())+' de '+num(fee())+' adena.'
+ $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*campaignGuard())+'% do dano restante.':'')
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
  $('claim').disabled=kills()<contract();
@@ -3778,6 +3797,21 @@ function openStore(page=0){
  if(!$('trade').open)$('trade').showModal()
  storeView()
 }
+function updateWallet(){
+ $('wallet').textContent=num(s.g)+' adena'
+ const line=$('shopBudget'),k=goalKind()
+ if(line)line.textContent='Livre após o custo do reset · '+num(Math.max(0,s.g-fee()))+(k<0?'':' · '+sealsTrade[k][0]+' · '+num(auraReserve())+' / '+num(auraPrices[k])+' protegidas da forja automática')
+ for(const btn of $('shelves').querySelectorAll('[data-buy]'))btn.disabled=s.g<auraPrices[btn.dataset.buy]||market().stored.length>=60
+ if(confirmTrade&&confirmTrade.bill>0){
+  const left=s.g-confirmTrade.bill
+  $('dealLabel').textContent=confirmTrade.desc+' · '+num(confirmTrade.bill)+' adena · Saldo final '+num(left)+(left<fee()?' · Faltarão '+num(fee()-left)+' para renascer.':' · Custo do reset coberto.')
+  $('confirmDeal').disabled=left<0
+ }
+}
+function chooseSavings(kind){
+ if(!planAura(kind))return
+ commit();storeView(goalKind()<0?'Meta cancelada. O saldo não mudou.':'Meta ativa. A compra exige confirmação.')
+}
 function storeView(message=''){
  const m=market()
  $('wallet').textContent=num(s.g)+' adena'
@@ -3786,23 +3820,25 @@ function storeView(message=''){
  const profile=[9,10,11,9][counter]
  $('trader').innerHTML=face(profile)+`<div><b>${partyTitles[profile]}</b><div>${[
  'Ative uma aura para ganhar o efeito visual e o atributo na campanha. Grave até +3. Vender ao NPC destrói a peça.',
- 'Cada aura tem visual e atributo permanentes. Ative uma no cofre após a compra. Bônus exclusivos da campanha.',
+ 'Aura permanente para a campanha. Poupar protege da forja automática 20% da adena de caça até o preço da aura. A reserva do reset vem primeiro.',
  'Aqui você guarda uma intenção de venda em reais. Rascunhos privados, sem publicação, transferência ou pagamento.',
  'Últimas 12 movimentações deste salvamento.'
  ][counter]}</div></div>`
  if(counter<2){
   const active=m.stored.find(x=>x.serial===m.aura)
-  $('trader').innerHTML+=`<aside class=forgeChoice><b>Arma +${s.w} → +${s.w+1}</b> · +12,5% ATQ neste ciclo <button onclick="tradeAsk('forge',0)" ${s.g<cost()?'disabled':''}>Forjar · ${num(cost())}</button><div class=mini>${active?sealsTrade[active.kind][0]+' · '+auraText(active.kind,active.rank):'Sem aura ativa'} · ${s.g<fee()?'Faltam '+num(fee()-s.g)+' para o reset':'Reset custa '+num(fee())}</div></aside>`
+  $('trader').innerHTML+=`<aside class=forgeChoice><b>Arma +${s.w} → +${s.w+1}</b> · +12,5% ATQ neste ciclo <button onclick="tradeAsk('forge',0)" ${s.g<cost()?'disabled':''}>Forjar · ${num(cost())}</button><div class=mini>${active?sealsTrade[active.kind][0]+' · '+auraText(active.kind,active.rank):'Sem aura ativa'} · ${s.g<fee()?'Faltam '+num(fee()-s.g)+' para o reset':'Reset custa '+num(fee())}</div><div id=shopBudget class=mini></div></aside>`
  }
  const items=counter===1?sealsTrade.map((_,kind)=>({kind})):m.stored.filter(it=>counter===2?it.price&&!s.holds?.['aura'+it.serial]:!it.price).reverse()
  $('shelves').innerHTML=counter===3?m.ledger.map(msg=>`<div class=tradeRow>${msg}</div>`).join(''):items.map(it=>{
   const id=it.serial,wear=id===m.aura,[name,tint,price]=sealsTrade[it.kind]
-  let buttons=counter===1?`<button onclick="tradeAsk('buy',${it.kind})" ${s.g<auraPrices[it.kind]||m.stored.length>=60?'disabled':''}>Comprar · ${num(auraPrices[it.kind])}</button>`:counter===2?
+  let buttons=counter===1?`<button data-buy="${it.kind}" onclick="tradeAsk('buy',${it.kind})" ${s.g<auraPrices[it.kind]||m.stored.length>=60?'disabled':''}>Comprar · ${num(auraPrices[it.kind])}</button><button onclick="chooseSavings(${it.kind})">${goalKind()===it.kind?'Cancelar meta':goalKind()>=0?'Trocar meta':'Poupar'}</button>`:counter===2?
   `<b>${money(it.price)}</b><button onclick="tradeAsk('cancel',${id})">Cancelar reserva</button>`:
   `<button onclick="tradeAsk('wear',${id})">${wear?'Remover aura':'Usar'}</button><button ${wear?'disabled':''} onclick="tradeAsk('sell',${id})">Vender · ${num(price)}</button><button ${wear?'disabled':''} onclick="tradeAsk('reserve',${id})">Reservar RMT</button>${etchPrice(it)?`<button onclick="tradeAsk('etch',${id})" ${s.g<etchPrice(it)?'disabled':''}>Gravar · ${num(etchPrice(it))}</button>`:''}`
   return `<div class=tradeRow style="--rare:${tint}">${skillIcon([0,5,8,9,3,10][it.kind])}<div class=itemMeta><strong>${name}${it.rank?' +'+it.rank:''}</strong><div class=trait>${auraText(it.kind,it.rank)}</div><div class=mini>${id?'#'+id+' · '+it.origin:'Revenda · '+num(price)+' adena'}${wear?' · Em uso':''}</div></div><div class=tradeBtns>${buttons}</div></div>`
  }).join('')
  if(!$('shelves').innerHTML)$('shelves').textContent=['Você ganha a primeira aura no primeiro abate.','', 'Nenhuma aura reservada. Use Reservar RMT no cofre.','Sem movimentações.'][counter]
+ $('confirmDeal').disabled=false
+ updateWallet()
  $('deal').hidden=!confirmTrade
  $('shelves').hidden=!!confirmTrade
 }
@@ -3818,6 +3854,7 @@ function tradeAsk(act,key){
  confirmTrade={act,key,bill}
  const next=act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
  const desc=act==='forge'?'Forjar arma +'+(s.w+1)+' · +12,5% ATQ até renascer':(act==='buy'?'Comprar ':act==='etch'?'Gravar ':act==='sell'?'Vender ':'Reservar ')+name+' · '+next
+ confirmTrade.desc=desc
  $('dealLabel').textContent=desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
  $('priceWrap').hidden=act!=='reserve'
  $('askBRL').value=''
