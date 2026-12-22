@@ -39,7 +39,11 @@ for(let z=0;z<N+newLands.length;z++){
   }
   assert.deepEqual([a.x,a.y],target,'rota incompleta em '+z+' no destino '+trial)
  }
- for(let i=0;i<1000;i++)if(moveExplorer(true))travelled++
+ for(let i=0;i<1000;i++)if(moveExplorer(true)){
+  assert(g.clear(a.ox,a.oy,a.x,a.y),'barreira automática em '+z)
+  for(let j=0;j<=20;j++)assert(g.free[cell(a.ox+(a.x-a.ox)*j/20,a.oy+(a.y-a.oy)*j/20)],'colisão automática em '+z)
+  travelled++
+ }
  assert(a.step>5)
 }
 const hunted=new Set()

@@ -836,6 +836,20 @@ body{grid-template-columns:minmax(0,1fr)}
  .guided #heroOpen{position:relative}
  .guided #heroOpen:after{content:'Herói';position:absolute;bottom:0;left:3px;right:3px;background:#0d121bcc;color:#ffe4ae;font-size:11px}
 }
+#huntPane #trip{grid-column:1/-1;padding:14px;background:linear-gradient(115deg,#132e38,#1c2238);border:1px solid #427675;border-radius:8px;margin:4px 0 12px}
+#trip strong,#trip .row b{color:#f9d391}
+#trip p{margin:8px 0;color:#eef3ff}
+#trip small{color:#b7cdd4}
+.returns{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-bottom:9px}
+.returns div{padding:7px 9px;background:#0e182aab;border-radius:5px}
+.returns span{display:block;color:#a8bcd4;font-size:12px}
+.returns b{color:#8ce6ce;font-size:15px}
+.restock{margin:12px 0;padding:12px;background:#122736;border:1px solid #37576a;border-radius:7px;color:#e6f3fb}
+.restock label{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.restock #spent{margin:8px 0;color:#ffd899}
+.restock small{color:#b5cad8}
+#trip summary{cursor:pointer;color:#f9d391}
+#tripAction:not([hidden]){display:block;margin-top:9px;width:100%;color:#baf9df;background:#153e42;border-color:#3b7477}
 body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
 #gate{position:fixed;inset:0;background:linear-gradient(90deg,#03041200 35%,#05081c42 56%,#05061999),var(--eclipse) 38% center/cover;overflow:auto;display:flex;align-items:safe center;justify-content:flex-end;isolation:isolate}
 #gate::before{content:'';position:fixed;inset:0;background:linear-gradient(0deg,#060718a8,transparent 22%);pointer-events:none;z-index:-1}
@@ -962,7 +976,7 @@ body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
   <button id=smallFlasks onclick="togglePane('flask')" aria-label="Comprar e configurar poções"></button><div id=quickPlay><button id=pause></button><button id=boost></button><button id=challenge onclick="$('boss').click()" hidden></button></div>
   <span id=parry hidden></span>
   <div id=notice hidden role=status></div>
-  <div id=campPanel hidden><b>Acampamento seguro</b> · Seus troféus estão guardados. A forja reativa o avanço assim que houver adena. Você volta com 75 turnos de proteção.<button id=returnCamp onclick="returnCamp();commit()"></button></div>
+  <div id=campPanel hidden><b>Acampamento seguro</b> · Seus troféus estão guardados. A forja reativa o avanço assim que houver adena. Você volta com 75 turnos de proteção.<button id=returnCamp onclick="if(!reserveWarning(cost())||confirm(reserveWarning(cost())+' Forjar mesmo assim?')){returnCamp();commit()}" ></button></div>
 <div id=ritual hidden><small id=countRift></small><b id=callRift></b><div id=choices></div></div>
  </div>
  <div id=shade hidden onclick="if(event.target===this)closePane()">
@@ -970,15 +984,17 @@ body.waiting>:not(#gate),#gate [hidden],#gate[hidden]{display:none!important}
   <div class=windowTitle><b id=paneTitle></b><button aria-label="Fechar janela" onclick="closePane()" id=closePane>×</button></div>
   <div id=paneScroll>
    <div id=heroPane hidden><nav class=heroLinks><button class=on>Herói</button><button onclick="bookPane(0)">Equipar</button><button onclick="bookPane(1)">Mochila</button><button onclick="document.getElementById('distribute').click()">Atributos</button></nav><section id="char" ></section></div>
-   <div id=huntPane hidden><section class=arena><div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="row" id=sealTrack><div><b id=sealTarget></b><div id=sealDesc></div></div><button id=risk onclick="changeHunt();commit()"></button></div>
+   <div id=huntPane hidden><details id=trip hidden></details><section class=arena><div class="row pad hunt"><b id="health"></b><b id="danger"></b><button id="guard" hidden>Postura</button><label><input type="checkbox" id="kite"> Kiting</label></div><div class="row" id=sealTrack><div><b id=sealTarget></b><div id=sealDesc></div></div><button id=risk onclick="changeHunt();commit()"></button></div>
 <div class="huntChoice"><label for=huntPlan>Plano de caça</label><select id=huntPlan onchange="setPlan(this.value)"><option value=normal>Normal</option><option value=focus>Buscar peça</option><option value=risk>Emboscada</option><option value=prep>Preparar chefe</option></select><select id=huntSlot aria-label="Peça desejada" onchange="s.targetSlot=+this.value;commit()" hidden></select><span id=planTip></span></div>
 <div id=actionBar><div id=actionLine></div><button id=demo onclick="showArt(s.hero)">▷ Ver ataques</button></div>
 <div class="pad combatInfo"><div class="row"><span id="progress"></span><label><input type=checkbox id=auto> Avanço automático</label></div><div class="row" id="meter"></div><div id="energy"></div><div class="readSkills"><b id="burst"></b><div id="actions"></div></div><div id="track"></div>
 <div class="row"><button id="boss"></button></div><div id="advice"></div>
 <div id=portal><span id=infoRift></span><button id=enterRift></button></div>
-</div></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section id="quest"></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
+</div></section><section id=quest></section><section id=monitor><h3>Análise da caça</h3><div id=huntData></div><button onclick="clearMeter()">Zerar sessão</button></section><section><h3>Diário de caça</h3><div id=log></div></section></div>
    <div id=flaskPane hidden><section><div class=row><h3>Boticário</h3><strong id=shopGold></strong></div><div id=flaskCards></div>
- <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera pelo menos 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. As compras são manuais. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
+ <div class=restock><label>Reposição automática <select id=refillRate onchange="s.refillRate=+this.value;s.refillBudget=0;commit()"><option value=0>Desligada</option><option value=1>1% da caça</option><option value=2>2% da caça</option><option value=5>5% da caça</option></select></label>
+<div id=spent></div><small>Abaixo de 5 unidades, compra no máximo uma poção de cada tipo ativo a cada 90 segundos de caça. Prioriza vida e respeita as reservas da forja para renascimento e aura. O limite acumula até 260 adena por vez.</small></div>
+ <p>Configure o uso automático pelo percentual restante. Cada técnica de classe gasta 18 de mana e cada habilidade ativa equipada gasta 8. Você regenera pelo menos 2 de mana por turno e continua atacando mesmo sem mana.</p><p>Os limites acima valem para a campanha. Estoque e configurações sobrevivem ao renascimento. Cada jogador pode levar até 3 poções de cada tipo ativado para as hordas.</p></section></div>
  <div id=routePane hidden><section><div id=levelPicker></div><p id=levelNote></p><div class=journey><div><div class=row><strong id=roadTitle></strong><span id=roadHint></span></div><div id=road></div></div>
 <button id=stock onclick="openRebirth()"></button></div><h3>◇ &nbsp;Rota de caça</h3><div id="summary"></div><details><summary>ⓘ Como encontrar baús?</summary><p>O losango dourado no minimapa marca um baú. Toque nele para buscar duas poções de vida e duas de mana. Há um baú por região a cada renascimento.</p></details><button id=fallLog onclick="openLosses()">Histórico de mortes</button><div id="chapters"></div><div id="map"></div><button id=unlockNext onclick="openRebirth()"></button></section></div>
    <div id=bookPane hidden><nav class=heroLinks id=gearNav><button onclick="togglePane('hero')">Herói</button><button onclick="bookPane(0,true)">Equipar</button><button onclick="bookPane(1,true)">Mochila</button></nav><section><nav id="tabs"></nav><div id="panel"></div></section></div>
@@ -1406,6 +1422,22 @@ function buyVials(j,count){
  if(s.g<cost||v.qty+count>9999)return false
  s.g-=cost;v.qty+=count;return true
 }
+// Centésimos de adena. Limite de gasto, nunca crédito concedido ao jogador.
+function refill(earned){
+ if(![1,2,5].includes(s.refillRate)||s.rift)return
+ const cap=10*(vialTypes[0][1]+vialTypes[1][1])
+ s.refillBudget=Math.min(cap*100,(s.refillBudget||0)+earned*s.refillRate)
+ for(const [j,v] of supplies().entries()){
+  if(!v.trigger||v.qty>=5||s.turn<(v.shipment||0))continue
+  const price=vialTypes[j][1],free=Math.min(Math.floor(s.refillBudget/100),s.g-forgeReserve())
+  const count=free>=price?1:0
+  if(count>0&&buyVials(j,count)){
+   v.shipment=s.turn+100
+   s.refillBudget-=count*price*100
+   s.refillSpent=(s.refillSpent||0)+count*price
+  }
+ }
+}
 function sip(j){
  const v=supplies()[j],hp=!j,cap=hp?maxLife():manaMax(),n=hp?s.life:s.mp
  if((!n&&hp)||n==null||s.rest||s.camp||!v.trigger||!v.qty||v.next>s.turn||n*100>cap*v.trigger)return
@@ -1663,6 +1695,19 @@ function challenge(){if(preparation()||gateClosed()||s.rift||s.rest||s.boss||!ha
  s.damage=0;s.boss=15;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
 function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(routeLimit(),s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
+// O resgate automático não consome a recompensa quando falta espaço.
+function collectContract(){
+ if(!s.autoQuest||s.boss||s.rift||s.rest||s.turn%15||s.bag.length>=48||kills()<contract())return
+ claim()
+}
+function guardianGoal(){
+ const count=3-s.wins%3
+ return (120-rite().step)+' abates'+(s.wins+count<=routeLimit()?' ou '+count+(count===1?' guardião':' guardiões'):'')
+}
+function reserveWarning(price){
+ const used=Math.min(auraReserve(),Math.max(0,forgeReserve()+price-s.g))
+ return used?'Usará '+used.toLocaleString('pt-BR')+' adena da meta de aura.':''
+}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
 function ascend(choice=0){
@@ -1673,7 +1718,7 @@ function ascend(choice=0){
  const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s
  const receipts=s.resetRecords||[]
  receipts.push({op:'rebirth',id:cycle+1,level:s.lv,gold:s.g,fragments:rite().shards,cores:rite().cores})
- s={...fresh(),guided:s.guided,journey:s.journey,echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
+ s={...fresh(),refillRate:s.refillRate,autoQuest:s.autoQuest,lastTrip:s.lastTrip,guided:s.guided,journey:s.journey,echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0,shipment:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
  log('Renascimento '+s.cycle+' • +5% de ataque base e +5% de '+blessings[choice].toLowerCase())
  return true
 }
@@ -1889,7 +1934,7 @@ function exploreTurn(){
   }
  }
 }
-function tick(){journeyRewards();exploreTurn();riftTick()
+function tick(){collectContract();journeyRewards();exploreTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
 function autoRescue(){
@@ -1909,7 +1954,7 @@ function autoRescue(){
 }
 function combatTurn(){
  autoRescue()
- if(s.camp&&!s.rest&&s.g>=cost())returnCamp()
+ if(s.camp&&!s.rest&&s.g>=cost()+auraReserve())returnCamp()
  if(s.boss&&s.charge===60&&!s.boost&&!s.rest){s.charge=0;s.boost=10}
  s.wasArea=!!(s.rings?.length||s.links?.length);s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=forgeReserve()+cost())forge()
@@ -1966,7 +2011,7 @@ function combatTurn(){
  if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a+1<Math.max(routeLimit(),s.wins))travel(s.a+1);
  if(s.auto&&!s.retreat)challenge();
  }else if(s.boss&&!--s.boss){learn()
-  if(s.beginner?.[s.hero]&&s.auto&&!s.w&&!s.forgeAuto&&!s.manualSmith&&s.g>=cost()&&(s.failedBoss=(s.failedBoss||0)+1)>=3){
+  if(s.beginner?.[s.hero]&&s.auto&&!s.w&&!s.forgeAuto&&!s.manualSmith&&s.g>=cost()+auraReserve()&&(s.failedBoss=(s.failedBoss||0)+1)>=3){
    s.forgeAuto=true;forge();log('Ajuda iniciante • forja automática ativada')
   }
   s.trial=Math.ceil(100*s.left/(bossLife()*phaseHealth()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
@@ -2000,6 +2045,7 @@ function reward(i,boss,seq=targetSeq()){
  if(target>=0)s.market.savedFifths=Math.min(5*auraPrices[target],(s.market.savedFifths||0)+coins)
  log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();journeyRewards();log('Nível '+s.lv+' alcançado')}
+ refill(coins)
  if(!boss){
   if(preparation())huntToken().prep=(huntToken().prep||0)+1;mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));
@@ -2060,6 +2106,7 @@ function field(){
  return f
 }
 const paths=Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)])
+function hurtFactor(){return guarded()?(has(1) ? .45 : .58):1}
 function hunt(){
  const h=training(),f=field()
  s.hit=0;s.life??=maxLife()
@@ -2114,7 +2161,7 @@ function hunt(){
  if(s.dodged)s.hit=0
  const specialization=vocation()
  const mitigation=specialization===0 ? .78:specialization===19 ? .82:specialization===23 ? .75:1
- s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*hurtFactor()*(1-veteranGuard())*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
  if(!s.life&&s.cycle>=100&&!s.reborn){s.reborn=true;s.life=maxLife();log('Lenda • segunda vida')}
  if(s.life)return true
  s.flash=null
@@ -2515,6 +2562,8 @@ const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
 // Mitigação adicional sobre o dano restante da campanha, sem alterar os atributos exportados.
 const guardByClass={Arqueira:.14,Duelista:.14,Assassina:.20,Berserker:.16}
+// A partir do segundo ciclo, aplicado uma única vez ao dano restante da campanha.
+const veteranGuard=()=>s.cycle>0&&campaignGuard() ? .20 : 0
 const campaignGuard=()=>s.rift?0:(guardByClass[classes[s.hero]]||0)
 const reduction=()=>1-1/(1+.009*stat(3)+.01*(permanent(3)+bonus(3)))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)
@@ -2925,7 +2974,7 @@ function nextGoal(){
  }
  const [sh,co]=riteCost(),r=rite()
  if(r.shards<sh)return 'Encontre mais '+(sh-r.shards)+' fragmentos astrais.'
- if(r.cores<co)return 'Próximo núcleo · faltam '+(120-r.step)+' abates ou até 3 guardiões.'
+ if(r.cores<co)return 'Próximo núcleo · '+guardianGoal()+'.'
  if(s.g<fee())return 'Junte mais '+num(fee()-s.g)+' adena para renascer.'
  return 'Ritual pronto · escolha um atributo permanente.'
 }
@@ -2938,7 +2987,7 @@ function rebRequirements(){
  ${bar(s.g,fee())}
  <div class=riteList><div><b>✦ Fragmentos astrais · ${Math.min(r.shards,sh)}/${sh}</b>
  <div class=mini>${paidVIP()?15:10}% por monstro · ${r.shards>=sh?'Completo':'garantia em até '+(10-r.dry)+' abates'}</div></div>
- <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>3 guardiões ou 120 abates · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
+ <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>${r.cores>=co?'Completo':'Próximo · '+guardianGoal()}</div></div></div>
  <div class=mini>${s.cycle?"Vença todos os guardiões para ganhar +"+clearBonus()+"% de XP na última fase deste ciclo.":"A partir do primeiro renascimento, completar a rota dá +15% de XP na última fase. O bônus cresce até 100%."}</div>
  <div class=mini>Depois deste reset, o próximo exige nível ${resetLevel(s.cycle+1)} e ${num(fee(s.cycle+1))} adena.</div>`
 }
@@ -2963,18 +3012,26 @@ function render(){
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;s.manualSmith=!this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
- $('forge').onclick=()=>{forge();commit()};
- $('quest').innerHTML='<h3>Contrato da guilda</h3><div id=goal></div><button id=claim class=cta>Resgatar</button>';
+ $('forge').onclick=()=>{
+  const warning=reserveWarning(cost())
+  if(warning&&!confirm(warning+' Forjar mesmo assim?'))return
+  forge();commit()
+ };
+ $('quest').innerHTML='<h3>Contrato da guilda</h3><label><input id=autoQuest type=checkbox> Resgatar automaticamente</label><div id=goal></div><button id=claim class=cta>Resgatar</button>';
+ $('autoQuest').onchange=e=>{s.autoQuest=e.target.checked;commit()}
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
  $('stats').innerHTML='<div class=row><small>XP'+(routeXP()?' · Rota +'+routeXP()+'%':'')+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
- $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*campaignGuard())+'% do dano restante.':'')
+ $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*(1-(1-campaignGuard())*(1-veteranGuard())))+'% do dano restante.':'')
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
- $('claim').disabled=kills()<contract();
+ $('autoQuest').checked=!!s.autoQuest
+ $('claim').disabled=kills()<contract()||s.bag.length>=48
+ $('claim').textContent=s.bag.length>=48?'Abra espaço na mochila':s.autoQuest?'Resgatar agora':'Resgatar'
+ showTrip()
  $('log').replaceChildren(...s.log.map(v=>{let d=document.createElement('div');d.textContent=v;return d}));
  const h=training()
  $('kite').checked=h.kite&&!guarded()
@@ -3069,12 +3126,52 @@ $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
+// O balanço registra diferenças reais do motor. Reabrir o painel não concede recompensas.
+function tripStats(){
+ return {lv:s.lv,w:s.w,g:s.g,k:kills(),d:training().deaths,q:s.quest,wins:s.wins,
+  spent:s.refillSpent||0,xp:s.run?.xp||0,hp:supplies()[0].qty,mp:supplies()[1].qty}
+}
+function finishTrip(start,end,limited){
+ const last=tripStats()
+ for(const k of Object.keys(last))last[k]-=start[k]
+ s.lastTrip={...last,seconds:Math.floor(end/1000),limited,zone:s.a,level:s.lv,cycle:s.cycle}
+}
+let shownTrip
+function showTrip(){
+ const box=$('trip'),r=s.lastTrip
+ box.hidden=!r
+ if(!r)return
+ if(r===shownTrip){tripAdvice();return}
+ shownTrip=r
+ box.open=true
+ box.innerHTML='<summary><strong>Enquanto você estava fora</strong> · <b></b></summary><p></p><div class=returns></div><small></small><button id=tripAction></button>'
+ box.querySelector('b').textContent=Math.floor(r.seconds/60)+' min'+(r.limited?' · limite de 8 h':'')
+ box.querySelector('p').textContent='R'+r.cycle+' · '+mapName(r.zone)+' · Nv. '+(r.level-r.lv)+' → '+r.level
+ for(const [label,n] of [['Abates',r.k],['XP',r.xp],['Saldo de adena',r.g],['Mortes',r.d],['Guardiões',r.wins],['Contratos',r.q],['Forjas',r.w],['Reposição',r.spent],['Poções HP / MP',r.hp+' / '+r.mp]]){
+  const tile=document.createElement('div')
+  tile.innerHTML='<span></span><b></b>'
+  tile.firstChild.textContent=label
+  tile.lastChild.textContent=typeof n==='number'?num(n):n
+  box.querySelector('.returns').append(tile)
+ }
+ tripAdvice()
+ box.querySelector('small').textContent='Adena e poções mostram a variação líquida.'+(r.d>=3?' Confira o estoque de poções e a dificuldade.':r.q?' Recompensas já entregues.':'')
+}
+function tripAdvice(){
+ const b=$('tripAction')
+ const action=eligible()?['Escolher bônus de renascimento',openRebirth]
+  :s.bag.length>=48?['Mochila cheia · liberar espaço',()=>bookPane(1)]
+  :s.lastTrip.d>=3?['Rever poções',()=>togglePane('flask')]
+  :s.wins>0?['Conferir rota atual',()=>togglePane('route')]:null
+ b.hidden=!action
+ if(action){b.textContent=action[0];b.onclick=action[1]}
+}
 let catching=false
 function advance(){
  if(catching||!ownsGame)return
  const now=Date.now()
  if(!s.paused&&now-s.t>=900*180){
-  const end=now,start=Math.max(s.t,end-32000*900),before=kills(),lv=s.lv
+  const end=now,start=Math.max(s.t,end-32000*900),before=tripStats(),limited=now-s.t>32000*900
   s.t=start;catching=true
   const dlg=$('processing')
   dlg.oncancel=e=>e.preventDefault()
@@ -3084,8 +3181,8 @@ function advance(){
    catchup(end,100)
    $('elapsed').value=(s.t-start)/(end-start)
    if(end-s.t>=900){setTimeout(step,0);return}
-   catching=false;dlg.close();commit();checkTrail()
-   notice('Retorno • '+(kills()-before)+' abates · +'+(s.lv-lv)+' níveis')
+   finishTrip(before,s.t-start,limited);catching=false;dlg.close();commit();checkTrail()
+   notice('Retorno • '+s.lastTrip.k+' abates · +'+s.lastTrip.lv+' níveis · Resumo em Caça')
   }
   setTimeout(step,0);return
  }
@@ -3903,6 +4000,7 @@ function updateWallet(){
  if(confirmTrade&&confirmTrade.bill>0){
   const left=s.g-confirmTrade.bill
   $('dealLabel').textContent=confirmTrade.desc+' · '+num(confirmTrade.bill)+' adena · Saldo final '+num(left)+(left<fee()?' · Faltarão '+num(fee()-left)+' para renascer.':' · Custo do reset coberto.')
+  if(confirmTrade.act==='forge'&&reserveWarning(confirmTrade.bill))$('dealLabel').textContent+=' '+reserveWarning(confirmTrade.bill)
   $('confirmDeal').disabled=left<0
  }
 }
@@ -3946,14 +4044,14 @@ function tradeAsk(act,key){
   commit();storeView(done?'Atualizado.':'Operação indisponível.');return
  }
  const it=market().stored.find(v=>v.serial===key),kind=act==='buy'?key:it?.kind
- if(!sealsTrade[kind])return
- const [name,,price]=sealsTrade[kind]
+ if(act!=='forge'&&!sealsTrade[kind])return
+ const [name,,price]=sealsTrade[kind]||[]
  const bill=act==='forge'?cost():act==='etch'?etchPrice(it):act==='buy'?auraPrices[kind]:-price
  confirmTrade={act,key,bill}
- const next=act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
+ const next=act==='forge'?'':act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
  const desc=act==='forge'?'Forjar arma +'+(s.w+1)+' · +12,5% ATQ até renascer':(act==='buy'?'Comprar ':act==='etch'?'Gravar ':act==='sell'?'Vender ':'Reservar ')+name+' · '+next
- confirmTrade.desc=desc
- $('dealLabel').textContent=desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
+ confirmTrade.desc=desc+(act==='buy'?' · Revenda ao NPC por '+num(price)+' adena':'')
+ $('dealLabel').textContent=confirmTrade.desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
  $('priceWrap').hidden=act!=='reserve'
  $('askBRL').value=''
  $('confirmDeal').textContent=act==='reserve'?'Salvar rascunho':act==='sell'?'Confirmar venda':act==='buy'?'Confirmar compra':'Confirmar melhoria'
@@ -5338,6 +5436,8 @@ function initShop(){
  $('levelPicker').innerHTML=levelsOfHunt.map(([name],i)=>`<button onclick="if(chooseDegree(${i}))commit()">${name}</button>`).join('')
 }
 function refreshShop(){
+ $('refillRate').value=s.refillRate||0
+ $('spent').textContent='Gasto automático neste ciclo · '+num(s.refillSpent||0)+' adena'
  $('shopGold').textContent=num(s.g)+' adena'
  $('smallFlasks').innerHTML=supplies().map((v,j)=>flaskIcon(j)+'<b>'+v.qty+'</b>').join('')+'<small>MP '+(s.mp??manaMax())+'/'+manaMax()+'</small>'
  for(const [j,v] of supplies().entries()){
@@ -5750,7 +5850,7 @@ function enterGame(found){
  if(lastSaved!==null&&!data)return recovery(keys)
  if(data)s=data
  else{
-  s=fresh();s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
+  s=fresh();s.autoQuest=true;s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
  }
  try{migrateGear();selectParty();maxLife();atk();archive();training();supplies()}catch{return recovery(keys)}
  s.guided??=true

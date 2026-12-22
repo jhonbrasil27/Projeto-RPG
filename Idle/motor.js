@@ -53,6 +53,22 @@ function buyVials(j,count){
  if(s.g<cost||v.qty+count>9999)return false
  s.g-=cost;v.qty+=count;return true
 }
+// Centésimos de adena. Limite de gasto, nunca crédito concedido ao jogador.
+function refill(earned){
+ if(![1,2,5].includes(s.refillRate)||s.rift)return
+ const cap=10*(vialTypes[0][1]+vialTypes[1][1])
+ s.refillBudget=Math.min(cap*100,(s.refillBudget||0)+earned*s.refillRate)
+ for(const [j,v] of supplies().entries()){
+  if(!v.trigger||v.qty>=5||s.turn<(v.shipment||0))continue
+  const price=vialTypes[j][1],free=Math.min(Math.floor(s.refillBudget/100),s.g-forgeReserve())
+  const count=free>=price?1:0
+  if(count>0&&buyVials(j,count)){
+   v.shipment=s.turn+100
+   s.refillBudget-=count*price*100
+   s.refillSpent=(s.refillSpent||0)+count*price
+  }
+ }
+}
 function sip(j){
  const v=supplies()[j],hp=!j,cap=hp?maxLife():manaMax(),n=hp?s.life:s.mp
  if((!n&&hp)||n==null||s.rest||s.camp||!v.trigger||!v.qty||v.next>s.turn||n*100>cap*v.trigger)return
@@ -310,6 +326,19 @@ function challenge(){if(preparation()||gateClosed()||s.rift||s.rest||s.boss||!ha
  s.damage=0;s.boss=15;s.parried=false;s.left=hp();s.trial=0;s.paused=false;log('Desafio • '+nameNow())}
 function travel(n){if(s.rift||!Number.isInteger(n)||n<0||n>=Math.max(routeLimit(),s.wins)||n>s.wins||s.boss||n===s.a)return;delete s.field;s.trial=0;s.a=n;s.camp=false;s.streak=0;s.left=0;s.retreat=0}
 function forge(){if(s.g>=cost()){s.g-=cost();s.w++;log('Forja • arma +'+s.w)}}
+// O resgate automático não consome a recompensa quando falta espaço.
+function collectContract(){
+ if(!s.autoQuest||s.boss||s.rift||s.rest||s.turn%15||s.bag.length>=48||kills()<contract())return
+ claim()
+}
+function guardianGoal(){
+ const count=3-s.wins%3
+ return (120-rite().step)+' abates'+(s.wins+count<=routeLimit()?' ou '+count+(count===1?' guardião':' guardiões'):'')
+}
+function reserveWarning(price){
+ const used=Math.min(auraReserve(),Math.max(0,forgeReserve()+price-s.g))
+ return used?'Usará '+used.toLocaleString('pt-BR')+' adena da meta de aura.':''
+}
 function contract(){return [5,15,30,60,100][s.quest]||100+(s.quest-4)*60}
 function claim(){if(kills()>=contract()){s.g+=40*(1+s.quest);s.quest++;loot(true)}}
 function ascend(choice=0){
@@ -320,7 +349,7 @@ function ascend(choice=0){
  const {book,party,hero,cycle,smart,auto,builds,sale,assist,forgeAuto,training:skills,guild:legacy}=s
  const receipts=s.resetRecords||[]
  receipts.push({op:'rebirth',id:cycle+1,level:s.lv,gold:s.g,fragments:rite().shards,cores:rite().cores})
- s={...fresh(),guided:s.guided,journey:s.journey,echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
+ s={...fresh(),refillRate:s.refillRate,autoQuest:s.autoQuest,lastTrip:s.lastTrip,guided:s.guided,journey:s.journey,echo:s.echo,ancients:s.ancients,manualSmith:s.manualSmith,drillFloor:s.drillFloor,legacyRites:s.legacyRites,resetRecords:receipts,enchants:s.enchants,boosters:s.boosters,cardMode:s.cardMode,pacts,k:Array(routeLimit(cycle+1)).fill(0),seed:s.seed,sightings:s.sightings,partyReceipts:s.partyReceipts,zoom:s.zoom,difficulty:s.difficulty,vials:supplies().map(v=>({...v,next:0,shipment:0})),pathKills:s.pathKills,waitingHunts:s.waitingHunts,submission:s.submission,blessing:s.blessing,pass:s.pass,holds:s.holds,permaBonus:s.permaBonus,losses:s.losses,beginner:s.beginner,market:s.market,completed,legacyPoints,heritage,archive:s.archive,g:balance,training:skills,guild:legacy,smart,auto,builds,sale,assist,forgeAuto,book,party,hero,cycle:cycle+1};for(const h of [training(),...(builds||[])])if(h){h.effects={};h.next={};h.sun=0}assignFree()
  log('Renascimento '+s.cycle+' • +5% de ataque base e +5% de '+blessings[choice].toLowerCase())
  return true
 }
@@ -536,7 +565,7 @@ function exploreTurn(){
   }
  }
 }
-function tick(){journeyRewards();exploreTurn();riftTick()
+function tick(){collectContract();journeyRewards();exploreTurn();riftTick()
  if(s.run){s.run.time++;s.run.taken+=s.hit||0}
 }
 function autoRescue(){
@@ -556,7 +585,7 @@ function autoRescue(){
 }
 function combatTurn(){
  autoRescue()
- if(s.camp&&!s.rest&&s.g>=cost())returnCamp()
+ if(s.camp&&!s.rest&&s.g>=cost()+auraReserve())returnCamp()
  if(s.boss&&s.charge===60&&!s.boost&&!s.rest){s.charge=0;s.boost=10}
  s.wasArea=!!(s.rings?.length||s.links?.length);s.events=[];s.rings=[];s.links=[];produce();s.turn++
  if(s.forgeAuto&&s.turn%10===0&&s.g>=forgeReserve()+cost())forge()
@@ -613,7 +642,7 @@ function combatTurn(){
  if(!s.rift&&s.auto&&!s.recover&&s.a<s.wins&&s.a+1<Math.max(routeLimit(),s.wins))travel(s.a+1);
  if(s.auto&&!s.retreat)challenge();
  }else if(s.boss&&!--s.boss){learn()
-  if(s.beginner?.[s.hero]&&s.auto&&!s.w&&!s.forgeAuto&&!s.manualSmith&&s.g>=cost()&&(s.failedBoss=(s.failedBoss||0)+1)>=3){
+  if(s.beginner?.[s.hero]&&s.auto&&!s.w&&!s.forgeAuto&&!s.manualSmith&&s.g>=cost()+auraReserve()&&(s.failedBoss=(s.failedBoss||0)+1)>=3){
    s.forgeAuto=true;forge();log('Ajuda iniciante • forja automática ativada')
   }
   s.trial=Math.ceil(100*s.left/(bossLife()*phaseHealth()));s.left=0;s.retreat=6;log('Tempo esgotado • voltando à caça')}
@@ -647,6 +676,7 @@ function reward(i,boss,seq=targetSeq()){
  if(target>=0)s.market.savedFifths=Math.min(5*auraPrices[target],(s.market.savedFifths||0)+coins)
  log((s.boss?nameNow():nameOf(kind))+'  ·  +'+((active(7)?2:1)*g)+' adena  ·  +'+xp+' XP');
  while(s.x>=need()){s.x-=need();s.lv++;assignFree();journeyRewards();log('Nível '+s.lv+' alcançado')}
+ refill(coins)
  if(!boss){
   if(preparation())huntToken().prep=(huntToken().prep||0)+1;mapDrop();s.book[i]++;if(s.assist&&s.book[i]<=121)selectParty();
   if(s.book[i]===3)log('Novo aliado • '+nameOf(i));
@@ -707,6 +737,7 @@ function field(){
  return f
 }
 const paths=Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)])
+function hurtFactor(){return guarded()?(has(1) ? .45 : .58):1}
 function hunt(){
  const h=training(),f=field()
  s.hit=0;s.life??=maxLife()
@@ -761,7 +792,7 @@ function hunt(){
  if(s.dodged)s.hit=0
  const specialization=vocation()
  const mitigation=specialization===0 ? .78:specialization===19 ? .82:specialization===23 ? .75:1
- s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*(guarded()?(has(1) ? .45 : .58):1)*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
+ s.hit=Math.round(s.hit*(s.beginner?.[s.hero]&&!s.rift?1-.115*(s.resilience||0):1)*mitigation*(1-campaignGuard())*(s.cycle>=10&&h.sigil===2 ? .9:1)*(danger?1.4:1)*condition()[3]*(1-reduction())*(worn(4) ? .88:1)*(worn(10)&&f.ambush ? .78:1)*hurtFactor()*(1-veteranGuard())*(s.ward ? .4 : 1)*(active(2) ? .35 : 1));if(s.camp||s.recover)s.hit=Math.round(s.hit*.40);if(s.shelter>0){s.hit=Math.round(s.hit*.65);s.shelter--}if(s.hit)s.ward=false;s.life=Math.max(0,Math.min(maxLife(),s.life+(s.hit?0:3))-s.hit)
  if(!s.life&&s.cycle>=100&&!s.reborn){s.reborn=true;s.life=maxLife();log('Lenda • segunda vida')}
  if(s.life)return true
  s.flash=null
@@ -1162,6 +1193,8 @@ const spent=build=>build.reduce((sum,n)=>sum+n,0)
 const stat=i=>attributes()[i]+attributes(true)[i]
 // Mitigação adicional sobre o dano restante da campanha, sem alterar os atributos exportados.
 const guardByClass={Arqueira:.14,Duelista:.14,Assassina:.20,Berserker:.16}
+// A partir do segundo ciclo, aplicado uma única vez ao dano restante da campanha.
+const veteranGuard=()=>s.cycle>0&&campaignGuard() ? .20 : 0
 const campaignGuard=()=>s.rift?0:(guardByClass[classes[s.hero]]||0)
 const reduction=()=>1-1/(1+.009*stat(3)+.01*(permanent(3)+bonus(3)))
 const powerBonus=()=>.40*stat(0)/(stat(0)+40)

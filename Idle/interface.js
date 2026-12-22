@@ -130,7 +130,7 @@ function nextGoal(){
  }
  const [sh,co]=riteCost(),r=rite()
  if(r.shards<sh)return 'Encontre mais '+(sh-r.shards)+' fragmentos astrais.'
- if(r.cores<co)return 'Próximo núcleo · faltam '+(120-r.step)+' abates ou até 3 guardiões.'
+ if(r.cores<co)return 'Próximo núcleo · '+guardianGoal()+'.'
  if(s.g<fee())return 'Junte mais '+num(fee()-s.g)+' adena para renascer.'
  return 'Ritual pronto · escolha um atributo permanente.'
 }
@@ -143,7 +143,7 @@ function rebRequirements(){
  ${bar(s.g,fee())}
  <div class=riteList><div><b>✦ Fragmentos astrais · ${Math.min(r.shards,sh)}/${sh}</b>
  <div class=mini>${paidVIP()?15:10}% por monstro · ${r.shards>=sh?'Completo':'garantia em até '+(10-r.dry)+' abates'}</div></div>
- <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>3 guardiões ou 120 abates · ${r.cores>=co?'Completo':r.step+'/120'}</div></div></div>
+ <div><b>◆ Núcleos ancestrais · ${Math.min(r.cores,co)}/${co}</b><div class=mini>${r.cores>=co?'Completo':'Próximo · '+guardianGoal()}</div></div></div>
  <div class=mini>${s.cycle?"Vença todos os guardiões para ganhar +"+clearBonus()+"% de XP na última fase deste ciclo.":"A partir do primeiro renascimento, completar a rota dá +15% de XP na última fase. O bônus cresce até 100%."}</div>
  <div class=mini>Depois deste reset, o próximo exige nível ${resetLevel(s.cycle+1)} e ${num(fee(s.cycle+1))} adena.</div>`
 }
@@ -168,18 +168,26 @@ function render(){
  if(!$('classPick')){
  $('char').innerHTML='<div class=row><h3>Seu herói</h3><b id=level></b></div><button id=portraitCard onclick="showArt(s.hero)" aria-label="Ver arte do personagem"><span id=artLabel></span></button><select id=classPick>'+classes.map(n=>'<option>'+n+'</option>').join('')+'</select><div id=quickStats></div><button id=distribute></button><div id=stats></div><button id=forge></button><label class=smith><input id=smith type=checkbox onchange="s.forgeAuto=this.checked;s.manualSmith=!this.checked;commit()"> Forja automática</label><div class=mini id=saving></div>';
  $('classPick').onchange=e=>{switchHero(e.target.selectedIndex);picked=0;commit()};
- $('forge').onclick=()=>{forge();commit()};
- $('quest').innerHTML='<h3>Contrato da guilda</h3><div id=goal></div><button id=claim class=cta>Resgatar</button>';
+ $('forge').onclick=()=>{
+  const warning=reserveWarning(cost())
+  if(warning&&!confirm(warning+' Forjar mesmo assim?'))return
+  forge();commit()
+ };
+ $('quest').innerHTML='<h3>Contrato da guilda</h3><label><input id=autoQuest type=checkbox> Resgatar automaticamente</label><div id=goal></div><button id=claim class=cta>Resgatar</button>';
+ $('autoQuest').onchange=e=>{s.autoQuest=e.target.checked;commit()}
  $('claim').onclick=()=>{claim();commit();if(audio)Sound.play('level')};
  }
  $('classPick').disabled=!!s.boss;$('classPick').selectedIndex=s.hero;$('level').textContent='Nv. '+s.lv;
  statSummary();updateActions();huntMeter()
  $('stats').innerHTML='<div class=row><small>XP'+(routeXP()?' · Rota +'+routeXP()+'%':'')+(paidVIP()?' · VIP +20%':'')+'</small><span>'+s.x+' / '+need()+'</span></div>'+bar(s.x,need(),'#6ee1c7')+'<div class=row>Legado<b>+'+s.cycle*5+'% ATQ</b></div>'+blessings.map((n,i)=>blessingPct(i)?'<div class=row>'+n+' · legado<b>+'+blessingPct(i)+'%</b></div>':'').join('')+'<div class=row>Ataque<b>'+num(atk())+'</b></div><div class=row>Crítico<b>'+num(critical())+'%</b></div><div class=row>Adena extra<b>+'+bonusGold()+'%</b></div><p>'+'Ataque ×'+burstPower[s.hero]+' a cada '+burstPeriod[s.hero]+' golpes.'+'</p><hr><div class=row>Forja da arma <b>+'+s.w+'</b></div>';
  $('smith').checked=!!s.forgeAuto
- $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*campaignGuard())+'% do dano restante.':'')
+ $('saving').textContent='Meta de renascimento · '+num(resetReserve())+' de '+num(fee())+' adena.'+(goalKind()>=0?' Meta da loja · '+num(auraReserve())+' adena.':'')+(campaignGuard()?' Defesa da classe na campanha · −'+Math.round(100*(1-(1-campaignGuard())*(1-veteranGuard())))+'% do dano restante.':'')
  $('forge').textContent='ATQ +12,5% • ◈ '+num(cost());$('forge').disabled=s.g<cost();
  $('goal').innerHTML='<p>Derrote '+contract()+' monstros no total.</p><b>'+Math.min(kills(),contract())+' / '+contract()+'</b>'+bar(kills(),contract())+'<p>◈ '+40*(s.quest+1)+' adena + peça épica</p>';
- $('claim').disabled=kills()<contract();
+ $('autoQuest').checked=!!s.autoQuest
+ $('claim').disabled=kills()<contract()||s.bag.length>=48
+ $('claim').textContent=s.bag.length>=48?'Abra espaço na mochila':s.autoQuest?'Resgatar agora':'Resgatar'
+ showTrip()
  $('log').replaceChildren(...s.log.map(v=>{let d=document.createElement('div');d.textContent=v;return d}));
  const h=training()
  $('kite').checked=h.kite&&!guarded()
@@ -274,12 +282,52 @@ $('boost').onclick=()=>{s.charge=0;s.boost=10;commit()};
 $('auto').onchange=e=>{s.auto=e.target.checked;s.recover=0;s.backoffs=0;s.camp=false;commit()};
 $('sound').onclick=()=>{audio=!audio;Sound.mute(!audio);Sound.start();Sound.scene(0);$('sound').textContent=audio?'Som ligado':'Som desligado'};
 $('help').onclick=()=>$('guide').showModal();
+// O balanço registra diferenças reais do motor. Reabrir o painel não concede recompensas.
+function tripStats(){
+ return {lv:s.lv,w:s.w,g:s.g,k:kills(),d:training().deaths,q:s.quest,wins:s.wins,
+  spent:s.refillSpent||0,xp:s.run?.xp||0,hp:supplies()[0].qty,mp:supplies()[1].qty}
+}
+function finishTrip(start,end,limited){
+ const last=tripStats()
+ for(const k of Object.keys(last))last[k]-=start[k]
+ s.lastTrip={...last,seconds:Math.floor(end/1000),limited,zone:s.a,level:s.lv,cycle:s.cycle}
+}
+let shownTrip
+function showTrip(){
+ const box=$('trip'),r=s.lastTrip
+ box.hidden=!r
+ if(!r)return
+ if(r===shownTrip){tripAdvice();return}
+ shownTrip=r
+ box.open=true
+ box.innerHTML='<summary><strong>Enquanto você estava fora</strong> · <b></b></summary><p></p><div class=returns></div><small></small><button id=tripAction></button>'
+ box.querySelector('b').textContent=Math.floor(r.seconds/60)+' min'+(r.limited?' · limite de 8 h':'')
+ box.querySelector('p').textContent='R'+r.cycle+' · '+mapName(r.zone)+' · Nv. '+(r.level-r.lv)+' → '+r.level
+ for(const [label,n] of [['Abates',r.k],['XP',r.xp],['Saldo de adena',r.g],['Mortes',r.d],['Guardiões',r.wins],['Contratos',r.q],['Forjas',r.w],['Reposição',r.spent],['Poções HP / MP',r.hp+' / '+r.mp]]){
+  const tile=document.createElement('div')
+  tile.innerHTML='<span></span><b></b>'
+  tile.firstChild.textContent=label
+  tile.lastChild.textContent=typeof n==='number'?num(n):n
+  box.querySelector('.returns').append(tile)
+ }
+ tripAdvice()
+ box.querySelector('small').textContent='Adena e poções mostram a variação líquida.'+(r.d>=3?' Confira o estoque de poções e a dificuldade.':r.q?' Recompensas já entregues.':'')
+}
+function tripAdvice(){
+ const b=$('tripAction')
+ const action=eligible()?['Escolher bônus de renascimento',openRebirth]
+  :s.bag.length>=48?['Mochila cheia · liberar espaço',()=>bookPane(1)]
+  :s.lastTrip.d>=3?['Rever poções',()=>togglePane('flask')]
+  :s.wins>0?['Conferir rota atual',()=>togglePane('route')]:null
+ b.hidden=!action
+ if(action){b.textContent=action[0];b.onclick=action[1]}
+}
 let catching=false
 function advance(){
  if(catching||!ownsGame)return
  const now=Date.now()
  if(!s.paused&&now-s.t>=900*180){
-  const end=now,start=Math.max(s.t,end-32000*900),before=kills(),lv=s.lv
+  const end=now,start=Math.max(s.t,end-32000*900),before=tripStats(),limited=now-s.t>32000*900
   s.t=start;catching=true
   const dlg=$('processing')
   dlg.oncancel=e=>e.preventDefault()
@@ -289,8 +337,8 @@ function advance(){
    catchup(end,100)
    $('elapsed').value=(s.t-start)/(end-start)
    if(end-s.t>=900){setTimeout(step,0);return}
-   catching=false;dlg.close();commit();checkTrail()
-   notice('Retorno • '+(kills()-before)+' abates · +'+(s.lv-lv)+' níveis')
+   finishTrip(before,s.t-start,limited);catching=false;dlg.close();commit();checkTrail()
+   notice('Retorno • '+s.lastTrip.k+' abates · +'+s.lastTrip.lv+' níveis · Resumo em Caça')
   }
   setTimeout(step,0);return
  }

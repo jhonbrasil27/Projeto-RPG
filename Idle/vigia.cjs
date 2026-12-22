@@ -34,14 +34,20 @@ for(let group=0;group<2;group++)for(let h=0;h<classes.length;h++){
   }
   if(!Number.isFinite(s.g+s.lv+(s.life??(s.turn===0?0:NaN))+s.x)||s.g<0||s.a<0||s.a>=routeLimit())throw Error('Estado inválido '+classes[h]+' turno '+t+JSON.stringify([s.g,s.lv,s.life,s.x,s.a,routeLimit()]))
  }
- rows.push({name:classes[h],newAccount:!!group,level,lv:s.lv,map:s.a+1,best,deaths:training().deaths-d,resets:s.cycle-initial,total:s.cycle,first:first?+(first*.015).toFixed(1):null,stall:Math.floor(longest*.9)})
+ const causes={}
+ for(const hit of (s.losses||[]).slice(0,training().deaths-d)){
+  causes[hit.cause]=(causes[hit.cause]||0)+1
+ }
+ const [sh,co]=riteCost()
+ const pending=[s.lv<resetLevel()&&'nível',s.g<fee()&&'adena',rite().shards<sh&&'fragmentos',rite().cores<co&&'núcleos'].filter(Boolean)
+ rows.push({causes,pending,name:classes[h],newAccount:!!group,level,lv:s.lv,map:s.a+1,best,deaths:training().deaths-d,resets:s.cycle-initial,total:s.cycle,first:first?+(first*.015).toFixed(1):null,stall:Math.floor(longest*.9)})
  if(!group)saved.push({name:classes[h],game:s})
 }
 return {rows,saved}
 }
 `)
 const {rows,saved}=play(Array.from({length:16},(_,i)=>['Mapa '+(i+1)]),old?.saved,round,assert)
-const checks=['ritmo','terreno','grupo','mercado','permanentes','itens','hunt','acervo']
+const checks=['expedicoes','balanco','jornada','ritmo','terreno','grupo','mercado','permanentes','itens','hunt','acervo']
 const failures=[]
 for(const name of checks){
  const proc=spawnSync(process.execPath,['teste_'+name+'.cjs'],{cwd:__dirname,timeout:45000,encoding:'utf8'})
@@ -58,11 +64,20 @@ for(const r of rows){
  if(r.newAccount&&!r.resets)alerts.push(who+' não renasceu em 60 min')
 }
 const worst=[...freshRows].sort((a,b)=>b.deaths-a.deaths)[0]
+const campaign=rows.filter(r=>!r.newAccount)
+const pending={},causes={}
+for(const r of campaign){
+ for(const goal of r.pending)pending[goal]=(pending[goal]||0)+1
+ for(const [cause,n] of Object.entries(r.causes))causes[cause]=(causes[cause]||0)+n
+}
+const tally=obj=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([key,n])=>key+' ('+n+')').join(', ')||'nenhum registro'
 const stamp=new Date().toISOString()
 let md=['# Eclipse · rodada '+round,'',stamp+' · '+(process.env.VERSION||'local')+' · 60 min simulados por conta','',
  'Testes aprovados: '+(checks.length-failures.length)+'/'+checks.length+(failures.length?' · Falhas: '+failures.join(', '):''),
  '', 'Contas novas com reset: '+times.length+'/'+freshRows.length+' · Mediana entre as que renasceram: '+(median===null?'—':median.toFixed(1)+' min')+(old?.median!=null?' · Anterior: '+old.median.toFixed(1)+' min':''),
  '', 'Mais mortes entre contas novas: '+worst.name+' ('+worst.deaths+').',
+ '', 'Requisitos pendentes no fim da hora, campanha (podem se sobrepor) · '+tally(pending),
+ '', 'Causas de morte na campanha (até 12 últimas por conta nesta hora) · '+tally(causes),
  '',...alerts.map(a=>'- '+a),'',
  '| Perfil | Classe | Nível inicial → final | Fase final | Maior fase | Mortes | Resets na hora | Total | 1º reset na hora (min) |',
  '|---|---|---|---|---|---|---|---|---|',

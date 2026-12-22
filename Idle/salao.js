@@ -68,6 +68,7 @@ function updateWallet(){
  if(confirmTrade&&confirmTrade.bill>0){
   const left=s.g-confirmTrade.bill
   $('dealLabel').textContent=confirmTrade.desc+' · '+num(confirmTrade.bill)+' adena · Saldo final '+num(left)+(left<fee()?' · Faltarão '+num(fee()-left)+' para renascer.':' · Custo do reset coberto.')
+  if(confirmTrade.act==='forge'&&reserveWarning(confirmTrade.bill))$('dealLabel').textContent+=' '+reserveWarning(confirmTrade.bill)
   $('confirmDeal').disabled=left<0
  }
 }
@@ -111,14 +112,14 @@ function tradeAsk(act,key){
   commit();storeView(done?'Atualizado.':'Operação indisponível.');return
  }
  const it=market().stored.find(v=>v.serial===key),kind=act==='buy'?key:it?.kind
- if(!sealsTrade[kind])return
- const [name,,price]=sealsTrade[kind]
+ if(act!=='forge'&&!sealsTrade[kind])return
+ const [name,,price]=sealsTrade[kind]||[]
  const bill=act==='forge'?cost():act==='etch'?etchPrice(it):act==='buy'?auraPrices[kind]:-price
  confirmTrade={act,key,bill}
- const next=act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
+ const next=act==='forge'?'':act==='etch'?auraText(kind,(it.rank||0)+1):auraText(kind,act==='buy'?0:it?.rank)
  const desc=act==='forge'?'Forjar arma +'+(s.w+1)+' · +12,5% ATQ até renascer':(act==='buy'?'Comprar ':act==='etch'?'Gravar ':act==='sell'?'Vender ':'Reservar ')+name+' · '+next
- confirmTrade.desc=desc
- $('dealLabel').textContent=desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
+ confirmTrade.desc=desc+(act==='buy'?' · Revenda ao NPC por '+num(price)+' adena':'')
+ $('dealLabel').textContent=confirmTrade.desc+(act==='reserve'?' para venda futura':' · '+num(Math.abs(bill))+' adena · Saldo final '+num(s.g-bill))
  $('priceWrap').hidden=act!=='reserve'
  $('askBRL').value=''
  $('confirmDeal').textContent=act==='reserve'?'Salvar rascunho':act==='sell'?'Confirmar venda':act==='buy'?'Confirmar compra':'Confirmar melhoria'

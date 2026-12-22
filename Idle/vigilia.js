@@ -27,6 +27,8 @@ function initShop(){
  $('levelPicker').innerHTML=levelsOfHunt.map(([name],i)=>`<button onclick="if(chooseDegree(${i}))commit()">${name}</button>`).join('')
 }
 function refreshShop(){
+ $('refillRate').value=s.refillRate||0
+ $('spent').textContent='Gasto automático neste ciclo · '+num(s.refillSpent||0)+' adena'
  $('shopGold').textContent=num(s.g)+' adena'
  $('smallFlasks').innerHTML=supplies().map((v,j)=>flaskIcon(j)+'<b>'+v.qty+'</b>').join('')+'<small>MP '+(s.mp??manaMax())+'/'+manaMax()+'</small>'
  for(const [j,v] of supplies().entries()){

@@ -76,7 +76,7 @@ function enterGame(found){
  if(lastSaved!==null&&!data)return recovery(keys)
  if(data)s=data
  else{
-  s=fresh();s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
+  s=fresh();s.autoQuest=true;s.hero=found.hero;s.beginner=classes.map(()=>true);assignFree()
  }
  try{migrateGear();selectParty();maxLife();atk();archive();training();supplies()}catch{return recovery(keys)}
  s.guided??=true

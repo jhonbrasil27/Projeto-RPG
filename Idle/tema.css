@@ -835,3 +835,17 @@ body{grid-template-columns:minmax(0,1fr)}
  .guided #heroOpen{position:relative}
  .guided #heroOpen:after{content:'Herói';position:absolute;bottom:0;left:3px;right:3px;background:#0d121bcc;color:#ffe4ae;font-size:11px}
 }
+#huntPane #trip{grid-column:1/-1;padding:14px;background:linear-gradient(115deg,#132e38,#1c2238);border:1px solid #427675;border-radius:8px;margin:4px 0 12px}
+#trip strong,#trip .row b{color:#f9d391}
+#trip p{margin:8px 0;color:#eef3ff}
+#trip small{color:#b7cdd4}
+.returns{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-bottom:9px}
+.returns div{padding:7px 9px;background:#0e182aab;border-radius:5px}
+.returns span{display:block;color:#a8bcd4;font-size:12px}
+.returns b{color:#8ce6ce;font-size:15px}
+.restock{margin:12px 0;padding:12px;background:#122736;border:1px solid #37576a;border-radius:7px;color:#e6f3fb}
+.restock label{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.restock #spent{margin:8px 0;color:#ffd899}
+.restock small{color:#b5cad8}
+#trip summary{cursor:pointer;color:#f9d391}
+#tripAction:not([hidden]){display:block;margin-top:9px;width:100%;color:#baf9df;background:#153e42;border-color:#3b7477}
